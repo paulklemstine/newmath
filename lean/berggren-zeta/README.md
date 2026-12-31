@@ -216,3 +216,57 @@ equivalence, weighted-theta modularity and the `34560 Δ` identity are not
 formalized here.  All Round-28 declarations depend only on standard axioms
 `[propext, Classical.choice, Quot.sound]`; no `sorry`, `admit`,
 `native_decide`, or new `axiom` occurs in the new modules.
+
+## Round 29 Track 1 addition: induced jump maps and general-`k` E8 harmonic tower
+
+`BerggrenZeta/InducedJumpMap.lean` formalizes the induced parabolic jump maps:
+
+- `MA = [[2,-1],[1,0]]`, `MC = [[1,2],[0,1]]`, `NA = MA - 1`,
+  `NC = MC - 1` (`NA_eq_sub_one`, `NC_eq_sub_one`), nilpotence
+  `NA_sq : NA * NA = 0`, `NC_sq : NC * NC = 0`;
+- the induction formulas `MA_pow : MA ^ k = 1 + (k : ℤ) • NA`,
+  `MC_pow : MC ^ k = 1 + (k : ℤ) • NC` and explicit entries
+  `MA_pow_explicit : MA ^ k = [[k+1,-k],[k,1-k]]`,
+  `MC_pow_explicit : MC ^ k = [[1,2k],[0,1]]`;
+- entrywise `p`-periodicity `MA_pow_modEq`, `MC_pow_modEq`:
+  `(M ^ p) i j ≡ (1 : M2) i j [ZMOD (p : ℤ)]` for every `p : ℕ`
+  (for `p = 0`, `Int.ModEq _ _ 0` is equality and `M^0 = 1`, so the
+  statement holds uniformly);
+- `gA k x = 1 - (1-x)/(1+k(1-x))`, `gC k x = x/(1+2kx)`, with exact derivatives
+  `hasDerivAt_gA : gA' = (1+k(1-x))^{-2}`, `hasDerivAt_gC : gC' = (1+2kx)^{-2}`
+  (and `deriv_gA_Icc`, `deriv_gC_Icc` on `[0,1]` for every `k : ℕ`);
+- uniform hyperbolicity for `k ≥ 1`: on `[0,1/3]`,
+  `deriv_gA_le : deriv (gA k) x ≤ 9/25` and `gA_mem_Icc : gA k x ∈ [1/2,1]`;
+  on `[1/2,1]`, `deriv_gC_le : deriv (gC k) y ≤ 1/4` and
+  `gC_mem_Icc : gC k y ∈ [0,1/3]`.  The bounds are sharp at `k = 1`
+  (`deriv_gA_one_sharp`, `deriv_gC_one_sharp`).  All endpoint inequalities are
+  true as stated; no correction was needed.
+
+`BerggrenZeta/E8HarmonicTower.lean` formalizes the general-degree zonal tower:
+
+- Gegenbauer coefficients `c k m = (-1)^m (k-m+2)!/(2 m!(k-2m)!) 2^{k-2m}`
+  and the exact recurrence `c_recurrence`, plus the directive form
+  `c_recurrence_directive` with `2(m+1)(2k-2m+4)`;
+- the zonal polynomial `Z k u v = ∑_{m=0}^{⌊k/2⌋} c k m (u·v)^{k-2m} ‖v‖^{2m}`
+  and its polynomial lift `Zpoly k u : MvPolynomial (Fin 8) ℝ`, with
+  `eval_Zpoly`;
+- the formal 8D Laplacian `laplacianPoly P = ∑ i, pderiv i (pderiv i P)` and
+  the main theorem
+  `laplacianPoly_Zpoly : laplacianPoly (Zpoly k u) = 0` for every `k : ℕ` and
+  every unit `u` (`∑ i, u i ^ 2 = 1`), with pointwise corollary
+  `eval_laplacianPoly_Zpoly`;
+- the concrete degree-12 witness `C12` with `C12_eq_sum` (exact coefficients
+  from `c 12 m`), `C12_zero = 28`, `C12_half = 5`, `C12_one = 6188`,
+  `P12_root_value : 2^6 * C12 1 = 396032`, and, conditional on
+  `E8HarmonicDelta.E8RootShell R v` (multiplicities
+  `0:126, 1:56, -1:56, 2:1, -2:1`; grouped `(126, 112, 2)`),
+  `shellSum12_eq : shellSum12 R v = 1053696` and
+  `e8_shell_P12_ne_zero : shellSum12 R v ≠ 0`.
+
+Honest scope: the 240-element E8 root set and its inner-product distribution are
+not constructed in Lean; the shell theorems are conditional on the abstract
+`E8RootShell` of `E8HarmonicDelta`.  Weighted theta modularity, shell
+enumeration, and the `E4Δ`/`E6Δ`/`E4E6Δ` identifications remain outside this
+finite module.  All Round-29 declarations depend only on
+`[propext, Classical.choice, Quot.sound]`; no `sorry`, `admit`,
+`native_decide`, or new `axiom` occurs in either new module.

@@ -1,0 +1,22 @@
+{
+  "theorem_id": "4cfeab70-d66e-4efe-a7d6-f77628d03cd2",
+  "theorem_name": "QseriesFormalization.Ch01.partitionCount_eleven",
+  "theorem_title": "$p(11)=56$",
+  "status": "Proved",
+  "formal_statement": "theorem QseriesFormalization.Ch01.partitionCount_eleven : partitionCount 11 = 56 := by sorry",
+  "natural_language_statement": "The number of partitions of $\\,11$ (ways of writing $11$ as an unordered sum of positive integers) is $56$:\n$$p(11)=56.$$\nThis is a finite numerical check of the partition function from Chapter 1 (a single value, not a general theorem).",
+  "created_at": "2026-10-23T08:38:27.591589+00:00",
+  "vote_count": 0,
+  "tags": [
+    "chan-invitation-qseries",
+    "partitions"
+  ],
+  "preamble": "import Definitions.Def_QseriesFormalization_DefCoreQSeries\nimport Mathlib.Combinatorics.Enumerative.Partition.Basic\nimport Mathlib\n\n/-!\n# Chapter 1: Introduction\n\n(Hei-Chi Chan, *An Invitation to q-Series*, Ch 1.)\n\nMost of the introductory material\u2014partitions, triangular numbers,\nthe q-Pochhammer symbol\u2014lives in `QseriesFormalization.Basic`.\nThis file collects any chapter-specific lemmas that are too lightweight\nto belong in `Basic.lean` but that the introduction relies on.\n\nCurrently empty; populated as we work through Chapter 1.\n-/\n\nopen QseriesFormalization\nopen QseriesFormalization.Ch01\n\n/-! ## Euler's pentagonal recurrence\n\nEuler's identity `(\u2211\u2099 p(n) q\u207f) \u00b7 \u220f_{i \u2265 1} (1 - q\u2071) = 1` and the pentagonal number theorem\n`\u220f_{i \u2265 1} (1 - q\u2071) = \u2211_{k \u2208 \u2124} (-1)\u1d4f q^{k(3k-1)/2}` (both available in Mathlib) give, on comparing\nthe coefficients of `q\u207f` for `n \u2265 1`,\n\n  `p(n) = \u2211_{k \u2265 1} (-1)^{k+1} (p(n - k(3k-1)/2) + p(n - k(3k+1)/2))`,\n\nwhere terms with a negative argument are omitted. `partitionCountRec` evaluates exactly this\nrecurrence from the table of earlier values, so it agrees with `partitionCount` for every `n`\n(`partitionCountRec_eq_partitionCount`). The concrete values `p(2), \u2026, p(11)` below (and\n`p(12), \u2026` in the companion files) then follow by evaluating `partitionCountRec`, without\nenumerating partitions. -/\n\nopen scoped PowerSeries.WithPiTopology",
+  "source": "Lean formalization (Xiang Huang) of Hei-Chi Chan, An Invitation to q-Series: From Jacobi's Triple Product Identity to Ramanujan's \"Most Beautiful Identity\" (World Scientific, 2011), Chapter 1. Lean source: https://github.com/xiangyazi24/invitation-to-qseries-lean/blob/5df34b280b6a9c4a68ab09105b4e5d3c7bbe88d1/QseriesFormalization/Chapter01.lean#L6543 (header match only; ported to Lean v4.33.1 / Mathlib 0df444a; proof adapted for this upload)",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [],
+  "readback": null
+}

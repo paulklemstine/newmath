@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "973f95c6-b4d5-477e-bc79-97fdd8a4aa3e",
+      "theorem_id": "bcf32064-36bf-40cc-bfc8-41f8477438e1",
+      "user_id": "57d24767-5325-445e-979e-acf7d4209817",
+      "username": "patunz",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "bcf32064-36bf-40cc-bfc8-41f8477438e1/57d24767-5325-445e-979e-acf7d4209817/973f95c6-b4d5-477e-bc79-97fdd8a4aa3e.lean",
+      "created_at": "2026-11-28T23:38:13.242397+00:00",
+      "updated_at": "2026-11-28T23:44:05.51295+00:00",
+      "accepted_at": "2026-11-28T23:44:05.51295+00:00",
+      "vote_count": 0,
+      "explanation": "**Statement.** Let $n\\le 100$ be a squarefree even natural number and put\n\n$$A(n)=\\#\\{(x,y,z)\\in\\mathbb Z^3 : n=8x^2+2y^2+64z^2\\},\\qquad B(n)=\\#\\{(x,y,z)\\in\\mathbb Z^3 : n=8x^2+2y^2+16z^2\\}.$$\n\nIf $2A(n)=B(n)$, then there are rational numbers $x,y$ with $y\\ne 0$ and\n\n$$y^2=x^3-n^2x.$$\n\n**Idea.** The statement concerns finitely many $n$, and it is checked one $n$ at a time. For the 12 values of $n$ for which the identity $2A(n)=B(n)$ holds, an explicit rational point is written down. For the other 8 squarefree even values the identity fails, and this is shown by computing $A(n)$ and $B(n)$.\n\n**Step 1: the counts are finite computations.** Both quadratic forms are positive definite with positive coefficients, so a representation of $n\\le 100$ has bounded coordinates: each term $a\\,t^2$ is at most $n$, hence $t^2<(R+1)^2$ as soon as $a(R+1)^2>100$. For the first form this gives\n\n$$|x|\\le 3,\\ |y|\\le 7,\\ |z|\\le 1,$$\n\nand for the second form the same bounds on $x$ and $y$ and $|z|\\le 2$. So each of the two sets equals the set of solutions inside a finite box, and its cardinality is the number of solutions in that box. In Lean this is the lemma `ncard_form`, which rewrites `Set.ncard` of the solution set as the cardinality of a filtered finite product of integer intervals; `ncardA` and `ncardB` specialise it to the two forms.\n\n**Step 2: the values of $n$ where the identity fails.** For these $n$ the two counts are\n\n| $n$ | $A(n)$ | $B(n)$ |\n|---|---|---|\n| $2$ | $2$ | $2$ |\n| $10$ | $4$ | $4$ |\n| $26$ | $4$ | $12$ |\n| $42$ | $0$ | $8$ |\n| $58$ | $4$ | $4$ |\n| $66$ | $4$ | $16$ |\n| $74$ | $12$ | $20$ |\n| $82$ | $8$ | $8$ |\n\nand in each row $2A(n)\\ne B(n)$, so the hypothesis is false and there is nothing to prove. Lean evaluates the two finite counts by `decide`.\n\n**Step 3: the values of $n$ where the identity holds.** For each of them the following point lies on $y^2=x^3-n^2x$ and has $y\\ne0$:\n\n| $n$ | $x$ | $y$ |\n|---|---|---|\n| $6$ | $-3$ | $9$ |\n| $14$ | $18$ | $48$ |\n| $22$ | $2178$ | $101640$ |\n| $30$ | $-20$ | $100$ |\n| $34$ | $-2$ | $48$ |\n| $38$ | $-\\tfrac{1922}{81}$ | $\\tfrac{105400}{729}$ |\n| $46$ | $242$ | $3696$ |\n| $62$ | $\\tfrac{124002}{529}$ | $\\tfrac{42110880}{12167}$ |\n| $70$ | $-20$ | $300$ |\n| $78$ | $-3$ | $135$ |\n| $86$ | $-\\tfrac{578}{9}$ | $\\tfrac{12376}{27}$ |\n| $94$ | $\\tfrac{29282}{289}$ | $\\tfrac{1870176}{4913}$ |\n\nEach line is an identity between rational numbers, checked by `norm_num`. The points were found by a 2-descent with PARI/GP; only the verification is part of the proof.\n\n**Step 4: the remaining $n\\le 100$.** They are excluded by the hypotheses: either $n$ has the wrong parity, or $n$ is divisible by the square of a prime $p\\in\\{2,3,5,7\\}$ (and $n=0$ is not squarefree).\n\n**Lean structure.** After rewriting both cardinalities with Step 1, `interval_cases n` produces the $101$ cases $n=0,\\dots,100$, and each case is closed by one line of the kind described in Steps 2, 3 or 4.",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

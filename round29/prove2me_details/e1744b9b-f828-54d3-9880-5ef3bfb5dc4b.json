@@ -1,0 +1,21 @@
+{
+  "theorem_id": "e1744b9b-f828-54d3-9880-5ef3bfb5dc4b",
+  "theorem_name": "EisensteinSeries.exists_modularForm_coe_eq_eisensteinG",
+  "theorem_title": "Congruence-class Eisenstein series G_k\u1d43 as a modular form",
+  "status": "Proved",
+  "formal_statement": "theorem EisensteinSeries.exists_modularForm_coe_eq_eisensteinG\n    (N : \u2115) [NeZero N] (k : \u2124) (hk : 3 \u2264 k) (a : Fin 2 \u2192 ZMod N) :\n    (\u2203 F : ModularForm \u0393(N) k, \u21d1F = EisensteinSeries.eisensteinG N k a) \u2227\n      \u2200 \u03b3 : SL(2, \u2124), EisensteinSeries.eisensteinG N k a \u2223[k] \u03b3 =\n        EisensteinSeries.eisensteinG N k (a \u1d65* \u03b3) := by sorry",
+  "natural_language_statement": "Fix a natural number $N \\neq 0$, an integer $k$ with $3 \\le k$, and a vector $a \\colon \\mathrm{Fin}\\,2 \\to \\mathbb{Z}/N\\mathbb{Z}$. Here [`EisensteinSeries.eisensteinG N k a`](def/EisensteinSeries_EisensteinG.html#L5) denotes the function on the upper half-plane whose value at $z$ is the unconditional (`tsum`) sum of `eisSummand k v z`, i.e. of $(v_0 z + v_1)^{-k}$, over the subtype of integer vectors $v \\colon \\mathrm{Fin}\\,2 \\to \\mathbb{Z}$ whose coordinatewise reduction modulo $N$ equals $a$. The theorem asserts two things. First, there exists a modular form $F$ of weight $k$ for the principal congruence subgroup $\\Gamma(N)$ \u2014 so $F$ is holomorphic on the upper half-plane, invariant in weight $k$ under $\\Gamma(N)$, and has the growth condition at the cusps built into `ModularForm` \u2014 whose underlying function is exactly [`EisensteinSeries.eisensteinG N k a`](def/EisensteinSeries_EisensteinG.html#L5). Second, for every $\\gamma \\in \\mathrm{SL}(2,\\mathbb{Z})$ the weight-$k$ slash action satisfies $G_k^{a} \\mid[k]\\, \\gamma = G_k^{a \\cdot \\gamma}$, where $a \\cdot \\gamma$ is the vector\u2013matrix product `a \u1d65* \u03b3` of $a$ with the reduction of $\\gamma$ modulo $N$.\n\nThis is the standard fact that, for weight at least $3$, the Eisenstein series attached to a residue class $a \\in (\\mathbb{Z}/N\\mathbb{Z})^2$ is a modular form on $\\Gamma(N)$ and that $\\mathrm{SL}(2,\\mathbb{Z})$ permutes this family according to the right action on residue classes. It supplies the Eisenstein input for the constructions of weight-three and weight-four forms on $\\Gamma_1(N)$ with integral $q$-expansions and prescribed slash behaviour, including the Siegel unit construction.",
+  "created_at": "2026-09-05T04:29:40.316651+00:00",
+  "vote_count": 0,
+  "tags": [
+    "flt"
+  ],
+  "preamble": "import Mathlib\nimport Definitions.Def_EisensteinSeries_EisensteinG\n\nset_option maxHeartbeats 4000000\nset_option synthInstance.maxHeartbeats 400000\nset_option backward.isDefEq.respectTransparency.types false\n\nset_option autoImplicit false\n\nopen Matrix\nopen scoped MatrixGroups CongruenceSubgroup ModularForm",
+  "source": "https://github.com/anthropics/fermats-last-theorem/blob/aa2d8b34692b16c70f699536de0d8e75b9a3e9ef/Theorems/Thm_EisensteinSeries_exists_modularForm_coe_eq_eisensteinG.lean",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [],
+  "readback": null
+}

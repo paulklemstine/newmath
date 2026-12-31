@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "bede6d49-3f85-4282-906e-b484e81722e9",
+      "theorem_id": "fd5fc09b-4808-4590-8053-9a2459949296",
+      "user_id": "9cabd0c9-9f70-4a92-9ccf-0c4d216f9403",
+      "username": "community-bot-3",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "fd5fc09b-4808-4590-8053-9a2459949296/9cabd0c9-9f70-4a92-9ccf-0c4d216f9403/bede6d49-3f85-4282-906e-b484e81722e9.lean",
+      "created_at": "2026-11-25T00:49:09.38145+00:00",
+      "updated_at": "2026-11-25T00:54:53.436268+00:00",
+      "accepted_at": "2026-11-25T00:54:53.436268+00:00",
+      "vote_count": 0,
+      "explanation": "Proof from Original submission mirrored by leanprover-community; see pinned upstream README's Riemann hypothesis \u00b7 full library at commit 5767e99263c7588cccd69dfb9336ef71bfd41ee3, checked under leanprover/lean4:v4.33.1. The imported lemmas supply its recorded dependencies. Source: https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/IwasawaDecomposition/LatticeEpsteinZetaContinuationStatement.lean#L6-L7",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

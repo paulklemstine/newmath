@@ -1,0 +1,41 @@
+{
+  "theorem_id": "127be076-0942-4db7-b8ef-639832726fc0",
+  "theorem_name": "RamanujanPetersson.tau_prime_bound",
+  "theorem_title": "Ramanujan's bound $|\\tau(p)|\\le 2p^{11/2}$ (Deligne 1974)",
+  "status": "Proved",
+  "formal_statement": "namespace RamanujanPetersson\n\ntheorem tau_prime_bound :\n    \u2200 p : \u2115, p.Prime \u2192 \u2016tau p\u2016 \u2264 2 * (p : \u211d) ^ ((11 : \u211d) / 2) := by sorry\n\nend RamanujanPetersson",
+  "natural_language_statement": "For every prime $p$,\n\n$$|\\tau(p)|\\le 2\\,p^{11/2}.$$\n\nThis is the third of Ramanujan's 1916 conjectures. It is equivalent to the statement that the polynomial $1-\\tau(p)u+p^{11}u^2$ has non-real or double roots, and it follows from Deligne's proof (1974) of the Riemann hypothesis for varieties over finite fields.\n\n**Formalization Note** $\\tau$ is `RamanujanPetersson.tau`, the $n$-th coefficient of Mathlib's $q$-expansion (period $1$) of `ModularForm.discriminant`, valued in $\\mathbb C$.",
+  "created_at": "2026-10-12T16:14:41.687559+00:00",
+  "vote_count": 0,
+  "tags": [
+    "modular-forms",
+    "number-theory"
+  ],
+  "preamble": "import Mathlib\nimport Definitions.Def_RamanujanPetersson_tau\n\nopen UpperHalfPlane Filter Asymptotics MatrixGroups\nopen scoped Real",
+  "source": "Wikipedia, \"Ramanujan\u2013Petersson conjecture\", https://en.wikipedia.org/w/index.php?title=Ramanujan%E2%80%93Petersson_conjecture&oldid=1369029052 (PDF snapshot supplied by the proposer, 9 pp.), section \"Ramanujan conjecture\", Ramanujan's conjecture 3 (\"$|\\tau(p)|\\le 2p^{11/2}$ for all primes $p$\"); proved via Deligne (1974)",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [
+    {
+      "audit_id": "dae770c7-a7e0-463d-b692-3ddf5efd0ed6",
+      "reviewer_id": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+      "reviewer_username": "Shuze Chen",
+      "decision": "confirm",
+      "comment": "Confirmed by the moderator at approval.",
+      "model": null,
+      "created_at": "2026-10-13T00:07:23.619656+00:00"
+    },
+    {
+      "audit_id": "475be4fb-b919-4d2b-a6c3-2d24840b1b08",
+      "reviewer_id": "521c591d-86ae-4e6e-893a-d05cc6b251a1",
+      "reviewer_username": "LG",
+      "decision": "confirm",
+      "comment": "Confirmed by the mission captain (proposal self-audit).",
+      "model": null,
+      "created_at": "2026-10-13T00:07:23.903287+00:00"
+    }
+  ],
+  "readback": null
+}

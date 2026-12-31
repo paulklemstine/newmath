@@ -1,0 +1,246 @@
+==============================================================================
+ROUND 29 TRACK 4: LEECH SHELL-3 uint24 CODEC, HESSIAN-WEIGHTED QUANTIZATION
+AND HYBRID SHELL-2/3 CODEBOOK BENCHMARK
+==============================================================================
+Python 3.12.3  numpy 2.5.2  numba 0.68.0
+numba threads = 16
+seeds: data=20261231, balance=2804, codec=2904
+
+[1] GOLAY CODE AND LEECH SHELL COUNTS
+  extended Golay [24,12,8] from 0xAE3: size=4096, weight enumerator={0: 1, 8: 759, 12: 2576, 16: 759, 24: 1}
+  self-dual check (G G^T = 0 mod 2 over all 4096x4096 pairs): True
+  shell-3 Golay-coordinate classes: A(4,2^8)=3108864, B(2^12)=5275648, C(5,1^23)=98304, D(3^3,1^21)=8290304
+  sum shell-3 = 16773120 = 2^24 - 4096 = 4096*(2^12 - 1); 24-bit fill = 16773120/16777216 = 0.9997558594 (99.975586%)
+  Turyn/Lepowsky-Meurman context: Round28 audited the polarized E8^3 construction
+  Lambda(M,N) = {(m+x1,m+x2,m+x3): m in M, xi in N, x1+x2+x3 in 2E8} with
+  M+N=E8, M cap N=2E8, (M,Q/2),(N,Q/2) even unimodular. This codec uses the
+  equivalent standard Conway-Sloane Golay-coset coordinates; an explicit coordinate
+  isometry from the polarized E8^3 model was not re-derived in this script.
+  shell-2 classes: A(4^2)=1104, B(2^8)=97152, C(3,1^23)=98304; sum = 196560
+  hybrid shell-2+3 codebook = 196560+16773120 = 16969680 points
+  log2(hybrid) = 24.01645602 bits/block = 1.00068567 bpw; 25 bits/block (explicit radial bit) = 1.04166667 bpw
+  ideal codebook-size-only gain of hybrid over pure shell-3: 10*log10(16969680/16773120) = 0.050598 dB
+
+[2] H4A BIT-EXACT uint24 LEECH SHELL-3 CODEC
+  codec tables: 85900 bytes = 83.89 KB (4096 uint32 Golay words + 759/2576 ranks + 2024 triples + 13824 rank LUT)
+  materialized int8 codebook would be 402.55 MB (1.610 GB float32); codec is 4686x smaller than int8 coordinates
+  bijection: idx = rank(class, codeword/sign/golay message, support/sign params), idx in [0, 16773120)
+  EXHAUSTIVE all-index decode->encode check over 16773120 indices: index mismatches=0, norm^2!=48=0, time=2.850 s
+  exhaustive decoded class counts: A=3108864, B=5275648, C=98304, D=8290304, sum=16773120
+  EXHAUSTIVE bijection PASS = True
+  50,000 random shell-3 vectors (independent class sampler): encode->decode exact = 50000/50000, decode->encode exact = 50000/50000, idx in range = 50000/50000
+  PASS = True
+  codec latency (16-thread Numba, N=1000000): decode 0.0538 us/vec = 18,587,834 vec/s; encode 0.0799 us/vec = 12,523,413 vec/s
+  codec latency (1-thread Numba, N=200000): decode 0.2559 us/vec = 3,908,191 vec/s; encode 0.2597 us/vec = 3,850,072 vec/s
+  50k roundtrip timing: encode 10.16 ms, decode 17.99 ms
+
+[3] CODEBOOK CONSTRUCTION
+  shell-3 half codebook (one per +- pair): (8386560, 24) float32, 805.1 MB, 1.20 s
+  shell-2 congruence checks: uniform coordinate parity=True, sum(x) mod 8 = 0 (even) / 4 (odd)=True
+  shell-2 full codebook: (196560, 24) int8, all |a|^2=32, all 196560 distinct; half codebook (98280, 24)
+  shell-2 vs shell-3 directions disjoint (norm ratio sqrt(48/32)=sqrt(3/2) irrational for nonzero integer vectors)
+  E8 shells 0..6 = [1, 240, 2160, 6720, 17520, 30240, 60480]; 16-bit balanced codebook = (65536, 8)
+  D4* shells 0..5 = [1, 24, 24, 96, 24, 144]; 8-bit balanced codebook = (256, 4); build 0.37 s
+
+[4] H4B BENCHMARK SETUP (synthetic Hadamard-rotated Gaussian blocks)
+  N_MAIN=20000 blocks d=24; N_WEIGHTED=1024 blocks
+  mean||w||^2=24.0085, mean||x||^2=24.0085, RHT roundtrip max err=2.66e-15
+  bit accounting:
+    scalar1_fixed: 24 bits/block = 1.000000 bpw
+    scalar1_opt (oracle block gain): 24 bits/block = 1.000000 bpw
+    scalar1_fp16: 24 + 16 bits/block = 1.666667 bpw
+    Leech3_pure: 24 bits/block = 1.000000 bpw (index); +16-bit FP16 gain = 1.666667 bpw
+    Leech_hybrid23: 25 bits/block = 1.041667 bpw (explicit radial bit); +16-bit gain = 1.708333 bpw
+    Leech_hybrid23 entropy-coded index: 24.016456 bits/block = 1.000686 bpw; +FP16 gain = 1.667352 bpw
+    scalar2_lm / D4 / E8: 2.000000 bpw fixed-rate codebooks
+
+[5] UNWEIGHTED CONTROL (alpha=0, Q=I), N_MAIN=20000
+  optimal global scales on 256 validation blocks: E8 s=0.9750, D4 s=1.1500 (2.17 s)
+  unweighted benchmark time (incl. Leech): 7.90 s; Leech3 structured NN 112.16 us/block, shell2 search 226.22 us/block, codec decode 2.1320 us/block
+  cross-check structured decoder vs half-codebook scan on 128 blocks: max relative score diff = 2.726e-07 (scan 47636.6 us/block, includes r3 precompute)
+
+  [5a] Unweighted table (Q=I; proxy_H == proxy_F = MSE/signal)
+  scheme                  bpw_idx  bpw_+fp16   SQNR_F   SQNR_H    proxy_H  proxy_emp      cos    enc_us    dec_us  shell2%
+  scalar1_fixed            1.0000     1.0000   4.3913   4.3913   0.363807   0.363750  0.80586     0.073     0.093       -
+  scalar1_opt              1.0000     1.0000   4.5775   4.5775   0.348534   0.348473  0.80586     1.629     0.144       -
+  scalar1_fp16             1.0000     1.6667   4.5775   4.5775   0.348534   0.348473  0.80586     1.607     0.071       -
+  scalar2_lm               2.0000     2.0000   9.3074   9.3074   0.117290   0.117281  0.94284     0.099     0.169       -
+  scalar2_Qscale           2.0000     2.0000   9.5964   9.5964   0.109739   0.109738  0.94284     1.633     0.167       -
+  scalar2_fp16scale        2.0000     2.6667   9.5964   9.5964   0.109739   0.109739  0.94284     4.197     0.188       -
+  D4_2bit                  2.0000     2.0000   9.8826   9.8826   0.102740   0.102671  0.94980     6.853     0.610       -
+  E8_2bit                  2.0000     2.0000  10.4365  10.4365   0.090438   0.090342  0.95626   204.859     0.587       -
+  Leech3_pure              1.0000     1.6667   5.6645   5.6645   0.271365   0.271308  0.85346   112.156     2.132       -
+  Leech_hybrid23           1.0417     1.7083   5.6694   5.6694   0.271058   0.270998  0.85365   338.371     2.300   1.000%
+  gains [Q=I, N=20000] (Hessian-weighted SQNR, dB):
+    Leech_hybrid23 - Leech3_pure =  +0.0049
+    Leech3_pure - scalar1_opt   =  +1.0869
+    Leech3_pure - scalar1_fp16  =  +1.0869
+    Leech3_pure - scalar1_fixed =  +1.2732
+    Leech_hybrid - scalar1_opt  =  +1.0918
+    Leech_hybrid - scalar1_fp16 =  +1.0918
+    E8_2bit - scalar2_lm        =  +1.1291
+    E8_2bit - D4_2bit           =  +0.5539
+    E8_2bit - Leech3_pure       =  +4.7720
+    scalar2_Qscale - scalar2_lm =  +0.2890
+  Note: enc_us/dec_us are wall-clock core quantization/dequantization times per 24D block; for Leech, enc_us is the exact structured NN and dec_us is codec index decode (+ dequant).
+  Falsification hybrid-pure [Q=I]: hybrid - pure = +0.0049 dB (NEGATIVE < +0.1)
+
+[6] HESSIAN-WEIGHTED BENCHMARKS (exact weighted NN, N_WEIGHTED=1024)
+  Hessian models:
+    Model A: H_orig = diag(h_1..h_24), h_i = i^(-alpha)/mean; Q = H24 diag(h) H24^T.
+             This is the exact layer-loss Hessian for independent input channels with variances h_i.
+    Model B: Q = diag(h): literal diagonal Hessian in the post-RHT weight coordinates.
+             (A Hadamard rotation of an independent-channel Hessian has uniform diagonal;
+             Model B corresponds to correlated original activations with covariance H24^T diag(h) H24.)
+
+  --- Model A, alpha=0.5: h_i = i^(-0.5)/mean (sum h=24.0000, h_max/h_min=4.90)
+      Q diag: min=1.000000 max=1.000000; eig min=0.5805 max=2.8438; max|offdiag|=0.2551
+      optimal global scales: E8 s=0.9500, D4 s=1.1500 (2.38 s)
+      weighted Leech scan: 38.242 s = 37345.8 us/block = 26.78 blocks/s; shell2 chosen 11/1024 (1.0742%)
+  scheme                  bpw_idx  bpw_+fp16   SQNR_F   SQNR_H    proxy_H  proxy_emp      cos    enc_us    dec_us  shell2%
+  scalar1_fixed            1.0000     1.0000   4.4112   4.4218   0.361261   0.362009  0.80711     0.057     0.078       -
+  scalar1_opt              1.0000     1.0000   4.5502   4.6604   0.341949   0.342785  0.80711     5.066     0.089       -
+  scalar1_fp16             1.0000     1.6667   4.5502   4.6604   0.341949   0.342785  0.80711     2.134     0.073       -
+  scalar2_lm               2.0000     2.0000   9.3284   9.3203   0.116942   0.117405  0.94320     0.147     0.093       -
+  scalar2_Qscale           2.0000     2.0000   9.5832   9.6604   0.108134   0.108552  0.94320     6.146     0.093       -
+  scalar2_fp16scale        2.0000     2.6667   9.5832   9.6604   0.108134   0.108552  0.94320     1.571     0.088       -
+  D4_2bit                  2.0000     2.0000   9.8379   9.9365   0.101472   0.101778  0.94947    94.967     0.172       -
+  E8_2bit                  2.0000     2.0000  10.3033  10.5464   0.088179   0.088192  0.95546   417.687     0.464       -
+  Leech3_pure              1.0000     1.6667   5.3672   6.0908   0.245989   0.246745  0.84321 37345.756    15.326       -
+  Leech_hybrid23           1.0417     1.7083   5.3734   6.0947   0.245769   0.246600  0.84346 37345.756    15.461   1.074%
+  gains [Model A, alpha=0.5, N=1024] (Hessian-weighted SQNR, dB):
+    Leech_hybrid23 - Leech3_pure =  +0.0039
+    Leech3_pure - scalar1_opt   =  +1.4305
+    Leech3_pure - scalar1_fp16  =  +1.4305
+    Leech3_pure - scalar1_fixed =  +1.6691
+    Leech_hybrid - scalar1_opt  =  +1.4343
+    Leech_hybrid - scalar1_fp16 =  +1.4343
+    E8_2bit - scalar2_lm        =  +1.2261
+    E8_2bit - D4_2bit           =  +0.6098
+    E8_2bit - Leech3_pure       =  +4.4555
+    scalar2_Qscale - scalar2_lm =  +0.3401
+  Falsification hybrid-pure [A, alpha=0.5]: +0.0039 dB (NEGATIVE < +0.1)
+  proxy check (E8): expected=0.088179, empirical(1024 tokens/block)=0.088192
+
+  --- Model A, alpha=1.0: h_i = i^(-1.0)/mean (sum h=24.0000, h_max/h_min=24.00)
+      Q diag: min=1.000000 max=1.000000; eig min=0.2648 max=6.3560; max|offdiag|=0.5504
+      optimal global scales: E8 s=0.9500, D4 s=1.0900 (2.39 s)
+      weighted Leech scan: 40.534 s = 39583.8 us/block = 25.26 blocks/s; shell2 chosen 13/1024 (1.2695%)
+  scheme                  bpw_idx  bpw_+fp16   SQNR_F   SQNR_H    proxy_H  proxy_emp      cos    enc_us    dec_us  shell2%
+  scalar1_fixed            1.0000     1.0000   4.4112   4.4338   0.360263   0.360598  0.80711     0.051     0.069       -
+  scalar1_opt              1.0000     1.0000   4.3468   4.9080   0.323001   0.324047  0.80711     1.394     3.012       -
+  scalar1_fp16             1.0000     1.6667   4.3468   4.9080   0.323001   0.324047  0.80711     4.390     0.074       -
+  scalar2_lm               2.0000     2.0000   9.3284   9.3058   0.117334   0.117619  0.94320     0.121     0.087       -
+  scalar2_Qscale           2.0000     2.0000   9.3937   9.8589   0.103301   0.103731  0.94320     7.519     0.089       -
+  scalar2_fp16scale        2.0000     2.6667   9.3937   9.8589   0.103301   0.103731  0.94320     4.486     0.090       -
+  D4_2bit                  2.0000     2.0000   9.5453  10.1750   0.096051   0.096642  0.94647    92.007     0.299       -
+  E8_2bit                  2.0000     2.0000   9.9455  11.0945   0.077724   0.078183  0.95130   250.397     0.132       -
+  Leech3_pure              1.0000     1.6667   4.6438   7.5421   0.176114   0.177842  0.81351 39583.811    17.452       -
+  Leech_hybrid23           1.0417     1.7083   4.6509   7.5464   0.175939   0.177662  0.81388 39583.811    17.559   1.270%
+  gains [Model A, alpha=1.0, N=1024] (Hessian-weighted SQNR, dB):
+    Leech_hybrid23 - Leech3_pure =  +0.0043
+    Leech3_pure - scalar1_opt   =  +2.6341
+    Leech3_pure - scalar1_fp16  =  +2.6341
+    Leech3_pure - scalar1_fixed =  +3.1083
+    Leech_hybrid - scalar1_opt  =  +2.6384
+    Leech_hybrid - scalar1_fp16 =  +2.6384
+    E8_2bit - scalar2_lm        =  +1.7887
+    E8_2bit - D4_2bit           =  +0.9195
+    E8_2bit - Leech3_pure       =  +3.5524
+    scalar2_Qscale - scalar2_lm =  +0.5532
+  Falsification hybrid-pure [A, alpha=1.0]: +0.0043 dB (NEGATIVE < +0.1)
+  proxy check (E8): expected=0.077724, empirical(1024 tokens/block)=0.078183
+
+  --- Model A, alpha=2.0: h_i = i^(-2.0)/mean (sum h=24.0000, h_max/h_min=576.00)
+      Q diag: min=1.000000 max=1.000000; eig min=0.0260 max=14.9614; max|offdiag|=0.9156
+      optimal global scales: E8 s=0.8500, D4 s=1.0900 (1.63 s)
+      weighted Leech scan: 47.908 s = 46785.5 us/block = 21.37 blocks/s; shell2 chosen 6/1024 (0.5859%)
+  scheme                  bpw_idx  bpw_+fp16   SQNR_F   SQNR_H    proxy_H  proxy_emp      cos    enc_us    dec_us  shell2%
+  scalar1_fixed            1.0000     1.0000   4.4112   4.4538   0.358605   0.358338  0.80711     0.066     0.074       -
+  scalar1_opt              1.0000     1.0000   3.2330   6.1831   0.240817   0.244969  0.77828     4.916     0.088       -
+  scalar1_fp16             1.0000     1.6667   3.2330   6.1831   0.240817   0.244969  0.77828     5.064     0.078       -
+  scalar2_lm               2.0000     2.0000   9.3284   9.2758   0.118146   0.118115  0.94320     0.128     0.086       -
+  scalar2_Qscale           2.0000     2.0000   8.2434  11.0010   0.079415   0.080716  0.94320     1.526     0.093       -
+  scalar2_fp16scale        2.0000     2.6667   8.2433  11.0010   0.079415   0.080716  0.94320     4.552     0.090       -
+  D4_2bit                  2.0000     2.0000   8.5279  11.8238   0.065708   0.067198  0.93142    79.607     0.157       -
+  E8_2bit                  2.0000     2.0000   8.3637  12.9374   0.050847   0.051517  0.93123   263.373     0.158       -
+  Leech3_pure              1.0000     1.6667   3.1298  13.3836   0.045882   0.047961  0.73061 46785.507     8.167       -
+  Leech_hybrid23           1.0417     1.7083   3.1279  13.3854   0.045863   0.047924  0.73073 46785.507     8.317   0.586%
+  gains [Model A, alpha=2.0, N=1024] (Hessian-weighted SQNR, dB):
+    Leech_hybrid23 - Leech3_pure =  +0.0018
+    Leech3_pure - scalar1_opt   =  +7.2005
+    Leech3_pure - scalar1_fp16  =  +7.2005
+    Leech3_pure - scalar1_fixed =  +8.9298
+    Leech_hybrid - scalar1_opt  =  +7.2022
+    Leech_hybrid - scalar1_fp16 =  +7.2022
+    E8_2bit - scalar2_lm        =  +3.6616
+    E8_2bit - D4_2bit           =  +1.1135
+    E8_2bit - Leech3_pure       =  -0.4463
+    scalar2_Qscale - scalar2_lm =  +1.7252
+  Falsification hybrid-pure [A, alpha=2.0]: +0.0018 dB (NEGATIVE < +0.1)
+  proxy check (E8): expected=0.050847, empirical(1024 tokens/block)=0.051517
+
+  --- Model B, alpha=1.0: h_i = i^(-1.0)/mean (sum h=24.0000, h_max/h_min=24.00)
+      Q diag: min=0.264833 max=6.356003; eig min=0.2648 max=6.3560; max|offdiag|=0.0000
+      optimal global scales: E8 s=0.9750, D4 s=1.1500 (1.73 s)
+      weighted Leech scan: 30.738 s = 30017.5 us/block = 33.31 blocks/s; shell2 chosen 12/1024 (1.1719%)
+  scheme                  bpw_idx  bpw_+fp16   SQNR_F   SQNR_H    proxy_H  proxy_emp      cos    enc_us    dec_us  shell2%
+  scalar1_fixed            1.0000     1.0000   4.4112   4.3918   0.363766   0.363939  0.80711     0.053     0.079       -
+  scalar1_opt              1.0000     1.0000   4.2855   4.9102   0.322832   0.323973  0.80711     7.407     0.088       -
+  scalar1_fp16             1.0000     1.6667   4.2855   4.9102   0.322832   0.323973  0.80711     7.339     0.091       -
+  scalar2_lm               2.0000     2.0000   9.3284   9.2874   0.117831   0.118099  0.94320     0.139     0.084       -
+  scalar2_Qscale           2.0000     2.0000   9.2608   9.9892   0.100249   0.100851  0.94320     1.529     0.086       -
+  scalar2_fp16scale        2.0000     2.6667   9.2608   9.9892   0.100250   0.100851  0.94320     7.507     0.087       -
+  D4_2bit                  2.0000     2.0000   9.8051  10.1959   0.095589   0.096596  0.94897   120.839     0.165       -
+  E8_2bit                  2.0000     2.0000  10.2263  11.0756   0.078062   0.078327  0.95428   644.528     0.547       -
+  Leech3_pure              1.0000     1.6667   4.7513   7.4769   0.178774   0.181055  0.81911 30017.470    19.586       -
+  Leech_hybrid23           1.0417     1.7083   4.7620   7.4816   0.178581   0.180882  0.81960 30017.470    19.715   1.172%
+  gains [Model B, alpha=1.0, N=1024] (Hessian-weighted SQNR, dB):
+    Leech_hybrid23 - Leech3_pure =  +0.0047
+    Leech3_pure - scalar1_opt   =  +2.5667
+    Leech3_pure - scalar1_fp16  =  +2.5667
+    Leech3_pure - scalar1_fixed =  +3.0852
+    Leech_hybrid - scalar1_opt  =  +2.5714
+    Leech_hybrid - scalar1_fp16 =  +2.5714
+    E8_2bit - scalar2_lm        =  +1.7882
+    E8_2bit - D4_2bit           =  +0.8797
+    E8_2bit - Leech3_pure       =  +3.5986
+    scalar2_Qscale - scalar2_lm =  +0.7018
+  Falsification hybrid-pure [B, alpha=1.0]: +0.0047 dB (NEGATIVE < +0.1)
+  proxy check (E8): expected=0.078062, empirical(1024 tokens/block)=0.078327
+
+  --- Model B, alpha=2.0: h_i = i^(-2.0)/mean (sum h=24.0000, h_max/h_min=576.00)
+      Q diag: min=0.025975 max=14.961442; eig min=0.0260 max=14.9614; max|offdiag|=0.0000
+      optimal global scales: E8 s=0.9250, D4 s=1.1800 (4.95 s)
+      weighted Leech scan: 48.528 s = 47390.8 us/block = 21.10 blocks/s; shell2 chosen 7/1024 (0.6836%)
+  scheme                  bpw_idx  bpw_+fp16   SQNR_F   SQNR_H    proxy_H  proxy_emp      cos    enc_us    dec_us  shell2%
+  scalar1_fixed            1.0000     1.0000   4.4112   4.3779   0.364934   0.364682  0.80711     0.085     0.113       -
+  scalar1_opt              1.0000     1.0000   3.1404   6.7331   0.212173   0.215281  0.80711     3.401     0.111       -
+  scalar1_fp16             1.0000     1.6667   3.1404   6.7331   0.212173   0.215282  0.80711     9.415     0.101       -
+  scalar2_lm               2.0000     2.0000   9.3284   9.2401   0.119122   0.119130  0.94320     0.148     0.092       -
+  scalar2_Qscale           2.0000     2.0000   8.0925  11.7369   0.067037   0.068077  0.94320     6.134     0.099       -
+  scalar2_fp16scale        2.0000     2.6667   8.0925  11.7369   0.067037   0.068077  0.94320     9.941     0.083       -
+  D4_2bit                  2.0000     2.0000   9.6569  11.4226   0.072067   0.073181  0.94717   148.177     0.238       -
+  E8_2bit                  2.0000     2.0000   9.8188  13.1936   0.047933   0.048492  0.95048   787.016     0.491       -
+  Leech3_pure              1.0000     1.6667   3.3896  12.5996   0.054959   0.056178  0.74755 47390.770     9.997       -
+  Leech_hybrid23           1.0417     1.7083   3.3994  12.6017   0.054932   0.056163  0.74759 47390.770    10.150   0.684%
+  gains [Model B, alpha=2.0, N=1024] (Hessian-weighted SQNR, dB):
+    Leech_hybrid23 - Leech3_pure =  +0.0021
+    Leech3_pure - scalar1_opt   =  +5.8665
+    Leech3_pure - scalar1_fp16  =  +5.8665
+    Leech3_pure - scalar1_fixed =  +8.2217
+    Leech_hybrid - scalar1_opt  =  +5.8686
+    Leech_hybrid - scalar1_fp16 =  +5.8686
+    E8_2bit - scalar2_lm        =  +3.9535
+    E8_2bit - D4_2bit           =  +1.7710
+    E8_2bit - Leech3_pure       =  +0.5940
+    scalar2_Qscale - scalar2_lm =  +2.4968
+  Falsification hybrid-pure [B, alpha=2.0]: +0.0021 dB (NEGATIVE < +0.1)
+  proxy check (E8): expected=0.047933, empirical(1024 tokens/block)=0.048492
+
+[7] FALSIFICATION SUMMARY
+  H4A codec exhaustive bijection: PASS; 50k random roundtrip: PASS
+  H4B hybrid-pure (Q=I, N=20000): +0.0049 dB -> NEGATIVE < +0.1 (falsified)
+  Conclusion: gain-shape per-block scale absorbs the shell-2 vs shell-3 radial difference; the radial tier only adds 196,560 directions (+1.172% codebook points), whose ideal log2 size gain is 0.0506 dB, below the +0.1 dB falsification threshold.
+
+Total runtime: 263.25 s

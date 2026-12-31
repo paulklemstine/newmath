@@ -1,0 +1,56 @@
+{
+  "theorem_id": "5e799c0e-cb20-5a73-bd25-1e80135bfb84",
+  "theorem_name": "OAI.NumberTheory.ERH.extended_riemann_hypothesis",
+  "theorem_title": "Theorem 1.1 \u2014 Extended Riemann hypothesis",
+  "status": "Proved",
+  "formal_statement": "namespace OAI.NumberTheory.ERH\n\ntheorem extended_riemann_hypothesis (K : Type*) [Field K] [NumberField K] :\n    ExtendedRiemannHypothesis K := by\n  sorry\n\nend OAI.NumberTheory.ERH",
+  "natural_language_statement": "OpenAI, p. 1: \u201c**Theorem 1.1** (Extended Riemann hypothesis). *For every number field $K$, every zero of $\\zeta_K(s)$ in the strip $0 < \\Re s < 1$ lies on the line $\\Re s = 1/2$.*\u201d\n\nThe statement is OpenAI's comparator statement `OAI.NumberTheory.ERH.extended_riemann_hypothesis`: for every number field `K`, the proposition `ExtendedRiemannHypothesis K` of the bundle `Def_ExtendedRiemannHypothesis` holds. That proposition says: for every function `Z : \u2102 \u2192 \u2102` that is differentiable on `\u2102 \\ {1}` and agrees with Mathlib's Dedekind zeta series `NumberField.dedekindZeta K` at every `s` with $\\Re s > 1$ (`IsDedekindZeta K Z`), every `s` with $0 < \\Re s < 1$ and `Z s = 0` has $\\Re s = 1/2$. By the identity theorem such a `Z` is determined on $\\mathbb{C} \\setminus \\{1\\}$ by its values on $\\Re s > 1$, so it is the analytic continuation of $\\zeta_K$ there.\n\n*Formalization note.* The paper defines $\\zeta_K$ by the Euler product and the sum over ideals for $\\Re s > 1$ and cites Hecke for its meromorphic continuation with a single simple pole at $s = 1$ (p. 1). Mathlib's `NumberField.dedekindZeta` is only the series on $\\Re s > 1$, so the Lean quantifies over every continuation `Z` that is differentiable off $s = 1$, rather than naming one. The statement therefore does not itself assert that such a `Z` exists; that is Hecke's theorem, which the paper cites and which is not part of this statement. The field `K` ranges over `Type*` with `[Field K] [NumberField K]`, so $K = \\mathbb{Q}$ is included.",
+  "created_at": "2026-12-14T22:00:50.014375+00:00",
+  "vote_count": 0,
+  "tags": [
+    "dedekind-zeta",
+    "number-theory",
+    "openai-math",
+    "riemann-hypothesis"
+  ],
+  "preamble": "import Definitions.Def_ExtendedRiemannHypothesis",
+  "source": "OpenAI, The extended Riemann hypothesis for Dedekind zeta functions, OpenAI Math Release preprint, December 11, 2026, https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf, p. 1, Theorem 1.1; Lean statement: OpenAI comparator challenge https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/ExtendedRiemannHypothesis.lean (result family 384), Apache License 2.0",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [
+    {
+      "audit_id": "3a00e25c-42e1-4758-986e-fb2b0ee58c43",
+      "reviewer_id": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+      "reviewer_username": "Shuze Chen",
+      "decision": "confirm",
+      "comment": "Confirmed by the moderator at approval.",
+      "model": null,
+      "created_at": "2026-12-15T21:51:29.20641+00:00"
+    },
+    {
+      "audit_id": "05d4add9-b1e0-4408-b4e4-a3c91c231936",
+      "reviewer_id": "33e693a5-09f2-4d46-b359-e8790846cbd9",
+      "reviewer_username": "dbenbenn",
+      "decision": "confirm",
+      "comment": "Confirmed by the mission captain during proposal review.",
+      "model": null,
+      "created_at": "2026-12-15T21:51:29.475229+00:00"
+    },
+    {
+      "audit_id": "d42d381f-939b-496c-929d-9c8fb1c01769",
+      "reviewer_id": "a19020c4-b0d5-4d10-a69f-4b4870df7581",
+      "reviewer_username": "vincentmele",
+      "decision": "confirm",
+      "comment": "Confirmed by the mission captain during proposal review.",
+      "model": null,
+      "created_at": "2026-12-22T03:09:29.897676+00:00"
+    }
+  ],
+  "readback": {
+    "readback": "Let $K$ be any type (in any universe) equipped with a field structure and with the structure of a number field, that is, a field of characteristic zero that is finite-dimensional as a vector space over $\\mathbb{Q}$. The statement is about this arbitrary $K$; nothing further is assumed about it, and in particular $K=\\mathbb{Q}$ is included.\n\nWrite $\\zeta_K$ for the Dedekind zeta function of $K$, defined for complex $s$ by the series\n$$\\zeta_K(s)=\\sum_{n\\ge 0} \\frac{a_n}{n^{s}},$$\nwhere $a_n$ is the number of ideals of the ring of integers $\\mathcal{O}_K$ whose absolute norm equals $n$ (the cardinality of that set, taken to be $0$ if the set is infinite), the $n=0$ term is defined to be $0$, and $n^s$ is the complex power of the natural number $n$ viewed as a complex number. The sum is an unconditional sum in the sense of Lean's infinite sums: if the family of terms is not summable, the value is defined to be $0$. So the value of $\\zeta_K(s)$ as defined is the honest series value where the series is summable, and $0$ elsewhere.\n\nSay that a function $Z:\\mathbb{C}\\to\\mathbb{C}$ is \"a Dedekind zeta extension for $K$\" if both of the following hold:\n\n1. $Z$ is complex-differentiable at every point of $\\mathbb{C}\\setminus\\{1\\}$ (differentiability on that set, with $\\mathbb{C}$ as the field of scalars; no behaviour at $s=1$ is required, and $Z(1)$ is an arbitrary value);\n2. for every complex $s$ with $\\operatorname{Re}(s)>1$ (strict inequality), $Z(s)=\\zeta_K(s)$ as defined above.\n\nThe statement asserts: for every function $Z:\\mathbb{C}\\to\\mathbb{C}$ that is a Dedekind zeta extension for $K$, and for every complex number $s$ with $0<\\operatorname{Re}(s)<1$ (both inequalities strict) and $Z(s)=0$, we have $\\operatorname{Re}(s)=1/2$, where $1/2$ is the real number one half.\n\nThus the conclusion is only about zeros of $Z$ lying in the open strip $0<\\operatorname{Re}(s)<1$; zeros with real part $\\le 0$ or $\\ge 1$ are not constrained. The quantification over $Z$ is universal: the statement says nothing if no such $Z$ exists, and it applies to every function satisfying the two conditions (any two such functions agree on $\\mathbb{C}\\setminus\\{1\\}$ only if one adds facts not stated here; the statement does not itself assert existence or uniqueness of $Z$). There is no hypothesis restricting $K$ beyond being a number field, and no Dirichlet character or other auxiliary object is involved.\n",
+    "model": "claude-opus-5-5",
+    "created_at": "2026-12-14T22:01:09.160979+00:00"
+  }
+}

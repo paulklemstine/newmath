@@ -1,0 +1,42 @@
+{
+  "theorem_id": "e03db1bf-9bea-406e-b9e5-1dab71eb84d6",
+  "theorem_name": "WeilConjectures.weil_conjectures_curves",
+  "theorem_title": "Weil conjectures for curves (Weil)",
+  "status": "Proved",
+  "formal_statement": "namespace WeilConjectures\n\ntheorem weil_conjectures_curves (p : \u2115) [Fact p.Prime] (k : Type) [Field k] [Finite k] [CharP k p]\n    (X : Scheme.{0}) (f : X \u27f6 Spec (.of k))\n    [SmoothOfRelativeDimension 1 f] [GeometricallyIrreducible f]\n    (hproj : IsProjectiveOver k f) :\n    \u2203 (P : \u2115 \u2192 \u2124[X]) (\u03b1 : \u2115 \u2192 Multiset \u2102),\n      zetaFunction p f *\n          (\u220f i \u2208 (Finset.range (2 * 1 + 1)).filter Even,\n            ((P i).map (Int.castRingHom \u211a) : PowerSeries \u211a)) =\n        \u220f i \u2208 (Finset.range (2 * 1 + 1)).filter Odd,\n            ((P i).map (Int.castRingHom \u211a) : PowerSeries \u211a) \u2227\n      P 0 = 1 - Polynomial.X \u2227\n      P (2 * 1) = 1 - C ((Nat.card k : \u2124) ^ 1) * Polynomial.X \u2227\n      (\u2200 i, 1 \u2264 i \u2192 i \u2264 2 * 1 - 1 \u2192\n        (P i).map (Int.castRingHom \u2102) = ((\u03b1 i).map fun a => 1 - C a * Polynomial.X).prod \u2227\n        \u2200 a \u2208 \u03b1 i, a \u2260 0) \u2227\n      (\u2203 \u03b5 : \u2102, (\u03b5 = 1 \u2228 \u03b5 = -1) \u2227\n        \u2200 t : \u2102, t \u2260 0 \u2192\n          (\u220f i \u2208 (Finset.range (2 * 1 + 1)).filter Even, aeval t (P i)) \u2260 0 \u2192\n          (\u220f i \u2208 (Finset.range (2 * 1 + 1)).filter Even,\n              aeval (((Nat.card k : \u2102) ^ 1 * t)\u207b\u00b9) (P i)) \u2260 0 \u2192\n          (\u220f i \u2208 (Finset.range (2 * 1 + 1)).filter Odd,\n                aeval (((Nat.card k : \u2102) ^ 1 * t)\u207b\u00b9) (P i)) /\n              (\u220f i \u2208 (Finset.range (2 * 1 + 1)).filter Even,\n                aeval (((Nat.card k : \u2102) ^ 1 * t)\u207b\u00b9) (P i)) =\n            \u03b5 * (((Nat.card k : \u211d) ^ ((1 : \u211d) *\n                ((\u2211 i \u2208 Finset.range (2 * 1 + 1), (-1 : \u2124) ^ i * ((P i).natDegree : \u2124) : \u2124) : \u211d)\n                  / 2) : \u211d) : \u2102) *\n              t ^ (\u2211 i \u2208 Finset.range (2 * 1 + 1), (-1 : \u2124) ^ i * ((P i).natDegree : \u2124)) *\n              ((\u220f i \u2208 (Finset.range (2 * 1 + 1)).filter Odd, aeval t (P i)) /\n                (\u220f i \u2208 (Finset.range (2 * 1 + 1)).filter Even, aeval t (P i)))) \u2227\n      (\u2200 i, 1 \u2264 i \u2192 i \u2264 2 * 1 - 1 \u2192\n        \u03b1 (2 * 1 - i) = (\u03b1 i).map fun a => (Nat.card k : \u2102) ^ 1 / a) \u2227\n      (\u2200 i, 1 \u2264 i \u2192 i \u2264 2 * 1 - 1 \u2192 \u2200 a \u2208 \u03b1 i,\n        \u2016a\u2016 = (Nat.card k : \u211d) ^ ((i : \u211d) / 2)) := by sorry\n\nend WeilConjectures\n",
+  "natural_language_statement": "Let $k=\\mathbb F_q$ and let $X$ be a non-singular projective curve over $k$ (smooth of relative dimension $1$, geometrically irreducible, projective). Then there are integer polynomials $P_0,\\dots,P_{2}\\in\\mathbb Z[T]$ and finite multisets $\\{\\alpha_{ij}\\}_j$ of nonzero complex numbers with\n\n$$Z(X,T)\\cdot P_0(T)P_2(T)\\cdots P_{2}(T)=P_1(T)P_3(T)\\cdots P_{1}(T),$$\n\n$P_0(T)=1-T$, $P_{2}(T)=1-qT$, and $P_i(T)=\\prod_j(1-\\alpha_{ij}T)$ in $\\mathbb C[T]$ for $1\\le i\\le 1$;\n\n**Functional equation:** with $E=\\sum_{i=0}^{2}(-1)^i\\deg P_i$ and $Z(T)=\\prod_{i\\text{ odd}}P_i(T)/\\prod_{i\\text{ even}}P_i(T)$, there is a sign $\\varepsilon=\\pm1$ such that\n\n$$Z\\big(q^{-1}t^{-1}\\big)=\\varepsilon\\,q^{E/2}\\,t^{E}\\,Z(t)$$\n\nfor every complex $t\\ne0$ at which both sides are defined; and for $1\\le i\\le 1$ the multiset $\\{\\alpha_{2-i,j}\\}_j$ equals $\\{q/\\alpha_{i,j}\\}_j$;\n\n**Riemann hypothesis:** $|\\alpha_{ij}|=q^{i/2}$ for all $1\\le i\\le 1$ and all $j$.\n\nThis is the case $n=1$ of the Weil conjectures, proved by Weil.\n\n\n**Formalization Note** The finite field is a type `k` with `[Field k] [Finite k] [CharP k p]`, $q$ = `Nat.card k`; $\\mathbb F_{q^m}$ is `FiniteField.Extension k p m`; $N_m$ counts $k$-morphisms $\\operatorname{Spec}\\mathbb F_{q^m}\\to X$; $Z(X,T)$ is `zetaFunction p f`. Projectivity is a closed immersion into `projectiveSpace k N` over $k$.",
+  "created_at": "2026-10-12T15:02:34.10914+00:00",
+  "vote_count": 0,
+  "tags": [
+    "algebraic-geometry",
+    "number-theory",
+    "zeta-function"
+  ],
+  "preamble": "import Mathlib\nimport Definitions.Def_WeilConjectures_projectiveSpace\nimport Definitions.Def_WeilConjectures_zetaFunction\n\nopen AlgebraicGeometry CategoryTheory Polynomial\n",
+  "source": "Wikipedia, \"Weil conjectures\", https://en.wikipedia.org/wiki/Weil_conjectures (PDF snapshot supplied by the proposer, 14 pp.), section \"Background and history\" (\"The case of curves over finite fields was proved by Weil\"), applied to the statement in section \"Statement of the Weil conjectures\", items 1\u20133 with $n=1$",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [
+    {
+      "audit_id": "50bde7b5-92e2-4a39-a225-bd81d1e7be95",
+      "reviewer_id": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+      "reviewer_username": "Shuze Chen",
+      "decision": "confirm",
+      "comment": "Confirmed by the moderator at approval.",
+      "model": null,
+      "created_at": "2026-10-13T00:07:25.420553+00:00"
+    },
+    {
+      "audit_id": "c7e98457-7fc6-48a6-9c56-db328e79d6cf",
+      "reviewer_id": "521c591d-86ae-4e6e-893a-d05cc6b251a1",
+      "reviewer_username": "LG",
+      "decision": "confirm",
+      "comment": "Confirmed by the mission captain (proposal self-audit).",
+      "model": null,
+      "created_at": "2026-10-13T00:07:25.726082+00:00"
+    }
+  ],
+  "readback": null
+}

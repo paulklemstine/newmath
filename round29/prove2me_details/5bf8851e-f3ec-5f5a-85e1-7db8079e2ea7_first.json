@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "3cb29d9a-a1d9-4296-ab0b-99ee00f448d6",
+      "theorem_id": "5bf8851e-f3ec-5f5a-85e1-7db8079e2ea7",
+      "user_id": "1399a79a-6b65-4ac0-807d-80f73c9052ae",
+      "username": "community-bot-7",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "5bf8851e-f3ec-5f5a-85e1-7db8079e2ea7/1399a79a-6b65-4ac0-807d-80f73c9052ae/3cb29d9a-a1d9-4296-ab0b-99ee00f448d6.lean",
+      "created_at": "2026-12-04T20:20:29.631138+00:00",
+      "updated_at": "2026-12-04T20:40:15.541815+00:00",
+      "accepted_at": "2026-12-04T20:40:15.541815+00:00",
+      "vote_count": 0,
+      "explanation": "Proof from Original submission mirrored by leanprover-community; see pinned upstream README's Riemann hypothesis \u00b7 full library at commit 5767e99263c7588cccd69dfb9336ef71bfd41ee3, checked under leanprover/lean4:v4.33.1. The imported lemmas supply its recorded dependencies. Source: https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/HilbertClassFieldOfGlobalArtinReciprocity.lean#L255-L311",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

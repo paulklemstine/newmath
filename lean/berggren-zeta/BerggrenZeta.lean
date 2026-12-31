@@ -12,6 +12,8 @@ import BerggrenZeta.TwinForestD5
 import BerggrenZeta.CubicForestD23
 import BerggrenZeta.DihedralForestD47
 import BerggrenZeta.E8HarmonicDelta
+import BerggrenZeta.InducedJumpMap
+import BerggrenZeta.E8HarmonicTower
 
 /-!
 # The Berggren-tree zeta function
@@ -61,4 +63,30 @@ identity is formalized here.
   root-shell computation `e8_root_shell_P8_ne_zero` (`P8(v) = 144` from the
   inner-product multiplicities `(126,56,56,1,1)`) and zonal shell sum
   `P8ZonalShell_eq_103680` (explicit 240-root set not constructed).
+-/
+
+
+/-! ### Round 29 additions
+
+* `BerggrenZeta.InducedJumpMap`: integer matrices `M_A = [[2,-1],[1,0]]`,
+  `M_C = [[1,2],[0,1]]`, nilpotent parts `N_A = M_A - 1`, `N_C = M_C - 1`
+  with `N_A^2 = N_C^2 = 0`, the induction formulas `M_A^k = 1 + k • N_A`
+  and `M_C^k = 1 + k • N_C` (`MA_pow`, `MC_pow`), their explicit entries
+  (`[[k+1,-k],[k,1-k]]`, `[[1,2k],[0,1]]`), entrywise `p`-periodicity
+  `MA_pow_modEq`, `MC_pow_modEq` (`M_A^p ≡ M_C^p ≡ 1 [ZMOD p]`), exact
+  derivatives of `gA k x = 1 - (1-x)/(1+k(1-x))` and `gC k x = x/(1+2kx)`
+  (`hasDerivAt_gA`, `hasDerivAt_gC`, `deriv_gA_Icc`, `deriv_gC_Icc`), and
+  uniform hyperbolicity on the blocks (`deriv_gA_le`: `≤ 9/25`,
+  `gA_mem_Icc`: `∈ [1/2,1]` on `[0,1/3]` for `k ≥ 1`; `deriv_gC_le`:
+  `≤ 1/4`, `gC_mem_Icc`: `∈ [0,1/3]` on `[1/2,1]` for `k ≥ 1`), sharp at
+  `k = 1` (`deriv_gA_one_sharp`, `deriv_gC_one_sharp`).
+* `BerggrenZeta.E8HarmonicTower`: Gegenbauer coefficients `c k m` and the
+  coefficient recurrence (`c_recurrence`, `c_recurrence_directive`), zonal
+  polynomials `Z` / `Zpoly` with `eval_Zpoly`, formal 8D Laplacian
+  `laplacianPoly`, and the general-`k` harmonicity theorem
+  `laplacianPoly_Zpoly` (and `eval_laplacianPoly_Zpoly`) for every `k : ℕ`
+  and unit `u`; the explicit degree-12 polynomial `C12` with
+  `C12_eq_sum`, and the conditional E8 root-shell witness
+  `shellSum12_eq : shellSum12 R v = 1053696`, `e8_shell_P12_ne_zero`
+  (explicit 240-root set and distribution not constructed here).
 -/

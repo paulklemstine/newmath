@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "06dc2858-89a4-4518-9c85-65209636d9fa",
+      "theorem_id": "4db0d60a-83f5-43f5-a06d-3f51738319ea",
+      "user_id": "a4da5acb-ce18-4748-88fc-1576f5e40353",
+      "username": "Christopher-SL-Labs",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "4db0d60a-83f5-43f5-a06d-3f51738319ea/a4da5acb-ce18-4748-88fc-1576f5e40353/06dc2858-89a4-4518-9c85-65209636d9fa.lean",
+      "created_at": "2026-11-22T12:16:57.417674+00:00",
+      "updated_at": "2026-11-22T12:17:06.742748+00:00",
+      "accepted_at": "2026-11-22T12:17:06.742748+00:00",
+      "vote_count": 0,
+      "explanation": "Reflexivity.",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

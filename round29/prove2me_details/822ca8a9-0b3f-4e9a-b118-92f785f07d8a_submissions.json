@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "77715773-81d3-4ecd-b6b9-53aa119f50e8",
+      "theorem_id": "822ca8a9-0b3f-4e9a-b118-92f785f07d8a",
+      "user_id": "a9c5687f-bf1a-4250-b67a-cad2d27a67f1",
+      "username": "Nickrobbins95",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "822ca8a9-0b3f-4e9a-b118-92f785f07d8a/a9c5687f-bf1a-4250-b67a-cad2d27a67f1/77715773-81d3-4ecd-b6b9-53aa119f50e8.lean",
+      "created_at": "2026-11-13T23:13:57.953793+00:00",
+      "updated_at": "2026-11-13T23:15:36.985902+00:00",
+      "accepted_at": "2026-11-13T23:15:36.985902+00:00",
+      "vote_count": 0,
+      "explanation": "# RamanujanPetersson.trace_heckeT_mul_diamond_gamma1\n\n**Key idea.** The Eichler-Selberg trace formula in the explicit Cohen-Oesterle form for the full space S_k(Gamma1(M)) (Cohen-Stromberg, Theorem 12.4.11). The trace of T_n<delta> is computed as the integral over a fundamental domain of the diagonal of the holomorphic kernel K(z, w) = sum over integer matrices of determinant n (twisted by the diamond character) of the weight-k Bergman kernel. The kernel is split by conjugacy class of the matrices: scalar matrices give the volume term (k-1)/12 * psi(M) * s^(k-2) * (parity character sum), elliptic classes (t^2 < 4n) give U_{k-2}(t, n) times the weighted count of reduced binary quadratic forms of discriminant t^2 - 4n with the level-M fixed-vector count N_Q, and hyperbolic/parabolic classes (t^2 >= 4n, absolutely convergent for k >= 3) give the min(e, n/e)^(k-1) cusp sums with the parity character sums c_L. The Eisenstein term vanishes for k >= 3. The operator itself is T_n composed with the diamond operator <delta>, which is characterized uniquely by the stated q-expansion formula because a cusp form is determined by its q-expansion.\n\n**Proof file.** `Sol_822ca8a9_ES.lean` imports Mathlib and the public definition `Definitions.Def_RPLib_S3_EichlerSelberg` (whose closure is the public RPLib S1 Hecke/diamond library, S2 SymTrace/TateNF/EllFq and the S3 Kernel, Bergman, EllipticTerm, ConjClasses, Hurwitz and HypPar files; all hold proved lemmas only, no sorry). Helper lemmas in namespace `UploadES` identify the library's closed forms with the Mathlib-only expressions of the statement: `companion_U` (U_{k-2} as the top-left entry of the companion-matrix power), `redForms_eq` (reduced forms as a filter of the integer box), `levelCount_eq` (vectors of exact additive order M), `charSum_eq` (the closed form of the parity character sums) and `sum_range_shift`. `UploadES.main` takes T = heckeTn n * diamond delta, proves the coefficient formula for every admissible family gamma (via `coe_diamond_of_mem` and the decomposition into nebentypus projections), uniqueness from q-expansion injectivity, and rewrites `RamanujanPetersson.ES.trace_heckeTn_diamond` term by term. `theorem solution` is top level and in tactic form: `exact UploadES.main M hM k hk n hn hnM \u03b4`.\n\n**Gates.** LEANCHECK on the mini. The statement's right-hand side was also evaluated literally in exact arithmetic and matched the Cohen-Oesterle Gamma1 trace in 744 cases (M 3..12, k 3..6, n <= 6, all delta), and equals dim S_k(Gamma1(M)) at n = 1, delta = 1. All definition files were published by the server with source identical to the local copies.\n",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

@@ -8,6 +8,22 @@ significance, applications, sci-fi brainstorm). Round-6 agent reports live in `r
 theorem `BerggrenZeta.berggren_closed_form`), paper drafts in `paper/short-paper.md`
 and `paper/explicit-formula-note.md`; see `round7/EXECUTION_REPORT.md`.
 
+**Latest — Round 29 (`round29/SUMMARY.md`):** six track/audit agents plus three Prove2me agents; `experiments/round29_audit.py` passes **58/58** checks. Highlights: complex Pollicott–Ruelle atlas (24 nonleading zeros, `Δ_ess=0.355511067`, principal family dominates `Δ_p∈[0.202,0.236]`); exact 8D `S_{24}` Wronskian and `D=-71` (`71.1.b.a`) confirmation; bit-exact uint24 Leech shell-3 codec (85,900-byte tables, all 16,773,120 indices, 50,000/50,000 roundtrips) with hybrid shell2+3 falsified; lossy acoustic TMM/OpenSCAD and negative 2D open-cavity gap test; Lean `InducedJumpMap.lean` and `E8HarmonicTower.lean`; and Prove2me access/mining plus a compiled `lean/prove2me-bridge/` integrating six accepted platform theorems.
+
+### Round 29 deliverable table
+
+| Track / area | Script / code | Output / data | Report / Lean |
+|---|---|---|---|
+| Baseline & corrections | `experiments/round29_baseline_audit.py` | `experiments/output_round29_baseline_audit.txt` | `round29/baseline-audit.md` |
+| 1. Induced jump / E8 tower | `lean/berggren-zeta/BerggrenZeta/{InducedJumpMap,E8HarmonicTower}.lean` | build log `round29/lean-track1.md` | `round29/lean-track1.md` |
+| 2. Complex Ruelle atlas | `experiments/pythagorean_zeta_round29_complex_ruelle.py` | `experiments/output_round29_complex_ruelle.txt`, `experiments/round29_resonance_table.json` | `round29/track2-complex-ruelle.md` |
+| 3. `S_{24}` + `D=-71` | `experiments/pythagorean_zeta_round29_e8_s24_d71.py` | `experiments/output_round29_e8_s24_d71.txt` | `round29/track3-e8-s24-d71.md` |
+| 4. uint24 codec / Hessian | `experiments/round29_llm_turyn_hessian.py` | `experiments/output_round29_llm_turyn_hessian.txt` | `round29/track4-turyn-hessian.md` |
+| 5. Lossy acoustics / 2D / OpenSCAD | `experiments/round29_acoustic_lossy_2d.py`, `experiments/berggren_n2_acoustic_tube.scad` | `experiments/output_round29_acoustic_lossy_2d.txt` | `round29/track5-acoustic-2d.md` |
+| Prove2me access/mining | `round29/round29_p2m_{query,fetch_candidates,fetch_sources}.py` | `round29/prove2me_index_curated.json`, `prove2me_index.json.gz`, `prove2me_raw_archive.tar.gz` | `round29/prove2me-mining.md`, `prove2me-opportunities.md` |
+| Prove2me Lean bridge | `lean/prove2me-bridge/` (v4.33.1) | build log `round29/output_round29_prove2me_bridge.txt` | `round29/prove2me-lean-integration.md` |
+| Mandatory audit | `experiments/round29_audit.py` | `experiments/output_round29_audit.txt` (58/58 PASS) | `round29/SUMMARY.md`, `ERRATA.md` §9 |
+
 **Latest — Round 28 (`round28/SUMMARY.md`):** five tracks + two application audits.
 Induced congruence Ruelle operator (corrected p≥7 resonance error; Δ_p∈[0.202,0.287]);
 Lean `DihedralForestD47.lean` and `E8HarmonicDelta.lean` (corrected C8, Laplacian theorem,
@@ -312,12 +328,14 @@ Bridge lemmas B1–B4 identified; gate reuse does not invalidate depth/degree bo
   round26/                              latest-paper audit, D=23 GL2 identity, harmonic quadruples, Ruelle resonances, E8/Leech/Delta, Lean ParabolicSubmonoid
   round27/                              Round-26 paper/plan audit, D=23/31/47 zeros, BGS/Ruelle phase diagram, Tunnell/BSD tests, 8D E8 P8 harmonic, Maass corrections, Lean CubicForestD23/19-20 bound
   round28/                              induced Ruelle, Lean D=47/E8 harmonic, E8 tower P12-P20, LLM lattice quant, TMM fractal filter, Application 2/3 audits
+  round29/                              baseline audit, complex Ruelle atlas, S24/D=71, uint24 codec, lossy acoustics/OpenSCAD, Prove2me mining/bridge
   lean/berggren-zeta/                   Lean 4 project (main theorem: berggren_closed_form; BoundaryCorrection, PerronKernel, ParabolicSubmonoid, TwinForestD5, CubicForestD23, DihedralForestD47, E8HarmonicDelta)
   lean/rational-scale/                  standalone Lean project: seed-splitting, rational values, formal class-group L-series inversion, Artin transport, PGL height zeta
   lean/gln-artin/                       Lean v4.34.1 project: gln global class field theory, Hilbert class fields and Artin transport instances
   lean/mzv/                             Lean project: MZV double-shuffle certificate fragments
+  lean/prove2me-bridge/                Lean v4.33.1 project: accepted Prove2me definitions/theorems + newmath links
   lean/catalog-additions/               standalone B2/G2 Witten instances + B2 spine (Catalog untouched)
-  paper/                                quarter-scaled-zeros-paper.md, rational-scale-principle-paper.md, pgl-height-zeta-rational-scale.md, classgroup-inverse-paper.md, cusp-primitive-waves-paper.md, round17-addendum.md, round18-addendum.md, round19-addendum.md, round21-addendum.md, round26-addendum.md, round27-addendum.md, round28-addendum.md, README.md, short-paper.md, explicit-formula-note.md
+  paper/                                quarter-scaled-zeros-paper.md, rational-scale-principle-paper.md, pgl-height-zeta-rational-scale.md, classgroup-inverse-paper.md, cusp-primitive-waves-paper.md, round17-addendum.md, round18-addendum.md, round19-addendum.md, round21-addendum.md, round26-addendum.md, round27-addendum.md, round28-addendum.md, round29-addendum.md, README.md, short-paper.md, explicit-formula-note.md
   FINAL_REPORT.md                       the consolidated final report (start here)
   briefs/                                the six raw research briefs + synthesis
     00-synthesis.md

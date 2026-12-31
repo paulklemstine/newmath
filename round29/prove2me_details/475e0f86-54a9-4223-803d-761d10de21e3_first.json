@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "325ded7d-d12a-4fc8-959e-6b6247359b62",
+      "theorem_id": "475e0f86-54a9-4223-803d-761d10de21e3",
+      "user_id": "a9c5687f-bf1a-4250-b67a-cad2d27a67f1",
+      "username": "Nickrobbins95",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "475e0f86-54a9-4223-803d-761d10de21e3/a9c5687f-bf1a-4250-b67a-cad2d27a67f1/325ded7d-d12a-4fc8-959e-6b6247359b62.lean",
+      "created_at": "2026-11-24T22:47:00.645154+00:00",
+      "updated_at": "2026-11-24T22:53:12.830733+00:00",
+      "accepted_at": "2026-11-24T22:53:12.830733+00:00",
+      "vote_count": 0,
+      "explanation": "# BinaryQuadraticForm.formClasses_equiv_idealClasses\n\n**Bridge to the library.** The solution imports the public Definitions file `Def_RPLib_S3_DWSTateQ6` (its closure `Def_RPLib_S3_DWSTateQ1..Q5`, `Def_RPLib_S3_HurwitzA/B`). There a form is the structure `BQF` with `disc`, `PosDef`, `IsPrimitive` (content `Int.gcd a (Int.gcd b c) = 1`), `primForms D` is the set of primitive positive definite forms of discriminant `D`, `act \u03b3 f = f.subst (\u03b3 0 0) (\u03b3 0 1) (\u03b3 1 0) (\u03b3 1 1)` is substitution, `formIdeal f = Ideal.span {f.a, \u27e8-((b + f.b) / 2), 1\u27e9}` and `IdealRel I J` is `\u2203 \u03b1 \u03b2 \u2260 0, span{\u03b1} * I = span{\u03b2} * J`. The hypothesis `hI` gives `I A B = formIdeal \u27e8A, B, C\u27e9` by `rfl`, and the three conjuncts are:\n\n1. `formIdeal_inv`: `I_f * I_{f\u0304} = (A)` for the conjugate form `f\u0304 = (A, -B, C)` (`formIdeal_mul_conj`), and `A \u2260 0`.\n2. `idealRel_iff`: `IdealRel I_f I_g \u2194 \u2203 \u03b3, act \u03b3 f = g`. The function identity of the statement is turned into `act \u03b3 f = g` by evaluating at `(1,0)`, `(0,1)`, `(1,1)`, and back by expanding `subst`.\n3. `exists_formIdeal_rel`: every invertible ideal `J` (with `J K = (\u03bd)`, `\u03bd \u2260 0`) has `IdealRel J I_f` for some primitive positive definite `f` of discriminant `D`.\n\n**Proof in the library (Cox, Section 7).** `R = \u2124[\u03c9]` is a domain because the norm is positive definite for `D < 0` (`noZeroDivisors`). The ideal `I_f` is the lattice `\u2124A + \u2124(\u03c9 \u2212 k)` (`formIdeal_eq_lat`), using `a + kb \u2212 k\u00b2 = \u2212AC` (`kf_rel`). (1) `I_f \u00b7 I_{f\u0304} = (A)` with `f\u0304 = (A, \u2212B, C)` is a computation with the generators that uses `gcd(A, B, C) = 1` (`formIdeal_mul_conj`). (3) Every nonzero ideal is `(g) \u00b7 (\u2124A + \u2124(\u03c9 \u2212 k))` with `g, A > 0` and `A \u2223 a + kb \u2212 k\u00b2` (Hermite normal form, `exists_hermite`); if the ideal is invertible the form `(A, 2k \u2212 b, \u2212(a + kb \u2212 k\u00b2)/A)` is primitive (`isPrimitive_of_inv`), so the ideal is in the class of its `I_f`. (2) The basis `(A, \u03c9 \u2212 k)` of `I_f` has the form `f` (`hasForm_canon`); `SL_2(\u2124)` substitution changes it to a basis of a scalar multiple of the same lattice, so `[I_f] = [I_{\u03b3 f}]` (`idealRel_act`); conversely, if `(\u03b1) I_f = (\u03b2) I_g`, comparing the two oriented bases of the same lattice gives `\u03b3 \u2208 SL_2(\u2124)` with `g = act \u03b3 f` (`exists_act_of_idealRel`).\n\nAxioms: `propext`, `Classical.choice`, `Quot.sound`.\n",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

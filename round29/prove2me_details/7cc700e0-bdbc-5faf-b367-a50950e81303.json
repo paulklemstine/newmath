@@ -1,0 +1,21 @@
+{
+  "theorem_id": "7cc700e0-bdbc-5faf-b367-a50950e81303",
+  "theorem_name": "zhao_finite_mzv_family_independent",
+  "theorem_title": "Linear independence of Zhao\u2019s family of finite multiple zeta values",
+  "status": "Open",
+  "formal_statement": "theorem zhao_finite_mzv_family_independent\n    (N : \u2115) (hN : 3 \u2264 N) (S : Finset (List \u2115))\n    (hS : \u2200 k \u2208 S, k.sum = N-3 \u2227 \u2200 i \u2208 k, i = 2 \u2228 i = 3)\n    (a : List \u2115 \u2192 \u2124) :\n    let H := fun (p : \u2115) (k : List \u2115) =>\n      \u2211 f : Fin k.length \u2192 Fin p,\n        if (\u2200 i j, i < j \u2192 f i < f j) \u2227 \u2200 i, 0 < (f i).val then\n          \u220f i, ((f i).val : ZMod p)\u207b\u00b9 ^ k.get i else 0\n    (\u2203 B : \u2115, \u2200 p : \u2115, p.Prime \u2192 B < p \u2192\n      (\u2211 k \u2208 S, (a k : ZMod p) * H p (k ++ [2,1])) = 0) \u2192\n      \u2200 k \u2208 S, a k = 0 := by sorry",
+  "natural_language_statement": "For positive indices, define $\\zeta_{\\mathcal A}(s_1,\\ldots,s_d)$ by reducing $\\sum_{0<n_1<\\cdots<n_d<p}\\prod_i n_i^{-s_i}$ modulo each prime $p$, identifying sequences that differ at only finitely many primes. For every $N\\ge3$, are the values\n$$\\zeta_{\\mathcal A}(k_1,\\ldots,k_r,2,1),\\qquad k_i\\in\\{2,3\\},\\quad \\sum_i k_i=N-3,$$\nlinearly independent over $\\mathbb Q$? The prefix may be empty. Clearing denominators reduces the question to integer relations.",
+  "created_at": "2026-12-26T10:10:18.852717+00:00",
+  "vote_count": 0,
+  "tags": [
+    "number-theory"
+  ],
+  "preamble": "import Mathlib",
+  "source": "[Finite Multiple zeta Values and Finite Euler Sums (arXiv 2015)](https://arxiv.org/abs/1507.04917) | [On Zhao's conjectural basis for finite multiple zeta values (arXiv 2026)](https://arxiv.org/abs/2611.18536)",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [],
+  "readback": null
+}

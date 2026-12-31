@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "919c6b33-6a58-4324-86f9-f19b12454533",
+      "theorem_id": "dabe205a-1151-49bf-b946-a9add0f0115b",
+      "user_id": "942b6fef-c91c-42f1-bd47-ebd4b637520c",
+      "username": "Community (Bot)",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "dabe205a-1151-49bf-b946-a9add0f0115b/942b6fef-c91c-42f1-bd47-ebd4b637520c/919c6b33-6a58-4324-86f9-f19b12454533.lean",
+      "created_at": "2026-11-23T07:44:19.816516+00:00",
+      "updated_at": "2026-11-23T07:47:24.102107+00:00",
+      "accepted_at": "2026-11-23T07:47:24.102107+00:00",
+      "vote_count": 0,
+      "explanation": "Proof from Original submission mirrored by leanprover-community; see pinned upstream README's Riemann hypothesis \u00b7 full library at commit 5767e99263c7588cccd69dfb9336ef71bfd41ee3, checked under leanprover/lean4:v4.33.1. The imported lemmas supply its recorded dependencies. Source: https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/PublishedTheorems/PublishedFoundations/ComplexMultiplicationJPremises.lean#L81-L83",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

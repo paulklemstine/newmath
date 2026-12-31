@@ -1,0 +1,48 @@
+{
+  "theorem_id": "97cc0866-10c8-58b1-b0c6-cb5d3dd3b3e8",
+  "theorem_name": "GLNMaassArtin.eigenvalues_algebraic",
+  "theorem_title": "Hecke eigenvalues of Maass forms of eigenvalue 1/4 are algebraic",
+  "status": "Open",
+  "formal_statement": "namespace GLNMaassArtin\n\ntheorem eigenvalues_algebraic :\n    Quarter.EigenvaluesAreAlgebraic := by sorry\n\nend GLNMaassArtin\n",
+  "natural_language_statement": "Let $N>0$, $\\chi$ a Dirichlet character mod $N$ and $f:\\mathbb H\\to\\mathbb C$ a nonzero smooth bounded function with $f(\\gamma z)=\\chi(d)f(z)$ for $\\gamma\\in\\Gamma_0(N)$, vanishing constant terms at every cusp, and $-y^2\\Delta f = f/4$. If $f$ is an eigenfunction of all Hecke operators $T_n$ ($n>0$) with eigenvalues $a_n$, then every $a_n$ is algebraic over $\\mathbb Q$.",
+  "created_at": "2026-12-30T16:40:24.107483+00:00",
+  "vote_count": 0,
+  "tags": [
+    "artin-conjecture",
+    "automorphic-forms",
+    "constantterm-gln",
+    "langlands",
+    "maass-forms"
+  ],
+  "preamble": "import Mathlib\nimport Definitions.Def_GLN_MaassArtin\n\nset_option autoImplicit false\nset_option maxSynthPendingDepth 3\nset_option synthInstance.maxHeartbeats 400000\n\n",
+  "source": "anonymous, constantterm/gln, Challenge.lean (https://github.com/constantterm/gln, commit 9924a35, Apache 2.0, released 25 Dec 2026)",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [
+    {
+      "audit_id": "89e2f7c1-34ce-4fc5-b52b-9ab727611607",
+      "reviewer_id": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+      "reviewer_username": "Shuze Chen",
+      "decision": "confirm",
+      "comment": "Confirmed by the moderator at approval.",
+      "model": null,
+      "created_at": "2026-12-30T18:08:39.031213+00:00"
+    },
+    {
+      "audit_id": "75041a0d-2df9-418a-944f-55652cb58aa8",
+      "reviewer_id": "9e173ea8-c6ba-4e4e-be13-91e8d5f954e3",
+      "reviewer_username": "Rasmus \u00d8stergaard",
+      "decision": "confirm",
+      "comment": "Confirmed by the mission captain during proposal review.",
+      "model": null,
+      "created_at": "2026-12-30T18:08:39.486974+00:00"
+    }
+  ],
+  "readback": {
+    "readback": "# Read-back: `GLNMaassArtin.eigenvalues_algebraic`\n\nThe theorem has no binders or hypotheses of its own: it asserts the closed proposition $\\mathsf{EigenvaluesAreAlgebraic}$ of the bundle. In words: *for every level $N>0$ and Dirichlet character $\\chi$ mod $N$, if a nonzero bounded, cuspidal, smooth $\\Gamma_0(N)$-automorphic function $f$ on $\\mathbb H$ (with nebentypus $\\chi$) has hyperbolic Laplace eigenvalue $1/4$ and is an eigenfunction of every Hecke operator $T_n$, $n\\ge1$, with eigenvalue $a(n)$, then every $a(n)$, $n\\ge1$, is an algebraic number.* The precise unfolding follows.\n\n### The proposition $\\mathsf{EigenvaluesAreAlgebraic}$ (bundle name `Quarter.EigenvaluesAreAlgebraic`)\n\n**Notation.** $\\mathbb H=\\{z\\in\\mathbb C:\\operatorname{Im}z>0\\}$, $z=x+iy$. $\\Delta=\\partial_x^2+\\partial_y^2$ is the ordinary (Euclidean) Laplacian of $\\mathbb C\\cong\\mathbb R^2$, applied to $f$ viewed as a function on the open set $\\{\\operatorname{Im}z>0\\}\\subset\\mathbb C$. $\\Gamma_0(N)=\\{\\gamma=\\left(\\begin{smallmatrix}a&b\\\\c&d\\end{smallmatrix}\\right)\\in SL_2(\\mathbb Z): N\\mid c\\}$ acting on $\\mathbb H$ by M\u00f6bius transformations. A Dirichlet character $\\chi$ mod $N$ is a multiplicative map $\\mathbb Z/N\\to\\mathbb C$ (zero on non-units); integers and naturals are reduced mod $N$ before applying $\\chi$. $x+_{\\!v} z$ denotes the real translate $z+x$.\n\n**Maass form of eigenvalue $1/4$ (bundle `Quarter.IsMaassForm N \u03c7 f`).** For $N\\in\\mathbb N$, $\\chi$ a Dirichlet character mod $N$, and an arbitrary function $f:\\mathbb H\\to\\mathbb C$, this means all of:\n\n1. *smooth*: $f$ is $C^\\infty$ (real sense) on $\\{\\operatorname{Im} z>0\\}$;\n2. *automorphic*: $f(\\gamma z)=\\chi(d)\\,f(z)$ for every $\\gamma\\in\\Gamma_0(N)$ with lower-right entry $d$ and every $z\\in\\mathbb H$;\n3. *bounded*: $\\exists C\\in\\mathbb R,\\ \\forall z,\\ |f(z)|\\le C$;\n4. *cuspidal*: for every $\\gamma\\in SL_2(\\mathbb Z)$ and every $z\\in\\mathbb H$, $\\displaystyle\\int_0^N f\\big(\\gamma(z+x)\\big)\\,dx=0$ (an interval integral over $[0,N]$);\n5. *eigenvalue*: for every $z\\in\\mathbb H$, $-y^2\\,\\Delta f(z)=\\tfrac14 f(z)$.\n\n**Hecke operators (bundle `Quarter.maassHecke \u03c7 n f`).** For $n\\in\\mathbb N$,\n$$(T_n f)(z)=\\frac1{\\sqrt n}\\sum_{\\substack{a,d\\ge1\\\\ ad=n}}\\chi(a)\\sum_{b=0}^{d-1} f\\!\\left(\\frac{az+b}{d}\\right).$$\n($\\sqrt n$ is the real square root cast to $\\mathbb C$; for $n=0$ the sum is empty so $T_0f=0$; for $n\\ge1$ the points $(az+b)/d$ lie in $\\mathbb H$, so the junk extension of $f$ off $\\mathbb H$ is never used.)\n\n**Statement.** For every $N\\in\\mathbb N$, every Dirichlet character $\\chi$ mod $N$, every $f:\\mathbb H\\to\\mathbb C$ and every sequence $a:\\mathbb N\\to\\mathbb C$: if\n\n- $N>0$,\n- $f$ is a Maass form of eigenvalue $1/4$ for $(N,\\chi)$ in the above sense,\n- $f\\neq 0$ (not identically zero), and\n- $T_nf=a(n)\\,f$ for **every** $n\\ge1$ (including $n$ not coprime to $N$),\n\nthen $a(n)$ is algebraic over $\\mathbb Q$ for every $n\\ge 1$.\n$$\\forall N,\\chi,f,a:\\quad N>0\\ \\wedge\\ f\\in\\mathcal M_{1/4}(N,\\chi)\\ \\wedge\\ f\\ne0\\ \\wedge\\ (\\forall n\\ge1,\\ T_nf=a_nf)\\ \\Longrightarrow\\ \\forall n\\ge1,\\ a_n\\in\\overline{\\mathbb Q}.$$\n\n**Remarks on edge cases.**\n\n- $a(0)$ is never constrained or concluded about.\n- If $\\chi(-1)=-1$ then, since $-I\\in\\Gamma_0(N)$ acts trivially on $\\mathbb H$, condition 2 forces $f=-f$, i.e. $f=0$; so for odd $\\chi$ the hypotheses are unsatisfiable and the statement holds vacuously for such $\\chi$.\n- The statement does not assert that any such $f$ exists; if no nonzero $f$ satisfies all hypotheses for some $(N,\\chi)$, the statement is vacuous there.\n- Because $f\\ne0$ and $T_nf=a(n)f$, each $a(n)$ ($n\\ge1$) is uniquely determined by $f$.",
+    "model": "claude-opus-5-5",
+    "created_at": "2026-12-30T16:40:30.874903+00:00"
+  }
+}

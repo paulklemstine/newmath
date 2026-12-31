@@ -1,0 +1,24 @@
+{
+  "theorem_id": "3f160e74-767e-439f-a8d7-86209c799b83",
+  "theorem_name": "moebius_dirichlet_series_holomorphic_extension",
+  "theorem_title": "Open RH criterion: holomorphic continuation of the Moebius Dirichlet series",
+  "status": "Proved",
+  "formal_statement": "theorem moebius_dirichlet_series_holomorphic_extension :\n    \u2203 F : \u2102 \u2192 \u2102,\n      DifferentiableOn \u2102 F {s : \u2102 | 1 / 2 < s.re} \u2227\n      \u2200 s : \u2102, 1 < s.re \u2192\n        F s = LSeries (fun n : \u2115 => (ArithmeticFunction.moebius n : \u2102)) s := by sorry",
+  "natural_language_statement": "Let $\\mu$ be the arithmetic Moebius function. The assertion is that there exists a complex-valued function $F$ holomorphic on the half-plane\n\n$$H=\\{s\\in\\mathbb C:\\operatorname{Re}s>\\tfrac12\\}$$\n\nwhose restriction to the half-plane of absolute convergence satisfies\n\n$$F(s)=\\sum_{n=1}^{\\infty}\\frac{\\mu(n)}{n^s}\\qquad(\\operatorname{Re}s>1).$$\n\nThis is an OPEN conjectural criterion, retaining the unresolved difficulty of the Riemann Hypothesis. It is the analytic-continuation intermediate assertion in the classical Moebius-series criterion; it is not an unconditional consequence of the cited theorem. Titchmarsh's Theorem 14.25(A) proves the stronger ordered-series convergence statement under RH, while the analytic-continuation argument preceding Theorem 14.25(B) supplies the converse implication to RH.\n\n**Formalization Note.** The conclusion requires existence of a holomorphic extension. It uses Lean's LSeries only where the real part exceeds one and makes no claim of absolute summability for real part between one half and one.",
+  "created_at": "2026-09-05T02:20:46.528029+00:00",
+  "vote_count": 0,
+  "tags": [
+    "analytic-number-theory",
+    "conjecture",
+    "moebius-function",
+    "riemann-hypothesis"
+  ],
+  "preamble": "import Mathlib.NumberTheory.LSeries.Dirichlet",
+  "source": "E. C. Titchmarsh, The Theory of the Riemann Zeta-function, 2nd ed., revised by D. R. Heath-Brown, Oxford University Press, 1986, Section 14.25, Theorem 14.25(A), p. 369, and the analytic-continuation paragraph preceding Theorem 14.25(B), p. 370. https://sites.math.rutgers.edu/~zeilberg/EM18/TitchmarshZeta.pdf . This open assertion formalizes the holomorphic-continuation intermediate criterion, not the full ordered-series convergence statement.",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [],
+  "readback": null
+}

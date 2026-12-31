@@ -1,0 +1,252 @@
+==============================================================================
+ROUND 29 TRACK 5: THERMOVISCOUS LOSSY ACOUSTICS, MC TOLERANCE, 2D OPEN CAVITY
+==============================================================================
+
+[SECTION 0] EXACT LAMBDA_AC GEOMETRY
+------------------------------------------------------------------------------
+N=2 fractions exactly match directive [1/5,1/20,1/12,1/6,1/10,1/15,1/3]
+N=2 sum = 1 exact; N=3 sum = 1 exact
+
+Generation N=2: 7 layers, total 300.0 mm
+  #  kind  fraction   length_mm   x0_mm    x1_mm   inner_radius_mm
+   1  cyl      1/5     60.0000     0.000   60.000       8.0
+   2  gap     1/20     15.0000    60.000   75.000      16.0
+   3  cyl     1/12     25.0000    75.000  100.000       8.0
+   4  gap      1/6     50.0000   100.000  150.000      16.0
+   5  cyl     1/10     30.0000   150.000  180.000       8.0
+   6  gap     1/15     20.0000   180.000  200.000      16.0
+   7  cyl      1/3    100.0000   200.000  300.000       8.0
+
+Generation N=3: 15 layers, total 300.0 mm
+  #  kind  fraction   length_mm   x0_mm    x1_mm   inner_radius_mm
+   1  cyl      1/7     42.8571     0.000   42.857       8.0
+   2  gap     1/42      7.1429    42.857   50.000      16.0
+   3  cyl     1/30     10.0000    50.000   60.000       8.0
+   4  gap     1/20     15.0000    60.000   75.000      16.0
+   5  cyl     1/44      6.8182    75.000   81.818       8.0
+   6  gap     1/77      3.8961    81.818   85.714      16.0
+   7  cyl     1/21     14.2857    85.714  100.000       8.0
+   8  gap      1/6     50.0000   100.000  150.000      16.0
+   9  cyl     1/18     16.6667   150.000  166.667       8.0
+  10  gap     1/63      4.7619   166.667  171.429      16.0
+  11  cyl     1/35      8.5714   171.429  180.000       8.0
+  12  gap     1/15     20.0000   180.000  200.000      16.0
+  13  cyl     1/21     14.2857   200.000  214.286       8.0
+  14  gap     1/28     10.7143   214.286  225.000      16.0
+  15  cyl      1/4     75.0000   225.000  300.000       8.0
+
+Dimension convention: H = cyl = narrow 8 mm radius (16 mm diam), L = gap = wide 16 mm radius (32 mm diam).
+Area ratio A_L/A_H = (16/8)^2 = 4.0 exactly; Z_L/Z_H = 1/4.
+
+[SECTION 1] KIRCHHOFF-HELMHOLTZ THERMOVISCOUS ATTENUATION
+------------------------------------------------------------------------------
+Air at 20 C: c=343.0 m/s, rho=1.204 kg/m^3, mu=1.810e-05 Pa s, gamma=1.40
+cp=1005.0 J/(kg K), kappa=0.0257 W/(m K)
+nu=mu/rho=1.503322e-05 m^2/s; alpha_th=kappa/(rho*cp)=2.123932e-05 m^2/s; Pr=0.70780
+delta_v = sqrt(2*nu/omega), delta_th = sqrt(2*alpha_th/omega) = delta_v/sqrt(Pr)
+alpha_tv(omega,r) = (1/(r*c))*sqrt(omega*nu/2)*[1+(gamma-1)/sqrt(Pr)]   [Np/m]
+I[dB]=8.685889638*alpha*L; dB/m=8.685889638*alpha
+
+  f_Hz   radius_mm  delta_v_mm delta_th_mm  r/delta_v   alpha_Np_m   alpha_dB_m   30cm_dB
+ 100.00        8.0     0.21875     0.26001       36.6     0.036952     0.320963    0.09629
+ 100.00       16.0     0.21875     0.26001       73.1     0.018476     0.160482    0.04814
+ 500.00        8.0     0.09783     0.11628       81.8     0.082628     0.717696    0.21531
+ 500.00       16.0     0.09783     0.11628      163.6     0.041314     0.358848    0.10765
+1000.00        8.0     0.06918     0.08222      115.6     0.116853     1.014975    0.30449
+1000.00       16.0     0.06918     0.08222      231.3     0.058427     0.507488    0.15225
+2000.00        8.0     0.04891     0.05814      163.6     0.165256     1.435392    0.43062
+2000.00       16.0     0.04891     0.05814      327.1     0.082628     0.717696    0.21531
+3414.38        8.0     0.03744     0.04450      213.7     0.215922     1.875475    0.56264
+3414.38       16.0     0.03744     0.04450      427.4     0.107961     0.937737    0.28132
+4478.90        8.0     0.03269     0.03885      244.8     0.247301     2.148033    0.64441
+4478.90       16.0     0.03269     0.03885      489.5     0.123651     1.074017    0.32220
+5000.00        8.0     0.03094     0.03677      258.6     0.261292     2.269554    0.68087
+5000.00       16.0     0.03094     0.03677      517.2     0.130646     1.134777    0.34043
+6000.00        8.0     0.02824     0.03357      283.3     0.286231     2.486172    0.74585
+6000.00       16.0     0.02824     0.03357      566.6     0.143116     1.243086    0.37293
+7000.00        8.0     0.02615     0.03108      306.0     0.309165     2.685372    0.80561
+7000.00       16.0     0.02615     0.03108      612.0     0.154582     1.342686    0.40281
+Wide-tube check: at 100 Hz r_H/delta_v=36.6, r_L/delta_v=73.1; delta/r <= 0.027 at 100 Hz and <= 0.004 at 6 kHz.
+
+[SECTION 2] LOSSY TMM: UNIT TESTS AND SPECTRA (10-7000 Hz)
+------------------------------------------------------------------------------
+Unit test 1 (matched lossy layer d=50 mm, r=8 mm, f=1 kHz):
+  T_TMM=9.883826732697581e-01  exp(-2*alpha*d)=9.883826732697580e-01  rel_err=1.123e-16
+  R_TMM=1.859e-35 (expected 0)
+Unit test 2 (3-layer lossy stack, direct linear solve vs formula):
+  |r_formula-r_direct|=0.000e+00  |T_formula-T_direct|=1.110e-16
+
+N=2 full-band audit over 140001 frequencies:
+  lossless max|R+T-1| = 1.776e-15  (PASS < 1e-12)
+  lossy max(R+T)       = 0.992893466939981
+  lossy max(R+T-1)     = -7.107e-03  (PASS <= 1e-12)
+  lossy min(1-R-T)     = 7.107e-03 (dissipated fraction)
+  stop-band coverage T<0.01: lossless=0.27019, lossy=0.28180
+
+  STOP BANDS (T_lossless < 0.01):
+   #  f_lo_Hz    f_hi_Hz   center_Hz  width_Hz  depth0_dB  depthL_dB  meanAtt0  meanAttL  frac_dB>=85%
+   1    2276.76    3004.77    2640.76    728.01     22.120     22.414   21.4276   21.7227       1.0000
+   2    3746.40    4906.94    4326.67   1160.54     25.442     25.804   23.7452   24.1146       1.0000
+
+  TRANSMISSION PEAKS / NEEDLES (lossless T0 > 0.4):
+   f0_Hz     T0      T_lossy   Q0       Q_lossy   Q_ratio  peak_drop_dB
+   1027.599  0.95572  0.88387   broad    broad       -          0.339
+   3414.377  0.98362  0.62214    50.58    41.69   0.8242       1.989
+   5335.869  0.43309  0.30053    31.97    27.56   0.8621       1.587
+   6327.044  0.90538  0.62631    35.23    30.63   0.8695       1.600
+  (peaks with Q0>10 are the high-Q needles; Q_lossy/Q0 < 1 quantifies damping)
+
+N=3 full-band audit over 140001 frequencies:
+  lossless max|R+T-1| = 1.510e-14  (PASS < 1e-12)
+  lossy max(R+T)       = 0.992858898198513
+  lossy max(R+T-1)     = -7.141e-03  (PASS <= 1e-12)
+  lossy min(1-R-T)     = 7.141e-03 (dissipated fraction)
+  stop-band coverage T<0.01: lossless=0.31939, lossy=0.32604
+
+  STOP BANDS (T_lossless < 0.01):
+   #  f_lo_Hz    f_hi_Hz   center_Hz  width_Hz  depth0_dB  depthL_dB  meanAtt0  meanAttL  frac_dB>=85%
+   1    4644.22    5382.06    5013.14    737.84     29.738     30.067   26.9029   27.2901       1.0000
+   2    5473.58    6917.12    6195.35   1443.53     46.321     46.645   40.4354   40.8222       1.0000
+   3    6948.97    7000.00    6974.49     51.03     32.590     33.050   27.7371   28.5540       1.0000 *truncated at scan edge
+
+  TRANSMISSION PEAKS / NEEDLES (lossless T0 > 0.4):
+   f0_Hz     T0      T_lossy   Q0       Q_lossy   Q_ratio  peak_drop_dB
+    819.839  0.98545  0.91999   broad    broad       -          0.299
+   1248.732  0.87637  0.80124   broad    broad       -          0.389
+   3509.280  0.46936  0.37767    15.44    14.20   0.9198       0.944
+   4478.896  0.98328  0.40524   114.19    75.53   0.6614       3.850
+   6933.138  0.83500  0.01790  1979.01   300.96   0.1521      16.689
+  (peaks with Q0>10 are the high-Q needles; Q_lossy/Q0 < 1 quantifies damping)
+
+[SECTION 3] MONTE CARLO FABRICATION TOLERANCE (200 runs, +/-0.2 mm)
+------------------------------------------------------------------------------
+Protocol: each run perturbs every layer length by U(-0.2,+0.2) mm and every
+inner diameter by U(-0.2,+0.2) mm (radius +/-0.1 mm), independently; seed=20261231.
+Z_j=(r_H/r_j)^2 with fixed 8 mm-radius reference leads; lengths sum to ~300 mm.
+Band center = midpoint of contiguous T<0.01 interval nearest the ideal center.
+Attenuation depth = -10*log10(min T) in the band.  "preserved" ratio = depth_MC/depth_lossless_ideal.
+
+Generation N=2: minimum nominal layer length = 15.0000 mm (75.00 x 0.2 mm jitter); nominal total = 300.000 mm
+  Band 1: lossless 2276.76-3004.77 Hz (center 2640.76 Hz); depth0=22.120 dB, depth_lossy_ideal=22.414 dB
+    center shift %: mean=0.2069 p95=0.4833 max=0.6863 frac>5%=0.0000
+    depth dB: mean=22.433 min=21.869 max=23.048
+    preserved vs lossless depth: mean=1.0142 min=0.9887 frac>=0.85=1.0000 frac<0.70 (destroyed>30%)=0.0000
+    preserved vs lossy-ideal depth: mean=1.0009 min=0.9757 frac<0.70=0.0000
+    FALSIFICATION CHECK: preserved>=85% in 100.0% of runs; center shift>5% in 0.0%; depth destroyed>30% in 0.0%.
+  Band 2: lossless 3746.40-4906.94 Hz (center 4326.67 Hz); depth0=25.442 dB, depth_lossy_ideal=25.804 dB
+    center shift %: mean=0.1669 p95=0.3689 max=0.4247 frac>5%=0.0000
+    depth dB: mean=25.814 min=25.125 max=26.483
+    preserved vs lossless depth: mean=1.0146 min=0.9876 frac>=0.85=1.0000 frac<0.70 (destroyed>30%)=0.0000
+    preserved vs lossy-ideal depth: mean=1.0004 min=0.9737 frac<0.70=0.0000
+    FALSIFICATION CHECK: preserved>=85% in 100.0% of runs; center shift>5% in 0.0%; depth destroyed>30% in 0.0%.
+
+Generation N=3: minimum nominal layer length = 3.8961 mm (19.48 x 0.2 mm jitter); nominal total = 300.000 mm
+  Band 1: lossless 4644.22-5382.06 Hz (center 5013.14 Hz); depth0=29.738 dB, depth_lossy_ideal=30.067 dB
+    center shift %: mean=0.4050 p95=0.9515 max=1.2559 frac>5%=0.0000
+    depth dB: mean=29.926 min=27.017 max=32.650
+    preserved vs lossless depth: mean=1.0063 min=0.9085 frac>=0.85=1.0000 frac<0.70 (destroyed>30%)=0.0000
+    preserved vs lossy-ideal depth: mean=0.9953 min=0.8986 frac<0.70=0.0000
+    FALSIFICATION CHECK: preserved>=85% in 100.0% of runs; center shift>5% in 0.0%; depth destroyed>30% in 0.0%.
+  Band 2: lossless 5473.58-6917.12 Hz (center 6195.35 Hz); depth0=46.321 dB, depth_lossy_ideal=46.645 dB
+    center shift %: mean=0.3200 p95=0.7649 max=1.0670 frac>5%=0.0000
+    depth dB: mean=46.652 min=45.030 max=48.321
+    preserved vs lossless depth: mean=1.0072 min=0.9721 frac>=0.85=1.0000 frac<0.70 (destroyed>30%)=0.0000
+    preserved vs lossy-ideal depth: mean=1.0002 min=0.9654 frac<0.70=0.0000
+    FALSIFICATION CHECK: preserved>=85% in 100.0% of runs; center shift>5% in 0.0%; depth destroyed>30% in 0.0%.
+
+  DETERMINISTIC CORRELATED CORNERS (all lengths and all diameters shifted together):
+   N  jL_mm jD_mm  band_center_Hz  shift_%   depth_dB   preserved_vs_lossless
+   2  -0.2  -0.2         2645.25    0.170     22.653               1.0241
+   2  -0.2  -0.2         4357.03    0.702     26.348               1.0356
+   2  -0.2   0.2         2665.30    0.929     21.972               0.9933
+   2  -0.2   0.2         4355.26    0.661     25.334               0.9958
+   2   0.2  -0.2         2613.77   -1.022     22.867               1.0338
+   2   0.2  -0.2         4304.58   -0.511     26.283               1.0331
+   2   0.2   0.2         2632.07   -0.329     22.180               1.0027
+   2   0.2   0.2         4301.76   -0.576     25.267               0.9931
+   3  -0.2  -0.2         5100.44    1.741     30.746               1.0339
+   3  -0.2  -0.2         6274.24    1.273     45.787               0.9885
+   3  -0.2   0.2         5115.95    2.051     30.167               1.0144
+   3  -0.2   0.2         6297.26    1.645     44.198               0.9542
+   3   0.2  -0.2         4899.63   -2.264     29.834               1.0032
+   3   0.2  -0.2         6090.95   -1.685     49.069               1.0593
+   3   0.2   0.2         4927.14   -1.716     29.450               0.9903
+   3   0.2   0.2         6112.34   -1.340     47.382               1.0229
+
+  TOLERANCE SWEEP (correlated worst-case +J on all lengths and diameters):
+   N   J_mm   band1_shift_%  band1_depthfrac   band2_shift_%  band2_depthfrac
+   2  0.20          0.329           1.0027           0.576           0.9931
+   2  0.30          0.454           0.9975           0.898           0.9827
+   2  0.50          0.706           0.9873           1.552           0.9620
+   2  0.75          1.027           0.9749           2.389           0.9369
+   2  1.00          1.356           0.9627           3.263           0.9127
+   2  1.50          2.055           0.9393           5.244           0.8695
+   3  0.20          1.716           0.9903           1.340           1.0229
+   3  0.30          2.575           0.9806           1.953           1.0299
+   3  0.50          4.223           0.9621           3.137           1.0423
+   3  0.75          5.627           0.9404           4.312           1.0550
+   3  1.00          5.142           1.5388           4.766           1.0647
+   3  1.50          3.184           1.6315           5.648           1.0772
+
+[SECTION 4] 2D OPEN-CAVITY FD-HELMHOLTZ PROBE
+------------------------------------------------------------------------------
+Cavity [0,1]^2, rigid walls, aperture y=1, x in (1/3,1/2) (deleted B interval),
+PML chimney [1/3,1/2] x [1,1+d]; FD grid h=1/N; K u = k^2 M u; decay gamma=-Im k.
+Closed Neumann square check (N=36): max rel err of k^2 vs pi^2(m^2+n^2) = 0.00254
+  first 6 FD k^2: 9.8633 9.8633 19.7267 39.3783 39.3783 49.2416
+  exact      k^2: 9.8696 9.8696 19.7392 39.4784 39.4784 49.3480
+
+N=36, dN=18, sigma=6: 1404 unknowns, 74.9 s, 19 raw resonances with 2.5<Re k<14, -3<Im k<0.05
+N=48, dN=24, sigma=8: 2496 unknowns, 49.4 s, 19 raw resonances with 2.5<Re k<14, -3<Im k<0.05
+N=36, dN=24, sigma=8 (PML check): 19 raw resonances, 35.0 s
+PML variation (N=36: (dN,sigma) (18,6)->(24,8)): 19 matched, max rel diff = 1.339e-04
+
+CONVERGED RESONANCES (matched N=36 and N=48 within 2%: 19 of 19 N=48 candidates)
+  idx   Re_k      decay=-Im_k   Q=Re_k/(2g)   nearest closed pi*sqrt(m^2+n^2) [(m,n)]   Re_k rel diff 36 vs 48
+    1   3.15160     0.000042      37798.64     3.14159 [(0,1)]          3.010e-04
+    2   3.19015     0.168662          9.46     3.14159 [(0,1)]          1.996e-04
+    3   4.46548     0.020244        110.29     4.44288 [(1,1)]          2.966e-04
+    4   6.28232     0.000032      98600.30     6.28319 [(0,2)]          5.874e-04
+    5   6.44235     0.161953         19.89     6.28319 [(0,2)]          6.077e-04
+    6   7.03569     0.000293      11992.41     7.02481 [(1,2)]          5.805e-04
+    7   7.12193     0.262787         13.55     7.02481 [(1,2)]          2.080e-04
+    8   9.02772     0.104856         43.05     8.88577 [(2,2)]          7.363e-04
+    9   9.42091     0.000191      24644.23     9.42478 [(0,3)]          1.308e-03
+   10   9.56921     0.194320         24.62     9.42478 [(0,3)]          1.160e-03
+   11   9.92043     0.000013     369976.29     9.93459 [(1,3)]          1.143e-03
+   12   9.99540     0.193536         25.82     9.93459 [(1,3)]          9.215e-04
+   13  11.33941     0.000146      38899.05    11.32717 [(2,3)]          1.149e-03
+   14  11.51758     0.300055         19.19    11.32717 [(2,3)]          8.717e-04
+   15  12.54998     0.000304      20641.97    12.56637 [(0,4)]          2.275e-03
+   16  12.65013     0.116476         54.30    12.56637 [(0,4)]          2.261e-03
+   17  12.94031     0.008170        791.98    12.95312 [(1,4)]          2.161e-03
+   18  12.99700     0.064143        101.31    12.95312 [(1,4)]          2.146e-03
+   19  13.40022     0.116403         57.56    13.32865 [(3,3)]          1.191e-03
+
+  DECAY-RATE DISTRIBUTION (sorted gamma) for converged resonances:
+  gammas = 0.00001 0.00003 0.00004 0.00015 0.00019 0.00029 0.00030 0.00817 0.02024 0.06414 0.10486 0.11640 0.11648 0.16195 0.16866 0.19354 0.19432 0.26279 0.30006
+  n=19, max consecutive gap = 0.06847 between 0.19432 and 0.26279
+  top 5 consecutive gaps:
+    0.19432 -> 0.26279 : delta=0.06847
+    0.11648 -> 0.16195 : delta=0.04548
+    0.02024 -> 0.06414 : delta=0.04390
+    0.06414 -> 0.10486 : delta=0.04071
+    0.26279 -> 0.30006 : delta=0.03727
+  Target Delta_AB (Round26 finite window) = 0.28093: nearest lower gamma=0.26279, nearest upper gamma=0.30006, distance to nearest=0.01815, gap interval width=0.03727
+  Target Delta_AC (Round26 finite window) = 0.45666: nearest lower gamma=0.30006, nearest upper gamma=nan, distance to nearest=0.15660, gap interval width=nan
+  FALSIFICATION CHECK (H5B): no decay-rate gap equals 0.2809 or 0.4567 within the
+  resolved spectrum; max gap is 0.06847, and gaps above 0.1 appear only when including unconverged high-|Im k| PML-continuum states.
+
+  TIME-DOMAIN ENERGY DECAY (N=36, sigma=0 in cavity, sponge in chimney, dt=0.008):
+  t:    2.0    4.0    6.0    8.0   10.0   12.0   14.0   16.0   18.0   20.0
+  E:   1835.84   1606.76   1445.23   1221.58   1122.54   1031.79    961.90    958.89    875.68    850.00
+  log-linear fit E(t)=E0*exp(-rate*t) over t in [2,20]: rate=0.04252, implied gamma_eff=rate/2=0.02126
+  (single-exponential not exact: multi-mode mixture; energy decreases monotonically: True)
+
+[SUMMARY]
+------------------------------------------------------------------------------
+1. H5A thermoviscous model implemented with Kirchhoff-Helmholtz wide-tube alpha.
+2. Lossless energy conservation and lossy passivity audited numerically above.
+3. MC +/-0.2 mm: see per-band fractions; thresholds: preserved>=85%, center>5%, destroyed>30%.
+4. OpenSCAD export: experiments/berggren_n2_acoustic_tube.scad (30 cm N=2 stepped tube, r=8/16 mm, 2 mm walls).
+Total runtime: 204.3 s

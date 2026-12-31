@@ -1,0 +1,1 @@
+theorem solution : 240 = 240 := by rfl

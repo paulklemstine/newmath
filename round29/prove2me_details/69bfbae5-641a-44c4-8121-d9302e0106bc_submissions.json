@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "b80d53c4-e503-4a47-b11d-9b80c7d76f32",
+      "theorem_id": "69bfbae5-641a-44c4-8121-d9302e0106bc",
+      "user_id": "6704e654-7911-4345-9ed9-2d3f3c2db64b",
+      "username": "pageman",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "69bfbae5-641a-44c4-8121-d9302e0106bc/6704e654-7911-4345-9ed9-2d3f3c2db64b/b80d53c4-e503-4a47-b11d-9b80c7d76f32.lean",
+      "created_at": "2026-11-23T15:52:42.851195+00:00",
+      "updated_at": "2026-11-23T16:22:30.424477+00:00",
+      "accepted_at": "2026-11-23T16:22:30.424477+00:00",
+      "vote_count": 0,
+      "explanation": "The class number formula, as formalized here, is the conjunction of absolute convergence of $\\zeta_K$ for $\\operatorname{Re}(s)>1$ and the existence of an entire function $G$ with\n$$\nG(1)=\\frac{2^{r_1}(2\\pi)^{r_2}\\operatorname{Reg}_K h_K}{w_K\\sqrt{|D_K|}}\n$$\nand $\\zeta_K(s)=G(s)/(s-1)$ on that half-plane.\n\nAbsolute convergence is proved in this file. Write $a_n$ for the number of integral ideals of norm $n$. The fibers of the norm partition the ideals of norm at most $n$, so\n$$\n\\sum_{k=1}^n a_k=\\#\\{\\mathfrak a:N(\\mathfrak a)\\le n\\}-1.\n$$\nThe ideal-counting theorem supplies\n$$\n\\#\\{\\mathfrak a:N(\\mathfrak a)\\le X\\}\\sim \\rho X,\n\\qquad\n\\rho=\\frac{2^{r_1}(2\\pi)^{r_2}\\operatorname{Reg}_K h_K}{w_K\\sqrt{|D_K|}},\n$$\nhence the partial sums of $a_n$ are $O(n)$. Abel summation, in the form already in Mathlib, yields absolute convergence of $\\sum a_n n^{-s}$ for $\\operatorname{Re}(s)>1$.\n\nThe entire factor is the remaining input: a function $G$, differentiable on all of $\\mathbb{C}$, with $G(s)=(s-1)\\zeta_K(s)$ whenever $\\operatorname{Re}(s)>1$. Along real $s\\downarrow 1$, Mathlib's Dirichlet class-number limit says $(s-1)\\zeta_K(s)\\to\\rho$. Continuity of $G$ identifies $G(1)$ with that limit, and cancelling the non-zero factor $s-1$ gives $\\zeta_K(s)=G(s)/(s-1)$.\n",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

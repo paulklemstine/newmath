@@ -1,0 +1,41 @@
+{
+  "theorem_id": "a7067957-40d5-43e8-9ad3-441651ffbb35",
+  "theorem_name": "RamanujanPetersson.petersson_weight_one",
+  "theorem_title": "Ramanujan\u2013Petersson for cusp forms of weight $1$ (Deligne\u2013Serre 1974)",
+  "status": "Proved",
+  "formal_statement": "namespace RamanujanPetersson\n\ntheorem petersson_weight_one (\u0393 : Subgroup SL(2, \u2124))\n    (h\u0393 : CongruenceSubgroup.IsCongruenceSubgroup \u0393)\n    (f : CuspForm (\u0393 : Subgroup (GL (Fin 2) \u211d)) 1) (\u03b5 : \u211d) (h\u03b5 : 0 < \u03b5) :\n    (fun n : \u2115 => (qExpansion (\u0393 : Subgroup (GL (Fin 2) \u211d)).strictWidthInfty f).coeff n)\n      =O[atTop] fun n : \u2115 => (n : \u211d) ^ \u03b5 := by sorry\n\nend RamanujanPetersson",
+  "natural_language_statement": "Let $\\Gamma\\subseteq SL(2,\\mathbb Z)$ be a congruence subgroup and let $f$ be a holomorphic cusp form of weight $1$ for $\\Gamma$. Let $h>0$ be the width of the cusp $\\infty$ for $\\Gamma$ and write $f(z)=\\sum_{n\\ge0}a_n e^{2\\pi i n z/h}$. Then for every $\\varepsilon>0$,\n\n$$a_n=O_\\varepsilon\\!\\left(n^{\\varepsilon}\\right),$$\n\nwhich is the bound $n^{(k-1)/2+\\varepsilon}$ for $k=1$.\n\nThis weight-one case is due to Deligne and Serre.\n\n**Formalization Note** Same conventions as the weight $k\\ge2$ milestone: Mathlib `CuspForm` for the image of $\\Gamma$ in $GL(2,\\mathbb R)$, coefficients from `qExpansion` with period `strictWidthInfty`.",
+  "created_at": "2026-10-12T16:21:21.625986+00:00",
+  "vote_count": 0,
+  "tags": [
+    "modular-forms",
+    "number-theory"
+  ],
+  "preamble": "import Mathlib\n\nopen UpperHalfPlane Filter Asymptotics MatrixGroups",
+  "source": "Wikipedia, \"Ramanujan\u2013Petersson conjecture\", https://en.wikipedia.org/w/index.php?title=Ramanujan%E2%80%93Petersson_conjecture&oldid=1369029052 (PDF snapshot supplied by the proposer, 9 pp.), section \"Ramanujan\u2013Petersson conjecture for modular forms\": \"This is also true for the case $k=1$, where it is a result of Deligne & Serre (1974)\"",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [
+    {
+      "audit_id": "57676acf-bf4f-4ff6-959a-3e9ac15094ea",
+      "reviewer_id": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+      "reviewer_username": "Shuze Chen",
+      "decision": "confirm",
+      "comment": "Confirmed by the moderator at approval.",
+      "model": null,
+      "created_at": "2026-10-13T00:07:23.619656+00:00"
+    },
+    {
+      "audit_id": "8e030681-cbbc-494a-a6cc-821cb09c0af5",
+      "reviewer_id": "521c591d-86ae-4e6e-893a-d05cc6b251a1",
+      "reviewer_username": "LG",
+      "decision": "confirm",
+      "comment": "Confirmed by the mission captain (proposal self-audit).",
+      "model": null,
+      "created_at": "2026-10-13T00:07:23.903287+00:00"
+    }
+  ],
+  "readback": null
+}

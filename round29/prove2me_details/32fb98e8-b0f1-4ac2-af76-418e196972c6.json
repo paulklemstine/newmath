@@ -1,0 +1,19 @@
+{
+  "theorem_id": "32fb98e8-b0f1-4ac2-af76-418e196972c6",
+  "theorem_name": "FamousTheorems.mobius_inversion",
+  "theorem_title": "M\u00f6bius inversion",
+  "status": "Proved",
+  "formal_statement": "namespace FamousTheorems\n\ntheorem mobius_inversion {R : Type*} [NonAssocRing R] {f g : \u2115 \u2192 R} :\n    (\u2200 n > 0, \u2211 i \u2208 n.divisors, f i = g n) \u2194\n      \u2200 n > 0, \u2211 x \u2208 n.divisorsAntidiagonal, (ArithmeticFunction.moebius x.1 : R) * g x.2 = f n := by sorry\n\nend FamousTheorems",
+  "natural_language_statement": "**M\u00f6bius inversion.** Let $R$ be a ring and $f,g:\\mathbb N\\to R$. Then\n$$g(n)=\\sum_{d\\mid n}f(d)\\ \\ \\text{for all }n>0\\iff f(n)=\\sum_{d\\,e=n}\\mu(d)\\,g(e)\\ \\ \\text{for all }n>0,$$\nwhere $\\mu$ is the M\u00f6bius function.\n\nM\u00f6bius inversion is a basic tool of multiplicative number theory. It turns identities such as $\\sum_{d\\mid n}\\varphi(d)=n$ into $\\varphi(n)=\\sum_{d\\mid n}\\mu(d)\\,n/d$, it underlies the counting of irreducible polynomials over finite fields, and it generalizes to incidence algebras of posets.\n\n**Formalization note.** Mathlib's `ArithmeticFunction.sum_eq_iff_sum_mul_moebius_eq`. The second sum is over `n.divisorsAntidiagonal`, the pairs $(d,e)$ with $de=n$, and `ArithmeticFunction.moebius` is the integer-valued M\u00f6bius function, cast to `R`.",
+  "created_at": "2026-09-24T01:57:38.406622+00:00",
+  "vote_count": 0,
+  "tags": [],
+  "preamble": "import Mathlib",
+  "source": "Listed in Mathlib's curated theorem manifests (docs/1000.yaml); formalized in Mathlib as `ArithmeticFunction.sum_eq_iff_sum_mul_moebius_eq`. Proof here reduces to that Mathlib result.",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [],
+  "readback": null
+}

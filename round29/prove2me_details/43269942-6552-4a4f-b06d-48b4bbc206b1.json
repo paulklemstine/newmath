@@ -1,0 +1,22 @@
+{
+  "theorem_id": "43269942-6552-4a4f-b06d-48b4bbc206b1",
+  "theorem_name": "GlobalTheory.epsteinZeta_shifted_continuation",
+  "theorem_title": "Global Theory: epstein Zeta shifted continuation",
+  "status": "Proved",
+  "formal_statement": "theorem GlobalTheory.epsteinZeta_shifted_continuation : \u2200 (w\u2081 w\u2082 x\u2080 : \u2102), (starRingEnd \u2102 w\u2081 * w\u2082).im \u2260 0 \u2192 (\u2200 m n : \u2124, x\u2080 + m * w\u2081 + n * w\u2082 \u2260 0) \u2192 \u2203 Z : \u2102 \u2192 \u2102, Differentiable \u2102 Z \u2227 Z 1 = (Real.pi / |(starRingEnd \u2102 w\u2081 * w\u2082).im| : \u211d) \u2227 Z (-1) = 0 \u2227 \u2200 s : \u2102, 1 < s.re \u2192 Summable (fun p : \u2124 \u00d7 \u2124 => ((\u2016x\u2080 + p.1 * w\u2081 + p.2 * w\u2082\u2016 ^ 2 : \u211d) : \u2102) ^ (-s)) \u2227 Z s = (s - 1) * \u2211' p : \u2124 \u00d7 \u2124, ((\u2016x\u2080 + p.1 * w\u2081 + p.2 * w\u2082\u2016 ^ 2 : \u211d) : \u2102) ^ (-s) := by sorry",
+  "natural_language_statement": "The Global Theory construction uses the epstein Zeta shifted continuation property established by this source lemma. The formal statement records the complete hypotheses and conclusion.\n\nSource: https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/IwasawaDecomposition/LatticeEpsteinZetaContinuation.lean#L166-L172",
+  "created_at": "2026-11-24T22:17:24.508065+00:00",
+  "vote_count": 0,
+  "tags": [
+    "number-theory",
+    "riemann-hypothesis-5767e992"
+  ],
+  "preamble": "import Mathlib\nimport Definitions.Def_Development_AbelianVarietyTheory_Definitions_AutomorphicMembership_NonemptyRayDataOfNeZero\nimport Definitions.Def_Development_AbelianVarietyTheory_Proofs_IwasawaDecomposition_LatticeThetaAsymptoticsStatement\nimport Definitions.Def_Development_AbelianVarietyTheory_Proofs_IwasawaDecomposition_LatticeEpsteinZetaContinuation\n-- BEGIN pinned source Lake options\nset_option autoImplicit false\nset_option maxHeartbeats 4000000\nset_option maxSynthPendingDepth 3\nset_option pp.unicode.fun true\nset_option relaxedAutoImplicit false\n-- END pinned source Lake options\nset_option autoImplicit false\nopen Complex Filter Asymptotics\nopen GlobalTheory\nopen Set MeasureTheory\nopen scoped Topology",
+  "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/IwasawaDecomposition/LatticeEpsteinZetaContinuation.lean#L166-L172",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [],
+  "readback": null
+}

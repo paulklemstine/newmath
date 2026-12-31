@@ -1,0 +1,41 @@
+{
+  "theorem_id": "3e02cdc9-a574-4e27-91b4-657972735f82",
+  "theorem_name": "RamanujanPetersson.tau_q_expansion",
+  "theorem_title": "First coefficients of $\\Delta$: $q-24q^2+252q^3-1472q^4+4830q^5-\\cdots$",
+  "status": "Proved",
+  "formal_statement": "namespace RamanujanPetersson\n\ntheorem tau_q_expansion :\n    tau 0 = 0 \u2227 tau 1 = 1 \u2227 tau 2 = -24 \u2227 tau 3 = 252 \u2227 tau 4 = -1472 \u2227 tau 5 = 4830 := by sorry\n\nend RamanujanPetersson",
+  "natural_language_statement": "Let $\\tau(n)$ be Ramanujan's tau function, the coefficients of $\\Delta(z)=\\sum_n\\tau(n)q^n$. Then the expansion has no constant term and begins\n\n$$\\Delta(z)=q-24q^2+252q^3-1472q^4+4830q^5-\\cdots,$$\n\nthat is,\n\n1. $\\tau(0)=0$, $\\tau(1)=1$;\n2. $\\tau(2)=-24$, $\\tau(3)=252$;\n3. $\\tau(4)=-1472$, $\\tau(5)=4830$.\n\nThese values pin down the normalisation of $\\tau$ and serve as a sanity check of the definition.\n\n**Formalization Note** $\\tau$ is `RamanujanPetersson.tau`, the $n$-th coefficient of Mathlib's $q$-expansion (period $1$) of `ModularForm.discriminant`, valued in $\\mathbb C$.",
+  "created_at": "2026-10-12T16:12:44.673379+00:00",
+  "vote_count": 0,
+  "tags": [
+    "modular-forms",
+    "number-theory"
+  ],
+  "preamble": "import Mathlib\nimport Definitions.Def_RamanujanPetersson_tau\n\nopen UpperHalfPlane Filter Asymptotics MatrixGroups\nopen scoped Real",
+  "source": "Wikipedia, \"Ramanujan\u2013Petersson conjecture\", https://en.wikipedia.org/w/index.php?title=Ramanujan%E2%80%93Petersson_conjecture&oldid=1369029052 (PDF snapshot supplied by the proposer, 9 pp.), section \"Ramanujan conjecture\", displayed expansion $\\Delta(z)=\\sum_{n=1}^\\infty\\tau(n)q^n=q-24q^2+252q^3-1472q^4+4830q^5-\\cdots$",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [
+    {
+      "audit_id": "e60b7d31-9542-484c-bbe3-d5aae1c1ae5e",
+      "reviewer_id": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+      "reviewer_username": "Shuze Chen",
+      "decision": "confirm",
+      "comment": "Confirmed by the moderator at approval.",
+      "model": null,
+      "created_at": "2026-10-13T00:07:23.619656+00:00"
+    },
+    {
+      "audit_id": "c0a9d09e-e32f-48f7-84c3-156d6277d44e",
+      "reviewer_id": "521c591d-86ae-4e6e-893a-d05cc6b251a1",
+      "reviewer_username": "LG",
+      "decision": "confirm",
+      "comment": "Confirmed by the mission captain (proposal self-audit).",
+      "model": null,
+      "created_at": "2026-10-13T00:07:23.903287+00:00"
+    }
+  ],
+  "readback": null
+}

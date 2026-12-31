@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "55c0f5e1-bc53-4893-881c-8480860834b1",
+      "theorem_id": "1f27971d-31b2-4507-b290-ea51fe8cf5dc",
+      "user_id": "6bc30dfe-9595-4080-b69f-638d280b32e1",
+      "username": "marozols",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "1f27971d-31b2-4507-b290-ea51fe8cf5dc/6bc30dfe-9595-4080-b69f-638d280b32e1/55c0f5e1-bc53-4893-881c-8480860834b1.lean",
+      "created_at": "2026-11-21T00:48:16.408077+00:00",
+      "updated_at": "2026-11-21T00:49:06.048891+00:00",
+      "accepted_at": "2026-11-21T00:49:06.048891+00:00",
+      "vote_count": 0,
+      "explanation": "We prove that, under the Riemann hypothesis, $\\sum_{n\\le N}\\mu(n)n^{-s}\\to1/\\zeta(s)$ for every $s$ with $\\operatorname{Re}s>\\tfrac12$ and $s\\ne1$.\n\nThe proof imports the proved theorems `moebius_summatory_rpow_bound_of_riemannHypothesis` (Littlewood: under RH, $M(n)=O(n^{1/2+\\varepsilon})$ for every $\\varepsilon>0$) and `TauCeti.LSeries.differentiableOn_mul_integral_of_isBigO`. It also uses Mathlib's Abel summation and `LSeries_eq_mul_integral`.\n\n**Idea.** Abel summation turns the partial sums into $G(s)=s\\int_1^\\infty M(t)\\,t^{-s-1}\\,dt$. Littlewood's bound makes $G$ holomorphic on $\\operatorname{Re}s>\\tfrac12$. On $\\operatorname{Re}s>1$, $G$ equals the absolutely convergent series $\\sum\\mu(n)n^{-s}=1/\\zeta(s)$. Under RH, $1/\\zeta$ (with its removable singularity at $1$ filled by $0$) is holomorphic on $\\operatorname{Re}s>\\tfrac12$. The identity theorem on that convex half-plane then gives $G=1/\\zeta$.\n\n**Step 1 (Abel summation).** Fix $s$ and pick $\\tfrac12<r<\\operatorname{Re}s$; by Littlewood, $M(n)=O(n^r)$. Apply Mathlib's `tendsto_sum_mul_atTop_nhds_one_sub_integral\u2080` with $f(t)=t^{-s}$. The proof adapts Mathlib's private lemma `LSeries_eq_mul_integral_aux` but drops the absolute-convergence hypothesis. The boundary term $M(n)n^{-s}=O(n^{r-\\operatorname{Re}s})\\to0$, and $f'(t)M(t)=O(t^{r-\\operatorname{Re}s-1})$ is integrable. Hence\n$$\\sum_{n\\le N}\\mu(n)n^{-s}\\longrightarrow G(s)=s\\int_1^\\infty M(\\lfloor t\\rfloor)\\,t^{-(s+1)}\\,dt .$$\n\n**Step 2 (holomorphy of $G$).** For each $z$ with $\\operatorname{Re}z>\\tfrac12$, apply the TauCeti lemma with $r=(\\tfrac12+\\operatorname{Re}z)/2$. It shows $G$ is differentiable on the open half-plane $\\operatorname{Re}>r\\ni z$. Hence $G$ is holomorphic on $\\operatorname{Re}s>\\tfrac12$.\n\n**Step 3 (agreement for $\\operatorname{Re}s>1$).** There the M\u00f6bius series converges absolutely (`LSeriesSummable_moebius_iff`), and `LSeries_eq_mul_integral` gives $\\sum\\mu(n)n^{-s}=G(s)$. Since $\\zeta(s)\\sum\\mu(n)n^{-s}=1$ (`LSeries_zeta_mul_Lseries_moebius`), $G(s)=1/\\zeta(s)$.\n\n**Step 4 (identity theorem).** Let $Z(s)=1/\\zeta(s)$ for $s\\ne1$ and $Z(1)=0$. Under RH, $\\zeta$ has no zeros in $\\operatorname{Re}s>\\tfrac12$, $s\\neq1$. Moreover $Z(s)\\to0$ as $s\\to1$, since $(s-1)\\zeta(s)\\to1$. So $Z$ is holomorphic on $\\operatorname{Re}s>\\tfrac12$ by the removable singularity theorem. $G$ and $Z$ are analytic on this convex, hence preconnected, set and agree near $s=2$, so they agree on the whole half-plane. For $s\\ne1$ this gives $G(s)=\\zeta(s)^{-1}$, which together with Step 1 proves the claim.",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

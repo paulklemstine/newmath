@@ -1,0 +1,15 @@
+import Prove2meBridge.NewmathLinks
+
+#print axioms BinaryQuadraticForm.formClasses_equiv_idealClasses
+#print axioms BinaryQuadraticForm.card_automorphs
+#print axioms BinaryQuadraticForm.existsUnique_reduced_and_finite
+#print axioms FractionalTorusHeatTrace.shortestNonzeroLength_pos_and_le
+#print axioms FractionalTorusHeatTrace.epsteinZeta_summable_and_bound
+#print axioms RationalLargeSieve.primitive_detector
+#print axioms NewmathBridge.gaussDedekind_D_neg20
+#print axioms NewmathBridge.gaussDedekind_D_neg23
+#print axioms NewmathBridge.reducedForms_D_neg20
+#print axioms NewmathBridge.reducedForms_D_neg23
+#print axioms NewmathBridge.mobius_coprime_detector_2_3
+#print axioms NewmathBridge.mobius_coprime_detector_2_4
+#print axioms NewmathBridge.epsteinZeta_stdLattice2_two_mul

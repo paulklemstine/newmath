@@ -135,3 +135,52 @@ This file records known corrections that override earlier drafts in this reposit
   no rigorous PR-to-cavity correspondence; lasing-gap claim speculative.
 - **E8 tower:** shell sums match E4Δ (k12), E6Δ (k14), E4E6Δ (k18), weight24 eigenforms
   a2=540±12√144169 (k20); H20^W dim2 so P20 nonunique.
+
+## 9. Round 29 corrections, falsifications, and Prove2me findings
+
+- **Directive baseline corrections (`round29/baseline-audit.md`, 148/149 checks):**
+  - `Z_T(2) = 6G/π² - 1/2 = 0.056840309066...`, not `0.05684015`.
+  - `D=5` class-labelled difference is
+    `2L(s,χ−4)L(s,χ5)/[(1−2^{−s})(1+5^{−s})ζ(2s)]`, finite at `s=1`
+    (`0.6850171051`) but **not entire**; `TwinForestD5.lean` is finite `ZMod 2` algebra only.
+  - `δ_AC = 0.8289509287 ± 2e-9`, not `0.703`; `ParabolicSubmonoid.lean` proves only
+    `Summable (fun w => height w ^ (-(19/20 : ℝ)))`, an upper bound `δ_AC ≤ 19/20`;
+    no lower bound, sharp bracket, or two-sided Lean certificate.
+  - Directive Tunnell parity reversed: correct is `2A=B` (odd), `2C=D` (even)
+    (counterexamples n=27,34).
+  - Directive Gegenbauer `C_8^{(3)}(t)` polynomial is nonstandard/nonharmonic; correct
+    `11520t^8-16128t^6+6720t^4-840t^2+15`.
+  - `D=31` is newform `31.1.b.a`, not `η(τ)η(31τ)`.
+- **Track 1 Lean (`InducedJumpMap.lean`, `E8HarmonicTower.lean`):** proved the
+  required matrix-power/periodicity/derivative/hyperbolicity bounds and general-k
+  Laplacian vanishing; build 8043 jobs, standard axioms only.
+- **Track 2 (`track2-complex-ruelle.md`):** H2A window-limited essential gap
+  `Δ_ess=0.355511067` (rightmost nonleading zero `0.473439862+12.138059582i`), 24
+  nonleading zeros all with `|s32−s40|≤1.48e-7`, but strict `<1e-8` across N=24,32,40
+  only for 10/24; N=24 fails at high Im (up to 2.21e-4). H2B principal series dominates
+  with `Δ_p∈[0.202107,0.235747]` for p=5,7,11,13; no uniform proof. BGS is not the right
+  citation (Γθ is index-3 non-thin lattice). Round-27/28 p≥7 real |λ|=1 crossing correction
+  re-confirmed.
+- **Track 3 (`track3-e8-s24-d71.md`):** H3A confirmed with
+  `det[[c1(1),c1(2)],[c2(1),c2(2)]] = 18788413914270840913920000`; H3B confirmed:
+  `D=-71`, class group `C7`, Hilbert class field Galois `D7`, three forms match `71.1.b.a`
+  (dim 3, field 3.3.49.1), zero mismatches n≤2000, Hecke multiplicativity 0 violations.
+- **Track 4 (`track4-turyn-hessian.md`):** H4A PASS: 85,900-byte table codec,
+  exhaustive all 16,773,120 indices 0 mismatches, 50,000/50,000 random roundtrips,
+  encode/decode ~0.08/0.054 µs/vec. H4B **falsified**: hybrid shell2+3 gain +0.0049 dB
+  unweighted and +0.0018–0.0047 dB Hessian, below +0.1 dB; radial bit costs 1.041667 vs
+  1.000000 bpw; ideal codebook-size gain 0.050598 dB; per-block scale absorbs radial
+  variance.
+- **Track 5 (`track5-acoustic-2d.md`):** lossless TMM `max|R+T−1|=1.78e-15` (N2),
+  `1.51e-14` (N3); lossy passive; ±0.2mm MC 0% >5% shift, 0% >30% depth loss, 100% ≥85%
+  depth; minimum FDM generation N=2. H5B open-cavity 19 resonances, max consecutive decay
+  gap 0.06847: **no spectral gap** at 0.281/0.457, correlation unsupported. OpenSCAD file
+  created; no `openscad` binary to render STL.
+- **Prove2me (`round29/prove2me-*.md`):** API instructions in
+  `~/prove2me_workspace/SKILL.md`/references; API base `https://prove2.me/api/v1`;
+  platform v0.15.0 vs stale SKILL v0.9.8; 20 collections; 199 queries indexed 26,974
+  unique theorems; 127 details/96 Lean sources fetched; 6 accepted theorems integrated
+  into standalone `~/newmath/lean/prove2me-bridge/` (build 8727 jobs, 13 declarations
+  standard axioms, no sorry). No newmath theorem found on platform. RH/ERH marked
+  Proved on platform require dependency/axiom audit; some theorem names are trivial or
+  vacuous. Strong open target: `LefebvreVariations.gegenbauer_positive_definite`.

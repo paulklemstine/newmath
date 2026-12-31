@@ -1,0 +1,41 @@
+{
+  "theorem_id": "8481cbdb-a27c-4a7d-80e2-91f049bf37ea",
+  "theorem_name": "ClassNumberFormula.L_one_finite_form_one_mod_four",
+  "theorem_title": "Finite form of $L(1,\\chi)$ for prime conductor $q\\equiv1\\pmod 4$",
+  "status": "Proved",
+  "formal_statement": "namespace ClassNumberFormula\n\ntheorem L_one_finite_form_one_mod_four (q : \u2115) [Fact q.Prime] (hq : q % 4 = 1)\n    (\u03c7 : DirichletCharacter \u2102 q) (h\u03c7 : \u2200 m : \u2115, \u03c7 m = (legendreSym q m : \u2102)) :\n    \u03c7.LFunction 1 = ((-(1 / Real.sqrt q) * \u2211 m \u2208 Finset.Ico 1 q,\n      (legendreSym q m : \u211d) * Real.log (Real.sin (m * \u03c0 / q)) : \u211d) : \u2102) := by sorry\n\nend ClassNumberFormula",
+  "natural_language_statement": "Let $q$ be a prime with $q\\equiv 1\\pmod 4$, and let $\\chi$ be the Dirichlet character modulo $q$ given by the Legendre symbol, $\\chi(m) = \\left(\\frac{m}{q}\\right)$. Then\n$$L(1,\\chi) = -\\frac{1}{q^{1/2}}\\sum_{m=1}^{q-1}\\left(\\frac{m}{q}\\right)\\ln\\left(\\sin\\frac{m\\pi}{q}\\right).$$\n\nCombined with the case $d = q$ of Dirichlet's formula, this gives a finite expression for the class number in terms of logarithms of sines.\n\n**Formalization Note** The source PDF prints the constant $-\\frac{1}{2q^{1/2}}$. With the sum over all $m=1,\\dots,q-1$ that constant is off by a factor $2$: for $q=5$, $L(1,\\chi)=\\frac{2}{\\sqrt5}\\ln\\frac{1+\\sqrt5}{2}\\approx0.4304$, while $-\\frac{1}{\\sqrt5}\\sum_{m=1}^{4}\\left(\\frac m5\\right)\\ln\\sin\\frac{m\\pi}{5}\\approx0.4304$ and the printed constant gives half of this. The statement here uses $-\\frac{1}{q^{1/2}}$. In the source, $\\chi = \\left(\\frac{d}{\\cdot}\\right)$ with $d = q$, which equals $\\left(\\frac{m}{q}\\right)$ by quadratic reciprocity.",
+  "created_at": "2026-10-12T13:01:12.185675+00:00",
+  "vote_count": 0,
+  "tags": [
+    "class-number-formula",
+    "number-theory"
+  ],
+  "preamble": "import Mathlib\nopen NumberField NumberField.InfinitePlace NumberField.Units Filter Topology Real",
+  "source": "Wikipedia, \"Class number formula\" (revision oldid=1366411311), https://en.wikipedia.org/w/index.php?title=Class_number_formula&oldid=1366411311, section \"Dirichlet class number formula\", last displayed formula, case $q \\equiv 1 \\pmod 4$ \u2014 corrected constant, see Formalization Note",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [
+    {
+      "audit_id": "4663ab6d-ca6f-4f0f-ad18-d10ee8c54cba",
+      "reviewer_id": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+      "reviewer_username": "Shuze Chen",
+      "decision": "confirm",
+      "comment": "Confirmed by the moderator at approval.",
+      "model": null,
+      "created_at": "2026-10-13T00:07:24.516029+00:00"
+    },
+    {
+      "audit_id": "18676e7c-ab0e-4351-99c6-d6ed2ba0752d",
+      "reviewer_id": "521c591d-86ae-4e6e-893a-d05cc6b251a1",
+      "reviewer_username": "LG",
+      "decision": "confirm",
+      "comment": "Confirmed by the mission captain (proposal self-audit).",
+      "model": null,
+      "created_at": "2026-10-13T00:07:24.804213+00:00"
+    }
+  ],
+  "readback": null
+}

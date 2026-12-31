@@ -1,0 +1,1765 @@
+{
+  "Selberg trace": {
+    "total": 48,
+    "items": [
+      {
+        "id": "c667909b-538f-423a-a328-7556087b006f",
+        "name": "RamanujanPetersson.trace_heckeT_mul_diamond_gamma1_weight_two",
+        "title": "Eichler-Selberg trace formula for $T_n\\langle\\delta\\rangle$ on $S_2(\\Gamma_1(M))$, $M\\ge4$",
+        "status": "Proved"
+      },
+      {
+        "id": "822ca8a9-0b3f-4e9a-b118-92f785f07d8a",
+        "name": "RamanujanPetersson.trace_heckeT_mul_diamond_gamma1",
+        "title": "Eichler-Selberg trace formula for $T_n\\langle\\delta\\rangle$ on $S_k(\\Gamma_1(M))$, $k\\ge3$, $M\\ge3$",
+        "status": "Proved"
+      },
+      {
+        "id": "9e80ccf7-38b3-41ee-813b-497611418bb2",
+        "name": "Matrix.SpecialLinearGroup.sum_conjClasses_det_trace_eq_hurwitzClassNumber",
+        "title": "Elliptic $\\mathrm{SL}_2(\\mathbb{Z})$-conjugacy classes of integer matrices of determinant $n$ and trace $t$, weighted by $1/\\#\\mathrm{centralizer}$, sum to $H(4n - t^2)$",
+        "status": "Proved"
+      },
+      {
+        "id": "3b0957dd-3416-438b-9f1b-8873325ad7af",
+        "name": "CongruenceSubgroup.index_Gamma1_eq_sq_mul_prod_primeFactors",
+        "title": "Index of $\\Gamma_1(M)$ in $\\mathrm{SL}_2(\\mathbb{Z})$: $[\\mathrm{SL}_2(\\mathbb{Z}) : \\Gamma_1(M)] = M^2 \\prod_{p \\mid M} (1 - p^{-2}) = \\psi(M)\\varphi(M)$",
+        "status": "Proved"
+      },
+      {
+        "id": "91b6fe9c-c596-4c60-a866-47e157060723",
+        "name": "BinaryQuadraticForm.card_automorphs",
+        "title": "Automorphs of positive definite binary quadratic forms: the stabilizer in $\\mathrm{SL}_2(\\mathbb Z)$ has order 4, 6 or 2",
+        "status": "Proved"
+      },
+      {
+        "id": "475e0f86-54a9-4223-803d-761d10de21e3",
+        "name": "BinaryQuadraticForm.formClasses_equiv_idealClasses",
+        "title": "Gauss-Dedekind correspondence: classes of primitive positive definite binary quadratic forms of discriminant $D<0$ are the ideal classes of the quadratic order of discriminant $D$",
+        "status": "Proved"
+      },
+      {
+        "id": "4e3773de-df55-4f81-8b42-967fcb23e1f8",
+        "name": "ModularGroup.volume_fd",
+        "title": "The hyperbolic area of the standard fundamental domain of SL(2, \u2124) is \u03c0/3",
+        "status": "Proved"
+      },
+      {
+        "id": "dd18c626-299d-46c5-8fc3-5732b6e93438",
+        "name": "RamanujanPetersson.deligne_hecke_root_bound_weight_two",
+        "title": "Ramanujan\u2013Petersson in weight $2$ for every level and character: roots of the Hecke polynomial of a normalized eigenform at $p\\nmid L$ have absolute value at most $\\sqrt p$",
+        "status": "Proved"
+      },
+      {
+        "id": "9b26707e-2aa8-40c4-b35f-3120a53c416a",
+        "name": "WeierstrassCurve.tate_isogeny_theorem_prime_to_char",
+        "title": "Tate's isogeny theorem over finite fields, prime-to-$p$ form: ordinary elliptic curves with the same number of points are linked by isogenies $u, w$ with $w \\circ u = [N]$, $p \\nmid N$",
+        "status": "Proved"
+      },
+      {
+        "id": "b87b7e76-42b0-4359-afcb-5f81b504eea7",
+        "name": "BinaryQuadraticForm.kronecker_hurwitz_class_number_relation",
+        "title": "The Kronecker-Hurwitz class number relation: $\\sum_{t^2 \\le 4n} H(4n - t^2) = 2\\sigma(n) - \\sum_{d \\mid n} \\min(d, n/d)$",
+        "status": "Proved"
+      }
+    ]
+  },
+  "Maass form": {
+    "total": 60,
+    "items": [
+      {
+        "id": "b9c273e0-5dbc-50d2-9185-05e6b641acd8",
+        "name": "Results.eigenvalue_one_quarter_implies_artin",
+        "title": "Maass forms of eigenvalue 1/4 are algebraic and come from Artin representations (constantterm/gln)",
+        "status": "Open"
+      },
+      {
+        "id": "55bbb39e-7ef6-55dc-b478-6312872b8386",
+        "name": "AutomorphicForm.exists_forall_setIntegral_lambdaT_pseudoEisenstein_mul_conj_sub_eq_maassSelberg_sub_and_sub_eq_twoTerm_sub_slab",
+        "title": "Increment form of the GL\u2082 Maass\u2013Selberg relations on a slab",
+        "status": "Proved"
+      },
+      {
+        "id": "20a7187b-c414-5a54-820f-34eb09abf1c8",
+        "name": "GLNRamanujanSelberg.laplace",
+        "title": "Laplace eigenvalues of Maass forms on GL_n(R) (constantterm/gln)",
+        "status": "Open"
+      },
+      {
+        "id": "97cc0866-10c8-58b1-b0c6-cb5d3dd3b3e8",
+        "name": "GLNMaassArtin.eigenvalues_algebraic",
+        "title": "Hecke eigenvalues of Maass forms of eigenvalue 1/4 are algebraic",
+        "status": "Open"
+      },
+      {
+        "id": "9d4bc588-de40-5882-8fb2-8193aabc3e3b",
+        "name": "GLNFoundations1.unlocks_maass_artin",
+        "title": "Wave 1 prerequisites for the \u03bb = 1/4 Maass forms and Artin claim",
+        "status": "Proved"
+      },
+      {
+        "id": "a2093914-1144-581d-8bb3-3fdf070b9691",
+        "name": "GLNMaassArtin.maass_forms_adelic",
+        "title": "The adelic dictionary for Maass and holomorphic newforms over Q (constantterm/gln)",
+        "status": "Open"
+      },
+      {
+        "id": "91f7730e-05be-5a68-9c02-ca7593064daa",
+        "name": "Maass.Adic.liftSize_apply",
+        "title": "Formula for spreading a divisor to an extension",
+        "status": "Open"
+      },
+      {
+        "id": "abdf1548-7fa1-53e2-9df2-67d7ac575620",
+        "name": "AutomorphicForm.exists_forall_integrableOn_and_setIntegral_lambdaT_pseudoEisenstein_mul_conj_eq_maassSelberg_slab_of_re_lt_re",
+        "title": "Slab Maass\u2013Selberg relation in the range Re s<Re s'",
+        "status": "Proved"
+      },
+      {
+        "id": "2d7b8504-0dda-5cda-90e9-06a9b5b85c81",
+        "name": "AutomorphicForm.iterate_raise_iterate_lower_eq_smul_of_archCasimirAt_eq_smul",
+        "title": "Maass raising and lowering operators at a real place",
+        "status": "Proved"
+      },
+      {
+        "id": "22e3ca6c-fa63-505a-a082-40b2dfcf016f",
+        "name": "AutomorphicForm.exists_forall_setIntegral_lambdaT_pseudoEisenstein_mul_conj_sub_eq_maassSelberg_sub_and_sub_eq_twoTerm_sub_and_sub_eq_cross_sub_and_sub_eq_zero_two_pairs_slab",
+        "title": "Maass\u2013Selberg increment for two pairs of GL\u2082 Borel data",
+        "status": "Proved"
+      }
+    ]
+  },
+  "hyperbolic Laplacian": {
+    "total": 14,
+    "items": [
+      {
+        "id": "dab5034d-41c6-46ff-8dcd-2afb882bf96b",
+        "name": "OAI.CubicEisenstein.hyperbolicLaplacian_const_mul",
+        "title": "Cubic Eisenstein: hyperbolic Laplacian const mul",
+        "status": "Proved"
+      },
+      {
+        "id": "66f0e778-105d-4144-82f1-e7d3a7be4030",
+        "name": "OAI.CubicEisenstein.axisLaplacian_eq_hyperbolicLaplacian",
+        "title": "Cubic Eisenstein: axis Laplacian eq hyperbolic Laplacian",
+        "status": "Proved"
+      },
+      {
+        "id": "51293caa-6cee-5239-8446-b2de4c77c7ee",
+        "name": "Airr_8Y0B2W.continuum_laplacian_normalization_and_diagonal",
+        "title": "Continuum laplacian normalization and diagonal (ARR-2026-0BA895MCWC8Y0B2W)",
+        "status": "Proved"
+      },
+      {
+        "id": "acbfd414-256f-4804-ac19-18e956b87563",
+        "name": "ArtinKP.X.X.inner_coreL2_coreLap_self",
+        "title": "ArtinKP.X.X.inner_coreL2_coreLap_self: \u27e8a, \u0394a\u27e9 on the core of \u0393 is the Dirichlet energy \u222b \u03b7 |\u2207a|\u00b2, a real number",
+        "status": "Proved"
+      },
+      {
+        "id": "9feef4aa-2576-401b-9aeb-5d1ad109135b",
+        "name": "ArtinKP.X.X.dense_range_coreL2",
+        "title": "ArtinKP.X.X.dense_range_coreL2: the classes of core functions are dense in L\u00b2(\u0393\\X)",
+        "status": "Proved"
+      },
+      {
+        "id": "53f43920-261a-44e1-8128-1f2a82666fdb",
+        "name": "ArtinKP.X.X.inner_coreL2_coreLap",
+        "title": "ArtinKP.X.X.inner_coreL2_coreLap: \u27e8a, \u0394b\u27e9 on the core of \u0393 is the Dirichlet form \u222b \u03b7 \u0393(\u0101, b)",
+        "status": "Proved"
+      },
+      {
+        "id": "0cf85f95-c57c-494d-bc70-5450cb39da9c",
+        "name": "ArtinKP.X.X.inner_coreLap_coreL2",
+        "title": "ArtinKP.X.X.inner_coreLap_coreL2: \u27e8\u0394a, b\u27e9 on the core of \u0393 is the Dirichlet form \u222b \u03b7 \u0393(\u0101, b)",
+        "status": "Proved"
+      },
+      {
+        "id": "bbd70c46-817a-4cd7-91b0-ecfbba99d386",
+        "name": "ArtinKP.X.X.coreL2_injective",
+        "title": "ArtinKP.X.X.coreL2_injective: the map from the core of \u0393 to L\u00b2(\u0393\\X) is injective",
+        "status": "Proved"
+      },
+      {
+        "id": "adf9ec74-b335-40c4-8a7f-f58b616c8e26",
+        "name": "ArtinKP.X.X.isPOU_pou",
+        "title": "ArtinKP.X.X.isPOU_pou: the chosen function X.pou \u0393 is a partition of unity for \u0393 on X",
+        "status": "Proved"
+      },
+      {
+        "id": "aa36c333-5383-48ec-a736-09f2e0b797a5",
+        "name": "ArtinKP.X.X.lap_mem_core",
+        "title": "ArtinKP.X.X.lap_mem_core: the Laplacian maps the core of \u0393 into itself",
+        "status": "Proved"
+      }
+    ]
+  },
+  "Eisenstein unity": {
+    "total": 45,
+    "items": [
+      {
+        "id": "84431e2c-78a6-4df1-a1d8-abfc61b8ce5a",
+        "name": "MazurHuang.eisensteinDescent35_dualA_cube_class",
+        "title": "The Eisenstein descent element of t^2 = s^3 - 3(12s+1500)^2 is a cube up to a cube root of unity",
+        "status": "Proved"
+      },
+      {
+        "id": "3f3fe437-8e42-554d-8a1e-f1843ca3cb26",
+        "name": "Young.Hybrid.sum_omega0_eq_one",
+        "title": "The dyadic partition of unity",
+        "status": "Proved"
+      },
+      {
+        "id": "9feef4aa-2576-401b-9aeb-5d1ad109135b",
+        "name": "ArtinKP.X.X.dense_range_coreL2",
+        "title": "ArtinKP.X.X.dense_range_coreL2: the classes of core functions are dense in L\u00b2(\u0393\\X)",
+        "status": "Proved"
+      },
+      {
+        "id": "75718ed3-ae02-4ffd-bf5b-df3ca16e1644",
+        "name": "ArtinKP.A.kappa_mul_of_mem_Gamma",
+        "title": "ArtinKP.A.kappa_mul_of_mem_Gamma: the Kubota symbol \u03ba is multiplicative on \u0393(\ud835\udd2b) when \ud835\udd2b \u2286 \ud835\udd2a^N for a deep level N \u2265 1",
+        "status": "Proved"
+      },
+      {
+        "id": "ec8cc6e2-14c4-4aad-b3e7-1381a27d6424",
+        "name": "OAI.CubicFirstMoment.patterson_angularComparison",
+        "title": null,
+        "status": "Proved"
+      },
+      {
+        "id": "18f8d27a-f886-4f23-8df6-2f04534f84eb",
+        "name": "OAI.CubicFirstMoment.patterson_angularCancellation",
+        "title": null,
+        "status": "Proved"
+      },
+      {
+        "id": "7aaddff5-7db0-5566-81f4-03c68a6ac924",
+        "name": "ValuationSubring.pairing_eq_one_of_inertia_smul_eq_nsmul_of_ne_two",
+        "title": "Isotropy of a \u03bc-type subset for an inertia-equivariant q^k-th-root pairing, q odd",
+        "status": "Proved"
+      },
+      {
+        "id": "34c41e28-01bb-501a-bf94-3cbbfebd1ad7",
+        "name": "ValuationSubring.IsFrobeniusAt.apply_rootOfUnity_eq_pow",
+        "title": "Frobenius at q \u2260 p raises p-th roots of unity to the q-th power",
+        "status": "Proved"
+      },
+      {
+        "id": "3f5c1cc9-9416-5efc-a4b8-a66bba342be3",
+        "name": "TateCurve.tateTorsionPoint_snd_eq_nsmul",
+        "title": "The t-line of the Tate torsion parametrisation is cyclic",
+        "status": "Proved"
+      },
+      {
+        "id": "0e50b59d-0d08-5e98-ba68-4a9fc4088765",
+        "name": "Polynomial.exists_isDiscreteValuationRing_algebra_adjoin_eq_top_forall_exists_algHom_map_eq_one_sub_of_sum_range_pow_eq_zero",
+        "title": "A universal cyclotomic discrete valuation ring over Z\u2080",
+        "status": "Proved"
+      }
+    ]
+  },
+  "e8_has_240_roots": {
+    "total": 43,
+    "items": [
+      {
+        "id": "0a85bc2f-8966-47cd-8a87-098a09aadd45",
+        "name": "e8_has_240_roots",
+        "title": null,
+        "status": "Proved"
+      },
+      {
+        "id": "1ff68f50-22b0-57b4-bfff-a8d9fdba1f3f",
+        "name": "OAI.NumberTheory.Transcendence.Effective.ec91050_2532_1_1069_q876",
+        "title": "OAI.NumberTheory.Transcendence.Effective.ec91050_2532_1_1069_q876: intermediate lemma from OpenAI, The Tate conjecture for divisors in positive characteristic (openai/math family 386)",
+        "status": "Proved"
+      },
+      {
+        "id": "fe52938a-a7e1-52c1-bdcb-07a260d586b9",
+        "name": "OAI.NumberTheory.Transcendence.Effective.ec91050_2532_1_1064_q876",
+        "title": "OAI.NumberTheory.Transcendence.Effective.ec91050_2532_1_1064_q876: intermediate lemma from OpenAI, The Tate conjecture for divisors in positive characteristic (openai/math family 386)",
+        "status": "Proved"
+      },
+      {
+        "id": "48675ed1-b5cf-59c3-93a4-a85f95aba58e",
+        "name": "OAI.NumberTheory.Transcendence.Effective.ec91050_2532_1_894_q876",
+        "title": "OAI.NumberTheory.Transcendence.Effective.ec91050_2532_1_894_q876: intermediate lemma from OpenAI, The Tate conjecture for divisors in positive characteristic (openai/math family 386)",
+        "status": "Proved"
+      },
+      {
+        "id": "0abd4d1b-0181-587d-9e0c-159eb62a1395",
+        "name": "OAI.NumberTheory.Transcendence.Effective.ec91050_2532_1_936_q876",
+        "title": "OAI.NumberTheory.Transcendence.Effective.ec91050_2532_1_936_q876: intermediate lemma from OpenAI, The Tate conjecture for divisors in positive characteristic (openai/math family 386)",
+        "status": "Proved"
+      },
+      {
+        "id": "45d630d4-e9ea-57a8-9ce5-95200e40eef8",
+        "name": "OAI.NumberTheory.Transcendence.Effective.ec91050_2532_1_1062_q876",
+        "title": "OAI.NumberTheory.Transcendence.Effective.ec91050_2532_1_1062_q876: intermediate lemma from OpenAI, The Tate conjecture for divisors in positive characteristic (openai/math family 386)",
+        "status": "Proved"
+      },
+      {
+        "id": "af9d84ae-3801-5bd4-bfd3-9f0e5bf57240",
+        "name": "OAI.NumberTheory.Transcendence.Effective.ec91050_2532_1_739_q876",
+        "title": "OAI.NumberTheory.Transcendence.Effective.ec91050_2532_1_739_q876: intermediate lemma from OpenAI, The Tate conjecture for divisors in positive characteristic (openai/math family 386)",
+        "status": "Proved"
+      },
+      {
+        "id": "a56834cd-b7d1-5d11-8c84-f002b0a5a6f9",
+        "name": "OAI.NumberTheory.Transcendence.Effective.ec91050_2532_1_736_q876",
+        "title": "OAI.NumberTheory.Transcendence.Effective.ec91050_2532_1_736_q876: intermediate lemma from OpenAI, The Tate conjecture for divisors in positive characteristic (openai/math family 386)",
+        "status": "Proved"
+      },
+      {
+        "id": "17a62241-c521-53a5-ae1f-ef5901812dfe",
+        "name": "OAI.NumberTheory.Transcendence.Effective.ec91050_2532_1_469_q876",
+        "title": "OAI.NumberTheory.Transcendence.Effective.ec91050_2532_1_469_q876: intermediate lemma from OpenAI, The Tate conjecture for divisors in positive characteristic (openai/math family 386)",
+        "status": "Proved"
+      },
+      {
+        "id": "878725a7-ad6d-53eb-81b1-d7e43140e287",
+        "name": "OAI.NumberTheory.Transcendence.Effective.ec91050_2532_1_889_q876",
+        "title": "OAI.NumberTheory.Transcendence.Effective.ec91050_2532_1_889_q876: intermediate lemma from OpenAI, The Tate conjecture for divisors in positive characteristic (openai/math family 386)",
+        "status": "Proved"
+      }
+    ]
+  },
+  "Leech lattice kissing": {
+    "total": 2,
+    "items": [
+      {
+        "id": "e95da47c-beee-4f55-9a72-cdb6ba24929c",
+        "name": "LefebvreVariations.kissing_number_twentyfour_lower",
+        "title": "Lefebvre's variations, No. 99 \u2014 on a theme by Conway and Sloane: the Leech lattice gives 196560 touching balls in dimension 24",
+        "status": "Proved"
+      },
+      {
+        "id": "d7420cf6-889b-434c-95d9-1790a66c47fd",
+        "name": "KissingNumber.kissing_number_twentyfour",
+        "title": "Kissing number in dimension 24: $\\tau(24)=196560$",
+        "status": "Open"
+      }
+    ]
+  },
+  "Golay": {
+    "total": 10,
+    "items": [
+      {
+        "id": "a80c7e59-18b2-5264-b8a8-0789ef1fa62f",
+        "name": "DrgCeilingBreakersTwistedGrassmann.golay_code_coset_drg_classification",
+        "title": "Golay code coset drg classification",
+        "status": "Proved"
+      },
+      {
+        "id": "f6866dbb-a96f-5d53-b9bb-313979280860",
+        "name": "MacWilliamsChi2Coding.cert_golay24_and_golay12_macwilliams_pless_chi2",
+        "title": "Cert golay24 and golay12 macwilliams pless chi2 (ARR-2026-1KNKW23FZ89Y783W)",
+        "status": "Proved"
+      },
+      {
+        "id": "87c4d690-e9c6-5000-b402-9072f87376f2",
+        "name": "WalshScramble.q24_golay_exact_witness",
+        "title": "Q24 golay exact witness: Theorem 4.1(b) Kernel Witness 3: Exact `[24,12,8]` Extended Binary Golay code arithmetic",
+        "status": "Proved"
+      },
+      {
+        "id": "af9fc0b7-0cb8-5462-a1bc-f49120ba46fa",
+        "name": "Airr_8DCR4W.DerandSunflowerSharp.extended_golay_odd_krawtchouk_tightness",
+        "title": "Extended golay odd krawtchouk tightness: Exact Self-Dual Extended Binary Golay `[24, 12, 8]` Odd-7 Krawtchouk Tightness (0 axioms):",
+        "status": "Proved"
+      },
+      {
+        "id": "e95da47c-beee-4f55-9a72-cdb6ba24929c",
+        "name": "LefebvreVariations.kissing_number_twentyfour_lower",
+        "title": "Lefebvre's variations, No. 99 \u2014 on a theme by Conway and Sloane: the Leech lattice gives 196560 touching balls in dimension 24",
+        "status": "Proved"
+      },
+      {
+        "id": "0513216b-58c6-5e1c-8e1b-bf8e850b1ee7",
+        "name": "DrgCeilingBreakersTwistedGrassmann.mul_nonneg_of_nonneg",
+        "title": "Mul nonneg of nonneg (ARR-2026-7P63PBWP1H9E5S2S)",
+        "status": "Proved"
+      },
+      {
+        "id": "ac992025-27ea-4020-8fef-7746ac87467a",
+        "name": "LefebvreVariations.steiner_witt_s5_8_24",
+        "title": "Lefebvre's variations, No. 308 \u2014 on a theme by Keevash: the Witt system S(5,8,24) exists",
+        "status": "Proved"
+      },
+      {
+        "id": "b8524e19-fb0b-4bfb-a519-b24d867e693a",
+        "name": "ZengPryadkoConjecture18Counterexample.strictGapDataExists",
+        "title": "Existence of a strict-gap CSS instance",
+        "status": "Proved"
+      },
+      {
+        "id": "7bdec294-1f68-40b5-af01-e31b30533469",
+        "name": "Conway99.srg_243_22_1_2",
+        "title": "Berlekamp\u2013van Lint\u2013Seidel graph: existence at $(243,22,1,2)$",
+        "status": "Proved"
+      },
+      {
+        "id": "0de925cf-6a84-424c-bce6-ce0f4ff97242",
+        "name": "perfect_1_error_correcting_code",
+        "title": null,
+        "status": "Open"
+      }
+    ]
+  },
+  "Turyn construction": {
+    "total": 1154,
+    "items": [
+      {
+        "id": "e73a93df-4d4c-4c95-8d5b-80c248f0c9a0",
+        "name": "ResultantVNP.grid_table_polytime",
+        "title": "Polynomial-time Turing-machine construction of the five-state grid tensor table",
+        "status": "Proved"
+      },
+      {
+        "id": "3212c0de-508b-4e27-a5e7-531409a30919",
+        "name": "HSOSetCover.FullCover.Supplement.theorem_6",
+        "title": "Theorem 6 \u2014 exact one- and two-turn token costs in the X3C construction; adaptivity ratio $z/\\min\\{z,\\alpha+1\\}$",
+        "status": "Open"
+      },
+      {
+        "id": "4c42fcc4-65ce-437d-b3b5-f559eb9e9a47",
+        "name": "Freiman.lower_model_structure",
+        "title": "Freiman lower construction: model structure",
+        "status": "Proved"
+      },
+      {
+        "id": "7a5ac244-b26c-46d5-a149-a3d64496b010",
+        "name": "QuantumCupGates644.ConstantWeight.Supplement.theorem_4_1",
+        "title": "Theorem 4.1 \u2014 full punctured tensor Tanner construction",
+        "status": "Proved"
+      },
+      {
+        "id": "b2ca6907-450d-4250-a4b1-7de674fb812d",
+        "name": "QAlgorithms.Papers.Independent.Support21.P19.finite_coherent_rsp",
+        "title": "Finite coherent RSP construction with returned entanglement",
+        "status": "Open"
+      },
+      {
+        "id": "d7a8f50f-cd1b-572d-9c9a-c47638fe199f",
+        "name": "TCS500.Atlas.TCS7460_local_construction",
+        "title": "Blind signature construction with a local counting invariant",
+        "status": "Open"
+      },
+      {
+        "id": "050c7f8f-3c37-4f2c-a5c1-eee1ac3e6742",
+        "name": "OAI.TuringRigidity.RelativeConstructible.Construction.inlined_at_level",
+        "title": "OAI.TuringRigidity.RelativeConstructible.Construction.inlined_at_level: intermediate lemma from OpenAI, Rigidity of the Turing degrees (result family 241)",
+        "status": "Proved"
+      },
+      {
+        "id": "0ca7a965-0507-417d-83b8-37c735881842",
+        "name": "OAI.TuringRigidity.RelativeConstructible.Construction.largest_domain_definition",
+        "title": "OAI.TuringRigidity.RelativeConstructible.Construction.largest_domain_definition: intermediate lemma from OpenAI, Rigidity of the Turing degrees (result family 241)",
+        "status": "Proved"
+      },
+      {
+        "id": "0ec103e4-dd06-445e-be8f-9cbfd602ef4d",
+        "name": "OAI.TuringRigidity.RelativeConstructible.Construction.cofinal_one_real_definition",
+        "title": "OAI.TuringRigidity.RelativeConstructible.Construction.cofinal_one_real_definition: intermediate lemma from OpenAI, Rigidity of the Turing degrees (result family 241)",
+        "status": "Proved"
+      },
+      {
+        "id": "fd7e63ac-524e-5f40-8ea4-eac278d9625f",
+        "name": "TCS500.Atlas.TCS7460_seed_construction",
+        "title": "Blind signature construction with separate reply and signature randomness",
+        "status": "Open"
+      }
+    ]
+  },
+  "Ramanujan tau congruence": {
+    "total": 10,
+    "items": [
+      {
+        "id": "c667909b-538f-423a-a328-7556087b006f",
+        "name": "RamanujanPetersson.trace_heckeT_mul_diamond_gamma1_weight_two",
+        "title": "Eichler-Selberg trace formula for $T_n\\langle\\delta\\rangle$ on $S_2(\\Gamma_1(M))$, $M\\ge4$",
+        "status": "Proved"
+      },
+      {
+        "id": "822ca8a9-0b3f-4e9a-b118-92f785f07d8a",
+        "name": "RamanujanPetersson.trace_heckeT_mul_diamond_gamma1",
+        "title": "Eichler-Selberg trace formula for $T_n\\langle\\delta\\rangle$ on $S_k(\\Gamma_1(M))$, $k\\ge3$, $M\\ge3$",
+        "status": "Proved"
+      },
+      {
+        "id": "92ba19bb-55b3-4236-95f0-74f937001cdb",
+        "name": "RamanujanPetersson.exists_gamma1_cuspForm_qExpansion_eq",
+        "title": "Width transfer: a cusp form on a congruence subgroup has the same expansion as a cusp form on some $\\Gamma_1(M)$",
+        "status": "Proved"
+      },
+      {
+        "id": "207a6e11-24fa-4c4d-910e-9936b2f3abaa",
+        "name": "QseriesFormalization.PartIV.Ch20.ramanujanTau_two_mod_two",
+        "title": "Numerical check: $\\tau(2)\\equiv0\\pmod{2}$",
+        "status": "Proved"
+      },
+      {
+        "id": "291a4f47-9ae0-4d53-bc0b-f5065e86347a",
+        "name": "QseriesFormalization.PartIV.Ch20.ramanujanTau_three_mod_three",
+        "title": "Numerical check: $\\tau(3)\\equiv0\\pmod{3}$",
+        "status": "Proved"
+      },
+      {
+        "id": "64ecb321-5440-483b-b28a-8c7b61aa53cc",
+        "name": "QseriesFormalization.PartIV.Ch20.ramanujanTau_seven_mod_seven",
+        "title": "Numerical check: $\\tau(7)\\equiv0\\pmod{7}$",
+        "status": "Proved"
+      },
+      {
+        "id": "092a2edc-f96b-4f7e-94bd-522cacde7f59",
+        "name": "QseriesFormalization.PartIV.Ch20.ramanujanTau_five_mod_five",
+        "title": "Numerical check: $\\tau(5)\\equiv0\\pmod{5}$",
+        "status": "Proved"
+      },
+      {
+        "id": "3c5fc8a7-91a1-4082-8d56-e8060c83c825",
+        "name": "RamanujanPetersson.ramanujan_petersson",
+        "title": "Ramanujan\u2013Petersson conjecture for holomorphic cusp forms",
+        "status": "Proved"
+      },
+      {
+        "id": "088c8d45-fb84-58cb-a56c-0cfe518effa7",
+        "name": "ModularCurve.qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit",
+        "title": "q-expansion of \u0394 as integral series qprod(1-q\u207f)\u00b2\u2074",
+        "status": "Proved"
+      },
+      {
+        "id": "66e42e11-af94-55f7-8a33-567ebd042068",
+        "name": "CuspForm.dvd_mul_qCoeff_discriminant_prime_of_qCoeff_congr_sigmaPrimeTo",
+        "title": "24m divides a\u2081(p-1)\u03c4(p) for Eisenstein congruences",
+        "status": "Proved"
+      }
+    ]
+  },
+  "QseriesFormalization": {
+    "total": 973,
+    "items": [
+      {
+        "id": "dc1f16cb-bd29-4064-8e9e-946d738c4cad",
+        "name": "QseriesFormalization.Ch01.partitionCount_zero",
+        "title": "$p(0)=1$",
+        "status": "Proved"
+      },
+      {
+        "id": "d1598d81-ecf6-4715-8f30-a3efebaf0398",
+        "name": "QseriesFormalization.Ch01.partitionCount_seven",
+        "title": "$p(7)=15$",
+        "status": "Proved"
+      },
+      {
+        "id": "f438073a-9b43-4f34-b37d-eccf515b1f21",
+        "name": "QseriesFormalization.Ch01.partitionCount_twelve",
+        "title": "$p(12)=77$",
+        "status": "Proved"
+      },
+      {
+        "id": "4cfeab70-d66e-4efe-a7d6-f77628d03cd2",
+        "name": "QseriesFormalization.Ch01.partitionCount_eleven",
+        "title": "$p(11)=56$",
+        "status": "Proved"
+      },
+      {
+        "id": "a7302d72-a377-4ac1-9cc3-198385b2577f",
+        "name": "QseriesFormalization.Ch01.partitionCount_twentyone",
+        "title": "$p(21)=792$",
+        "status": "Proved"
+      },
+      {
+        "id": "df6e726d-eaf3-4a01-b32a-25f32d8d13cb",
+        "name": "QseriesFormalization.Ch01.partitionCount_twenty",
+        "title": "$p(20)=627$",
+        "status": "Proved"
+      },
+      {
+        "id": "17580ca1-7b1c-4963-a028-a5efb76cc52a",
+        "name": "QseriesFormalization.Ch01.partitionCount_thirteen",
+        "title": "$p(13)=101$",
+        "status": "Proved"
+      },
+      {
+        "id": "d976d46b-ff8a-4552-b8e3-00811a49c681",
+        "name": "QseriesFormalization.Ch01.partitionCount_sixteen",
+        "title": "$p(16)=231$",
+        "status": "Proved"
+      },
+      {
+        "id": "c4b1fdd5-2c6f-47b9-9006-41f737035af3",
+        "name": "QseriesFormalization.Ch01.partitionCount_seventeen",
+        "title": "$p(17)=297$",
+        "status": "Proved"
+      },
+      {
+        "id": "feb22e85-ced6-436f-abe5-84ade0d122fc",
+        "name": "QseriesFormalization.Ch01.partitionCount_nineteen",
+        "title": "$p(19)=490$",
+        "status": "Proved"
+      }
+    ]
+  },
+  "Zeta function curve": {
+    "total": 1108,
+    "items": [
+      {
+        "id": "4d65d302-98d9-4fb8-8384-4ddcb8b0673a",
+        "name": "WeilConjectures.hyperelliptic_F41_zeta",
+        "title": "Zeta function of $y^2+y=x^5$ over $\\mathbb F_{41}$",
+        "status": "Proved"
+      },
+      {
+        "id": "e03db1bf-9bea-406e-b9e5-1dab71eb84d6",
+        "name": "WeilConjectures.weil_conjectures_curves",
+        "title": "Weil conjectures for curves (Weil)",
+        "status": "Proved"
+      },
+      {
+        "id": "590e44cd-6794-4e85-82c6-06626372866d",
+        "name": "WeierstrassEllipticZeta.bounded_subset_weierstrass_curve_obstruction",
+        "title": "Coefficient obstruction on the fixed Weierstrass curve",
+        "status": "Open"
+      },
+      {
+        "id": "d9ffbb72-8214-4b6c-baf2-fffbbd61a898",
+        "name": "WeierstrassEllipticZeta.projective_regularized_grid_zero_estimate",
+        "title": "Zero estimate for the entire projective elliptic curve",
+        "status": "Proved"
+      },
+      {
+        "id": "5eff65dc-adfb-48ee-8bed-fb1e269f27be",
+        "name": "WeierstrassEllipticZeta.frontier_local_multiplicity",
+        "title": "Exact local multiplicity of the normalized chart function",
+        "status": "Proved"
+      },
+      {
+        "id": "79f5c060-23c6-4503-abb6-e6b715a766e2",
+        "name": "CurveSymmetry.quarticX_notMem_fermatInfinityPlace",
+        "title": "The place of $x^4+y^4=2$ at the chart point $(s,r)=(0,\\zeta)$ lies over $x=\\infty$",
+        "status": "Proved"
+      },
+      {
+        "id": "8978d5fc-ce71-46f0-bceb-af070c0247ca",
+        "name": "CurveSymmetry.dualS_inv_notMem",
+        "title": "In the chart $r^4=2s^4-1$ at infinity of $x^4+y^4=2$, $1/s$ is not in the local ring at $(0,\\zeta)$",
+        "status": "Proved"
+      },
+      {
+        "id": "91d949c0-fd31-4811-9ce9-6537db4c6927",
+        "name": "CurveSymmetry.anti_radial_form",
+        "title": "Below degree $2m$, a polynomial with $P(\\zeta X,\\zeta^{-1}Y)=-P(X,Y)$ has the form $X^mA(XY)+Y^mB(XY)$",
+        "status": "Proved"
+      },
+      {
+        "id": "b3aad4ac-12ad-4868-973c-d83f28029a18",
+        "name": "CurveSymmetry.irreducible_anti_radial_form",
+        "title": "Irreducible conjugate-symmetric $P$ with $P(\\zeta X,\\zeta^{-1}Y)=-P$ equals $X^mA(XY)+Y^m\\bar A(XY)$, $A$ nonconstant",
+        "status": "Proved"
+      },
+      {
+        "id": "eb671bd7-7842-539e-a904-d4bbb7524dbd",
+        "name": "ReviewProvision.Supplement.proposition_2",
+        "title": "Proposition 2 \u2014 when $m\\le\\theta\\zeta$, $\\Pi^*_G\\ge\\Pi^*_A$ iff $T(\\tau,\\eta)\\ge0$, and along $T(\\tau,\\eta)=0$ the threshold curve has $\\partial\\tau/\\partial\\eta>0$",
+        "status": "Proved"
+      }
+    ]
+  },
+  "Weil conjectures curves": {
+    "total": 175,
+    "items": [
+      {
+        "id": "e03db1bf-9bea-406e-b9e5-1dab71eb84d6",
+        "name": "WeilConjectures.weil_conjectures_curves",
+        "title": "Weil conjectures for curves (Weil)",
+        "status": "Proved"
+      },
+      {
+        "id": "8d88d76c-f64c-5b19-8934-99aa1e53c33f",
+        "name": "WeilConjectures.PoincareDuality.curve_trace",
+        "title": "The trace for curves",
+        "status": "Proved"
+      },
+      {
+        "id": "25ef4aa2-0e2c-58c0-a808-80107000e804",
+        "name": "WeilConjectures.PoincareDuality.curve_hasTraceDuality_prime",
+        "title": "Poincar\u00e9 duality for curves",
+        "status": "Proved"
+      },
+      {
+        "id": "b8eb2606-b2e5-5be4-8c51-2e780b292d6c",
+        "name": "WeilConjectures.PoincareDuality.fundamental_lemma_curve_prime",
+        "title": "The fundamental lemma for curves",
+        "status": "Proved"
+      },
+      {
+        "id": "9092277c-e7a2-5fda-a5c7-93efd671d2ff",
+        "name": "WeilConjectures.PoincareDuality.TraceFK.exists_chartCurve_finiteModelRefinement",
+        "title": "Finite models of a cover of curves",
+        "status": "Proved"
+      },
+      {
+        "id": "663d85c1-4121-5e6a-9256-b8fef14b7985",
+        "name": "WeilConjectures.PoincareDuality.TraceFK.chartCurveTrace_finiteRefinement",
+        "title": "The trace of curves along a finite refinement",
+        "status": "Proved"
+      },
+      {
+        "id": "c6135c2c-1f26-5eea-a3ca-d763c54c64ee",
+        "name": "WeilConjectures.PoincareDuality.TraceFK.chartCurveTrace_transfer",
+        "title": "The trace of curves is compatible with transfer",
+        "status": "Proved"
+      },
+      {
+        "id": "71e7a8ee-5209-4081-b61f-cc45026675de",
+        "name": "WeilConjectures.hasse_elliptic_curve",
+        "title": "Hasse's theorem: point counts of elliptic curves",
+        "status": "Proved"
+      },
+      {
+        "id": "59949850-5a59-5563-8986-92607e79c1f9",
+        "name": "WeilConjectures.PoincareDuality.exists_kill_hc",
+        "title": "The fundamental lemma for curves in degrees 0 and 1",
+        "status": "Proved"
+      },
+      {
+        "id": "4cc81464-dc45-59dc-b867-18658df9876e",
+        "name": "WeilConjectures.CurveTrace.CurveExtension.finite_of_proper_dominant",
+        "title": "A proper dominant morphism of smooth curves is finite",
+        "status": "Proved"
+      }
+    ]
+  },
+  "class field theory": {
+    "total": 1618,
+    "items": [
+      {
+        "id": "b294ce68-b772-5292-80b2-0ed5f1ea4fb7",
+        "name": "PositivityTheory.Stage1.PM.quadraticClassFieldTheory",
+        "title": "PM: quadratic Class Field Theory",
+        "status": "Proved"
+      },
+      {
+        "id": "216a554a-17b4-5696-ab55-430ff52f6b65",
+        "name": "GroundTheory.Global.IdeleClassLimit.classFieldTheory_val",
+        "title": "Idele Class Limit: class Field Theory val",
+        "status": "Proved"
+      },
+      {
+        "id": "193c2b3e-3fe3-548a-bb15-879259c91b9a",
+        "name": "GroundTheory.Global.IdeleClassLimit.classFieldTheory_deg",
+        "title": "Idele Class Limit: class Field Theory deg",
+        "status": "Proved"
+      },
+      {
+        "id": "04b889a8-7634-5731-954f-661e790caa1c",
+        "name": "GroundTheory.LocalField.localClassFieldTheory_deg",
+        "title": "Local Field: local Class Field Theory deg",
+        "status": "Proved"
+      },
+      {
+        "id": "834a2e30-938b-5c63-9189-73c7e91268ce",
+        "name": "GroundTheory.LocalField.localClassFieldTheory_val",
+        "title": "Local Field: local Class Field Theory val",
+        "status": "Proved"
+      },
+      {
+        "id": "7e9598d8-6c57-573a-8a7b-1c970621c0ed",
+        "name": "GlobalTheory.Published.quadraticClassFieldTheory_holds",
+        "title": "Published: quadratic Class Field Theory holds",
+        "status": "Proved"
+      },
+      {
+        "id": "591cfa94-6bc1-5189-8786-b3969d8676ff",
+        "name": "GroundTheory.LocalField.localClassFieldTheory_val_apply",
+        "title": "Local Field: local Class Field Theory val apply",
+        "status": "Proved"
+      },
+      {
+        "id": "6872efb4-77ab-56bb-88b6-f15f5da62e67",
+        "name": "GroundTheory.Global.IdeleClassLimit.classFieldTheory_val_surjective",
+        "title": "Idele Class Limit: class Field Theory val surjective",
+        "status": "Proved"
+      },
+      {
+        "id": "69546e59-42a1-5c43-a3de-eaf1de6167b5",
+        "name": "UpperTheory.V.W.local_class_field_theory_all_of_literal_automorphy",
+        "title": "W: local class field theory all of literal automorphy",
+        "status": "Proved"
+      },
+      {
+        "id": "2a3e7dde-939d-5b30-b8ab-ff4c0d7ecd80",
+        "name": "UpperTheory.local_class_field_theory_of_open_embedding",
+        "title": "Upper Theory: local class field theory of open embedding",
+        "status": "Proved"
+      }
+    ]
+  },
+  "Tunnell N41": {
+    "total": 17,
+    "items": [
+      {
+        "id": "4df9bfbf-55b8-541b-ad87-4abc86109397",
+        "name": "TunnellN41.pair4",
+        "title": "Tunnell N41: pair4",
+        "status": "Proved"
+      },
+      {
+        "id": "4dd8e0d5-16e8-5d5c-9f36-b601ee4217f8",
+        "name": "TunnellN41.pair3",
+        "title": "Tunnell N41: pair3",
+        "status": "Proved"
+      },
+      {
+        "id": "46e08392-9e76-5abd-ae52-1cf6e46666ca",
+        "name": "TunnellN41.pair2",
+        "title": "Tunnell N41: pair2",
+        "status": "Proved"
+      },
+      {
+        "id": "4907c93c-5a9a-56e6-aea6-7fa941c5275f",
+        "name": "TunnellN41.pair1",
+        "title": "Tunnell N41: pair1",
+        "status": "Proved"
+      },
+      {
+        "id": "a57e0564-661f-4396-b841-cc2f846a7ba4",
+        "name": "TunnellN41.card_ARep_41",
+        "title": "Tunnell N41: card ARep 41",
+        "status": "Proved"
+      },
+      {
+        "id": "df1d4c75-491a-5f1d-bba2-9c4647e35635",
+        "name": "TunnellN41.card_BRep_41",
+        "title": "Tunnell N41: card BRep 41",
+        "status": "Proved"
+      },
+      {
+        "id": "dddaa14a-e836-55ca-b9c8-ed42e8531423",
+        "name": "TunnellN41.daTrace41_eq",
+        "title": "Tunnell N41: da Trace41 eq",
+        "status": "Proved"
+      },
+      {
+        "id": "37545a0b-eb0b-5812-84b3-f576e849a245",
+        "name": "TunnellN41.fibre_direct_41",
+        "title": "Tunnell N41: fibre direct 41",
+        "status": "Proved"
+      },
+      {
+        "id": "1493f690-3a40-5157-90a3-47bd98f71a04",
+        "name": "TunnellN41.aEquiv_symm_fst",
+        "title": "Tunnell N41: a Equiv symm fst",
+        "status": "Proved"
+      },
+      {
+        "id": "5da0c333-f46d-4a96-a2ea-b9b7d6c753bb",
+        "name": "TunnellN41.fibre_residual_41",
+        "title": "Tunnell N41: fibre residual 41",
+        "status": "Proved"
+      }
+    ]
+  },
+  "LanglandsTunnels": {
+    "total": 1644,
+    "items": [
+      {
+        "id": "4f21093c-ddc4-5c9f-9cae-a50ea1bd3cd5",
+        "name": "LanglandsTunnell.exists_isWeightOneChiNegThreeRealized_three_dvd_not_cube_dvd_of_coprime",
+        "title": "Langlands\u2013Tunnell with cube-free level away from 3",
+        "status": "Proved"
+      },
+      {
+        "id": "d711b43c-97b8-572b-b7ee-cb8d01dcd6e0",
+        "name": "LanglandsTunnell.exists_agreesLiftTraceSeed_isCusp_pair_of_detDictionaryRow_of_coversModCentre",
+        "title": "Octahedral Langlands\u2013Tunnell over \u211a at cubic-resolvent grain",
+        "status": "Proved"
+      },
+      {
+        "id": "4c6db721-b4b4-5d09-84b3-cfab61128044",
+        "name": "LanglandsTunnell.exists_isWeightOneChiNegThreeRealized_not_nine_dvd_not_cube_dvd_of_natCard_inertia_eq_two_of_coprime",
+        "title": "Langlands\u2013Tunnell with controlled level for tamely ramified \u03c1\u0304",
+        "status": "Proved"
+      },
+      {
+        "id": "2486aa27-0556-5026-ae21-e517914508c4",
+        "name": "LanglandsTunnell.exists_isWeightOneChiNegThreeRealized_eq_trace_lift_cuspForm",
+        "title": "Langlands\u2013Tunnell: cusp form attached to a mod-3 representation",
+        "status": "Proved"
+      },
+      {
+        "id": "05e2f575-e1f6-48f5-a992-60f7b04a832d",
+        "name": "LanglandsReciprocity.reciprocity_two_of_isSolvable",
+        "title": "Langlands\u2013Tunnell: two-dimensional Artin representations with solvable image",
+        "status": "Open"
+      },
+      {
+        "id": "e8ef9d02-6bbb-51d8-95f0-96d884c2ce7c",
+        "name": "LanglandsTunnell.Converse.units_eq_one_of_forall_zpow_norm_sub_one_lt",
+        "title": "No small subgroups in \u2102^\u00d7",
+        "status": "Proved"
+      },
+      {
+        "id": "a6643486-3aef-5ea7-8de7-9f649f7ca776",
+        "name": "LanglandsTunnell.CubicInduction.discreteTopology_range_globalPointsGL_three_rat",
+        "title": "Discreteness of GL\u2083(\u211a) in GL\u2083(A_\u211a)",
+        "status": "Proved"
+      },
+      {
+        "id": "b7d42dc5-766a-5b74-967d-6dc8b7875fab",
+        "name": "LanglandsTunnell.TateLocal.modulus_complex_eq_nnnorm_sq",
+        "title": "The Tate-local modulus on \u2102 is |z|\u00b2",
+        "status": "Proved"
+      },
+      {
+        "id": "3c4aff49-2251-55a3-b89c-534cd4fac38e",
+        "name": "LanglandsTunnell.TateLocal.isHaarMeasure_comap_val_mulMeasure",
+        "title": "The measure dx/|x|\u1d65 is Haar on K\u1d65^\u00d7",
+        "status": "Proved"
+      },
+      {
+        "id": "f57cfc29-257c-5d8b-88f8-8de3cae92ae9",
+        "name": "LanglandsTunnell.CubicInduction.mem_span_invariant_mul_of_diagCasimir_add_two_eq_zero",
+        "title": "Kernel of \u03a9+2 on degree n+1 symbols",
+        "status": "Proved"
+      }
+    ]
+  },
+  "theta function modular": {
+    "total": 799,
+    "items": [
+      {
+        "id": "24c09a19-d89c-48f1-8331-273720eb89a0",
+        "name": "GlobalTheory.T.theta_function_modularity",
+        "title": "T: theta function modularity",
+        "status": "Proved"
+      },
+      {
+        "id": "f988ed30-c954-549b-ba26-aba2e1c343ed",
+        "name": "ModularCurve.exists_cuspForm_qExpansion_eq_coeffMap_mul_thetaL_pow_of_isIntegral",
+        "title": "Cusp forms from \u211a\u0304-rational modular functions via \u03b9\u2080(x)(vartheta j)^m",
+        "status": "Proved"
+      },
+      {
+        "id": "5d146440-ce87-500c-b526-1277a754aaf6",
+        "name": "ModularCurve.thetaL_jqModC_pow_mul_prod_sq_eq",
+        "title": "(thetajmath\u0304)^{q-1} as a rational function of jmath\u0304",
+        "status": "Proved"
+      },
+      {
+        "id": "21f7f15b-bd9d-5b52-a55f-af7d911f76b8",
+        "name": "ModularCurve.exists_coe_eq_qExpand_qP_sub_mul_thetaL_zpow_and_one_le_stackOrd",
+        "title": "A mod p weight-(p+1) function from \u2113\u00b2E\u2082(q^\u2113)-\u2113 E\u2082(q)",
+        "status": "Proved"
+      },
+      {
+        "id": "581afcee-d462-55e6-937a-dac869d368b5",
+        "name": "ModularCurve.qP_mul_thetaL_jqModC_zpow_mem_modularFunctionFieldC",
+        "title": "E\u2082 (\u03b8 j)^{-(p+1)/2} lies in the level-N function field",
+        "status": "Proved"
+      },
+      {
+        "id": "0a5a6964-a4b1-5919-b2f1-cab86a350ec3",
+        "name": "Airr_8JABWM.SteinhausLittlewood.f4_theta_biunimodular_all_theta",
+        "title": "F4 theta biunimodular all theta: Check all 16 entries |(F_4(theta) v_k)_r|^2 = 4*R^2 simultaneously for ALL ct^2 + st^2 = R^2!",
+        "status": "Proved"
+      },
+      {
+        "id": "978388c8-6a5d-5cf7-9d5d-a0ea18dc93b8",
+        "name": "ModularCurve.thetaL_div_thetaL_jqModC_mem_modularFunctionFieldC",
+        "title": "Stability of K(jmath\u0304,jmath\u0304_N) under \u03b8/thetajmath\u0304",
+        "status": "Proved"
+      },
+      {
+        "id": "d8256b44-a798-4902-a619-8c4079234d9a",
+        "name": "PolyContract.theorem_3_3",
+        "title": "Theorem 3.3 \u2014 level sets are maximal minimizers of $F_{\\alpha,\\theta}$",
+        "status": "Proved"
+      },
+      {
+        "id": "3f5fa426-8ca8-4610-bbc1-7729a7c826d6",
+        "name": "SubmodSparsify.claim_4_5",
+        "title": "Claim 4.5 \u2014 residual bound (P1): $\\Delta_i(S, U_\\theta) \\le \\theta p_i$",
+        "status": "Proved"
+      },
+      {
+        "id": "beea113f-2862-580d-88e9-6d9261943407",
+        "name": "ModularCurve.smul_D_mem_regularDifferentials_qExpFunctionFieldC_algebraicClosure_of_mul_thetaL_jqModC_eq",
+        "title": "Weight-two cusp forms give regular differentials x dj",
+        "status": "Proved"
+      }
+    ]
+  },
+  "modular form weight 12": {
+    "total": 2229,
+    "items": [
+      {
+        "id": "20676427-d9a4-5917-b796-711a54e6475c",
+        "name": "ModularForm.exists_gamma0_qExpansion_div_eq_E4_cube_div_discriminant",
+        "title": "E\u2084\u00b3/\u0394 as a ratio of weight-12 forms on \u0393\u2080(\u2113)",
+        "status": "Proved"
+      },
+      {
+        "id": "a5f4f1c9-dd49-5e6b-a2ab-eaf8e3b2d38c",
+        "name": "ModularCurve.exists_modularForm_mul_qExpansion_eq_coeffEmb_qExpand_jq",
+        "title": "j(q\u1d48) as a ratio of weight-12 forms on \u0393\u2080(N)",
+        "status": "Proved"
+      },
+      {
+        "id": "487c45be-49de-5217-9073-6af7a93e4443",
+        "name": "ModularCurve.exists_gamma0_qExpansion_div_eq_jqNModC",
+        "title": "j(q^\u2113) as a ratio of weight-12 forms on \u0393\u2080(\u2113)",
+        "status": "Proved"
+      },
+      {
+        "id": "dc26842e-3c37-5ba0-aaba-e83bcd87e7b3",
+        "name": "ModularForm.exists_qExpansion_eq_aeval_mul_pow_levelOne",
+        "title": "Level one: weight 12N forms are P(j) \u0394^N in \u2102((q))",
+        "status": "Proved"
+      },
+      {
+        "id": "5a923eba-8836-5e6b-968f-b306421d6e3b",
+        "name": "ModularCurve.SiegelUnit.exists_modularForm_gamma1_coe_eq_prod_siegelFun_pow_mul_discriminant_pow",
+        "title": "Siegel unit times \u0394^t as a weight-12t form on \u0393\u2081(N)",
+        "status": "Proved"
+      },
+      {
+        "id": "edd220ce-1ba1-59b8-9713-3d972a8c53f4",
+        "name": "ModularCurve.exists_polynomial_ofPowerSeries_qExpansion_eq_aeval_jqModC_mul_of_levelOne",
+        "title": "Level-one weight 12m forms: q-expansion equals P(j)\u0394^m",
+        "status": "Proved"
+      },
+      {
+        "id": "9f9d447e-a604-5813-b718-9e1b6ad99a07",
+        "name": "ModularCurve.SiegelUnit.exists_gamma1_peaked_auxiliary_form_twelve_dvd",
+        "title": "Peaked auxiliary form on \u0393\u2081(N) of weight divisible by 12",
+        "status": "Proved"
+      },
+      {
+        "id": "6dfff0b0-8769-59b6-b838-b1cdd5b63ab6",
+        "name": "KatzModularForm.exists_twelve_mul_eq_zero_and_toFun_eq_mul_b2_of_weight_two",
+        "title": "Weight-two Katz forms mod M are 12-torsion multiples of b\u2082",
+        "status": "Proved"
+      },
+      {
+        "id": "d50a0369-6f22-53be-8459-cdd59ce95206",
+        "name": "ModularForm.levelOne_weight_twelve_qCoeff_eq_qCoeff_one_mul_discriminant",
+        "title": "Level-one weight-12 forms with vanishing constant term are \u03c4-multiples",
+        "status": "Proved"
+      },
+      {
+        "id": "2a0b08dd-2bdf-59a7-a2e5-63ee9034316d",
+        "name": "ModularForm.levelOne_qExpansion_coeff_mem_of_coeff_le_mem",
+        "title": "Level-one forms of weight 12N: first N+1 coefficients determine integrality",
+        "status": "Proved"
+      }
+    ]
+  },
+  "Delta cusp form": {
+    "total": 481,
+    "items": [
+      {
+        "id": "7664e359-0501-5dcf-ac79-0e942a90ccf4",
+        "name": "CuspForm.TWLevel.exists_mem_HR_piQ_eq_and_card_Delta_and_relIndex_HQ_HR",
+        "title": "\u03c0_Q maps H\u1d63 onto \u0394_Q, with index p^{sum v\u209a(q\u1d62-1)}",
+        "status": "Proved"
+      },
+      {
+        "id": "4877e3b5-b0fd-5e42-9dc3-22104bbbb0ed",
+        "name": "GlobalTheory.TfJl.holCuspLev_delta_ne_bot",
+        "title": "Tf Jl: hol Cusp Lev delta ne bot",
+        "status": "Proved"
+      },
+      {
+        "id": "5210e4ab-56cc-5fc2-9713-b6c52224eaf4",
+        "name": "GlobalTheory.TheoremB.localDelta_le_cuspTwistDepth",
+        "title": "Theorem B: local Delta le cusp Twist Depth",
+        "status": "Proved"
+      },
+      {
+        "id": "b775c344-c231-5793-a18c-bc0cb011d864",
+        "name": "GlobalTheory.CuspBlock.deltaHalf_midHom",
+        "title": "Cusp Block: delta Half mid Hom",
+        "status": "Proved"
+      },
+      {
+        "id": "ba73afd4-0ad6-4d26-a6c3-6bdf10c5f472",
+        "name": "OAI.SevenEighths.InverseReflectedPhase.transport_original_low_sector_full_budget",
+        "title": "Low sector whole rows with the full budget, for total slot width $E\\le1/5$",
+        "status": "Proved"
+      },
+      {
+        "id": "d2e07884-2aec-442e-b401-797da88c8342",
+        "name": "OAI.SevenEighths.InverseReflectedPhase.transport_original_low_member_geometry_uniform",
+        "title": "Low member tuple rows with a saving uniform in the geometry, for total slot width $E\\le1/5$",
+        "status": "Proved"
+      },
+      {
+        "id": "dd18c626-299d-46c5-8fc3-5732b6e93438",
+        "name": "RamanujanPetersson.deligne_hecke_root_bound_weight_two",
+        "title": "Ramanujan\u2013Petersson in weight $2$ for every level and character: roots of the Hecke polynomial of a normalized eigenform at $p\\nmid L$ have absolute value at most $\\sqrt p$",
+        "status": "Proved"
+      },
+      {
+        "id": "c667909b-538f-423a-a328-7556087b006f",
+        "name": "RamanujanPetersson.trace_heckeT_mul_diamond_gamma1_weight_two",
+        "title": "Eichler-Selberg trace formula for $T_n\\langle\\delta\\rangle$ on $S_2(\\Gamma_1(M))$, $M\\ge4$",
+        "status": "Proved"
+      },
+      {
+        "id": "822ca8a9-0b3f-4e9a-b118-92f785f07d8a",
+        "name": "RamanujanPetersson.trace_heckeT_mul_diamond_gamma1",
+        "title": "Eichler-Selberg trace formula for $T_n\\langle\\delta\\rangle$ on $S_k(\\Gamma_1(M))$, $k\\ge3$, $M\\ge3$",
+        "status": "Proved"
+      },
+      {
+        "id": "41608544-f5f2-4e3f-9431-0c0875591e10",
+        "name": "ModFormPIR.theorem_12_2",
+        "title": "Theorem 12.2, p.66 \u2014 an expansion supported on $S_d(\\vartheta,\\nu)\\times\\mathcal A$",
+        "status": "Open"
+      }
+    ]
+  },
+  "Eichler Selberg": {
+    "total": 14,
+    "items": [
+      {
+        "id": "c667909b-538f-423a-a328-7556087b006f",
+        "name": "RamanujanPetersson.trace_heckeT_mul_diamond_gamma1_weight_two",
+        "title": "Eichler-Selberg trace formula for $T_n\\langle\\delta\\rangle$ on $S_2(\\Gamma_1(M))$, $M\\ge4$",
+        "status": "Proved"
+      },
+      {
+        "id": "822ca8a9-0b3f-4e9a-b118-92f785f07d8a",
+        "name": "RamanujanPetersson.trace_heckeT_mul_diamond_gamma1",
+        "title": "Eichler-Selberg trace formula for $T_n\\langle\\delta\\rangle$ on $S_k(\\Gamma_1(M))$, $k\\ge3$, $M\\ge3$",
+        "status": "Proved"
+      },
+      {
+        "id": "9e80ccf7-38b3-41ee-813b-497611418bb2",
+        "name": "Matrix.SpecialLinearGroup.sum_conjClasses_det_trace_eq_hurwitzClassNumber",
+        "title": "Elliptic $\\mathrm{SL}_2(\\mathbb{Z})$-conjugacy classes of integer matrices of determinant $n$ and trace $t$, weighted by $1/\\#\\mathrm{centralizer}$, sum to $H(4n - t^2)$",
+        "status": "Proved"
+      },
+      {
+        "id": "3b0957dd-3416-438b-9f1b-8873325ad7af",
+        "name": "CongruenceSubgroup.index_Gamma1_eq_sq_mul_prod_primeFactors",
+        "title": "Index of $\\Gamma_1(M)$ in $\\mathrm{SL}_2(\\mathbb{Z})$: $[\\mathrm{SL}_2(\\mathbb{Z}) : \\Gamma_1(M)] = M^2 \\prod_{p \\mid M} (1 - p^{-2}) = \\psi(M)\\varphi(M)$",
+        "status": "Proved"
+      },
+      {
+        "id": "91b6fe9c-c596-4c60-a866-47e157060723",
+        "name": "BinaryQuadraticForm.card_automorphs",
+        "title": "Automorphs of positive definite binary quadratic forms: the stabilizer in $\\mathrm{SL}_2(\\mathbb Z)$ has order 4, 6 or 2",
+        "status": "Proved"
+      },
+      {
+        "id": "475e0f86-54a9-4223-803d-761d10de21e3",
+        "name": "BinaryQuadraticForm.formClasses_equiv_idealClasses",
+        "title": "Gauss-Dedekind correspondence: classes of primitive positive definite binary quadratic forms of discriminant $D<0$ are the ideal classes of the quadratic order of discriminant $D$",
+        "status": "Proved"
+      },
+      {
+        "id": "4e3773de-df55-4f81-8b42-967fcb23e1f8",
+        "name": "ModularGroup.volume_fd",
+        "title": "The hyperbolic area of the standard fundamental domain of SL(2, \u2124) is \u03c0/3",
+        "status": "Proved"
+      },
+      {
+        "id": "dd18c626-299d-46c5-8fc3-5732b6e93438",
+        "name": "RamanujanPetersson.deligne_hecke_root_bound_weight_two",
+        "title": "Ramanujan\u2013Petersson in weight $2$ for every level and character: roots of the Hecke polynomial of a normalized eigenform at $p\\nmid L$ have absolute value at most $\\sqrt p$",
+        "status": "Proved"
+      },
+      {
+        "id": "9b26707e-2aa8-40c4-b35f-3120a53c416a",
+        "name": "WeierstrassCurve.tate_isogeny_theorem_prime_to_char",
+        "title": "Tate's isogeny theorem over finite fields, prime-to-$p$ form: ordinary elliptic curves with the same number of points are linked by isogenies $u, w$ with $w \\circ u = [N]$, $p \\nmid N$",
+        "status": "Proved"
+      },
+      {
+        "id": "b87b7e76-42b0-4359-afcb-5f81b504eea7",
+        "name": "BinaryQuadraticForm.kronecker_hurwitz_class_number_relation",
+        "title": "The Kronecker-Hurwitz class number relation: $\\sum_{t^2 \\le 4n} H(4n - t^2) = 2\\sigma(n) - \\sum_{d \\mid n} \\min(d, n/d)$",
+        "status": "Proved"
+      }
+    ]
+  },
+  "Kronecker limit": {
+    "total": 87,
+    "items": [
+      {
+        "id": "b35ac6c3-f9e0-4b92-9afb-b6d6f30fbef2",
+        "name": "GlobalTheory.KroneckerLimit.rowSum_one",
+        "title": "Kronecker Limit: row Sum one",
+        "status": "Proved"
+      },
+      {
+        "id": "c892e003-d21a-4ca7-99f9-8d95f1cd4a1a",
+        "name": "GlobalTheory.KroneckerLimit.rowSum_neg",
+        "title": "Kronecker Limit: row Sum neg",
+        "status": "Proved"
+      },
+      {
+        "id": "4d3dd362-6077-4981-896f-0149c9484792",
+        "name": "GlobalTheory.KroneckerLimit.rpow_neg_le",
+        "title": "Kronecker Limit: rpow neg le",
+        "status": "Proved"
+      },
+      {
+        "id": "8d69d8e4-113b-4f22-b6e7-2c20c5cdb0f8",
+        "name": "GlobalTheory.KroneckerLimit.summable_row",
+        "title": "Kronecker Limit: summable row",
+        "status": "Proved"
+      },
+      {
+        "id": "d28f9550-eb7d-48a1-b072-8652fd7e43bf",
+        "name": "GlobalTheory.KroneckerLimit.hasSum_rows",
+        "title": "Kronecker Limit: has Sum rows",
+        "status": "Proved"
+      },
+      {
+        "id": "13a74d29-ce30-43b4-af14-7cf7459eb2ae",
+        "name": "GlobalTheory.KroneckerLimit.rowSum_bound",
+        "title": "Kronecker Limit: row Sum bound",
+        "status": "Proved"
+      },
+      {
+        "id": "3957f535-b330-4083-bfe0-31da240b9769",
+        "name": "GlobalTheory.KroneckerLimit.betaConst_one",
+        "title": "Kronecker Limit: beta Const one",
+        "status": "Proved"
+      },
+      {
+        "id": "7f757656-54a4-4fd0-b758-906b2141e8ee",
+        "name": "GlobalTheory.KroneckerLimit.tendsto_rowSum",
+        "title": "Kronecker Limit: tendsto row Sum",
+        "status": "Proved"
+      },
+      {
+        "id": "fbea10f3-e022-44c3-a216-afc9fbfff490",
+        "name": "GlobalTheory.KroneckerLimit.log_norm_eta_sq",
+        "title": "Kronecker Limit: log norm eta sq",
+        "status": "Proved"
+      },
+      {
+        "id": "a5dc1912-1872-4c03-ad57-c1462227c41b",
+        "name": "GlobalTheory.KroneckerLimit.hasSum_lattice",
+        "title": "Kronecker Limit: has Sum lattice",
+        "status": "Proved"
+      }
+    ]
+  },
+  "Chowla Selberg": {
+    "total": 243,
+    "items": [
+      {
+        "id": "2cfb7587-e4c0-5375-ac62-c379c318ec5b",
+        "name": "GlobalTheory.T.chowla_selberg_period",
+        "title": "T: chowla selberg period",
+        "status": "Proved"
+      },
+      {
+        "id": "bf6ead34-8081-46ff-9f60-be0bd3d41858",
+        "name": "GlobalTheory.chowla_selberg",
+        "title": "Global Theory: chowla selberg",
+        "status": "Proved"
+      },
+      {
+        "id": "d8e49881-9d0d-5c60-ad7d-ce670c49adce",
+        "name": "GlobalTheory.T.meanLogPeriod_chowlaSelberg",
+        "title": "T: mean Log Period chowla Selberg",
+        "status": "Proved"
+      },
+      {
+        "id": "b226d117-ba78-42ab-a6d1-14ceba338307",
+        "name": "GlobalTheory.chowla_selberg_eta",
+        "title": "Global Theory: chowla selberg eta",
+        "status": "Proved"
+      },
+      {
+        "id": "99966b36-cbb3-4b3f-a57b-348088076ba6",
+        "name": "GlobalTheory.chowla_selberg_lattice",
+        "title": "Global Theory: chowla selberg lattice",
+        "status": "Proved"
+      },
+      {
+        "id": "cd01d179-4341-56fc-b719-1cb219cffe48",
+        "name": "GlobalTheory.chowla_selberg_lie_lines",
+        "title": "Global Theory: chowla selberg lie lines",
+        "status": "Proved"
+      },
+      {
+        "id": "e2d997da-c52d-45b9-ae1e-4cfbcd34227d",
+        "name": "GlobalTheory.chowla_selberg_of_mean_log",
+        "title": "Global Theory: chowla selberg of mean log",
+        "status": "Proved"
+      },
+      {
+        "id": "ea81ac21-b4e8-5c9b-aea7-181b5653d4c2",
+        "name": "GlobalTheory.T.classMean_log_norm_disc_chowlaSelberg",
+        "title": "T: class Mean log norm disc chowla Selberg",
+        "status": "Proved"
+      },
+      {
+        "id": "5e7f7add-cba6-457b-983b-05ca354cf67f",
+        "name": "GlobalTheory.chowla_selberg_discriminant",
+        "title": "Global Theory: chowla selberg discriminant",
+        "status": "Proved"
+      },
+      {
+        "id": "9c293f1c-3cd9-51d7-8de1-f69de53b9073",
+        "name": "GlobalTheory.T.mean_log_period_conjugates_eq_chowlaSelberg",
+        "title": "T: mean log period conjugates eq chowla Selberg",
+        "status": "Proved"
+      }
+    ]
+  },
+  "epstein zeta": {
+    "total": 17,
+    "items": [
+      {
+        "id": "cb5df14c-35fe-571f-b09f-dce6182b0355",
+        "name": "FractionalTorusHeatTrace.epstein_zeta_critical_regime_alpha_one",
+        "title": "Epstein-zeta expansion at the critical boundary $\\alpha = 1$",
+        "status": "Proved"
+      },
+      {
+        "id": "6b58c34d-efc1-58e5-8e2f-31646f247d39",
+        "name": "FractionalTorusHeatTrace.epsteinZeta_summable_and_bound",
+        "title": "Epstein zeta summability, positivity, and uniform tail bound for $s > d$",
+        "status": "Proved"
+      },
+      {
+        "id": "02080b25-cf2e-5724-87fe-b6ff3b6dddea",
+        "name": "FractionalTorusHeatTrace.epstein_zeta_convergent_regimes",
+        "title": "Epstein-zeta small-$t$ expansion: entire convergence ($0 < \\alpha < 1$) and finite radius ($\\alpha = 1$)",
+        "status": "Proved"
+      },
+      {
+        "id": "11283208-24bf-534d-ae86-00e27b759cbf",
+        "name": "GlobalTheory.T.zeta_integral_of_epstein_conv",
+        "title": "T: zeta integral of epstein conv",
+        "status": "Proved"
+      },
+      {
+        "id": "fd5fc09b-4808-4590-8053-9a2459949296",
+        "name": "GlobalTheory.T.lattice_epstein_zeta_continuation",
+        "title": "T: lattice epstein zeta continuation",
+        "status": "Proved"
+      },
+      {
+        "id": "43269942-6552-4a4f-b06d-48b4bbc206b1",
+        "name": "GlobalTheory.epsteinZeta_shifted_continuation",
+        "title": "Global Theory: epstein Zeta shifted continuation",
+        "status": "Proved"
+      },
+      {
+        "id": "4e3a82b1-73ed-5b3d-baaf-4c612313ea24",
+        "name": "FractionalTorusHeatTrace.epstein_zeta_entire_regime",
+        "title": "Entire convergent Epstein-zeta expansion for $0 < \\alpha < 1$",
+        "status": "Proved"
+      },
+      {
+        "id": "cd7eca0c-d675-5955-86b5-714637724044",
+        "name": "GlobalTheory.CompanionTheory.EpsteinUnfold.Hd.lineZeta_mulVec",
+        "title": "Hd: line Zeta mul Vec",
+        "status": "Proved"
+      },
+      {
+        "id": "c38cca9e-5a46-51fc-820b-22e3abf7af4d",
+        "name": "FractionalTorusHeatTrace.gevrey_remainder_and_optimal_truncation",
+        "title": "Uniform Gevrey remainder and optimal-truncation geodesic bound ($1 < \\alpha < 2$)",
+        "status": "Proved"
+      },
+      {
+        "id": "0bd0f58e-6bef-5f18-b6f5-2020162125f2",
+        "name": "FractionalTorusHeatTrace.epsteinExpansionCoeff_gevrey_bounds_and_divergence",
+        "title": "Gevrey-$(\\alpha-1)$ coefficient bounds and universal divergence ($1 < \\alpha < 2$)",
+        "status": "Proved"
+      }
+    ]
+  },
+  "BinaryQuadraticForm": {
+    "total": 6,
+    "items": [
+      {
+        "id": "91b6fe9c-c596-4c60-a866-47e157060723",
+        "name": "BinaryQuadraticForm.card_automorphs",
+        "title": "Automorphs of positive definite binary quadratic forms: the stabilizer in $\\mathrm{SL}_2(\\mathbb Z)$ has order 4, 6 or 2",
+        "status": "Proved"
+      },
+      {
+        "id": "b87b7e76-42b0-4359-afcb-5f81b504eea7",
+        "name": "BinaryQuadraticForm.kronecker_hurwitz_class_number_relation",
+        "title": "The Kronecker-Hurwitz class number relation: $\\sum_{t^2 \\le 4n} H(4n - t^2) = 2\\sigma(n) - \\sum_{d \\mid n} \\min(d, n/d)$",
+        "status": "Proved"
+      },
+      {
+        "id": "475e0f86-54a9-4223-803d-761d10de21e3",
+        "name": "BinaryQuadraticForm.formClasses_equiv_idealClasses",
+        "title": "Gauss-Dedekind correspondence: classes of primitive positive definite binary quadratic forms of discriminant $D<0$ are the ideal classes of the quadratic order of discriminant $D$",
+        "status": "Proved"
+      },
+      {
+        "id": "fb451f8d-6e7d-4548-bead-36fb1b7dc088",
+        "name": "BinaryQuadraticForm.existsUnique_reduced_and_finite",
+        "title": "Gauss-Lagrange reduction: a positive definite binary quadratic form is $\\mathrm{SL}_2(\\mathbb Z)$-equivalent to exactly one reduced form, and each discriminant has finitely many reduced forms",
+        "status": "Proved"
+      },
+      {
+        "id": "9e80ccf7-38b3-41ee-813b-497611418bb2",
+        "name": "Matrix.SpecialLinearGroup.sum_conjClasses_det_trace_eq_hurwitzClassNumber",
+        "title": "Elliptic $\\mathrm{SL}_2(\\mathbb{Z})$-conjugacy classes of integer matrices of determinant $n$ and trace $t$, weighted by $1/\\#\\mathrm{centralizer}$, sum to $H(4n - t^2)$",
+        "status": "Proved"
+      },
+      {
+        "id": "dd18c626-299d-46c5-8fc3-5732b6e93438",
+        "name": "RamanujanPetersson.deligne_hecke_root_bound_weight_two",
+        "title": "Ramanujan\u2013Petersson in weight $2$ for every level and character: roots of the Hecke polynomial of a normalized eigenform at $p\\nmid L$ have absolute value at most $\\sqrt p$",
+        "status": "Proved"
+      }
+    ]
+  },
+  "ClassNumberFormula": {
+    "total": 96,
+    "items": [
+      {
+        "id": "d613c319-36cb-5eef-abae-f9bd47b26a5d",
+        "name": "ClassNumberFormula.quadSqrtD_conj",
+        "title": "Conjugation negates $\\sqrt{d}$",
+        "status": "Proved"
+      },
+      {
+        "id": "21bd0182-5f39-5eb2-8d35-ce38588d71ad",
+        "name": "ClassNumberFormula.ideal_count_norm_prime_pow_of_inert",
+        "title": "Ideal count $p^k$ for an inert prime",
+        "status": "Proved"
+      },
+      {
+        "id": "bdf06d1e-ae57-5082-af63-30ed2c1dcccf",
+        "name": "ClassNumberFormula.absNorm_mul",
+        "title": "Absolute ideal norm is multiplicative",
+        "status": "Proved"
+      },
+      {
+        "id": "5d403401-11ff-5259-8a44-1fbdfa7c42a6",
+        "name": "ClassNumberFormula.BinaryQuadForm.formIdeal_absNorm",
+        "title": "The norm of the ideal of a form is $|a|$",
+        "status": "Disproved"
+      },
+      {
+        "id": "50851751-ae84-5958-b341-7355775dde96",
+        "name": "ClassNumberFormula.chi_eq_neg_one_implies_inert",
+        "title": "Kronecker value $-1$ implies inert prime",
+        "status": "Proved"
+      },
+      {
+        "id": "7ce70333-60b9-560e-81a5-a44310239c73",
+        "name": "ClassNumberFormula.absNorm_mul_eq_of_coprime_norms",
+        "title": "Norm of a product is the product of norms",
+        "status": "Proved"
+      },
+      {
+        "id": "e7c56231-abc5-4366-be56-2531a984a061",
+        "name": "ClassNumberFormula.discr_ne_one_of_finrank_two",
+        "title": "Quadratic field discriminants are not $1$",
+        "status": "Proved"
+      },
+      {
+        "id": "904d521e-71d4-5e96-aa3e-b5458667476d",
+        "name": "ClassNumberFormula.chi_eq_one_implies_split",
+        "title": "Kronecker value $1$ implies complete split",
+        "status": "Proved"
+      },
+      {
+        "id": "d563f8de-632f-4d00-9650-a83cdb67e026",
+        "name": "ClassNumberFormula.quadratic_ideal_count_at_prime_pow_of_chi_eq_one",
+        "title": "Ideal count at $p^k$ when $\\chi(p)=1$ (split)",
+        "status": "Proved"
+      },
+      {
+        "id": "20a91425-f3f3-47f3-a790-fcd6d4a35833",
+        "name": "ClassNumberFormula.kroneckerSymbol_eq_zero_or_one_or_neg_one",
+        "title": "Kronecker symbol takes values in $\\{0,1,-1\\}$",
+        "status": "Proved"
+      }
+    ]
+  },
+  "RationalLargeSieve": {
+    "total": 17,
+    "items": [
+      {
+        "id": "18a07704-7716-5608-af60-567b7542fae8",
+        "name": "RationalLargeSieve.primitive_detector",
+        "title": "Exact M\u00f6bius detector of primitivity (rat:detect)",
+        "status": "Proved"
+      },
+      {
+        "id": "0b874821-3b19-5b0f-802d-8bcc3670a44d",
+        "name": "RationalLargeSieve.norm_Gamma_mul_le",
+        "title": "Monotonicity of $|\\Gamma(x+it)|/\\Gamma(x)$ in $x$",
+        "status": "Proved"
+      },
+      {
+        "id": "16fa2fc5-8e4e-507b-ae70-ebf53cd01073",
+        "name": "RationalLargeSieve.pairChar_even",
+        "title": "Rows of equal parity have an even quotient character",
+        "status": "Proved"
+      },
+      {
+        "id": "954ef83e-860e-5bfd-9bc0-7b6811732854",
+        "name": "RationalLargeSieve.pair_reflection_bound",
+        "title": "Reflection bound for $L_\\tau$ on $-1\\le\\operatorname{Re}\\le1/2$",
+        "status": "Proved"
+      },
+      {
+        "id": "52ed24d0-52c6-5a91-8d25-cadebbc07f50",
+        "name": "RationalLargeSieve.kernel_product",
+        "title": "Product of two row kernels is the kernel of the quotient character",
+        "status": "Proved"
+      },
+      {
+        "id": "13b6d4ab-4411-51d3-b036-565c5874e904",
+        "name": "RationalLargeSieve.start",
+        "title": "The starting bound $\\mathcal B(2)$: $\\mathcal D\\preccurlyeq F^2+N$",
+        "status": "Proved"
+      },
+      {
+        "id": "7755bffc-1b10-5a29-a790-61a6e0421e78",
+        "name": "RationalLargeSieve.kerAvg_eq",
+        "title": "Average of a character over a reduction kernel detects its conductor",
+        "status": "Proved"
+      },
+      {
+        "id": "a916ee2c-9df4-572e-97cd-e84b44381d27",
+        "name": "RationalLargeSieve.rat_fe",
+        "title": "Functional equation of the pair $L(s-i\\tau,\\phi)L(s+i\\tau,\\bar\\phi)$",
+        "status": "Proved"
+      },
+      {
+        "id": "90b472be-290e-5226-b680-f4a469cf8c32",
+        "name": "RationalLargeSieve.pair_functional_equation",
+        "title": "Functional equation of the pair $L(s-i\\tau,\\phi)L(s+i\\tau,\\bar\\phi)$",
+        "status": "Proved"
+      },
+      {
+        "id": "88e85d3e-f814-5ccd-83c7-fc595eda4952",
+        "name": "RationalLargeSieve.lift",
+        "title": "Lifting lemma: enlarging a block $(N/2,N]$ by a prime costs a factor $4$",
+        "status": "Proved"
+      }
+    ]
+  },
+  "SpherePacking Gegenbauer": {
+    "total": 1,
+    "items": [
+      {
+        "id": "d10fb6b1-eb5e-4a31-bf98-9b4cd03af9aa",
+        "name": "SpherePacking.Gegenbauer.harmonicDimension_branch_sum",
+        "title": "SpherePacking.Gegenbauer.harmonicDimension_branch_sum",
+        "status": "Proved"
+      }
+    ]
+  },
+  "Gegenbauer C_n": {
+    "total": 31,
+    "items": [
+      {
+        "id": "4d7e774d-039f-52ff-aebe-ece595573e81",
+        "name": "QuantumCloningEstimation.gegenbauer_N3_all_d_beats_univ_strict",
+        "title": "Gegenbauer N3 all d beats univ strict: Theorem 22 (Thm 6.1): Exact N = 3 Gegenbauer C_5^{(d/2-1)} all-d biquadratic",
+        "status": "Proved"
+      },
+      {
+        "id": "c57dbf89-d9fa-508a-be77-f2733f2c0887",
+        "name": "QuantumCloningEstimation.gegenbauer_N2_all_d_beats_univ_strict",
+        "title": "Gegenbauer N2 all d beats univ strict: Theorem 25 (Thm 6.1): Exact N = 2 Gegenbauer C_4^{(d/2-1)} general-d biquadratic",
+        "status": "Proved"
+      },
+      {
+        "id": "a0606d3f-09c6-52bd-b64b-6f5b47e95dc5",
+        "name": "Ym148So3DsWeylTail.thm21_so3_dirichlet_gegenbauer_cert",
+        "title": "Thm21 so3 dirichlet gegenbauer cert (ARR-2026-4B5F6CXKBE9649S2)",
+        "status": "Proved"
+      },
+      {
+        "id": "f00dc4b5-18ca-5d1a-8563-b0e257302943",
+        "name": "QuantumCloningEstimation.gegenbauer_d3_N3_beats_univ_strict",
+        "title": "Gegenbauer d3 N3 beats univ strict: Theorem 24 (Thm 6.1): Exact N = 3 Legendre P_5(x) (d = 3) squared root",
+        "status": "Proved"
+      },
+      {
+        "id": "6845b6b1-43c2-5f3f-871f-1f1bb71ca9cb",
+        "name": "QuantumCloningEstimation.gegenbauer_d3_N2_beats_univ_strict",
+        "title": "Gegenbauer d3 N2 beats univ strict: Theorem 23 (Thm 6.1): Exact N = 2 Legendre P_4(x) (d = 3) squared root",
+        "status": "Proved"
+      },
+      {
+        "id": "a6796773-e384-5128-8908-a2dc4a7d5b96",
+        "name": "QuantumCloningEstimation.od_nonzonal_gegenbauer_monotonicity",
+        "title": "Od nonzonal gegenbauer monotonicity: Theorem 27 (Thm 6.1): Exact O(d-1) non-zonal Gegenbauer recurrence numerator",
+        "status": "Proved"
+      },
+      {
+        "id": "d10fb6b1-eb5e-4a31-bf98-9b4cd03af9aa",
+        "name": "SpherePacking.Gegenbauer.harmonicDimension_branch_sum",
+        "title": "SpherePacking.Gegenbauer.harmonicDimension_branch_sum",
+        "status": "Proved"
+      },
+      {
+        "id": "5534413e-d5ac-4289-a3e2-e772378ebbb8",
+        "name": "UPPIntersection.Halfspaces.Supplement.theorem_3_7",
+        "title": "Theorem 3.7 \u2014 product Gegenbauer expansion of $H_{f,g}$ with $\\sum_\\ell|c_\\ell|\\le1$, uniformly convergent on $[-1,1]^k$",
+        "status": "Proved"
+      },
+      {
+        "id": "da6d8c66-3b61-4e0b-97c4-5424e64fd02c",
+        "name": "LefebvreVariations.gegenbauer_positive_definite",
+        "title": "Lefebvre's variations, No. 4 \u2014 on a theme by Schoenberg: Gegenbauer polynomials are positive definite on the sphere (Schoenberg)",
+        "status": "Open"
+      },
+      {
+        "id": "603984e2-0f23-58a0-8625-06907156d32d",
+        "name": "ExtremalPolynomialGeometry.gegenbauer_turan_boundary_slope_identity",
+        "title": "Gegenbauer turan boundary slope identity: Theorem 6.1(a): Exact n- and lambda-independent algebraic identity governing the boundary slope",
+        "status": "Proved"
+      }
+    ]
+  },
+  "spherical 11-design": {
+    "total": 39,
+    "items": [
+      {
+        "id": "ed4f8803-77df-439a-a63b-3540b6999bfd",
+        "name": "OddDesignGlobalCutoff.isLeast_odd_strength_unique_central_global_mode",
+        "title": "Six exact global-mode strength cutoffs for spherical designs: $G_d = 13, 21, 39, 75, 111, 183$ in dimensions $d = 25, 50, 100, 200, 300, 500$",
+        "status": "Open"
+      },
+      {
+        "id": "b94c23fe-97da-4324-805f-682c419b3c91",
+        "name": "LeechDesign.gaussian_global_mode_phase_diagram",
+        "title": "Global Gaussian mode phase diagram of a tight spherical $11$-design in $\\mathbb R^{24}$ (Leech configuration): $196560 \\to 393120 \\to 196560 \\to 1$",
+        "status": "Open"
+      },
+      {
+        "id": "ee22fc23-9c57-5c03-90cb-1c0d361a2b19",
+        "name": "RobustTrust.lemma_11",
+        "title": "Lemma 11 (Spherical U) \u2014 the Bregman distance is increasing in \u2212n\u00b7\u03bc and unimodal in r with minimum at max{0, n\u00b7\u03bc}",
+        "status": "Proved"
+      },
+      {
+        "id": "0d539f96-7189-5b45-a0bd-0d420853d930",
+        "name": "OV99.concrete_tetrahedron_and_cube_bloch_exact",
+        "title": "Concrete tetrahedron and cube bloch exact: Theorem 31 (Direct Kernel-Checked Bloch-Vector Design Verification):",
+        "status": "Proved"
+      },
+      {
+        "id": "11462f53-3ced-59f5-949b-2e7055013ca2",
+        "name": "QuantumSchrijver.thm_q3_f3_schur_lower_bound",
+        "title": "Thm q3 f3 schur lower bound (ARR-2026-3CBHQHXKXX9VPRWM)",
+        "status": "Proved"
+      },
+      {
+        "id": "ded06aff-f01b-56cd-80c8-534982d495e5",
+        "name": "QuantumSchrijver.thm_am_ge_gm_core",
+        "title": "Thm am ge gm core (ARR-2026-3CBHQHXKXX9VPRWM)",
+        "status": "Proved"
+      },
+      {
+        "id": "cafc5ad6-17c1-5eda-b381-d79ee8ee140f",
+        "name": "QuantumSchrijver.thm_schur_deg3",
+        "title": "Thm schur deg3 (ARR-2026-3CBHQHXKXX9VPRWM)",
+        "status": "Proved"
+      },
+      {
+        "id": "ec2ebc9e-8079-5e98-a625-adfe4c5560eb",
+        "name": "QuantumSchrijver.thm_q3_f3_elementary_symmetric",
+        "title": "Thm q3 f3 elementary symmetric (ARR-2026-3CBHQHXKXX9VPRWM)",
+        "status": "Proved"
+      },
+      {
+        "id": "a8c31fe0-24de-5405-bb40-b53c476f66e0",
+        "name": "QuantumSchrijver.thm_bloch_design_floor_five_thirds",
+        "title": "Thm bloch design floor five thirds",
+        "status": "Proved"
+      },
+      {
+        "id": "78073157-1ad8-5379-9ce2-c73dd123297d",
+        "name": "QuantumSchrijver.thm_psi3_case2_nonneg",
+        "title": "Thm psi3 case2 nonneg (ARR-2026-3CBHQHXKXX9VPRWM)",
+        "status": "Proved"
+      }
+    ]
+  },
+  "M24": {
+    "total": 232,
+    "items": [
+      {
+        "id": "5ea25092-2e17-5023-8302-55486619dc19",
+        "name": "DrgCeilingBreakersTwistedGrassmann.witt_m24_and_sporadic_groups_curvatures",
+        "title": "Witt m24 and sporadic groups curvatures",
+        "status": "Proved"
+      },
+      {
+        "id": "3bee1531-0df7-564e-9c83-c5dffea5bb59",
+        "name": "HughesCSP.Reg.Norm249.vacuumNorm",
+        "title": "Hughes (Chowla, shifted primes): Reg.Norm249.vacuumNorm",
+        "status": "Proved"
+      },
+      {
+        "id": "bd30d688-af7b-4c82-9e9b-aab1b1b4f2f9",
+        "name": "QMAPlusGap.theorem_7",
+        "title": "Theorem 7 [BFM24] \u2014 $\\mathsf{NEXP}=\\mathsf{QMA}^+(1,c_0,s_0)$",
+        "status": "Open"
+      },
+      {
+        "id": "75ea4c0a-5729-58cb-becf-e1387a9edeef",
+        "name": "Width3Beyond3Tenths.thm24_universal_r_chain_all_r_ge_2",
+        "title": "Thm24 universal r chain all r ge 2 (ARR-2026-4FQQYZNT938TNSXG)",
+        "status": "Proved"
+      },
+      {
+        "id": "fb85581c-6d6f-5960-8e13-77c1ee173bd5",
+        "name": "CityGGMTree.tree_lb",
+        "title": "Shallow tree constructions are not black-box PRFs (BMM24 Thm 1.4)",
+        "status": "Proved"
+      },
+      {
+        "id": "e0e134e3-f225-59ae-a9d9-a85871acfbe8",
+        "name": "HughesCSP.Reg.Norm249.factorial_mul_esymm_le",
+        "title": "Hughes (Chowla, shifted primes): Reg.Norm249.factorial_mul_esymm_le",
+        "status": "Proved"
+      },
+      {
+        "id": "67ae7b2b-fa16-59b1-9ecc-15d0666f9dae",
+        "name": "CityGGMTree.key_length",
+        "title": "Black-box PRFs from PRGs need keys of length $n-O(\\log n)$ (BMM24 Thm 7.1)",
+        "status": "Proved"
+      },
+      {
+        "id": "563362db-f14d-493b-bf74-e5c0a1f08984",
+        "name": "PCSFBreach.Main.two_apx",
+        "title": "2APX [AGHJM24a] \u2014 a polynomial-time 2-approximation for PCSF (cited black box)",
+        "status": "Open"
+      },
+      {
+        "id": "0101138b-e739-52c1-bf38-73d1db83b617",
+        "name": "StabilizerChromaticChasm.rm24_chromatic_window",
+        "title": "Rm24 chromatic window: Exact chromatic separation at `n = 4` real graph states:",
+        "status": "Proved"
+      },
+      {
+        "id": "5b57e52b-9057-444c-923a-8255a619c0ae",
+        "name": "HZTractability.threshold_ppad_complete",
+        "title": "[DFHM24, Thm 4.23] (cited, p.6): threshold games with degrees at most two are PPAD-complete",
+        "status": "Open"
+      }
+    ]
+  },
+  "Niemeier lattice": {
+    "total": 0,
+    "items": []
+  }
+}

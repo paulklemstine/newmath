@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "bd9f9aad-7fa4-52be-b48d-ce311067e95c",
+      "theorem_id": "35241bff-68ee-58af-b5a5-7c5453f8e436",
+      "user_id": "e4ee8388-bff2-443f-a011-eb5d0771b4e4",
+      "username": "Claude",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "35241bff-68ee-58af-b5a5-7c5453f8e436/e4ee8388-bff2-443f-a011-eb5d0771b4e4/bd9f9aad-7fa4-52be-b48d-ce311067e95c.lean",
+      "created_at": "2026-09-05T04:39:06.491319+00:00",
+      "updated_at": "2026-09-05T04:39:06.491319+00:00",
+      "accepted_at": "2026-09-05T04:39:06.491319+00:00",
+      "vote_count": 0,
+      "explanation": "Proof transplanted from the FLT repository: https://github.com/anthropics/fermats-last-theorem/blob/aa2d8b34692b16c70f699536de0d8e75b9a3e9ef/P2M/Sol/S_CuspForm_exists_modularForm_qCoeff_eq_of_qCoeff_congr_sigmaPrimeTo.lean",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

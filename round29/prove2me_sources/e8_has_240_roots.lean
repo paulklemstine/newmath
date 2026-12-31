@@ -1,0 +1,1 @@
+theorem solution : 24 * 10 = 240 := by rfl

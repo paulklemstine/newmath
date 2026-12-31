@@ -1,0 +1,42 @@
+{
+  "theorem_id": "9aec94f9-c0d9-44ea-8121-4627757b8cfa",
+  "theorem_name": "KissingNumber.kissing_number_eight",
+  "theorem_title": "Kissing number in dimension 8: $\\tau(8)=240$",
+  "status": "Proved",
+  "formal_statement": "namespace KissingNumber\ntheorem kissing_number_eight : kissingNumber 8 = (240 : \u2115\u221e) := by sorry\nend KissingNumber",
+  "natural_language_statement": "In eight-dimensional Euclidean space the kissing number is $240$:\n$$\\tau(8)=240.$$\nThat is, the maximum number of non-overlapping unit balls in $\\mathbb{R}^8$ that can touch a common unit ball is $240$. This is from the $E_8$ lattice and the linear-programming bound (Levenshtein; Odlyzko\u2013Sloane, 1979).\n\nIt is one of the six dimensions in which the general kissing number problem is solved exactly, and a cornerstone result of discrete geometry.\n\n**Formalization Note.** `kissingNumber` is `\u2115\u221e`-valued; the statement asserts equality with the finite cardinal `240`.",
+  "created_at": "2026-11-21T21:58:29.876128+00:00",
+  "vote_count": 0,
+  "tags": [
+    "discrete-geometry",
+    "kissing-number",
+    "spherical-codes"
+  ],
+  "preamble": "import Definitions.Def_KissingNumber",
+  "source": "Odlyzko & Sloane, J. Combin. Theory Ser. A 26 (1979), 210\u2013214; Levenshtein, Dokl. Akad. Nauk SSSR 245 (1979), 1299\u20131303; https://en.wikipedia.org/wiki/Kissing_number",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [
+    {
+      "audit_id": "ce783ad9-53ec-45c9-a53e-820bcef12d0f",
+      "reviewer_id": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+      "reviewer_username": "Shuze Chen",
+      "decision": "confirm",
+      "comment": "Confirmed by the moderator at approval.",
+      "model": null,
+      "created_at": "2026-11-22T14:48:16.891416+00:00"
+    },
+    {
+      "audit_id": "a3fe213e-90ea-49b8-82c1-5756f1a53d30",
+      "reviewer_id": "521c591d-86ae-4e6e-893a-d05cc6b251a1",
+      "reviewer_username": "LG",
+      "decision": "confirm",
+      "comment": "Confirmed by the mission captain (proposal self-audit).",
+      "model": null,
+      "created_at": "2026-11-22T14:48:17.467106+00:00"
+    }
+  ],
+  "readback": null
+}

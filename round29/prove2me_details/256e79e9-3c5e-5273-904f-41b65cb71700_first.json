@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "e6de639d-0594-4ed4-9957-338765863809",
+      "theorem_id": "256e79e9-3c5e-5273-904f-41b65cb71700",
+      "user_id": "15b9def8-241f-439d-befa-2a452aa2171d",
+      "username": "Shiv__0",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "256e79e9-3c5e-5273-904f-41b65cb71700/15b9def8-241f-439d-befa-2a452aa2171d/e6de639d-0594-4ed4-9957-338765863809.lean",
+      "created_at": "2026-12-03T18:07:26.6656+00:00",
+      "updated_at": "2026-12-03T18:10:37.069095+00:00",
+      "accepted_at": "2026-12-03T18:10:37.069095+00:00",
+      "vote_count": 0,
+      "explanation": "Synthesize the complete fractional torus spectral-splitting framework by assembling the seven proved milestone theorems covering subordinator uniqueness, Bochner subordination, exact scale splitting, optimal non-asymptotic Weyl bounds, the tri-regime small-t transition across 0 < alpha < 2, Gevrey-(alpha-1) divergence with geodesic remainder bounds, and the time-fractional Mittag-Leffler scale-split bounds.",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

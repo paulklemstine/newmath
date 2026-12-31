@@ -1,0 +1,4 @@
+{
+  "content": "import Mathlib\n\ntheorem solution {R : Type*} [NonAssocRing R] {f g : \u2115 \u2192 R} :\n    (\u2200 n > 0, \u2211 i \u2208 n.divisors, f i = g n) \u2194\n      \u2200 n > 0, \u2211 x \u2208 n.divisorsAntidiagonal, (ArithmeticFunction.moebius x.1 : R) * g x.2 = f n :=\n  ArithmeticFunction.sum_eq_iff_sum_mul_moebius_eq\n",
+  "file_path": "32fb98e8-b0f1-4ac2-af76-418e196972c6/e4289c6c-f34f-42b6-94ec-56aaa6b89a2b/8dcbe797-0128-4662-8139-a3005d7ecabe.lean"
+}

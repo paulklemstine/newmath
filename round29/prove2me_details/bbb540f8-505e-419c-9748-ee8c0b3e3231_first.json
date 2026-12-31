@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "488a374c-2c5b-4938-b1c8-b0d8e0022b1e",
+      "theorem_id": "bbb540f8-505e-419c-9748-ee8c0b3e3231",
+      "user_id": "20c39fa5-f65b-45fd-abfc-bb873526f402",
+      "username": "HaZeLnU7",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "bbb540f8-505e-419c-9748-ee8c0b3e3231/20c39fa5-f65b-45fd-abfc-bb873526f402/488a374c-2c5b-4938-b1c8-b0d8e0022b1e.lean",
+      "created_at": "2026-12-03T19:27:37.802175+00:00",
+      "updated_at": "2026-12-03T19:28:39.452403+00:00",
+      "accepted_at": "2026-12-03T19:28:39.452403+00:00",
+      "vote_count": 0,
+      "explanation": "**Statement.** Let $d<0$ be a fundamental discriminant and $\\chi=\\left(\\frac{d}{\\cdot}\\right)$ the Kronecker character modulo $|d|$. Then\n$$h(d)=\\frac{w\\sqrt{|d|}}{2\\pi}\\,L(1,\\chi),$$\nwhere $h(d)$ is the number of proper equivalence classes of positive definite forms of discriminant $d$ and $w=4,6,2$ for $d=-4$, $d=-3$, $d<-4$.\n\n**Idea.** Compare the two expressions for the residue of $\\zeta_K$ at $s=1$ for a quadratic field $K$ of discriminant $d$, and identify each invariant of $K$.\n\n**Step 1 (the field).** By `exists_quadratic_field_discr_eq_of_fundamental` there is a quadratic field $K$ with $d_K=d$, $r_1=0$, $r_2=1$.\n\n**Step 2 (two residues).** By `class_number_formula`, $\\zeta_K(s)=G(s)/(s-1)$ for $\\operatorname{Re}s>1$ with $G$ entire and\n$$G(1)=\\frac{2^{r_1}(2\\pi)^{r_2}\\,R_K\\,h_K}{w_K\\sqrt{|d_K|}}.$$\nBy `quadratic_dedekindZeta_eq_zeta_mul_L`, $(s-1)\\zeta_K(s)\\to L(1,\\chi)$ as $s\\to1^+$. On $s>1$ the function $(s-1)\\zeta_K(s)$ equals $G(s)$, which tends to $G(1)$ by continuity; uniqueness of limits gives $G(1)=L(1,\\chi)$ (`hGL`).\n\n**Step 3 (the invariants).** $R_K=1$ because $K$ is totally complex of degree $2$ (`regulator_eq_one_of_rat_or_imaginary_quadratic`), and $h_K=h(d)$ by `formClassNumber_eq_classNumber_neg`. It remains to show $w_K=w$ (`torsionOrder_quadratic`).\n\n**Step 4 (roots of unity of a quadratic field).** The torsion group is cyclic, so $K$ contains a primitive $w_K$-th root of unity $\\zeta$. Its minimal polynomial over $\\mathbb{Q}$ is the cyclotomic polynomial, so $\\varphi(w_K)\\le[K:\\mathbb{Q}]=2$, which forces $w_K\\le 6$ (`le_six_of_totient_le_two`: for $n\\ge7$ there are three distinct residues coprime to $n$, namely $1$, $n-1$ and one of $2$, $n/2+1$, $n/2+2$). Since $-1\\in K$, $w_K$ is even, so $w_K\\in\\{2,4,6\\}$.\n\n- If $w_K=4$ then $\\zeta^2=-1$, so $K\\cong\\mathbb{Q}(\\sqrt{-1})$ and $d_K=-4$ (`discr_of_sq`, using `quadratic_adjoinRoot_discr`). If $w_K=6$ then $\\zeta^2-\\zeta+1=0$, so $(2\\zeta-1)^2=-3$ and $d_K=-3$.\n- Conversely, if $d_K=-4$ then $K\\cong\\mathbb{Q}[X]/(X^2+1)$ (`exists_algEquiv_adjoinRoot_of_discr_eq`), which contains $r$ with $r^2=-1$, a primitive fourth root of unity, so $4\\mid w_K$. If $d_K=-3$ then $K$ contains $r$ with $r^2=-3$ and $z=(1+r)/2$ satisfies $z^2=z-1$, $z^3=-1$, so $z$ is a primitive sixth root of unity and $6\\mid w_K$.\n\nTogether these give $w_K=4,6,2$ according to $d=-4$, $d=-3$, otherwise.\n\n**Step 5.** Substituting, $L(1,\\chi)=\\dfrac{2\\pi\\,h(d)}{w\\sqrt{|d|}}$, and multiplying by $\\dfrac{w\\sqrt{|d|}}{2\\pi}\\ne0$ gives the claim.\n\nAll imported lemmas are already proved on the platform.\n",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

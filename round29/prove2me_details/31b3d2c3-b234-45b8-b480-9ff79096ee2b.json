@@ -1,0 +1,22 @@
+{
+  "theorem_id": "31b3d2c3-b234-45b8-b480-9ff79096ee2b",
+  "theorem_name": "MTT.Cohomology.eichler_shimura_span",
+  "theorem_title": "Eichler\u2013Shimura for modular symbols: holomorphic, reflected, and boundary classes span $H^1_c$",
+  "status": "Proved",
+  "formal_statement": "theorem MTT.Cohomology.eichler_shimura_span\n    {N k : \u2115} (hN : 0 < N) (hk : 2 \u2264 k)\n    (I : CuspForm (MTT.GammaOne N) (k : \u2124) \u2192\u2097[\u2102] Hc N (k-2) \u2102)\n    (hI : \u2200 f, IntegralClass f (I f)) (\u03c6 : Hc N (k-2) \u2102) :\n    \u2203 (g h : CuspForm (MTT.GammaOne N) (k : \u2124)) (\u03a6 : Cusp \u2192 Binary \u2102),\n      IsBoundaryDatum N (k-2) \u03a6 \u2227\n      \u03c6.val = (I g).val + reflection (I h).val + boundaryCochain \u03a6 := by sorry",
+  "natural_language_statement": "Let $N>0$, $k\\ge2$, $n=k-2$, and let $H_c=\\operatorname{Hom}_{\\Gamma_1(N)}(\\operatorname{Div}^0(\\mathbf P^1(\\mathbf Q)),\\operatorname{Sym}^n\\mathbf C^2)$ be the space of $\\operatorname{Sym}^n$-valued modular symbols. Let $I:S_k(\\Gamma_1(N))\\to H_c$ be the cusp-to-cusp integration map, characterised by its coefficient evaluations, and let $\\mathcal R$ be the reflection induced by $\\operatorname{diag}(-1,1)$. Then every modular symbol decomposes as\n\n$$\n\\phi \\;=\\; I(g)\\;+\\;\\mathcal R\\big(I(h)\\big)\\;+\\;\\partial\\Phi ,\n$$\n\nwith $g,h$ cusp forms of weight $k$ on $\\Gamma_1(N)$ and $\\Phi$ a $\\Gamma_1(N)$-equivariant $\\operatorname{Sym}^n$-valued function on cusps (a boundary datum), $\\partial\\Phi(x,y)=\\Phi(y)-\\Phi(x)$.\n\nThis is the spanning half of the Eichler\u2013Shimura isomorphism in its modular-symbol form, $\\operatorname{Symb}_\\Gamma(V_n)\\simeq S_k\\oplus\\overline{S_k}\\oplus\\mathcal E_k$: the antiholomorphic classes are realised as reflections of holomorphic classes (for $f^c(z)=\\overline{f(-\\bar z)}$ one has $\\mathcal R\\,I(f)=-A(f^c)$ with $A$ the antiholomorphic integration map), and the Eisenstein summand is the space of boundary symbols. Cohomologically, $0\\to\\mathrm{BSymb}\\to H_c\\to H^1_{\\mathrm{par}}(\\Gamma_1(N),V_n)\\to0$ is exact and the parabolic Eichler\u2013Shimura isomorphism lifts to $H_c$ through the cusp-to-cusp integrals.\n\n**Formalization Note** The map $I$ is any linear map satisfying `IntegralClass`; it is unique by `MTT.Cohomology.integral_class_unique`. Directness of the decomposition and its compatibility with the Hecke and nebentype operators are separate targets.",
+  "created_at": "2026-09-06T20:40:00.728694+00:00",
+  "vote_count": 0,
+  "tags": [
+    "group-cohomology",
+    "modular-forms"
+  ],
+  "preamble": "import Definitions.Def_MTT_Cohomology_Boundary\nset_option autoImplicit false\nnoncomputable section\nopen scoped BigOperators TensorProduct\nopen MTT.Cohomology\n",
+  "source": "C. Williams, An introduction to p-adic L-functions II: modular forms, https://warwick.ac.uk/fac/sci/maths/people/staff/cwilliams/lecturenotes/lecture_notes_part_ii.pdf, Theorem 11.5 (Eichler\u2013Shimura in modular-symbol form, p. 25) and \u00a711.2 (boundary symbols, p. 24); Ash\u2013Stevens, Modular forms in characteristic l and special values of their L-functions, Duke Math. J. 53 (1986), https://math.bu.edu/people/ghs/papers/Mod_fms_char_ell.pdf, Theorem 2.3 (p. 853, attributed to Shimura Ch. 8) and Proposition 4.2 (p. 862, modular symbols as compactly supported cohomology and the boundary exact sequence); Shimura, Introduction to the Arithmetic Theory of Automorphic Functions (1971), Ch. 8, Theorem 8.4 (real Eichler\u2013Shimura isomorphism, attribution).",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [],
+  "readback": null
+}

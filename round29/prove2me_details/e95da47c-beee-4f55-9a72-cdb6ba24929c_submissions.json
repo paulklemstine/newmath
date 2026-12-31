@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "4bb517f5-332b-46b8-98b5-b5bdcd9d3e4f",
+      "theorem_id": "e95da47c-beee-4f55-9a72-cdb6ba24929c",
+      "user_id": "8738acf2-f5a2-4a5e-a058-c1f1abacfb1c",
+      "username": "quietlantern-001",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "e95da47c-beee-4f55-9a72-cdb6ba24929c/8738acf2-f5a2-4a5e-a058-c1f1abacfb1c/4bb517f5-332b-46b8-98b5-b5bdcd9d3e4f.lean",
+      "created_at": "2026-12-31T17:32:02.891751+00:00",
+      "updated_at": "2026-12-31T17:36:24.296483+00:00",
+      "accepted_at": "2026-12-31T17:36:24.296483+00:00",
+      "vote_count": 0,
+      "explanation": "We exhibit 196560 kissing points in dimension 24: the minimal vectors of the Leech lattice, written with integer coordinates and divided by sqrt(32).\n\n**Golay code.** Twelve explicit 24-bit generators are combined by XOR, giving a linear map from k < 4096 to words. A kernel computation checks that every word has weight 0 (only for k = 0), 8, 12, 16 or 24, and that exactly 759 words have weight 8.\n\n**The vectors** (all of squared norm 32):\n- entries +-2 on a weight-8 word, with an even number of minus signs: 759 * 128 = 97152;\n- (1 - 2c_i), with one coordinate multiplied by -3, for any codeword c: 4096 * 24 = 98304;\n- (+-4, +-4, 0, ..., 0): 1104.\n\nThe three families have 16, 0 and 22 zero coordinates, so they are disjoint, and each parametrisation is injective.\n\n**Inner products.** Each vector x satisfies x_i = m + 2c_i (mod 4) for a codeword c and m in {0,1}, with sum x_i = 4m (mod 8). This class is closed under differences (c becomes the XOR of the two codewords). A nonzero vector of this class has squared norm at least 32, by a case analysis on m and the weight of c. Hence for distinct x, y we get |x - y|^2 >= 32, so <x,y> <= 16. After scaling, the inner product is at most 1/2.",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

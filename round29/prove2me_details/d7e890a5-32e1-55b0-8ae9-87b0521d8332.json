@@ -1,0 +1,22 @@
+{
+  "theorem_id": "d7e890a5-32e1-55b0-8ae9-87b0521d8332",
+  "theorem_name": "GroundTheory.Global.le_hilbertClassField_iff",
+  "theorem_title": "Global: le hilbert Class Field iff",
+  "status": "Proved",
+  "formal_statement": "theorem GroundTheory.Global.le_hilbertClassField_iff (L : IntermediateField K \u03a9) [FiniteDimensional K L]\n    [IsAbelianGalois K L] :\n    L \u2264 hilbertClassField K \u03a9 \u2194 IsUnramifiedEverywhere K L := by sorry",
+  "natural_language_statement": "The Global construction uses the le hilbert Class Field iff property established by this source lemma. The formal statement records the complete hypotheses and conclusion.\n\nSource: https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/GroundTheory/GlobalFields/ClassFieldConsequences/HilbertClassField.lean#L49-L67",
+  "created_at": "2026-12-06T07:50:45.185484+00:00",
+  "vote_count": 0,
+  "tags": [
+    "number-theory",
+    "riemann-hypothesis-5767e992"
+  ],
+  "preamble": "import Mathlib\nimport Definitions.Def_GroundTheory_GlobalFields_ClassFieldConsequences_TrivialModulus\nimport Definitions.Def_GroundTheory_GlobalFields_ClassFieldConsequences_HilbertClassField\n-- BEGIN pinned source Lake options\nset_option autoImplicit false\nset_option maxHeartbeats 4000000\nset_option maxSynthPendingDepth 3\nset_option pp.unicode.fun true\nset_option relaxedAutoImplicit false\nset_option synthInstance.maxHeartbeats 400000\n-- END pinned source Lake options\nset_option autoImplicit false\nopen GroundTheory GroundTheory.Global\nopen IsDedekindDomain NumberField IntermediateField IdeleGroup SemiLocal\nopen GroundTheory.LocalField (restrictAb le_maximalAbelianExtension)\nopen scoped nonZeroDivisors\nnoncomputable section\nuniverse u\nvariable (K : Type u) [Field K] [NumberField K] (\u03a9 : Type u) [Field \u03a9] [Algebra K \u03a9] [IsAlgClosed \u03a9]",
+  "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/GroundTheory/GlobalFields/ClassFieldConsequences/HilbertClassField.lean#L49-L67",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [],
+  "readback": null
+}

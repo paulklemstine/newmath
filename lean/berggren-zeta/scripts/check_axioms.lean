@@ -67,3 +67,34 @@ import BerggrenZeta
 #print axioms BerggrenZeta.E8HarmonicDelta.P8RootSum_eq_144
 #print axioms BerggrenZeta.E8HarmonicDelta.e8_root_shell_P8_ne_zero
 #print axioms BerggrenZeta.E8HarmonicDelta.P8ZonalShell_eq_103680
+
+-- Round 29: induced jump maps of A and C
+#print axioms BerggrenZeta.InducedJumpMap.NA_sq
+#print axioms BerggrenZeta.InducedJumpMap.NC_sq
+#print axioms BerggrenZeta.InducedJumpMap.MA_pow
+#print axioms BerggrenZeta.InducedJumpMap.MC_pow
+#print axioms BerggrenZeta.InducedJumpMap.MA_pow_explicit
+#print axioms BerggrenZeta.InducedJumpMap.MC_pow_explicit
+#print axioms BerggrenZeta.InducedJumpMap.MA_pow_modEq
+#print axioms BerggrenZeta.InducedJumpMap.MC_pow_modEq
+#print axioms BerggrenZeta.InducedJumpMap.hasDerivAt_gA
+#print axioms BerggrenZeta.InducedJumpMap.hasDerivAt_gC
+#print axioms BerggrenZeta.InducedJumpMap.deriv_gA_Icc
+#print axioms BerggrenZeta.InducedJumpMap.deriv_gC_Icc
+#print axioms BerggrenZeta.InducedJumpMap.deriv_gA_le
+#print axioms BerggrenZeta.InducedJumpMap.deriv_gC_le
+#print axioms BerggrenZeta.InducedJumpMap.gA_mem_Icc
+#print axioms BerggrenZeta.InducedJumpMap.gC_mem_Icc
+#print axioms BerggrenZeta.InducedJumpMap.deriv_gA_one_sharp
+#print axioms BerggrenZeta.InducedJumpMap.deriv_gC_one_sharp
+
+-- Round 29: general-k E8 zonal harmonic tower and degree-12 shell witness
+#print axioms BerggrenZeta.E8HarmonicTower.c_recurrence
+#print axioms BerggrenZeta.E8HarmonicTower.c_recurrence_directive
+#print axioms BerggrenZeta.E8HarmonicTower.eval_Zpoly
+#print axioms BerggrenZeta.E8HarmonicTower.laplacianPoly_Zpoly
+#print axioms BerggrenZeta.E8HarmonicTower.eval_laplacianPoly_Zpoly
+#print axioms BerggrenZeta.E8HarmonicTower.C12_eq_sum
+#print axioms BerggrenZeta.E8HarmonicTower.E8RootShell_grouped_counts
+#print axioms BerggrenZeta.E8HarmonicTower.shellSum12_eq
+#print axioms BerggrenZeta.E8HarmonicTower.e8_shell_P12_ne_zero

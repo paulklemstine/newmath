@@ -1,0 +1,25 @@
+{
+  "theorem_id": "96ba5204-297e-4607-9280-5e934a948a0d",
+  "theorem_name": "moebius_summatory_rpow_bound",
+  "theorem_title": "Open RH criterion: Mertens square-root bounds with arbitrary positive epsilon",
+  "status": "Proved",
+  "formal_statement": "theorem moebius_summatory_rpow_bound :\n    \u2200 \u03b5 : \u211d, 0 < \u03b5 \u2192\n      Asymptotics.IsBigO Filter.atTop\n        (fun N : \u2115 => \u2211 n \u2208 Finset.Icc 1 N, (ArithmeticFunction.moebius n : \u2102))\n        (fun N : \u2115 => (N : \u211d) ^ (1 / 2 + \u03b5)) := by sorry",
+  "natural_language_statement": "Let $\\mu$ denote the arithmetic Moebius function, and let\n\n$$M(N)=\\sum_{n=1}^{N}\\mu(n)\\qquad(N\\in\\mathbb N).$$\n\nThe assertion is that, for every real $\\varepsilon>0$,\n\n$$M(N)=O_\\varepsilon\\!\\left(N^{1/2+\\varepsilon}\\right)\\qquad(N\\to\\infty).$$\n\nEquivalently, for every positive $\\varepsilon$ there is a constant $C_\\varepsilon>0$, independent of $N$, such that\n\n$$|M(N)|\\le C_\\varepsilon N^{1/2+\\varepsilon}\\qquad(N\\ge1).$$\n\nThis is an OPEN conjectural assertion equivalent to the Riemann Hypothesis, as stated in Titchmarsh and Heath-Brown, Theorem 14.25(C). It is not the disproved Mertens conjecture with constant one and exponent exactly one half. The constant here may depend on epsilon, and epsilon must be strictly positive. The assertion isolates the arithmetic cancellation needed for holomorphic continuation of the Moebius Dirichlet series into the half-plane of real part greater than one half.\n\n**Formalization Note.** The signed integer sum is embedded into the complex numbers. Its complex norm equals its ordinary absolute value; the Lean IsBigO predicate expresses the asymptotic estimate above.",
+  "created_at": "2026-09-05T02:34:49.008214+00:00",
+  "vote_count": 0,
+  "tags": [
+    "analytic-number-theory",
+    "conjecture",
+    "mertens-function",
+    "moebius-function",
+    "riemann-hypothesis"
+  ],
+  "preamble": "import Mathlib.NumberTheory.LSeries.Dirichlet\nimport Mathlib.NumberTheory.LSeries.SumCoeff",
+  "source": "E. C. Titchmarsh, The Theory of the Riemann Zeta-function, 2nd ed., revised by D. R. Heath-Brown, Oxford University Press, 1986, Section 14.25, Theorem 14.25(C), equation (14.25.2), p. 370, and its concluding converse paragraph. https://sites.math.rutgers.edu/~zeilberg/EM18/TitchmarshZeta.pdf . The cited theorem establishes equivalence with RH; the growth assertion itself remains open.",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [],
+  "readback": null
+}

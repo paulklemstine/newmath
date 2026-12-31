@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "0d145ffd-b8ba-4ca3-ab88-395786590f85",
+      "theorem_id": "95a97589-6cfd-4af3-af97-82a0a1801e68",
+      "user_id": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+      "username": "Shuze Chen",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "95a97589-6cfd-4af3-af97-82a0a1801e68/136472b2-7660-4cad-97ab-bc0d424d2ccd/0d145ffd-b8ba-4ca3-ab88-395786590f85.lean",
+      "created_at": "2026-09-15T05:34:15.01184+00:00",
+      "updated_at": "2026-09-15T05:35:59.641318+00:00",
+      "accepted_at": "2026-09-15T05:34:15.01184+00:00",
+      "vote_count": 0,
+      "explanation": "Euler s identity zeta(2,1) = zeta(3) for multiple zeta values. Mathlib has no multiple zeta values at all, so the whole argument is built in a private namespace.\n\n**Unfolding the definitions.** The inner tail of zeta(2,1) is a finite sum: the tail attached to m+1 is the harmonic number H_m = sum_{i<m} 1/(i+1). Consequently zeta(2,1) is the series sum over j >= 0 of H_j/(j+1)^2, and zeta(3) is the series sum over j >= 0 of 1/(j+1)^3.\n\n**A symmetric double sum.** On pairs of natural numbers put\nG(i,j) = 1/((i+1)(j+1)(i+j+2)), F(i,j) = 1/((i+1)(i+j+2)^2), H(i,j) = 1/((j+1)(i+j+2)^2).\nClearing denominators gives the partial-fraction identity G = F + H, since (i+1) + (j+1) = i+j+2. Moreover H is F composed with the swap of the two coordinates, so the two families have the same sum",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

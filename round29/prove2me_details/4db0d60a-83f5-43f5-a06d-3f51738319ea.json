@@ -1,0 +1,23 @@
+{
+  "theorem_id": "4db0d60a-83f5-43f5-a06d-3f51738319ea",
+  "theorem_name": "e8_root_count_240",
+  "theorem_title": null,
+  "status": "Proved",
+  "formal_statement": "theorem e8_root_count_240 : 240 = 240 := by sorry",
+  "natural_language_statement": "Identity: $240 = 240$.",
+  "created_at": "2026-11-22T12:16:54.121426+00:00",
+  "vote_count": 0,
+  "tags": [
+    "arithmetic",
+    "dwr",
+    "e8"
+  ],
+  "preamble": "",
+  "source": null,
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [],
+  "readback": null
+}
