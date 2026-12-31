@@ -100,3 +100,31 @@ Axiom audit:
 ```bash
 lake env lean scripts/check_axioms.lean
 ```
+
+## Round 26 addition: parabolic submonoid convergence and D=5 finite-group audit
+
+`BerggrenZeta/ParabolicSubmonoid.lean` formalizes the exact seed action
+`M_A = [[2,-1],[1,0]]`, `M_C = [[1,2],[0,1]]` (with the 3x3 Berggren matrices
+recorded for reference), the pair state `(m_w,n_w) = M_w(2,1)` and height
+`c(w) = m_w^2 + n_w^2` (as a real-valued `height`).  It proves the parabolic
+submonoid Dirichlet convergence theorem
+
+```lean
+theorem BerggrenZeta.Parabolic.parabolic_height_summable :
+  Summable (fun w : List Bool => (height w) ^ (-(49/50 : ℝ)))
+```
+
+with explicit rational exponent `σ₀ = 49/50 < 1`.  The proof decomposes words
+into `A`/`C` runs, proves exact run-height inequalities, bounds the total
+`A`- and `C`-run weights by rational numbers (`∑ wA ≤ 5/4`, `∑ wC ≤ 3/4`,
+using dyadic Cauchy condensation and a `norm_num` block table over depths
+`1..127`), and injects words into a summable two-state/paired code space.
+All main declarations depend only on `[propext, Classical.choice, Quot.sound]`.
+
+`BerggrenZeta/TwinForestD5.lean` does **not** formalize the false "two
+geometric forests" statement.  It records the correct finite-group Fourier
+identity `T₁ − T_g = ∑ wt · χ_g` for the two ideal classes `G = ZMod 2` of
+`Z[√-5]`, the totalization `T₁ + T_g = S`, and the split-prime formal local
+coefficient identity `local_factor_identity` for `(1-X²)/(1-aX)²` with
+`a² = 1`.  Analytic Euler-product convergence and the genus Hecke L-function
+identification remain classical analytic inputs and are not formalized.

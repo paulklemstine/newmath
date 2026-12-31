@@ -7,6 +7,8 @@ import BerggrenZeta.TreeZeta
 import BerggrenZeta.OrientedArea
 import BerggrenZeta.BoundaryCorrection
 import BerggrenZeta.PerronKernel
+import BerggrenZeta.ParabolicSubmonoid
+import BerggrenZeta.TwinForestD5
 
 /-!
 # The Berggren-tree zeta function
@@ -22,4 +24,13 @@ Main theorem: `BerggrenZeta.berggren_closed_form`.
 The combinatorial identification of `g` with the Berggren tree (`2 Z(s) + 1`, where
 `Z(s)` is the tree zeta function) is discussed in the accompanying paper; the analytic
 identity is formalized here.
+-/
+
+
+/-! ### Round 26 additions
+
+* `BerggrenZeta.ParabolicSubmonoid.parabolic_height_summable`: absolute convergence
+  of `∑_w c(w)^(-49/50)` over the parabolic submonoid `{A,C}*`.
+* `BerggrenZeta.TwinForestD5`: finite class-group Fourier identity for the
+  class-labelled `D=5` difference (not a two-forest geometric theorem).
 -/

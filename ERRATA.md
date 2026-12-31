@@ -56,3 +56,19 @@ This file records known corrections that override earlier drafts in this reposit
   `~/newmath/lean/berggren-zeta/`; analytic Perron/residue/zero part still unformalized.
   `mzv/ShuffleTwoTwo.lean` and copied `BerggrenPellComplete.lean` use `native_decide`;
   `RootSystemHeightZeta.lean` still contains pre-audit non-simply-laced formulas.
+
+## 5. Latest (Rounds 25–26) synthesis paper and blueprint
+
+- `round26/latest-paper.tex` still contains old errors corrected in
+  `paper/pythagorean-trees-rational-scaling-audited-v25.tex` and `paper/round26-addendum.md`:
+  Corollary 3.2 missing `ζ(2s)`; spectral zero-resonance argument wrong for full/scaled
+  lattice; area not su(3); `D=5` not two forests and class-labelled diff not entire;
+  `δ_AC≈0.703` false (exact high-precision `0.8289509287±2e-9`); Shimura/Waldspurger/BSD
+  claims for unweighted quadruples false; harmonic `k=4` gives weight 11/2 cusp `12 f_{11/2}`.
+- New true results: `D=-23,h=3` exact class-character identity
+  `Z_Q1-½(Z_Q2+Z_Q3)=2L(s,η(τ)η(23τ))` (primitive version `/ζ(2s)`), verified to n=1e5;
+  Leech primitive difference `Q(s)=-720 L(Δ,s)/ζ(2s)`; Lean `ParabolicSubmonoid.lean`
+  proving convergence of `{A,C}*` height zeta at s=49/50 (summable), no sorry.
+- Lean scope: `BoundaryCorrection.lean` coefficient-level only; `PerronKernel.lean`
+  algebraic bound only; `RootSystemHeightZeta.lean` non-simply-laced errata remain;
+  `TwinForestD5.lean` only finite-group Fourier/local identity, not analytic two-forest.

@@ -1,0 +1,103 @@
+Round 26 Lean audit (read-only; 2026-12-31T15:36:09Z)
+
+== Files referenced by round26/latest-paper.tex ==
+EXISTS  /home/raver1975/newmath/lean/berggren-zeta/BerggrenZeta/BoundaryCorrection.lean
+EXISTS  /home/raver1975/newmath/lean/berggren-zeta/BerggrenZeta/PerronKernel.lean
+EXISTS  /home/raver1975/newmath/lean/berggren-zeta/BerggrenZeta/ClosedForm.lean
+EXISTS  /home/raver1975/newmath/lean/catalog-additions/Computation/BerggrenHyperbolicGeodesics.lean
+EXISTS  /home/raver1975/newmath/lean/rational-scale/RationalScale/RootSystemHeightZeta.lean
+EXISTS  /home/raver1975/newmath/lean/gln-artin/GlnArtin/Arithmetic.lean
+EXISTS  /home/raver1975/newmath/lean/mzv/Mzv/ShuffleTwoTwo.lean
+
+== Forbidden-keyword scan in project sources (excluding .lake) ==
+mzv/Mzv/ShuffleTwoTwo.lean:14:MZV depth-one shuffle relation.  The `native_decide` proof uses Lean's
+mzv/Mzv/ShuffleTwoTwo.lean:48:  native_decide
+mzv/Mzv/ShuffleTwoTwo.lean:55:  native_decide
+catalog-additions/Algebra/BerggrenPellComplete.lean:35:theorem B2iter_1 : B2iter 1 = (21, 20, 29) := by native_decide
+catalog-additions/Algebra/BerggrenPellComplete.lean:37:theorem B2iter_2 : B2iter 2 = (119, 120, 169) := by native_decide
+catalog-additions/Algebra/BerggrenPellComplete.lean:39:theorem B2iter_3 : B2iter 3 = (697, 696, 985) := by native_decide
+catalog-additions/Algebra/BerggrenPellComplete.lean:41:theorem B2iter_4 : B2iter 4 = (4059, 4060, 5741) := by native_decide
+catalog-additions/Algebra/BerggrenPellComplete.lean:43:theorem B2hyp_0 : B2hyp 0 = 5 := by native_decide
+catalog-additions/Algebra/BerggrenPellComplete.lean:45:theorem B2hyp_1 : B2hyp 1 = 29 := by native_decide
+catalog-additions/Algebra/BerggrenPellComplete.lean:47:theorem B2hyp_2 : B2hyp 2 = 169 := by native_decide
+catalog-additions/Algebra/BerggrenPellComplete.lean:49:theorem B2hyp_3 : B2hyp 3 = 985 := by native_decide
+catalog-additions/Algebra/BerggrenPellComplete.lean:51:theorem B2hyp_4 : B2hyp 4 = 5741 := by native_decide
+catalog-additions/Algebra/BerggrenPellComplete.lean:53:theorem pell_rec_0 : B2hyp 2 = 6 * B2hyp 1 - B2hyp 0 := by native_decide
+catalog-additions/Algebra/BerggrenPellComplete.lean:55:theorem pell_rec_1 : B2hyp 3 = 6 * B2hyp 2 - B2hyp 1 := by native_decide
+catalog-additions/Algebra/BerggrenPellComplete.lean:57:theorem pell_rec_2 : B2hyp 4 = 6 * B2hyp 3 - B2hyp 2 := by native_decide
+catalog-additions/Algebra/BerggrenPellComplete.lean:59:theorem B2hyp_mod4_0 : B2hyp 0 % 4 = 1 := by native_decide
+catalog-additions/Algebra/BerggrenPellComplete.lean:61:theorem B2hyp_mod4_1 : B2hyp 1 % 4 = 1 := by native_decide
+catalog-additions/Algebra/BerggrenPellComplete.lean:63:theorem B2hyp_mod4_2 : B2hyp 2 % 4 = 1 := by native_decide
+catalog-additions/Algebra/BerggrenPellComplete.lean:65:theorem B2hyp_mod4_3 : B2hyp 3 % 4 = 1 := by native_decide
+catalog-additions/Algebra/BerggrenPellComplete.lean:67:theorem B2hyp_mod4_4 : B2hyp 4 % 4 = 1 := by native_decide
+catalog-additions/Algebra/BerggrenPellComplete.lean:72:  interval_cases n <;> simp_all <;> native_decide
+catalog-additions/Algebra/BerggrenPellComplete.lean:76:  interval_cases n <;> simp_all <;> native_decide
+catalog-additions/Algebra/BerggrenPellComplete.lean:78:theorem B2iter_pyth_0 : (B2iter 0).1^2 + (B2iter 0).2.1^2 = (B2iter 0).2.2^2 := by native_decide
+catalog-additions/Algebra/BerggrenPellComplete.lean:80:theorem B2iter_pyth_1 : (B2iter 1).1^2 + (B2iter 1).2.1^2 = (B2iter 1).2.2^2 := by native_decide
+catalog-additions/Algebra/BerggrenPellComplete.lean:82:theorem B2iter_pyth_2 : (B2iter 2).1^2 + (B2iter 2).2.1^2 = (B2iter 2).2.2^2 := by native_decide
+catalog-additions/Algebra/BerggrenPellComplete.lean:84:theorem B2iter_pyth_3 : (B2iter 3).1^2 + (B2iter 3).2.1^2 = (B2iter 3).2.2^2 := by native_decide
+catalog-additions/Algebra/BerggrenPellComplete.lean:86:theorem B2iter_pyth_4 : (B2iter 4).1^2 + (B2iter 4).2.1^2 = (B2iter 4).2.2^2 := by native_decide
+catalog-additions/Algebra/BerggrenPellComplete.lean:90:    B2 * !![( 1 : ℤ); -1; 0] = !![-1; 1; 0] := by native_decide
+catalog-additions/Algebra/BerggrenPellComplete.lean:106:theorem pell_1 : pellSeq 1 = (3, 2) := by native_decide
+catalog-additions/Algebra/BerggrenPellComplete.lean:108:theorem pell_2 : pellSeq 2 = (17, 12) := by native_decide
+catalog-additions/Algebra/BerggrenPellComplete.lean:110:theorem pell_3 : pellSeq 3 = (99, 70) := by native_decide
+catalog-additions/Algebra/BerggrenPellComplete.lean:114:theorem pell_eq_0 : (pellSeq 0).1^2 - 2 * (pellSeq 0).2^2 = 1 := by native_decide
+catalog-additions/Algebra/BerggrenPellComplete.lean:116:theorem pell_eq_1 : (pellSeq 1).1^2 - 2 * (pellSeq 1).2^2 = 1 := by native_decide
+catalog-additions/Algebra/BerggrenPellComplete.lean:118:theorem pell_eq_2 : (pellSeq 2).1^2 - 2 * (pellSeq 2).2^2 = 1 := by native_decide
+catalog-additions/Algebra/BerggrenPellComplete.lean:120:theorem pell_eq_3 : (pellSeq 3).1^2 - 2 * (pellSeq 3).2^2 = 1 := by native_decide
+
+== Key declaration scopes ==
+/home/raver1975/newmath/lean/berggren-zeta/BerggrenZeta/BoundaryCorrection.lean:361:lemma interiorOppPart_card (N : ℕ) :
+/home/raver1975/newmath/lean/berggren-zeta/BerggrenZeta/BoundaryCorrection.lean:560:lemma oddOddInteriorPart_card (N : ℕ) :
+/home/raver1975/newmath/lean/berggren-zeta/BerggrenZeta/BoundaryCorrection.lean:807:lemma boundary_partition_counts (N : ℕ) :
+/home/raver1975/newmath/lean/berggren-zeta/BerggrenZeta/BoundaryCorrection.lean:828:theorem boundary_partition_coeff (N : ℕ) :
+/home/raver1975/newmath/lean/berggren-zeta/BerggrenZeta/BoundaryCorrection.lean:842:theorem boundary_partition_formal_dirichlet :
+/home/raver1975/newmath/lean/berggren-zeta/BerggrenZeta/PerronKernel.lean:12:theorem perron_pole_leakage (X t : ℝ) (hX : 0 < X) :
+/home/raver1975/newmath/lean/berggren-zeta/BerggrenZeta/PerronKernel.lean:49:lemma perron_kernel_abs_le (θ t : ℝ) :
+/home/raver1975/newmath/lean/berggren-zeta/BerggrenZeta/PerronKernel.lean:73:theorem perron_pole_leakage_bound (X t : ℝ) (hX : 0 < X) :
+
+== BoundaryCorrection / PerronKernel / RationalScale absence check ==
+no RationalScale/BoundaryCorrection.lean (as audited)
+
+== GlnArtin conditional class-number declarations ==
+23:`Quad5ClassNumberInputs` / `Quad23ClassNumberInputs` hold, then the class numbers are
+145:def Quad5ClassNumberInputs : Prop :=
+150:def Quad23ClassNumberInputs : Prop :=
+154:theorem classNumber_quad5_eq_two (h : Quad5ClassNumberInputs) :
+159:theorem classNumber_quad23_eq_three (h : Quad23ClassNumberInputs) :
+164:theorem exists_isHilbertClassField_quad5_finrank_two
+165:    (h : Quad5ClassNumberInputs) :
+169:  obtain ⟨L, hField, hNum, hAlg, ⟨hH⟩⟩ := exists_isHilbertClassField Quad5
+174:  rw [hH.finrank_eq_classNumber, classNumber_quad5_eq_two h]
+177:theorem exists_isHilbertClassField_quad23_finrank_three
+178:    (h : Quad23ClassNumberInputs) :
+182:  obtain ⟨L, hField, hNum, hAlg, ⟨hH⟩⟩ := exists_isHilbertClassField Quad23
+187:  rw [hH.finrank_eq_classNumber, classNumber_quad23_eq_three h]
+190:theorem card_classGroup_quad5_eq_two (h : Quad5ClassNumberInputs) :
+192:  classNumber_quad5_eq_two h
+195:theorem card_classGroup_quad23_eq_three (h : Quad23ClassNumberInputs) :
+197:  classNumber_quad23_eq_three h
+
+== native_decide counts ==
+32
+3
+
+== Engine/build artifacts present (not rebuilt) ==
+built tree exists: berggren-zeta/.lake/build
+built tree exists: rational-scale/.lake/build
+built tree exists: gln-artin/.lake/build
+built tree exists: catalog-additions/.lake/build
+built tree exists: mzv/.lake/build
+
+== live check_axioms.lean run in berggren-zeta ==
+'BerggrenZeta.berggren_closed_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerggrenZeta.Zarith_closed_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerggrenZeta.primSet_card_eq_sum_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerggrenZeta.interiorOppPart_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerggrenZeta.oddOddInteriorPart_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerggrenZeta.boundary_partition_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerggrenZeta.boundary_partition_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerggrenZeta.boundary_partition_formal_dirichlet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerggrenZeta.perron_pole_leakage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerggrenZeta.perron_kernel_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerggrenZeta.perron_pole_leakage_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

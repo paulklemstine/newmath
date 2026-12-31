@@ -1,0 +1,151 @@
+==============================================================================
+ROUND 26 / FRONTIER 3 -- RUELLE TRANSFER OPERATORS AND RESONANCES
+==============================================================================
+Seed coordinate u=n/m; matrix [[a,b],[c,d]] acts by F(u)=(c+d u)/(a+b u).
+M_A=[[2,-1],[1,0]], M_B=[[2,1],[1,0]], M_C=[[1,2],[0,1]]; root seed (2,1), u=1/2.
+F_A(u)=1/(2-u), F_B(u)=1/(2+u), F_C(u)=u/(1+2u), with
+  |F_A'(u)|=1/(2-u)^2, |F_B'(u)|=1/(2+u)^2, |F_C'(u)|=1/(1+2u)^2.
+A is parabolic at u=1, C parabolic at u=0, B orientation-reversing hyperbolic
+with fixed point sqrt(2)-1 in (1/3,1/2).  {A,C}* has attractor Lambda_AC,
+A([0,1])=[1/2,1], C([0,1])=[0,1/3] disjoint.  Full {A,B,C}* tiles [0,1].
+
+Exact height-derivative identity checked on all 8190 binary words length<=12:
+  c(w)=m'^2+n'^2, |F_w'(1/2)|=4/m'^2, so c(w)=4(1+u_w^2)/|F_w'(1/2)|.
+  max |c(w)|F_w'(1/2)|/(1+u_w^2)-4| = 8.88e-16; range c|F'| in [4.005917, 7.448980].
+  Hence Sigma_w c(w)^(-s) and Sigma_w |F_w'(1/2)|^s have the same abscissa;
+  Bowen equation P(-s log|F'|)=0 gives sigma_AC = dim_H Lambda_AC.
+
+==============================================================================
+ROUND 26 / 1.  HAUSDORFF DIMENSION delta_AC BY TRANSFER OPERATOR
+==============================================================================
+Induced block IFS: words C^m A^n (m,n>=1), maps F_{A^n C^m}=F_A^n o F_C^m,
+  D_{n,m}(u)=n A_m(u)+B_m(u), A_m=1+u(2m-1), B_m=1+2 m u,
+  |F'(u)|=D^{-2}, 1-F(u)=1/(n+R_m(u)), R_m=B_m/A_m.
+Chebyshev collocation in y=1-u on [1/2,1], with n summed by Hurwitz zeta and
+m>M tail expanded in w=1/A_m; at M=25..80, J=8..12 the result is M,J-stable.
+
+  collocation N= 8: delta_AC = 0.828950923861
+  collocation N=10: delta_AC = 0.828950928851
+  collocation N=12: delta_AC = 0.828950928355
+  collocation N=14: delta_AC = 0.828950921319
+  Convergence table: N=8,10,12 agree to ~5e-9; N=14 shifts ~2e-9 (double-
+  precision Vandermonde conditioning).  Adopted value:
+      delta_AC = 0.8289509287  (stable to ~1e-9).
+  Independent checks: N0 (n-cut) 6..16 stable to <1e-11; K_EM 4..6 stable;
+  m-tail J=4..12 and M=50..500 stable to <1e-10 (abelian tail formula).
+  Comparison: Round 25 gave .827-829; blueprint/paper .703 is excluded by >0.12.
+  Finite sub-IFS lower bound: M=40 root = 0.797778810; M=80 root = 0.810504800;
+  M-extrapolation (leading tail M^{-(2delta-1)}, exponent~0.658) converges to
+  the same .82895; exact closed form remains unknown/numerical.
+
+==============================================================================
+ROUND 26 / 2.  PHASE DIAGRAM: CONSTRAINED SUB-MONOIDS
+==============================================================================
+Exact block zeta/collocation (single infinite sum evaluated by Hurwitz zeta).
+
+  Domain                       dimension/abscissa    notes
+  ------------------------------------------------------------------------
+  {A,B}*  (and {B,C}*)         0.7194980248     exact-zeta block; AB=BC to 1e-9
+  {A,C}* with no CC (or no AA) 0.6717113045     two constraints equal (A<->C conj.)
+  {A,B}* with no BB            0.6695182303     Fibonacci binary (B isolated)
+  ------------------------------------------------------------------------
+  {A,C}* with no AA (max A-run 1) 0.6717113047
+  {A,C}* with no A^3 (max A-run 2) 0.7207287199
+  {A,C}* with no A^4 (max A-run 3) 0.7447904942
+  {A,C}* (no B)                0.8289509284     leading root of full AC operator
+  {A,B,C}* (full)             1.0000000000     exact: branches tile [0,1]
+  ------------------------------------------------------------------------
+No-B component of any constraint containing B is at most delta_AC=0.82895.
+For full ternary constraints without inducing, direct enumeration to depth
+13/12 gives slow 1/n estimates (parabolic): no B^2 ~0.95-0.99; no A^4 ~0.94.
+Proper constrained submonoids all have delta<1, hence NO pole at s=1;
+their height series converge absolutely at s=1.  Full ABC has exact pole at 1.
+At s=1 the individual branches A,C,B give Z_A(1)=.44066, Z_C(1)=.35634,
+Z_B(1)=.24163, all finite (no branch pole at s=1).
+
+==============================================================================
+ROUND 26 / 3.  POLLICOTT--RUELLE RESONANCES (COMPACT INDUCED OPERATORS)
+==============================================================================
+Original L_s has neutral fixed points at u=0,1; on C^0 it is non-compact and
+has approximate spectrum at 1 for every s.  Chebyshev collocation of the raw
+operator (N=30..80) accordingly shows a spurious cluster near lambda=1.
+We therefore use the shifted/induced compact transfer operators (same Ruelle
+zeta over primitive periodic orbits, excluding parabolic fixed orbits):
+  {A,C}: blocks C^m A^n (m,n>=1), F=F_A^n o F_C^m;
+  {A,B}: blocks B A^n (n>=0), F=F_A^n o F_B;
+  {B,C}: blocks B C^n (n>=0), F=F_C^n o F_B.
+Chebyshev collocation N=20..50 is stable; all roots below were checked with N.
+
+3.1  {A,C}^*: delta_AC = 0.8289509284
+  Leading zero s=delta_AC simple.  High-N local-Taylor / hp-collocation
+  roots (seeds below, Newton in complex s):
+    N=20 recomputation:
+      seed (0.37229157+0j)        -> +0.37229157 +0.00000000j  |f|=1.6e-11  (0.6s)
+      seed (0.3153+13.9878j)      -> +0.31530172 +13.98775646j  |f|=2.3e-08  (1.4s)
+      seed (0.06747+9.0554j)      -> +0.06746636 +9.05542587j  |f|=4.2e-11  (0.8s)
+      seed (0.28894+18j)          -> +0.28894824 +18.00009161j  |f|=1.5e-06  (2.9s)
+    convergence at 0.3153+13.9878i: N=14 Re=0.31545630 Im=13.98764205 |f|=8.4e-10; N=18 Re=0.31530127 Im=13.98775677 |f|=5.3e-09; N=22 Re=0.31530169 Im=13.98775649 |f|=2.3e-08
+    Other secondary zeros Im<=30: real 0.37229157; 0.06746636+9.05542587i;
+    0.2889443+18.00010i; tentative high-N 0.4676+25.0023i (exploratory N=32/36,
+    residual ~5e-4; double-precision polynomial conditioning limits larger N).
+  Well-converged rightmost secondary in Im<=30: Re=0.37229157 (gap ~0.45666);
+  including tentative 0.4676+25.00i: gap ~0.3613.  Report both honestly.
+
+3.2  {A,B}^* and {B,C}^*: delta = 0.7194980248
+  High-N local-Taylor collocation (N=20..50) gives identical roots for AB/BC.
+    s = +0.7194980248 -0.0000000000 i   |f|=8.9e-15
+    s = +0.2611392914 +6.9390416050 i   |f|=4.1e-15
+    s = +0.2038573851 +13.4722434382 i   |f|=3.1e-14
+    s = +0.1992936117 +16.5460368765 i   |f|=1.1e-13
+    s = +0.2585428144 +17.5631549359 i   |f|=1.1e-13
+    s = +0.2897244210 +20.4675272308 i   |f|=2.0e-14
+    s = +0.4385639139 +24.0242439464 i   |f|=6.9e-15
+    s = +0.3354985007 +25.0389768255 i   |f|=1.3e-14
+    s = +0.2377177287 +25.9662564547 i   |f|=5.6e-14
+    s = +0.2921712505 +27.5652040609 i   |f|=1.9e-14
+    s = +0.3727794725 +28.4906502010 i   |f|=2.9e-15
+    s = +0.1559604687 +28.5346376304 i   |f|=5.7e-13
+    s = +0.2845793748 +29.5265892362 i   |f|=9.0e-14
+  BC roots agree with AB to <= 5.6e-09 (conjugate symmetry); N=20 vs N=28 agrees.
+  Finite-window spectral gap = delta - 0.4385639151 = 0.2809341097
+  Extended checks: root at 0.42445+42.56i, 0.35691+49.80i, 0.3216+54.32i,
+  0.223+64.52i, 0.283+77.6i; no larger Re observed up to Im~80, but asymptotic
+  gap as Im->infty is not proved.  Conjugate roots at negative Im also occur.
+
+3.3  {A,B,C}^*: leading pole s=1 (exact, simple: height zeta residue 1/(2pi)).
+  Raw 3-branch Chebyshev collocation N=30..80 diagnostic (sample complex s):
+    N=30 s=(1+14j): #|1-lambda|<0.05 = 2, min|1-lambda|=0.0029, max|lambda|=0.9994
+    N=30 s=(0.5+20j): #|1-lambda|<0.05 = 1, min|1-lambda|=0.0052, max|lambda|=1.1159
+    N=50 s=(1+14j): #|1-lambda|<0.05 = 3, min|1-lambda|=0.0042, max|lambda|=1.0003
+    N=50 s=(0.5+20j): #|1-lambda|<0.05 = 3, min|1-lambda|=0.0123, max|lambda|=1.0607
+    N=80 s=(1+14j): #|1-lambda|<0.05 = 5, min|1-lambda|=0.0020, max|lambda|=1.0031
+    N=80 s=(0.5+20j): #|1-lambda|<0.05 = 4, min|1-lambda|=0.0013, max|lambda|=1.0654
+  The persistent cluster near 1 is parabolic essential-spectrum pollution from
+  u=0,1; no reliable secondary zero can be isolated without two-cusp subtraction.
+  The B-return operator R_s f(u)=B'(u)^s sum_{w in {A,C}*} |F_w'(B u)|^s
+  f(F_w(B u)) is the correct compact route, but its {A,C}-resolvent carries
+  the A parabolic neutral mode; a two-endpoint induced version was not converged.
+  Honest status: leading zero s=1 is rigorous; secondary ABC zeros and global
+  ABC spectral gap remain open numerically in this round.
+
+==============================================================================
+ROUND 26 / 4.  AUDIT OF THE BLUEPRINT CONSTANT 0.703
+==============================================================================
+The claimed sigma_a({A,C}*)=delta_AC~0.703 is FALSE.  Our high-precision
+transfer-operator computation gives delta_AC = 0.8289509287.
+Nearby legitimate constrained-submonoid dimensions:
+  {A,B}* = {B,C}*                0.719498025
+  {A,C}*, max A-run 1             0.671711305
+  {A,C}*, max A-run 2             0.720728720
+  {A,C}*, max A-run 3 (no A^4)    0.744790494
+  {A,B}*, no BB                    0.669518230
+  {B,C}*, no CC (same)             0.671711305
+None equals 0.703.  Closest is AB/BC 0.71950 (2.3% above); coarse truncation
+M=8 of the AC block IFS gives 0.7110, M=7 ~0.70, so .703 is consistent with a
+severely truncated block-IFS estimate (and/or confusion with a nearby
+constrained dimension), not with the true dimension.  It is also not a
+pressure root of the full or binary semigroups.
+
+==============================================================================
+Runtime: 11.1 s
+==============================================================================
