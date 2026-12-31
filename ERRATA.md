@@ -39,3 +39,20 @@ This file records known corrections that override earlier drafts in this reposit
   `round18/explicit-zero-sum.md`; full residue bookkeeping in `round19/zero-sum-2.md`.
 - Round-21 vertical residue divisor correction in `round22/pgl-numeric.md`.
 - Round-22 odd/even relation setup etc. in `round17/multiple-4.md`/`round18/multiple-5.md`.
+
+## 4. Revised synthesis paper and Round-25 corrections
+
+- `round25/revised-paper.tex` core norm-indexed identities are correct; remaining errors
+  corrected in `paper/pythagorean-trees-rational-scaling-audited.tex` and
+  `round25/revised-audit.md`:
+  Corollary 3.2 missing `ζ(2s)`; spectral zero-resonance argument conceptually wrong
+  (zeros are zeros, not poles); area is parity-filtered B2/C2 Witten quotient, not su(3);
+  `h(-D)`-forest claim false (correct `G[2]` character formula; D=5 has one connected
+  solution graph, class-labelled difference isolates a genus Hecke L-function);
+  quadruple θ3^3 is pure Eisenstein (no Shimura cusp/BSD link); A/C pure branches parabolic
+  but `<A,C>=Γ_θ` has full-circle limit set; Berggren transfer operator yields no new
+  Maass eigenvalues.
+- Lean: `BoundaryCorrection.lean` and `PerronKernel.lean` added under
+  `~/newmath/lean/berggren-zeta/`; analytic Perron/residue/zero part still unformalized.
+  `mzv/ShuffleTwoTwo.lean` and copied `BerggrenPellComplete.lean` use `native_decide`;
+  `RootSystemHeightZeta.lean` still contains pre-audit non-simply-laced formulas.

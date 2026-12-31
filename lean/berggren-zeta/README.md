@@ -68,3 +68,35 @@ the catalog's oriented-double spectral zeta `spectralZetaC s = ζ(s)^2 (1-2^{-s}
 This file is self-contained (mathlib only) because the old catalog
 `NumberTheory/SpectralZeta.lean` still imports the stale `Catalog.` module prefix.
 It is imported by `BerggrenZeta.lean` and built by `lake build`.
+
+## Round 25 addition: exact boundary correction and Perron kernel
+
+`BerggrenZeta/BoundaryCorrection.lean` formalizes the finite D₄-orbit partition
+behind `Z_prim(s) = 4 + 4·2^{-s} + 8(1+2^{-s})Z_T(s)` at the level of norm
+coefficients.  It defines the axis, diagonal, opposite-parity interior and odd-odd
+interior parts of `primSet N`, proves the disjoint union decomposition, the orbit
+cardinality `8`, the bijection `(m,n) ↦ (m+ni)/(1+i)` between odd-odd interior
+points of norm `2M` and opposite-parity interior points of norm `M`, and the exact
+coefficient identity
+
+`primCoeff N = (if N=1 then 4 else 0) + (if N=2 then 4 else 0) + 8 treeCoeff N + 8 (scaleTwo treeCoeff) N`.
+
+The function-level formal Dirichlet-series version is
+`boundary_partition_formal_dirichlet`.  No analytic convergence or
+`∑'` manipulation is formalized; `ζ_T` here is the coefficient series indexed by
+primitive pairs `0 < n < m` (`treeCoeff`), so the bijection from Euclid pairs to
+Pythagorean triples is not re-proved.
+
+`BerggrenZeta/PerronKernel.lean` proves the exact algebraic identity
+`perron_pole_leakage` for the real part of the Perron pole term
+`π X^{1/2+it}/(1/2+it)` and the bound `perron_pole_leakage_bound`, with
+`|((1/2)cos θ + t sin θ)/(1/4+t²)| ≤ 4/(1+|t|)`
+(`perron_kernel_abs_le`).  The Perron formula itself, `Res_{s=1} Z_{Z[i]} = π`
+(requiring `L(1,χ_{-4}) = π/4`), zero resonances, and Mellin smoothing are not
+formalized.
+
+Axiom audit:
+
+```bash
+lake env lean scripts/check_axioms.lean
+```

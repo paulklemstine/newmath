@@ -1,0 +1,18 @@
+import BerggrenZeta
+
+-- Main closed-form theorem
+#print axioms BerggrenZeta.berggren_closed_form
+#print axioms BerggrenZeta.Zarith_closed_form
+
+-- Round 25: D4 boundary partition / exact boundary correction
+#print axioms BerggrenZeta.primSet_card_eq_sum_parts
+#print axioms BerggrenZeta.interiorOppPart_card
+#print axioms BerggrenZeta.oddOddInteriorPart_card
+#print axioms BerggrenZeta.boundary_partition_counts
+#print axioms BerggrenZeta.boundary_partition_coeff
+#print axioms BerggrenZeta.boundary_partition_formal_dirichlet
+
+-- Round 25: Perron pole leakage algebraic kernel
+#print axioms BerggrenZeta.perron_pole_leakage
+#print axioms BerggrenZeta.perron_kernel_abs_le
+#print axioms BerggrenZeta.perron_pole_leakage_bound

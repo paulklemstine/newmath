@@ -8,8 +8,18 @@ significance, applications, sci-fi brainstorm). Round-6 agent reports live in `r
 theorem `BerggrenZeta.berggren_closed_form`), paper drafts in `paper/short-paper.md`
 and `paper/explicit-formula-note.md`; see `round7/EXECUTION_REPORT.md`.
 
-**Latest — Round 24 (`round24/SUMMARY.md`):** full audit of the submitted Berggren–Riemann
-paper (scaling errors corrected; true square-root-height pole theorem salvaged); exploratory
+**Latest — Round 25 (`round25/SUMMARY.md`):** audit of the revised synthesis paper and
+five-track stress test. Core norm-indexed identities confirmed; Corollary 3.2 missing
+`ζ(2s)`, spectral section, area=Witten (`B₂/C₂`, not `su(3)`), class-number forest, and
+quadruple/BSD claims corrected in **`paper/pythagorean-trees-rational-scaling-audited.tex`**.
+Hurwitz zeta equals `D4` theta and `θ3³` is pure Eisenstein (no BSD link); `D=5` has no
+two-tree forest but class-labelled differences isolate a genus Hecke L-function; `{A,C}*`
+semigroup attractor has dimension `δ≈0.828` while its group limit set is the full circle;
+Berggren transfer operator gives no new Maass eigenvalues; Lean
+`BoundaryCorrection.lean` + `PerronKernel.lean` formalized (build 8036, standard axioms).
+
+**Round 24 (`round24/SUMMARY.md`):** full audit of the submitted Berggren–Riemann paper
+(scaling errors corrected; true square-root-height pole theorem salvaged); exploratory
 results on generalized quadratic-form trees, depth/branch-restricted zetas, Pythagorean
 quadruple zetas (no BSD link), corrected spectral detector (6/6 zero peaks), and negative
 ML/GUE test. **Errata:** non-simply-laced `B/C/G₂` formulas in the Round-22/23 PGL paper
@@ -284,7 +294,8 @@ Bridge lemmas B1–B4 identified; gate reuse does not invalidate depth/degree bo
   round22/                              generalized Bruhat–Tits height zeta, PGL numerics/Lean, gln-artin Lean project, MZV certificates
   round23/                              OD-T/mean-square 4/3, (L*) attack, PGL audit/corrections, Lean root-system PGL, gln ray/real extension
   round24/                              audit of submitted Berggren–Riemann paper, corrected detector, generalized forms, depth/branches, quadruples, ML assessment
-  lean/berggren-zeta/                   Lean 4 project (main theorem: berggren_closed_form)
+  round25/                              revised-paper audit/corrected LaTeX, D=5 forests, Hurwitz/Waldspurger negative, transfer/subtree dynamics, Lean boundary/Perron
+  lean/berggren-zeta/                   Lean 4 project (main theorem: berggren_closed_form; BoundaryCorrection, PerronKernel)
   lean/rational-scale/                  standalone Lean project: seed-splitting, rational values, formal class-group L-series inversion, Artin transport, PGL height zeta
   lean/gln-artin/                       Lean v4.34.1 project: gln global class field theory, Hilbert class fields and Artin transport instances
   lean/mzv/                             Lean project: MZV double-shuffle certificate fragments

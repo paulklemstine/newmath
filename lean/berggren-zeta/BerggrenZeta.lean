@@ -5,6 +5,8 @@ import BerggrenZeta.FiniteProduct
 import BerggrenZeta.ClosedForm
 import BerggrenZeta.TreeZeta
 import BerggrenZeta.OrientedArea
+import BerggrenZeta.BoundaryCorrection
+import BerggrenZeta.PerronKernel
 
 /-!
 # The Berggren-tree zeta function
