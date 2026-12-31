@@ -1,0 +1,241 @@
+==============================================================================
+TASK 1: REAL QUADRATIC PRIMITIVE IDEAL ZETA
+==============================================================================
+
+Definitions (K real quadratic, discriminant D>0, h=h_K, R=log eps):
+  P_all(s)  = sum_{primitive integral ideals I} N(I)^-s = zeta_K(s)/zeta(2s)
+              (exact for every number field by Euler factors; no class group)
+  P_prin(s) = sum_{primitive PRINCIPAL ideals I} N(I)^-s
+            = 1/(h zeta(2s)) * sum_{chi in Cl(K)^} L_K(s,chi).
+The second is the positive-definiteness-adapted analogue of our imaginary
+P_K: primitive elements modulo the rank-1 unit group (one representative in
+the cone 1 <= |sigma_1/sigma_2| < eps^2, sigma_1>0).  Summing elements without
+modding out units diverges (infinitely many units of norm +-1).  For h=1 the
+two definitions coincide.  Residue formula (derived from Res zeta_K):
+  Res_{s=1} P_prin(s) = (1/h)(2^{r1} h R/(w sqrt D))/(pi^2/6)
+                      = 12 R/(pi^2 sqrt D)   (real quadratic, r1=2, w=2).
+It is independent of h; h and R are linked by L(1,chi_D)=2hR/sqrt D.
+
+-- (1a) Numerical check at s=2,3: formula vs direct cone sum (M=800) --
+  h=1 fields (P_prin = P_all = zeta(s)L(s,chi_D)/zeta(2s)):
+     D  h    lam_unit |     P(2) formula           direct       diff |     P(3) formula           direct       diff
+     5  1       2.618 |    1.07331262920    1.07331227608  -3.53e-07 |    1.01003098182    1.01003098182  -2.36e-13
+     8  1       5.828 |    1.32582521472    1.32582463716  -5.78e-07 |    1.13238875293    1.13238875293  -5.17e-13
+    12  1      13.928 |    1.44337567297    1.44337468293  -9.90e-07 |    1.16979658509    1.16979658508  -1.52e-12
+    13  1      10.908 |    1.28007737590    1.28007685397  -5.22e-07 |    1.07818737979    1.07818737979  -4.19e-13
+    17  1      65.985 |    1.71201617673    1.71201390278  -2.27e-06 |    1.28763895362    1.28763895361  -8.32e-12
+    21  1      22.956 |    1.24695937278    1.24695857983  -7.93e-07 |    1.05742339125    1.05742339125  -1.19e-12
+    24  1      97.990 |    1.53093108924    1.53092633757  -4.75e-06 |    1.18622223277    1.18622223272  -4.55e-11
+    28  1     253.996 |    1.61984774147    1.61983636093  -1.14e-05 |    1.21572335276    1.21572335248  -2.81e-10
+    29  1      26.963 |    1.15259175420    1.15259092433  -8.30e-07 |    1.02326326627    1.02326326626  -1.54e-12
+    33  1    2114.000 |    1.89902897406    1.89896920668  -5.98e-05 |    1.33520065644    1.33520064796  -8.47e-09
+    37  1     145.993 |    1.33296476194    1.33296075534  -4.01e-06 |    1.08497236329    1.08497236325  -3.97e-11
+    41  1    4098.000 |    1.82837574894    1.82826877096  -1.07e-04 |    1.30690656704    1.30690653733  -2.97e-08
+  h>1 fields (character formula; direct sum over primitive elements mod units):
+     D  h       Cl    lam_unit |     P(2) formula           direct       diff |     P(3) formula           direct       diff
+    40  2      [2]      37.974 |    1.11470288082    1.11470144855  -1.43e-06 |    1.01393623358    1.01393623358  -5.70e-12
+    60  2      [2]      61.984 |    1.08443533793    1.08443343725  -1.90e-06 |    1.00855874959    1.00855874958  -1.17e-11
+    65  2      [2]     257.996 |    1.19073345478    1.19072761118  -5.84e-06 |    1.03557176773    1.03557176762  -1.13e-10
+   145  4      [4]     577.998 |    1.08589123429    1.08588169518  -9.54e-06 |    1.01043497945    1.01043497901  -4.48e-10
+   229  3      [3]     226.996 |    1.02152743978    1.02152434113  -3.10e-06 |    1.00088238587    1.00088238581  -5.97e-11
+  (s=2 differences scale as O(M^-2) box/convergence tails; s=3 as O(M^-4).)
+
+-- (1b) Residue check: (s-1)P(s) extrapolated vs 12R/(pi^2 sqrt D) --
+  Exact Hurwitz L-values for h=1; genus-exact formulas for h=2 (D=d1*d2).
+     D  h            R   12R/(pi^2 sqrtD)       extrapolated       diff
+     5  1   0.48121183    0.2616572600923    0.2616572382192  -2.19e-08
+     8  1   0.88137359    0.3788755140407    0.3788754990346  -1.50e-08
+    12  1   1.31695790    0.4622349379375    0.4622349338257  -4.11e-09
+    13  1   1.19476322    0.4028948055904    0.4028948013704  -4.22e-09
+    17  1   2.09471255    0.6177055082759    0.6177055201351  +1.19e-08
+    21  1   1.56679924    0.4157049584007    0.4157049615368  +3.14e-09
+    24  1   2.29243167    0.5689476125306    0.5689476293745  +1.68e-08
+    28  1   2.76865938    0.6361682853108    0.6361683116368  +2.63e-08
+    29  1   1.64723115    0.3719093074256    0.3719093084548  +1.03e-09
+    33  1   3.82816847    0.8102435319733    0.8102435783926  +4.64e-08
+    37  1   2.49177985    0.4980699137050    0.4980699309016  +1.72e-08
+    41  1   4.15912713    0.7897538799620    0.7897539281893  +4.82e-08
+    40  2   1.81844646    0.3495843833583    0.3495843820460  -1.31e-09
+    60  2   2.06343707    0.3238896749660    0.3238896690239  -5.94e-09
+    65  2   2.77647228    0.4187146577780    0.4187146670265  +9.25e-09
+   145  4   3.17978544    0.3210667379656 (s=1.05: 0.352998; s=1.02: 0.333778; Euler tail-limited)
+   229  3   2.71246531    0.2179354860331 (s=1.05: 0.246765; s=1.02: 0.229269; Euler tail-limited)
+
+-- (1c) Exact special value P_K(2) for real quadratic fields --
+  For h=1, L(2,chi_D) = sqrt(D) pi^2 B_{2,chi_D}/D^2 (Dirichlet/Klingen-Siegel),
+  so P_K(2)=15 sqrt(D) B_{2,chi_D}/D^2 in Q(sqrt D).  B_{2,chi} exact rational:
+     D  B_{2,chi_D}  c with P(2)=c sqrt(D)     P(2) numeric    check formula
+     5          4/5                  12/25    1.07331262920    1.07331262920
+     8            2                  15/32    1.32582521472    1.32582521472
+    12            4                   5/12    1.44337567297    1.44337567297
+    13            4                 60/169    1.28007737590    1.28007737590
+    17            8                120/289    1.71201617673    1.71201617673
+    21            8                 40/147    1.24695937278    1.24695937278
+    24           12                   5/16    1.53093108924    1.53093108924
+    28           16                  15/49    1.61984774147    1.61984774147
+    29           12                180/841    1.15259175420    1.15259175420
+    33           24                 40/121    1.89902897406    1.89902897406
+    37           20               300/1369    1.33296476194    1.33296476194
+    41           32               480/1681    1.82837574894    1.82837574894
+  (These are the classical even-character L(2) evaluations, repackaged via P_K.)
+
+-- (1d) Scaled zeros at s=rho/2: denominator zeta(2s), numerator values --
+  For h=1, P_K(s)=zeta(s)L(s,chi_D)/zeta(2s).  At a nontrivial zero rho of zeta,
+  zeta(2s) vanishes at s0=rho/2.  Evaluated numerator and residue numerator:
+  zero #                    rho               s0=rho/2   |zeta(s0)|  |L(s0,chi_D)|  |N(s0)| / |Res|
+  D=5 (h=1):
+       1 (0.5 + 14.1347251417j) (0.25 + 7.06736257087j)  1.12634e+00    9.61773e-01      6.82889e-01
+       2 (0.5 + 21.0220396388j) (0.25 + 10.5110198194j)  1.65376e+00    1.30460e+00      9.48895e-01
+       3 (0.5 + 25.0108575801j) (0.25 + 12.5054287901j)  1.16165e+00    2.10756e+00      8.92401e-01
+  D=8 (h=1):
+       1 (0.5 + 14.1347251417j) (0.25 + 7.06736257087j)  1.12634e+00    1.64525e+00      1.16818e+00
+       2 (0.5 + 21.0220396388j) (0.25 + 10.5110198194j)  1.65376e+00    1.26288e+00      9.18550e-01
+       3 (0.5 + 25.0108575801j) (0.25 + 12.5054287901j)  1.16165e+00    1.13883e+00      4.82213e-01
+  For D=5,8,13,29 all displayed numerator values are nonzero: poles at rho/2
+  genuinely survive.  For h=2, D=40 numerator = zeta(s)L(s,chi_40)+L(s,chi_8)L(s,chi_5):
+  zero 1: s0=(0.25 + 7.06736257087j)  |N(s0)|=5.58467e+00
+  zero 2: s0=(0.25 + 10.5110198194j)  |N(s0)|=5.23152e+00
+
+  Analogue of the rho/2 story for real quadratic K:  denominator zeta(2s)
+  still produces pole candidates at s=rho/2; for h=1 the numerator
+  zeta(rho/2)L(rho/2,chi_D) is nonzero at the first zeros (checked), so they
+  are genuine poles.  Zeros of L(s,chi_D) at s=rho_D create ZEROS of P (not
+  poles) unless 2 rho_D is also a zero of zeta; for h>1 a cancellation of a
+  rho/2 pole would require the full numerator sum_chi L_K(rho/2,chi) to
+  vanish, which is not forced and would be an accidental coincidence (we did
+  not compute h>1 Hecke L in the critical strip).  Under RH the non-real poles
+  of P lie on Re s=1/4 (modulo such cancellations and the log-periodic poles
+  of /(1+2^{-s}) only for the Berggren tree, not here).
+[Task 1 finished at 33.1s]
+
+==============================================================================
+TASK 2: Q(sqrt 2) PELL SPINE vs REAL-QUADRATIC / B2 ZETAS
+==============================================================================
+
+B2 spine (Berggren B2 branch): (m_n,q_n)=(P_{n+1},P_n), c_n=m_n^2+q_n^2,
+  n>=1: 5,29,169,985,5741,...    (n=0 gives the degenerate c_0=1).
+Binet: c_n = A lam^n + B lam^{-n}, lam=3+2sqrt2=eps^2, eps=1+sqrt2,
+  A=(1+1/sqrt2)/2, B=(1-1/sqrt2)/2.
+  Conic: m_n^2-2m_n q_n-q_n^2=(-1)^n, equivalently (u,v)=(m-q,q) solves
+  u^2-2v^2=+-1, i.e. m_n+q_n sqrt2 is a Q(sqrt2) unit after the shear.
+  S_B2(s)=sum_{n>=1} c_n^{-s} converges absolutely for Re s>0 (c_n~A lam^n);
+  its binomial expansion
+    S_B2(s)=A^{-s} sum_{k>=0} binom(-s,k)(B/A)^k /(lam^{s+2k}-1)
+  continues it meromorphically to C with rightmost poles at s=2 pi i m/log lam
+  (Re s=0), then Re s=-2,-4,...; NO pole at s=1.
+  By contrast P_{Q(sqrt2)}(s)=zeta(s)L(s,chi_8)/zeta(2s) has a pole at s=1
+  (residue 12R/(pi^2 sqrt8)=3sqrt2 log(1+sqrt2)/pi^2) and converges only Re s>1.
+Thus no equality of Dirichlet series can hold; below we test values/ratios.
+
+-- (2a) B2 spine zeta at s=2,3: direct sum vs Binet series (120 terms) --
+  s=2: direct=0.041225135371401460096957427584278849  series=0.041225135371401460096957427584272686  diff=6.163e-33  tail_bound=7.789e-186
+  s=3: direct=0.0080412103190139398400050950995097598  series=0.0080412103190139398400050950995113006  diff=-1.541e-33  tail_bound=2.089e-278
+  (The tail bound is the geometric majorant for n>120; both agree to <1e-40.)
+
+-- (2b) Exact/numeric values at s=2,3 --
+  L(2,chi_8) = (0.8723580249548599417696951 + 0.0j) ; pi^2/(4 sqrt8) = 0.8723580249548599417696951
+  P_Qsqrt2(2) = 1.325825214724776608251583 ; exact 15 sqrt2/16 = 1.325825214724776608251583; Euler(P=30000) = 1.325825214724776657249095
+  P_Qsqrt2(3) = 1.132388752928269459729904 = zeta(3)L(3,chi_8)/zeta(6)
+  S_B2(2) = 0.04122513537140146009695743
+  S_B2(3) = 0.008041210319013939840005095
+  Z_hyp(2) = (0.056840309066158244431 + 0.0j)   (contains Catalan L(2,chi_4))
+  Z_hyp(3) = (0.0088323572882829861022 + 0.0j)
+  Z_area(2)= 0.029411764699429 (exact 1/34=0.029411764705882)
+  Z_area(3)= 0.004673423179719 (round-9 value 0.0046734231797188)
+
+-- (2c) Ratio tests at s=2,3 (no constant product/ratio) --
+  S_B2(2)/P(2) = 0.0310939442949   S_B2(3)/P(3) = 0.00710110401416
+  S_B2(2)/Z_area(2)=1.40165460294  S_B2(3)/Z_area(3)=1.72062533389
+  P(2)/Z_area(2)   =45.0780573105  P(3)/Z_area(3)   =242.303919286
+  P(2)/Z_hyp(2)    =(23.32543993 + 0.0j)  P(3)/Z_hyp(3)    =(128.209119714 + 0.0j)
+  S_B2(2)/Z_hyp(2) =(0.725279929837 + 0.0j)  S_B2(3)/Z_hyp(3) =(0.910426294652 + 0.0j)
+  All ratios change strongly between s=2 and s=3; no rational/constant ratio.
+  Rigorous reason: pole sets/abscissae differ (S_B2 rightmost pole Re=0,
+  P at s=1, Z_hyp at s=1, Z_area at s=1/2); a product/ratio identity would
+  force the same rightmost pole/abscissa.  The only exact link is the
+  regulator: the fundamental unit eps=1+sqrt2 has lam=eps^2=3+2sqrt2, so
+  R=log eps and Res P_{Q(sqrt2)}=12R/(pi^2 sqrt8)=(3sqrt2/(2pi^2))log lam,
+  while the B2 spine grows like lam^n=(3+2sqrt2)^n (its Binet base is lam).
+
+-- (2d) Anti-Fibonacci x^2+7 / D=-7 lead --
+  a_n=binom(n,2)+1 for n=1..8: [1, 2, 4, 7, 11, 16, 22, 29]
+  master identity 8a_n=(2n-1)^2+7 holds for n=1..99: True
+  prime divisors of a_n (n<=400) all p=7 or p=1,2,4 mod 7: True
+  s=2: A(s)=sum a_n^-s = 1.35083667501054 ; P_Q(sqrt-7)(s)=3.50143356429974 ; ratio=0.38579532
+  s=3: A(s)=sum a_n^-s = 1.14471607183881 ; P_Q(sqrt-7)(s)=2.58371169616245 ; ratio=0.44305101
+  A(s) converges only for Re s>1/2 (a_n~n^2/2), while P_{-7} converges Re s>1;
+  identity 2a_n=N_{Q(sqrt-7)}(n-1/2+sqrt-7/2) expresses a_n as one fixed-b
+  slice of the 2D norm form; no Euler product--so no Dirichlet-series equality.
+[Task 2 finished at 34.3s]
+
+==============================================================================
+TASK 3: CLASS-GROUP CHARACTER LADDER h=4,5,6 AND 47.1.b.a
+==============================================================================
+-- (3a) New discriminant checks at s=2,3 (formula vs direct box sum) --
+  P_K(s)= (2/(h zeta(2s))) sum_{chi in Cl(K)^} L_K(s,chi), w=2.
+      D  h       Cl  s           formula      direct M=600       diff
+   -120  4   [2, 2]  2     2.02123422979     2.02123372006  -5.10e-07
+   -120  4   [2, 2]  3     2.00048717957     2.00048717957  -1.34e-12
+   -136  4      [4]  2     2.01759947916     2.01759901159  -4.68e-07
+   -136  4      [4]  3     2.00035628285     2.00035628285  -8.29e-13
+   -103  5      [5]  2     2.02670251705     2.02670197816  -5.39e-07
+   -103  5      [5]  3     2.00071375494     2.00071375493  -9.21e-13
+   -104  6      [6]  2     2.02631830233     2.02631778070  -5.22e-07
+   -104  6      [6]  3     2.00069672090     2.00069672090  -5.47e-13
+   -152  6      [6]  2     2.01489507122     2.01489463759  -4.34e-07
+   -152  6      [6]  3     2.00026979458     2.00026979458  -5.72e-13
+   -424  6      [6]  2     2.00319714451     2.00319686369  -2.81e-07
+   -424  6      [6]  3     2.00002076001     2.00002076001  -9.08e-13
+  Residue prediction 12/(pi sqrt|D|) (h-independent): -120:0.348691  -136:0.327538  -103:0.376368  -104:0.374554  -152:0.309820  -424:0.185502  
+
+-- (3b) 47.1.b.a: coefficients, trace match, first zeros --
+  Cl(Q(sqrt-47)) = [5] (h=5); characters chi_k(g)=zeta_5^k, k=0..4.
+  coefficient check |a_n(chi_1)-a_n(chi_4)| max n<=45 = 4.80e-15
+  first coefficients a_n of L(chi_1) (D=-47): ['1.0', '0.61803399', '-1.618034', '-0.61803399', '0.0', '-1.0', '0.61803399', '-1.0', '1.618034', '0.0', '0.0', '1.0']
+  P_-47(2) formula=2.08662856410 direct(M=600)=2.08662775821 diff=-8.06e-07
+  P_-47(3) formula=2.00507454929 direct(M=600)=2.00507454929 diff=-1.08e-12
+  LMFDB 47.1.b.a trace match n=1..2000: mismatches=0, max|Tr-computed|=4.22e-15
+  functional equation k=1: |Lambda(s)-Lambda(1-s)| = 1.85e-32
+  functional equation k=2: |Lambda(s)-Lambda(1-s)| = 1.95e-32
+  L(2,chi_1) (AFE) = 0.931057660663704615873
+
+-- (3c) First zeros of L(s,chi_1) and L(s,chi_2) on Re s=1/2 --
+  k=1: 9 zeros up to T=15:
+    ['4.44331727518329', '5.404116671315933', '6.733806554739203', '8.810223959304494', '10.503690750227179', '11.528174281980682', '12.502773461257675', '13.547577205941707', '14.905310026168081']
+  k=2: 8 zeros up to T=15:
+    ['2.9874346957858506', '6.3410897892263165', '7.708508012105085', '8.974116803876313', '9.667695505826487', '10.84649755632745', '12.428212546097711', '13.818165161361321']
+  k=1 normalized consecutive gaps (mean 0.959, sample var 0.090): [0.514, 0.8, 1.413, 1.269, 0.811, 0.798, 0.883, 1.185]
+  (GUE Wigner surmise variance 3pi/8-1=0.178, GOE 4/pi-1=0.273;
+   only a handful of low zeros, so this is a consistency check, not a test.)
+[Task 3 finished at 114.2s]
+
+==============================================================================
+TASK 4: FACTORING / CRYPTO / NEWFORM-COUNT BOUNDARY (THEORETICAL)
+==============================================================================
+
+1. P_K(s)=(w/(h zeta(2s))) sum_chi L_K(s,chi) is an identity, not an algorithm.
+   For an arbitrary modulus N, forming the class group/discriminant data or
+   the characters chi requires knowing the field and its class group; in the
+   factoring application one only knows N (a product of two primes), and no
+   step of the identity produces a nontrivial gcd with N.
+2. The leading residue 12/(pi sqrt|D|) (imaginary) or 12R/(pi^2 sqrt D) (real)
+   is independent of h.  Class number/regulator information lives only in
+   finite parts and nontrivial character twists, so 'read h from the pole'
+   is impossible; numerical extraction of h would require the L-values of all
+   characters, i.e. more data than the residue.
+3. Gu-Martin boundary: counting weight-k newforms on Gamma_0(N) gives a
+   probabilistic factoring oracle, but the count is known only through
+   factorization (or via a ~N-dimensional space).  Our weight-one newform
+   47.1.b.a and Hecke L-function computations use fixed small conductor and
+   explicit class-group characters; they do not yield a poly(log N) count for
+   arbitrary N.  The open object remains a fast count A(k,N), B(k,N).
+4. Cohen-Lenstra: class-group distribution heuristics describe statistics of
+   Cl(K) over discriminants, not an efficient way to compute one class group
+   or factor N.  Our small h=4,5,6 examples are consistency checks of the
+   character decomposition, not new statistical evidence.
+5. Anti-Fibonacci / Q(sqrt-7) and Q(sqrt2)/Pell identities are structural
+   (prime support / norm forms / regulators), not factoring attacks.
+No new mathematical pathway to factoring is claimed; all of this is
+defensive/theoretical number theory with no keys or attack procedures.
+
+[total runtime 114.2s]

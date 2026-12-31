@@ -1,0 +1,42 @@
+name = "audit-catalog"
+defaultTargets = ["Audit"]
+
+[[require]]
+name = "mathlib"
+path = "/home/raver1975/lean/Catalog/.lake/packages/mathlib"
+
+[[lean_lib]]
+name = "Audit"
+globs = ["Audit"]
+
+[[lean_lib]]
+name = "Algebra"
+globs = ["Algebra.+"]
+
+[[lean_lib]]
+name = "Novelty"
+globs = ["Novelty.+"]
+
+[[lean_lib]]
+name = "Computation"
+globs = ["Computation.+"]
+
+[[lean_lib]]
+name = "Applications"
+globs = ["Applications.+"]
+
+[[lean_lib]]
+name = "Catalog"
+globs = ["Catalog.+"]
+
+[[lean_lib]]
+name = "Pythagorean"
+globs = ["Pythagorean.+"]
+
+[[lean_lib]]
+name = "MachineLearning"
+globs = ["MachineLearning.+"]
+
+[[lean_lib]]
+name = "Combinatorics"
+globs = ["Combinatorics.+"]

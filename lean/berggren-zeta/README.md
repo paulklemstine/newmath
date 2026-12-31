@@ -1,0 +1,70 @@
+# `berggren-zeta` — Lean 4 formalization
+
+Toolchain: `leanprover/lean4:v4.28.0` (Mathlib via path dependency on
+`/home/raver1975/lean/Catalog/.lake/packages/mathlib`, rev v4.28.0).
+
+## Main theorem
+
+`BerggrenZeta.berggren_closed_form` (`BerggrenZeta/ClosedForm.lean`):
+
+```lean
+theorem berggren_closed_form {s : ℂ} (hs : 1 < s.re) :
+    (∑' n : ℕ, f s n) =
+      riemannZeta s * LSeries (fun n : ℕ => chi4 (n : ZMod 4)) s /
+        ((1 + (2 : ℂ) ^ (-s)) * riemannZeta (2 * s))
+```
+
+where `f s n = g n * n^(-s)` and `g n = 2^(ω(n))` if every prime factor of `n` is
+`≡ 1 (mod 4)` (and `n ≠ 0`), else `0`.  This is `T(s) = 2 Z(s) + 1` where `Z` is the
+Berggren-tree zeta function.
+
+Verified: `#print axioms BerggrenZeta.berggren_closed_form` reports only
+`[propext, Classical.choice, Quot.sound]`; no `sorry`.
+
+## Build
+
+```bash
+cd ~/newmath/lean/berggren-zeta
+lake build
+```
+
+## Files
+
+- `BerggrenZeta/Defs.lean` — `chi4`, `admissible`, `g`, multiplicativity `g_mul_of_coprime`,
+  prime-power values `g_prime_pow`.
+- `BerggrenZeta/Summability.lean` — `σ₀(n)` comparison, `summable_norm_g_mul`
+  (absolute convergence for `Re s > 1`).
+- `BerggrenZeta/EulerProduct.lean` — `f`, `eulerProduct_f`, local factors:
+  `local_two = 1`, `local_one_mod_four = (1+x)/(1-x)`, `local_three_mod_four = 1`.
+- `BerggrenZeta/FiniteProduct.lean` — finite-product identity for any finite prime set
+  containing `2` (`finite_product_identity`).
+- `BerggrenZeta/ClosedForm.lean` — limits via Mathlib's Euler products for `ζ(s)`,
+  `L(s,χ₄)` and `ζ(2s)`; main theorem `berggren_closed_form`.
+- `BerggrenZeta/TreeZeta.lean` — `Zarith s = (T(s) − 1)/2` and `Zarith_closed_form`
+  (the same identity in tree-zeta shape).
+
+## What is not formalized yet
+
+- the combinatorial bijection between the Berggren tree nodes and the admissible
+  coefficients `g` (i.e. `Z(s) = (T(s) - 1)/2` with `Z(s) = Σ_{words} c(w)^{-s}`);
+  the six sorry-free files in `~/lean/Catalog/Computation/BerggrenZeta*.lean` give the
+  tree side;
+- legs, twists, the class-group theorem, the area/Witten B₂ identity;
+- continuation to `Re s > 1/2` and the residue `1/(2π)`.
+
+## Round 11 addition: oriented spectral zeta quotient
+
+`BerggrenZeta/OrientedArea.lean` records the algebraic identity behind the
+round-10 catalog claim linking the primitive Pythagorean-area denominator to
+the catalog's oriented-double spectral zeta `spectralZetaC s = ζ(s)^2 (1-2^{-s})`:
+
+- `spectralZetaC_four_mul_zeta_two`: `SC(4s) · ζ(2s)^2 = SC(2s) · ζ(4s)^2 · (1 + 2^{-2s})`
+  (the common factor `1 - 2^{-2s}` cancels);
+- `areaZeta_eq_spectralZeta`: on the non-vanishing domain,
+  `A(s) / ((1+2^{-2s}) ζ(4s)) = A(s) SC(2s) ζ(4s) / (ζ(2s)^2 SC(4s))`;
+- `one_add_two_cpow_quarterPeriod`: at `s = -(2m+1) · (2πi/log2)/4`,
+  the factor `1 + 2^{-2s}` vanishes.
+
+This file is self-contained (mathlib only) because the old catalog
+`NumberTheory/SpectralZeta.lean` still imports the stale `Catalog.` module prefix.
+It is imported by `BerggrenZeta.lean` and built by `lake build`.

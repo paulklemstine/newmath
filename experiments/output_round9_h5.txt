@@ -1,0 +1,204 @@
+==============================================================================
+ROUND 9: class number 5, weight-1 newform 47.1.b.a, finite part at s=1
+==============================================================================
+
+==============================================================================
+PRIMARY FIELD: Q(sqrt(-47)), D = -47, O_K = Z[(1+sqrt(-47))/2]
+  norm form N(a+b eta) = a^2 + a b + 12 b^2,  w_K = 2
+==============================================================================
+Reduced primitive positive-definite forms (Gauss reduction): h = 5
+  class 0: (1, 1, 12)   (g^0)
+  class 1: (2, -1, 6)   (g^4)
+  class 2: (2, 1, 6)   (g^1)
+  class 3: (3, -1, 4)   (g^2)
+  class 4: (3, 1, 4)   (g^3)
+Class-group multiplication table (rows/cols = class indices):
+  0: [0, 1, 2, 3, 4]
+  1: [1, 4, 0, 2, 3]
+  2: [2, 0, 3, 4, 1]
+  3: [3, 2, 4, 1, 0]
+  4: [4, 3, 1, 0, 2]
+Generator: g = class 2 = (2, 1, 6) = reduced form of prime 2
+Exponent map class -> e (class = g^e): {0: 0, 2: 1, 3: 2, 4: 3, 1: 4}
+Conjugation class [a,-b,c] = inverse (g^e -> g^(-e)): True
+Small primes: splitting type and class exponent e (class = g^e):
+  2:split(e=1), 3:split(e=3), 5:inert, 7:split(e=4), 11:inert, 13:inert, 17:split(e=3), 19:inert, 23:inert, 29:inert, 31:inert, 37:split(e=3), 41:inert, 43:inert, 47:ram(e=0)
+Euler-product prime cut-off for D=-47: P = 200000
+Formula: P_K(s) = (2/(5 zeta(2s))) [zeta_K + 2L(chi_1)+2L(chi_2)]
+
+s = 2:
+  L(chi_0)=zeta_K exact = 2.381138272219221
+  L(chi_0) Euler (P=200000) = 2.381137364405482   (exact-Euler = 9.078e-7)
+  L(chi_1)=L(chi_4) = 0.9310576607190555
+  L(chi_2)=L(chi_3) = 0.7013814211378759
+  formula P_K(2) [trivial char exact] = 2.08662856347402499
+  formula P_K(2) [all Euler products] = 2.08662822796843453
+  (all-Euler shift = -3.355e-7)
+  box M= 200: direct = 2.086621353948762   direct-formula = -7.2095e-06   (diff*M^2 = -0.28838)
+  box M= 400: direct = 2.086626752432821   direct-formula = -1.8110e-06   (diff*M^2 = -0.28977)
+  box M= 600: direct = 2.086627758205326   direct-formula = -8.0527e-07   (diff*M^2 = -0.28990)
+  box M= 800: direct = 2.086628110562786   direct-formula = -4.5291e-07   (diff*M^2 = -0.28986)
+  box M=1000: direct = 2.086628273387456   direct-formula = -2.9009e-07   (diff*M^2 = -0.29009)
+
+s = 3:
+  L(chi_0)=zeta_K exact = 1.417596014411518
+  L(chi_0) Euler (P=200000) = 1.417596014410116   (exact-Euler = 1.402e-12)
+  L(chi_1)=L(chi_4) = 1.005644887916368
+  L(chi_2)=L(chi_3) = 0.8353679567331794
+  formula P_K(3) [trivial char exact] = 2.00507454929242484
+  formula P_K(3) [all Euler products] = 2.00507454929187356
+  (all-Euler shift = -5.513e-13)
+  box M= 200: direct = 2.005074549224884   direct-formula = -6.7541e-11   (diff*M^4 = -0.10807)
+  box M= 400: direct = 2.005074549288165   direct-formula = -4.2597e-12   (diff*M^4 = -0.10905)
+  box M= 600: direct = 2.005074549291582   direct-formula = -8.4244e-13   (diff*M^4 = -0.10918)
+  box M= 800: direct = 2.005074549292158   direct-formula = -2.6690e-13   (diff*M^4 = -0.10932)
+  box M=1000: direct = 2.005074549292315   direct-formula = -1.1013e-13   (diff*M^4 = -0.11013)
+
+------------------------------------------------------------------------------
+Residue check from the character formula, D=-47:
+  prediction 12/(pi sqrt(47)) = 0.557163226102732921
+  s             (s-1)P_K(s)          L(chi_1)          L(chi_2)
+      1.05  0.61484485996306886  0.66945233729138  0.46769483338029
+      1.02  0.579988526875385758  0.65595366907102  0.45759744421057
+      1.01  0.568535575213233229  0.65137033468922  0.45418782113237
+     1.005  0.562839421085426424  0.64906297907865  0.45247481629527
+     1.001  0.558296877945709235  0.64720957263823  0.45110048792312
+    1.0001  0.557276555695919606  0.64679163542107  0.45079078391529
+   1.00001  0.557174558706385198  0.64674982310361  0.45075980382096
+  linear extrapolation of last two points to s=1: 0.557163225707548041
+  intercept - target = -3.952e-10
+
+------------------------------------------------------------------------------
+Match with weight-1 newform 47.1.b.a (LMFDB):
+  URL: https://www.lmfdb.org/api/mf_newforms/?_format=json&label=47.1.b.a
+  retrieved from: cached JSON /tmp/opencode/lmfdb_47.json
+  label=47.1.b.a weight=1 level=47 dim=2 char_order=2 field_poly=[-1, -1, 1] cm_discs=[-47]
+  qexp_display: q+(-1+\beta )q^{2}-\beta q^{3}+(1-\beta )q^{4}-q^{6}+\cdots
+
+  Table for primes p <= 100: e = class exponent (class = g^e);
+  for split p, a_p = 2cos(2 pi e/5) in Q(sqrt5); inert a_p=0; ram a_p=1.
+  'our tr' = a_p + a_p' ; LMFDB trace = Tr(a_p).
+  p    type    e    a_p (numeric)   exact a_p        our tr   LMFDB tr  ok
+  2    split    1      +0.618034   (sqrt5-1)/2       -1.0        -1  YES
+  3    split    3      -1.618034   -(1+sqrt5)/2      -1.0        -1  YES
+  5    inert    -              0   0                  0.0         0  YES
+  7    split    4      +0.618034   (sqrt5-1)/2       -1.0        -1  YES
+  11   inert    -              0   0                  0.0         0  YES
+  13   inert    -              0   0                  0.0         0  YES
+  17   split    3      -1.618034   -(1+sqrt5)/2      -1.0        -1  YES
+  19   inert    -              0   0                  0.0         0  YES
+  23   inert    -              0   0                  0.0         0  YES
+  29   inert    -              0   0                  0.0         0  YES
+  31   inert    -              0   0                  0.0         0  YES
+  37   split    3      -1.618034   -(1+sqrt5)/2      -1.0        -1  YES
+  41   inert    -              0   0                  0.0         0  YES
+  43   inert    -              0   0                  0.0         0  YES
+  47   ram      0              1   1                  2.0         2  YES
+  53   split    1      +0.618034   (sqrt5-1)/2       -1.0        -1  YES
+  59   split    4      +0.618034   (sqrt5-1)/2       -1.0        -1  YES
+  61   split    4      +0.618034   (sqrt5-1)/2       -1.0        -1  YES
+  67   inert    -              0   0                  0.0         0  YES
+  71   split    2      -1.618034   -(1+sqrt5)/2      -1.0        -1  YES
+  73   inert    -              0   0                  0.0         0  YES
+  79   split    2      -1.618034   -(1+sqrt5)/2      -1.0        -1  YES
+  83   split    0      +2.000000   2                  4.0         4  YES
+  89   split    1      +0.618034   (sqrt5-1)/2       -1.0        -1  YES
+  97   split    1      +0.618034   (sqrt5-1)/2       -1.0        -1  YES
+
+  Full trace check for n=1..2000 (cached JSON /tmp/opencode/lmfdb_47.json): mismatches=0, max|trace-round|= 8.88e-16
+
+------------------------------------------------------------------------------
+Finite part at s=1 for D=-47:
+  theta-series Epstein finite parts for all 5 reduced forms:
+    form (1, 1, 12): FP Z_Q(s) = 0.8192528722287226995148
+    form (2, -1, 6): FP Z_Q(s) = -0.1904140423352022510078
+    form (2, 1, 6): FP Z_Q(s) = -0.1904140423352022510078
+    form (3, -1, 4): FP Z_Q(s) = -0.3657223176750386072904
+    form (3, 1, 4): FP Z_Q(s) = -0.3657223176750386072904
+  tau_K = (1+i sqrt47)/2, log|eta(tau_K)|^2 = -1.79480617646161318079
+  FP Z_Q principal (theta) = 0.8192528722287226995148
+  FP Z_Q principal (Kronecker eta formula) = 0.8192528722287226995148
+  difference = 9.912e-27
+  FP zeta_K (from zeta(s)L(s,chi_D), quadratic extrap) = -0.1465099238958886395289
+  (1/w) sum_c FP Z_Qc = -0.1465099238958795085409  diff = 9.131e-15
+  L(1,chi_1) from theta partials = 0.64666083128645259894
+  L(1,chi_2) from theta partials = 0.45066022094739052973
+  2 L(1,chi_1)+2 L(1,chi_2) = 2.1946421044676862573
+  S1 = (h/w) FP Z_Q - FP zeta_K = 2.1946421044676953883   diff = 9.131e-15
+  Finite part C_K = constant term of P_K(s) at s=1:
+    C_K (from theta FP Z_Q) = 1.13316863563012932584346
+    C_K (Kronecker eta formula) = 1.13316863563012932584346  diff = 6.026e-27
+    C_K (character decomposition S1+B) = 1.13316863563012932584346  diff = 0.0
+    zeta(2) = 1.6449340668482264365, zeta'(2) = -0.9375482543158437537
+
+[time so far: 17.7s]
+
+==============================================================================
+SECOND FIELD: Q(sqrt(-79)), D = -79, O_K = Z[(1+sqrt(-79))/2]
+  norm form N(a+b eta) = a^2 + a b + 20 b^2, w_K = 2
+==============================================================================
+Reduced primitive positive-definite forms: h = 5
+  class 0: (1, 1, 20)   (g^0)
+  class 1: (2, -1, 10)   (g^4)
+  class 2: (2, 1, 10)   (g^1)
+  class 3: (4, -1, 5)   (g^3)
+  class 4: (4, 1, 5)   (g^2)
+Class-group multiplication table:
+  0: [0, 1, 2, 3, 4]
+  1: [1, 3, 0, 4, 2]
+  2: [2, 0, 4, 1, 3]
+  3: [3, 4, 1, 2, 0]
+  4: [4, 2, 3, 0, 1]
+Generator: g = class 2 = (2, 1, 10) = reduced form of prime 2
+Exponent map class -> e: {0: 0, 2: 1, 4: 2, 3: 3, 1: 4}
+Conjugation class = inverse: True
+Euler-product prime cut-off: P = 100000
+Formula: P_K(s) = (2/(5 zeta(2s))) [zeta_K + 2L(chi_1)+2L(chi_2)]
+
+s = 2:
+  L(chi_0)=zeta_K exact = 2.039942055024551
+  L(chi_1)=L(chi_4) = 1.047754766520759
+  L(chi_2)=L(chi_3) = 0.6918639586797401
+  formula P_K(2) = 2.03975275907218183
+  box M= 200: direct = 2.039747298219314   direct-formula = -5.4609e-06   (diff*M^2 = -0.21843)
+  box M= 400: direct = 2.039751387132321   direct-formula = -1.3719e-06   (diff*M^2 = -0.21951)
+  box M= 600: direct = 2.039752148778237   direct-formula = -6.1029e-07   (diff*M^2 = -0.21971)
+  box M= 800: direct = 2.039752415596887   direct-formula = -3.4348e-07   (diff*M^2 = -0.21982)
+
+s = 3:
+  L(chi_0)=zeta_K exact = 1.333056584945335
+  L(chi_1)=L(chi_4) = 1.053859462551961
+  L(chi_2)=L(chi_3) = 0.8247316808402234
+  formula P_K(3) = 2.00138539768505786
+  box M= 200: direct = 2.001385397633899   direct-formula = -5.1159e-11   (diff*M^4 = -0.08185)
+  box M= 400: direct = 2.001385397681824   direct-formula = -3.2334e-12   (diff*M^4 = -0.08278)
+  box M= 600: direct = 2.001385397684412   direct-formula = -6.4615e-13   (diff*M^4 = -0.08374)
+  box M= 800: direct = 2.001385397684847   direct-formula = -2.1050e-13   (diff*M^4 = -0.08622)
+
+
+[time so far: 18.9s]
+
+==============================================================================
+STRUCTURE CHECKS FOR D = -103 AND D = -127
+==============================================================================
+D = -103: reduced forms (h=5):
+  class 0: (1, 1, 26)   (g^0)
+  class 1: (2, -1, 13)   (g^4)
+  class 2: (2, 1, 13)   (g^1)
+  class 3: (4, -3, 7)   (g^2)
+  class 4: (4, 3, 7)   (g^3)
+  multiplication table rows: [[0, 1, 2, 3, 4], [1, 4, 0, 2, 3], [2, 0, 3, 4, 1], [3, 2, 4, 1, 0], [4, 3, 1, 0, 2]]
+  generator g = class 2 = (2, 1, 13), exponent map = {0: 0, 2: 1, 3: 2, 4: 3, 1: 4}
+  Cl(K) = C5 (all nonidentity order 5); conjugation=inverse: True
+
+D = -127: reduced forms (h=5):
+  class 0: (1, 1, 32)   (g^0)
+  class 1: (2, -1, 16)   (g^4)
+  class 2: (2, 1, 16)   (g^1)
+  class 3: (4, -1, 8)   (g^3)
+  class 4: (4, 1, 8)   (g^2)
+  multiplication table rows: [[0, 1, 2, 3, 4], [1, 3, 0, 4, 2], [2, 0, 4, 1, 3], [3, 4, 1, 2, 0], [4, 2, 3, 0, 1]]
+  generator g = class 2 = (2, 1, 16), exponent map = {0: 0, 2: 1, 4: 2, 3: 3, 1: 4}
+  Cl(K) = C5 (all nonidentity order 5); conjugation=inverse: True
+
+[total time: 18.9s]

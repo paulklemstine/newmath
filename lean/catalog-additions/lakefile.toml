@@ -1,0 +1,14 @@
+name = "catalog-additions"
+defaultTargets = ["Algebra", "Computation"]
+
+[[require]]
+name = "mathlib"
+path = "/home/raver1975/lean/Catalog/.lake/packages/mathlib"
+
+[[lean_lib]]
+name = "Algebra"
+globs = ["Algebra.+"]
+
+[[lean_lib]]
+name = "Computation"
+globs = ["Computation.+"]

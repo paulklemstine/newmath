@@ -1,0 +1,21 @@
+import GlnArtin
+
+#print axioms ClassFieldTheory.existence_theorem
+#print axioms ClassFieldTheory.artin_reciprocity
+#print axioms ClassFieldTheory.chebotarev
+#print axioms GlnArtin.rayIdeals_top_eq_principalRange
+#print axioms GlnArtin.idealClassEquiv
+#print axioms GlnArtin.exists_isHilbertClassField_of_noRealEmbeddings
+#print axioms GlnArtin.exists_artinTransport_of_noRealEmbeddings
+#print axioms GlnArtin.noRealEmbeddings_of_isTotallyComplex
+#print axioms GlnArtin.irreducible_X_sq_add_C
+#print axioms GlnArtin.noRealEmbeddings_adjoinRoot_X_sq_add
+#print axioms GlnArtin.noRealEmbeddings_quad5
+#print axioms GlnArtin.noRealEmbeddings_quad23
+#print axioms GlnArtin.noRealEmbeddings_cyclotomic3
+#print axioms GlnArtin.exists_isHilbertClassField_quad5
+#print axioms GlnArtin.exists_isHilbertClassField_quad23
+#print axioms GlnArtin.exists_artinTransport_quad5
+#print axioms GlnArtin.exists_artinTransport_quad23
+#print axioms GlnArtin.exists_isHilbertClassField_cyclotomic3
+#print axioms GlnArtin.exists_artinTransport_cyclotomic3

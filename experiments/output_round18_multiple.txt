@@ -1,0 +1,126 @@
+==============================================================================
+ROUND 18: multiple root-system Witten zetas V
+Date: 2026-12-30; script pythagorean_zeta_round18_multiple.py
+==============================================================================
+
+==============================================================================
+A. D=6 level-2 double-zeta relation and true relation space (weight 12)
+==============================================================================
+Ten tuples and their exact reductions are evaluated below.
+E-basis ordering: 31 symbols = 3*10 parity sums + O.
+Computing 30 colored double zetas at 70 dps (may take ~25 s)...
+  (1, 1, 1, 3) W_p(2)/pi^12 = 0.000000000381026635849681247020417374164159213809229467257
+  (1, 1, 2, 2) W_p(2)/pi^12 = 0.00000000085452580024599649204990745057782691770164966883977
+  (1, 1, 3, 1) W_p(2)/pi^12 = 0.000000001918917572664398765986807927994374420032682003264
+  (1, 2, 1, 2) W_p(2)/pi^12 = 0.0000000034849847121040220308081215802907101236748978805473
+  (1, 2, 2, 1) W_p(2)/pi^12 = 0.000000007781753813499845245876991908737940483972230003976
+  (1, 3, 1, 1) W_p(2)/pi^12 = 0.000000032438259641655672696941797857754268471467352353913
+  (2, 1, 1, 2) W_p(2)/pi^12 = 0.0000000034228704863625498546133466768387403308038228673149
+  (2, 1, 2, 1) W_p(2)/pi^12 = 0.0000000077150242678895933916370298769014152916568620961273
+  (2, 2, 1, 1) W_p(2)/pi^12 = 0.000000030891936737660477414165698324415851281341633300957
+  (3, 1, 1, 1) W_p(2)/pi^12 = 0.000000031590235494142607475427035232018605699114413615116
+
+Formal rank of ten W vectors in 31-dim E basis: 9 (second prime 9)
+Six-vector homogeneous relation basis rank = 6; Q-rank ten values <= 4
+  [0, 1, 0, 1, -2, 0, -8, 1, 1, 0]  residual=6.369e-77
+  [3536, -369, -442, -369, 1360, 0, -600, 2637, -899, 0]  residual=5.913e-72
+  [884, 243, -221, 243, -1546, -221, -2832, 0, 0, 884]  residual=1.247e-72
+  [0, 9, 3, 9, 31, 3, -112, 0, 0, 0]  residual=6.058e-75
+  [0, -135, 32, -135, -66, 32, 0, 0, 0, 0]  residual=4.286e-73
+  [0, 10971, 0, 10971, -6118, 0, 0, 0, 0, 0]  residual=3.387e-71
+
+c parity-basis certificate: support=22 symbols, LCM denominator=2829645, residual/pi^12=5.5280308e-72
+    ('O',)         : -8393237504
+    ('eo', 2, 10)  : 47269441536
+    ('eo', 3, 9)   : 12519991296
+    ('eo', 4, 8)   : 8626333440
+    ('eo', 5, 7)   : 234564096
+    ('eo', 6, 6)   : -1211914496
+    ('eo', 9, 3)   : -6996590592
+    ('eo', 11, 1)  : -66882186919936
+    ('oe', 2, 10)  : 26693198831616
+    ('oe', 3, 9)   : 10252484591616
+    ('oe', 4, 8)   : 3529881845760
+    ('oe', 5, 7)   : 960774537216
+    ('oe', 6, 6)   : 158878081024
+    ('oe', 9, 3)   : -6996590592
+    ('oe', 11, 1)  : -41354039296
+    ('oo', 2, 10)  : 47269441536
+    ('oo', 3, 9)   : 12519991296
+    ('oo', 4, 8)   : 8626333440
+    ('oo', 5, 7)   : 234564096
+    ('oo', 6, 6)   : -1211914496
+    ('oo', 9, 3)   : -6996590592
+    ('oo', 11, 1)  : -41354039296
+
+Observed Q-rank of 31 parity values (60 dps LLL, C=10^40): 7  (kernel dim 24)
+  first 8 residuals (val, maxcoef): [('0.0', 2), ('0.0', 5), ('0.0', 5), ('0.0', 9), ('0.0', 19), ('1.24e-73', 3), ('4.16e-73', 3), ('4.33e-73', 2)]
+  rank(products)=3, rank(products + five U(odd,odd) values)=7
+  adding log(2)*zeta(11) to the 6-symbol U+O span gives rank 7 (outside 31 basis).
+  level-2 cusp modular relation [1, -14, -18, -14, 1]  residual=1.123e-72
+  level-2 cusp modular relation [1, -18, 23, -18, 1]  residual=8.843e-75
+
+Exact colored level-2 double-shuffle space D_{12,2} induced on 31 symbols:
+  rank=15, quotient dim=16
+  + two level-2 cusp relations: rank=17, quotient dim=14
+  rel0: in colored DS? True ; in DS+cusp? True
+  rel1: in colored DS? False ; in DS+cusp? False
+  rel2: in colored DS? False ; in DS+cusp? False
+  rel3: in colored DS? False ; in DS+cusp? False
+  rel4: in colored DS? False ; in DS+cusp? False
+  rel5: in colored DS? False ; in DS+cusp? False
+  Hirose period-polynomial space W^+_{10,2} has dim 4; its two
+  non-boundary relations lie in DS+cusp; the boundary ones reduce to
+  colored double-shuffle + single-zeta terms.  c is not in DS+cusp.
+  Actual numerical relation rank of the 31 symbols is 24
+  (space dim 7), so 7 relations lie beyond DS+cusp (rank 17).
+  Basis of the 7-dim value space: O plus 3 products and 5 U(odd,odd)
+  alternating double sums (8 generators with one relation).
+[section A time 23.5 s]
+
+==============================================================================
+B. Relation module at D=6,8,10,12: formal, double-shuffle and actual
+==============================================================================
+D | E_syms | W_formal | DS_rank | DS_quot | W_after_DS | note
+ 6 |     31 |        9 |      15 |      16 |          9 |
+ 8 |     43 |       20 |      21 |      22 |         15 |
+   D=8: selected 15 W rows independent modulo DS; evaluating at 80 dps...
+   D=8 actual rank = 14 (relations found 1; coeff bound ~10^4)
+   best residuals (val,maxcoef): [('5.47e-66', 3892), ('1.04e-62', 24949), ('5.74e-62', 20778), ('6.76e-62', 20195)]
+10 |     55 |       28 |      27 |      28 |         21 |
+    tuple 0/165 (1, 1, 1, 9)  (0.0s)
+    tuple 20/165 (1, 3, 4, 4)  (9.8s)
+    tuple 40/165 (1, 7, 2, 2)  (15.1s)
+    tuple 60/165 (2, 3, 1, 6)  (22.7s)
+    tuple 80/165 (2, 8, 1, 1)  (28.2s)
+    tuple 100/165 (3, 4, 2, 3)  (35.6s)
+    tuple 120/165 (4, 3, 1, 4)  (41.6s)
+    tuple 140/165 (5, 3, 2, 2)  (47.6s)
+    tuple 160/165 (7, 3, 1, 1)  (53.2s)
+12 |     67 |       36 |      33 |      34 |         27 |
+
+Exact formal W ranks (in full E-symbol basis, two primes agree):
+  D=6: W_formal=9 ; D=8: 20 ; D=10: 28 ; D=12: 36.
+  Colored DS ranks are exactly 3D-3 = 15,21,27,33; quotients 3D-2.
+  W-after-DS ranks are 9,15,21,27 = 3D-9.
+Observed actual ranks: D=6 -> 4 (kernel 6 among ten W; 4 beyond DS);
+  D=8 -> 14 (one relation beyond DS, coefficients max ~3892);
+  D=10,12 high-precision actual ranks not resolved here due coefficient
+  size/dimension; bounds: actual rank <= 21 (D=10), <=27 (D=12).
+[section B time 137.3 s]
+
+==============================================================================
+C. New exact G2 KMT values: D=21 at s=4
+==============================================================================
+W_(a,b,b,b,a,a)(s)/pi^(s*D) with D=3(a+b), a+b=7, s=4; from KMT-V Thm 6.1.
+  (a,b)=(1,6) W/pi^84 = 18583401445333556997033447140551369288003305545421959801/8118288985673907410218910971285149190988696809357847229182890107249254436814958557061605518189033292800000000000000000000
+  (a,b)=(2,5) W/pi^84 = 11508117324751127154562835375639335118079909913749330359479/620666864176338975957052908368844876559779596012419969341373881968255060046914084250731384652167788521108480000000000000000000
+  (a,b)=(3,4) W/pi^84 = 14118521397309932310486324568131734416577263617021439738677892993/94006628404950262090653764082787477662484661061064397064123487004021059649421739336763487270415819984342227340108800000000000000000000
+  (a,b)=(4,3) W/pi^84 = 20258535050669308677203216581501159481822072988311572708574769012859/16652992202051724078573042345973553305476170252984374746718283352301318653716112858289641479492351262766272546618253593600000000000000000000
+  (a,b)=(5,2) W/pi^84 = 87206350619450979905485360177377127842513584186408443730303667732326969/8850082828850570296040936197386531142215561395416269099770711223030365086649544733522305357502894647435770648447351308036377600000000000000000000
+  (a,b)=(6,1) W/pi^84 = 9155969376935638481173862478964203068098289331913146699128989852713647587/114714557771882339724348565211592573091467808866863840650030403489719030536929773237264084914553556934827155833695337231564891417600000000000000000000
+Scaling check W_(1,6,6,6,1,1)(4) == W_(2,12,12,12,2,2)(2): True
+Existing B2 D=12 s=4 check: W_(1,5,5,1)(4)/pi^48 = 3550533235619858467015207/220074548917938623812899014018704566229524531375000000000
+[section C time 147.7 s]
+
+Total time 147.7 s

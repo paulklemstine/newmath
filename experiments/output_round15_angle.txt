@@ -1,0 +1,221 @@
+
+==============================================================================
+0. Forms, root numbers, and coefficient identities
+==============================================================================
+Gaussian residue r=k mod 4: conductor (1+i)^e, e=0 (r=0), 3 (r=1,3), 2 (r=2);
+  level N=4*N(cond)=4,32,16,32; weight k+1; nebentypus chi_-4^{k+1}.
+Eisenstein residue r=k mod 6: conductor pi^e, e=0 (r=0), 1 (r=3), 2 (other);
+  level N=3*N(cond)=3,9,27,27; weight k+1; nebentypus chi_-3^{k+1}.
+
+Root numbers eps from Fricke q-series and first coefficients:
+ G1: N=32 w= 2 eps=+1  a[1..8]=[1, 0, 0, 0, -2, 0, 0, 0]  [32.2.a.a]
+ G2: N=16 w= 3 eps=+1  a[1..8]=[1, 0, 0, 0, -6, 0, 0, 0]  [16.3.c.a]
+ G3: N=32 w= 4 eps=+1  a[1..8]=[1, 0, 0, 0, 22, 0, 0, 0]  [32.4.a.b]
+ G4: N= 4 w= 5 eps=+1  a[1..8]=[1, -4, 0, 16, -14, 0, 0, -64]  [4.5.b.a]
+ G5: N=32 w= 6 eps=-1  a[1..8]=[1, 0, 0, 0, -82, 0, 0, 0]  [described by (N,wt,char)]
+ G6: N=16 w= 7 eps=+1  a[1..8]=[1, 0, 0, 0, 234, 0, 0, 0]  [described by (N,wt,char)]
+ G7: N=32 w= 8 eps=-1  a[1..8]=[1, 0, 0, 0, -58, 0, 0, 0]  [described by (N,wt,char)]
+ G8: N= 4 w= 9 eps=+1  a[1..8]=[1, 16, 0, 256, -1054, 0, 0, 4096]  [4.9.b.a]
+ E1: N=27 w= 2 eps=+1  a[1..8]=[1, 0, 0, -2, 0, 0, -1, 0]  [27.2.a.a]
+ E2: N=27 w= 3 eps=+1  a[1..8]=[1, 0, 0, 4, 0, 0, -13, 0]  [27.3.b.a]
+ E3: N= 9 w= 4 eps=+1  a[1..8]=[1, 0, 0, -8, 0, 0, 20, 0]  [9.4.a.a]
+ E4: N=27 w= 5 eps=+1  a[1..8]=[1, 0, 0, 16, 0, 0, 71, 0]  [27.5.b.a]
+ E5: N=27 w= 6 eps=-1  a[1..8]=[1, 0, 0, -32, 0, 0, -211, 0]  [27.6.a.a]
+ E6: N= 3 w= 7 eps=+1  a[1..8]=[1, 0, -27, 64, 0, 0, -286, 0]  [3.7.b.a]
+ E7: N=27 w= 8 eps=+1  a[1..8]=[1, 0, 0, -128, 0, 0, 1763, 0]  [27.8.a.a]
+ E8: N=27 w= 9 eps=+1  a[1..8]=[1, 0, 0, 256, 0, 0, 239, 0]  [described by (N,wt,char)]
+ E9: N= 9 w=10 eps=-1  a[1..8]=[1, 0, 0, -512, 0, 0, -12580, 0]  [described by (N,wt,char)]
+ E10: N=27 w=11 eps=+1  a[1..8]=[1, 0, 0, 1024, 0, 0, 10907, 0]  [described by (N,wt,char)]
+ E11: N=27 w=12 eps=-1  a[1..8]=[1, 0, 0, -2048, 0, 0, 77153, 0]  [27.12.a.a]
+ E12: N= 3 w=13 eps=+1  a[1..8]=[1, 0, 729, 4096, 0, 0, -153502, 0]  [3.13.b.a]
+
+Eta/theta coefficient checks (0 mismatches through n<=120):
+ G1: eta(4z)^2 eta(8z)^2, mismatches=0
+ G2: eta(4z)^6, mismatches=0
+ E1: eta(3z)^2 eta(9z)^2, mismatches=0
+ E3: eta(3z)^8, mismatches=0
+
+==============================================================================
+1. Task 1: exact special values at integer u (boundary and moments)
+==============================================================================
+Gaussian k=0, P_0(-m)=4 Re L_K(-m)/((1+2^m)zeta(-2m)) (analytic continuation):
+ P_0(-0): value=1.0  exact=1.0  diff=0.0
+ P_0(-1): value=1.063950660662270993876157  exact=1.063950660662270993876157  diff=0.0
+ P_0(-2): value=0.7627549134409680561881725  exact=0.7627549134409680561881725  diff=-1.336e-51
+ P_0(-3): value=0.4805466119643899678255324  exact=0.4805466119643899678255324  diff=-6.682e-52
+ P_0(-4): value=0.2823634078292005085609185  exact=0.2823634078292005085609185  diff=-6.682e-52
+ Exact formulas: P0(-1)=4*pi*G/(9*zeta3), P0(-2)=pi^2*zeta3/(15*zeta5),
+   P0(-3)=32*pi^3*beta(4)/(2025*zeta7), P0(-4)=pi^4*zeta5/(357*zeta9).
+
+Boundary s=0 values:
+ Re Z_G(0,0;0) = (P0(0)-4)/8: value=-0.375  exact=-0.375  diff=0.0
+ Re Z_G(0,-1;0): value=-0.3670061674172161257654803  exact=-0.3670061674172161257654803  diff=0.0
+ Re Z_G(0,-2;0): value=-0.4046556358198789929764784  exact=-0.4046556358198789929764784  diff=-6.682e-52
+ Re S_R(0,0;0) = (P^E_0(0)-6)/12: value=-0.4166666666666666666666667  exact=-0.4166666666666666666666667  diff=0.0
+ Re S_R(0,-1;0): value=-0.4447382460614980632336  exact=-0.4447382460614980632336  diff=0.0
+ Re S_R(0,-2;0): value=-0.4788123635155286651058841  exact=-0.4788123635155286651058841  diff=0.0
+
+Poles and residues (new resonance hyperplanes 2s+t=u0):
+ Res_{u=-1} P_4 (k=4): value=10.01345541406631457725911  exact=10.01345541406631457725911  diff=5.439e-33
+ Res_{u=0} P_4 (k=4): value=-4.60630208014762776774182  exact=-4.60630208014762776774182  diff=1.247e-33
+ Res_{u=-1} P_8 (k=8): value=-53.28569008695671515742766  exact=-53.28569008695671515742766  diff=-2.903e-32
+ Res_{u=0} P_12 (k=12): value=-21.13103076541976318596544  exact=-21.13103076541976318596544  diff=5.592e-33
+ Moment k=4,r=1 at u=0: Res = (L(6,f13)-L(2,f5))/(64 ln2) = 0.032274860713422139489
+ Poles occur at u=-m (m<k/2, critical L nonzero) and u=0 for k=4 mod 8;
+ finite values at u=-m (m>=k/2) involve L'(trivial zero) = noncritical L(w+n).
+
+Exact CM critical values (Omega_i=Gamma(1/4)^2/(4 pi^{3/2}),
+ Omega_3=Gamma(1/3)^3/(4 pi^2); period exponent k=w-1):
+ L(1,32.2.a.a) = (2pi)Omega_i/(4 sqrt2): value=0.6555143885730299526162099  exact=0.6555143885730299526162099  diff=0.0
+ L(1,16.3.c.a) = (0.25)(2pi)^1Omega_i^2: value=0.5471099038066191597091925  exact=0.5471099038066191597091925  diff=4.009e-51
+ L(2,16.3.c.a) = (0.0625)(2pi)^2Omega_i^2: value=0.859398227252546603436262  exact=0.859398227252546603436262  diff=5.346e-51
+ L(1,32.4.a.b) = c_s (2pi)^1Omega_i^3: value=1.826530444250898161052848  exact=1.826530444250898161052848  diff=1.604e-50
+ L(2,32.4.a.b) = c_s (2pi)^2Omega_i^3: value=1.434553656304180764320047  exact=1.434553656304180764320047  diff=1.069e-50
+ L(3,32.4.a.b) = c_s (2pi)^3Omega_i^3: value=1.126695806956397867267963  exact=1.126695806956397867267963  diff=8.018e-51
+ L(1,4.5.b.a) = (2pi)^1Omega_i^4/5: value=0.1524471335906668939968486  exact=0.1524471335906668939968486  diff=1.67e-51
+ L(2,4.5.b.a) = (2pi)^2Omega_i^4/12: value=0.3991056624577174268046801  exact=0.3991056624577174268046801  diff=4.009e-51
+ L(3,4.5.b.a) = (2pi)^3Omega_i^4/48: value=0.6269137085916264061746821  exact=0.6269137085916264061746821  diff=5.346e-51
+ L(4,4.5.b.a) = (2pi)^4Omega_i^4/240: value=0.7878030005384743845544225  exact=0.7878030005384743845544225  diff=6.682e-51
+ L(1,4.9.b.a) = c_1(2pi)^1Omega_i^8, c=19.2: value=1.77541504091218838233597  exact=1.77541504091218838233597  diff=4.544e-50
+ L(2,4.9.b.a) = c_2(2pi)^2Omega_i^8, c=4.5714286: value=2.656014690286930107949297  exact=2.656014690286930107949297  diff=6.415e-50
+ L(3,4.9.b.a) = c_3(2pi)^3Omega_i^8, c=0.66666667: value=2.433700569659330298438619  exact=2.433700569659330298438619  diff=5.88e-50
+ L(4,4.9.b.a) = c_4(2pi)^4Omega_i^8, c=0.083333333: value=1.911423957669761729725705  exact=1.911423957669761729725705  diff=4.544e-50
+ L(5,4.9.b.a) = c_5(2pi)^5Omega_i^8, c=0.010416667: value=1.501228865827712844108994  exact=1.501228865827712844108994  diff=4.009e-50
+ L(6,4.9.b.a) = c_6(2pi)^6Omega_i^8, c=0.0013888889: value=1.257666553664341351812448  exact=1.257666553664341351812448  diff=2.94e-50
+ L(7,4.9.b.a) = c_7(2pi)^7Omega_i^8, c=0.0001984127: value=1.128878858759282356722833  exact=1.128878858759282356722833  diff=2.94e-50
+ L(8,4.9.b.a) = c_8(2pi)^8Omega_i^8, c=2.9761905e-5: value=1.063943258841297379611789  exact=1.063943258841297379611789  diff=2.673e-50
+ L(1,27.2.a.a) = (2pi)Omega_3/(3 sqrt3): value=0.5888795834284833191045632  exact=0.5888795834284833191045632  diff=-1.336e-51
+ L(1,27.3.b.a) = c_s (2pi)^1Omega_3^2: value=0.8603521799468214872942675  exact=0.8603521799468214872942675  diff=1.336e-51
+ L(2,27.3.b.a) = c_s (2pi)^2Omega_3^2: value=1.0403374913367121372113  exact=1.0403374913367121372113  diff=-2.673e-51
+ L(1,9.4.a.a) = c_s (2pi)^1Omega_3^3: value=0.4189910775022040675514095  exact=0.4189910775022040675514095  diff=-3.341e-51
+ L(2,9.4.a.a) = c_s (2pi)^2Omega_3^3: value=0.7599657499933076359136227  exact=0.7599657499933076359136227  diff=-5.346e-51
+ L(3,9.4.a.a) = c_s (2pi)^3Omega_3^3: value=0.9189502627850946258433478  exact=0.9189502627850946258433478  diff=-1.069e-50
+
+Twisted level-9 central values at u=1/2 (critical s=(M+1)/2):
+ L(2,9.4.a.a) (M=3,u=1/2) = Gamma(1/3)^9/(96 pi^4): value=0.7599657499933076359136227  exact=0.7599657499933076359136227  diff=-5.346e-51
+ L(5, f_(9, 9)) = 0.0 (root number -1 central zero)
+ L(8,f_{15,9}) = (9/280)(2pi)^8 Omega_3^15: value=1.604911516107052294297498  exact=1.604911516107052294297498  diff=-5.628e-41
+
+Exact analytic-continuation moment and boundary values:
+ Re Z_G(-2,4;0) = 1/256 + Gamma(1/4)^16/(3145728 pi^8): value=0.03377224933859002702696413  exact=0.03377224933859002702696413  diff=3.341e-52
+ Re Z_G(0,1;4) = Gamma(1/4)^8/(256 pi^5) - 1/2: value=-0.1188821660233327650078784  exact=-0.1188821660233327650078784  diff=2.005e-51
+ Re Z_G(0,2;4) = Gamma(1/4)^8/(64 pi^6) - 1/2: value=-0.014745702577096892512526  exact=-0.014745702577096892512526  diff=2.005e-51
+ Re Z_G(0,0;8) = -1/2 - Gamma(1/4)^16/(98304 pi^8): value=-1.455711978834880864862852  exact=-1.455711978834880864862852  diff=-1.069e-50
+ Re S_{R,chi}(0,1/2;3) = sqrt3 Gamma(1/3)^9/(64 pi^5) - 1/2: value=0.1284866162533061013271143  exact=0.1284866162533061013271143  diff=-2.673e-51
+ Re S_{R,chi}(0,1/2;9) = -1/2 (central zero): value=-0.5  exact=-0.5  diff=0.0
+ Re S_{R,chi}(0,1/2;15) = 0.827251140137522141178067  (exact via L(8,f_{15,9}) = (9/280)(2pi)^8 Omega_3^15)
+ Re S_{R,chi}(0,1/2;15) exact: value=0.827251140137522141178067  exact=0.827251140137522141178067  diff=0.0
+ Re S_G,chi_1(0,1/2;1) = Gamma(1/4)^2/(4 sqrt2 pi^{3/2}) - 1/2: value=-0.08268657916296340685928513  exact=-0.08268657916296340685928513  diff=-6.682e-52
+ Re S_G,chi_3(0,1/2;3) = Gamma(1/4)^6/(32 sqrt2 pi^{7/2}) - 1/2: value=0.4132652221254490805264242  exact=0.4132652221254490805264242  diff=2.673e-51
+ Re S_G,chi_2(0,1;2) = Gamma(1/4)^4/(16 pi^3) - 1/2: value=-0.1516990175785807852039384  exact=-0.1516990175785807852039384  diff=6.682e-52
+
+Moment values at u=0,-1,-2 (P=pole):
+ Re Z_G(-2, u+4; k=0) at u=0,-1,-2: ['0.033772249338590027', 'POLE', 'POLE']
+ Re Z_G(-4, u+8; k=0) at u=0,-1,-2: ['0.000724506094337067648', 'POLE', 'POLE']
+ Re Z_G(-2, u+4; k=8) at u=0,-1,-2: ['0.0105880543198038623', 'POLE', 'POLE']
+ Re S_Rchi(-2, u+6; k=3) at u=0,-1,-2: ['-0.08030506430330892', '2.8900499084265469', '-13.7884374697409865']
+ Re S_Rchi(-4, u+12; k=3) at u=0,-1,-2: ['-0.0147754391627144203', '0.0619255388438657071', '5.77778340683168737']
+ Q_3(u) at u=0,-1,-2: ['11.0585790040038682', '-5.26336887866731021', '-0.723373260504851048']
+ Q_9(u) at u=0,-1,-2: ['-20.9425421540677217', '230.016682244914449', '-307.813361127591556']
+ Q_15(u) at u=0,-1,-2: ['69.0785409963475481', '-1176.91959033245026', '4773.82035480266149']
+
+==============================================================================
+2. Task 2: moment inversion, isolation, and symmetric-square products
+==============================================================================
+Gaussian k=0 triangular inversion at u=6:
+ P_0(6) from r=0: value=4.000514040736922644185901  exact=4.000514040736922644185901  diff=0.0
+ P_8(6) from r=0,1: value=3.999568144150708407674561  exact=3.999568144150708407674561  diff=0.0
+ P_16(6) from r=0,1,2: value=4.000214145549192256597125  exact=4.000214145549192256597125  diff=-1.069e-50
+ Formulas: P0=8A0+4, P8=P0-256A1, P16=2^14 A2-3P0+4P8.
+
+Twisted level-9 inversion at fixed k=3, u=6 (r=0 boundary; r=1 Re and Im):
+ Q_3(6): value=6.000053314860517983706378  exact=6.000053314860517983706378  diff=1.069e-50
+ Q_9(6): value=5.999900213084068626108906  exact=5.999900213084068626108906  diff=1.069e-50
+ Q_15(6): value=6.000031571073114067697206  exact=6.000031571073114067697206  diff=1.069e-50
+ Formulas: Q3=12B0+6, Q9=Q3+36 sqrt3 I1, Q15=2Q3-Q9-324 R1.
+ More generally, at fixed k=3, Re even r=0..R plus Im odd r=1..R give 2R+1
+ linear equations for Q_M, M=3,9,...,3+12R; also each s=0 boundary twist at
+ angle M directly isolates Q_M and each boundary twist at k isolates P_k.
+ Hence every individual L(u+k/2,f_k) and L(u+M/2,f_{M,9}) is a finite
+ linear combination of moments (at different t with common u).
+
+Symmetric-square factorization (dihedral CM): Sym^2(Ind psi_k)=Ind psi_{2k} + (psi_k|_Q).
+ For untwisted psi_k, psi_k|_Q=|.|^k, so L(s,Sym^2 f_k)=L(v,psi_{2k}) zeta(v),
+ v=s-k.  For k=4 (f=4.5.b.a), take v=3, s=7:
+ v=3 (odd primes <=3000): Sym2 L(s=7)=1.03893522158241564, L(v,psi_8)zeta(v)=1.03893522158241565, diff=-3.948e-18
+ (p=2 ramified factor omitted in both sides; diff ~1e-17 at cutoff 3000.)
+ For r>=2, Sym^{2r} is a degree-(2r+1) Euler product; the r-th moment is
+ only a binomial linear combination of degree-2 Hecke L-values, so products
+ of moments span products of degree-2 L-values, not the Sym^{2r} Euler product.
+ No extra finite linear relations among distinct P_k(u) or Q_M(u) were found;
+ the only relations are the triangular inversion identities above and the
+ functional-equation relation P_k(1-u)=gamma/root-number * P_k(u).
+
+==============================================================================
+3. Task 3: complete s=0 Gaussian and Eisensteinian angle dictionaries
+==============================================================================
+Gaussian: T_{k,chi}(u)=sum_seeds Re(chi_k(z) e^{ik theta}) N^{-u}
+  = 1/2[ L_new(u+k/2,f_k)/D_k(u) - 1 ],
+  D_k: r=0 -> (1+eps_k 2^{-u})zeta(2u), eps_k=(-1)^{k/4};
+       r=1,3 -> L(2u,chi_-4); r=2 -> (1-2^{-2u})zeta(2u).
+Eisensteinian: T^E_{k,chi}(u)=sum_seeds Re(chi_k(z)e^{ik phi})N^{-u}
+  = 1/2[ L_new(u+k/2,f_k)/D_k(u) - 1 ],
+  D_k: r=0 -> (1+eta_k 3^{-u})zeta(2u), eta_k=(-1)^{k/6};
+       r=1,3,5 -> L(2u,chi_-3); r=2,4 -> (1-3^{-2u})zeta(2u).
+
+Numerical verification (direct seed sums M=120; diffs truncation-limited):
+ Gaussian:
+  k=1: u=3: diff=-2.31e-13  u=4: diff=-1.5e-17  u=5: diff=2.84e-21
+  k=2: u=3: diff=-2.17e-12  u=4: diff=-1.36e-16  u=5: diff=-3.69e-20
+  k=3: u=3: diff=-4.23e-13  u=4: diff=-1.96e-17  u=5: diff=-1.25e-20
+  k=4: u=3: diff=-6.43e-11  u=4: diff=-3.6e-15  u=5: diff=-1.78e-19
+  k=5: u=3: diff=-1.4e-13  u=4: diff=-1.26e-17  u=5: diff=-5.79e-20
+  k=6: u=3: diff=3.81e-13  u=4: diff=7.47e-18  u=5: diff=-1.85e-20
+  k=7: u=3: diff=-1.76e-13  u=4: diff=-9.0e-18  u=5: diff=6.78e-20
+  k=8: u=3: diff=8.2e-12  u=4: diff=2.06e-16  u=5: diff=-2.22e-20
+ Eisensteinian:
+  k= 1: u=3: diff=-2.27e-12  u=4: diff=-1.23e-16
+  k= 2: u=3: diff=4.65e-14  u=4: diff=1.03e-19
+  k= 3: u=3: diff=1.95e-15  u=4: diff=-6.17e-18
+  k= 4: u=3: diff=-9.27e-13  u=4: diff=-4.55e-17
+  k= 5: u=3: diff=-2.26e-12  u=4: diff=-1.28e-16
+  k= 6: u=3: diff=-6.06e-11  u=4: diff=-2.93e-15
+  k= 7: u=3: diff=2.12e-13  u=4: diff=-7.96e-18
+  k= 8: u=3: diff=9.64e-13  u=4: diff=4.76e-17
+  k= 9: u=3: diff=-4.0e-13  u=4: diff=-2.16e-17
+  k=10: u=3: diff=-8.02e-14  u=4: diff=-1.37e-17
+  k=11: u=3: diff=-2.3e-13  u=4: diff=-3.55e-17
+  k=12: u=3: diff=-7.45e-12  u=4: diff=-6.9e-16
+
+Unified dictionary summary (all k>=1; k=0 is Dedekind/Eisenstein):
+ Gaussian r=k mod4: f_k has weight k+1, level 4/32/16/32 for r=0/1/2/3,
+   conductor (1+i)^e e=0/3/2/3, nebentypus chi_-4^{k+1}; Theta=4 f_k.
+ Eisensteinian r=k mod6: f_k has weight k+1, level 3/9/27/27 for
+   r=0/3/other, conductor pi^e e=0/1/2, nebentypus chi_-3^{k+1}; Theta=6 f_k.
+ Verified LMFDB labels: 32.2.a.a, 16.3.c.a, 32.4.a.b, 4.5.b.a, 4.9.b.a;
+   27.2.a.a, 27.3.b.a, 9.4.a.a, 27.5.b.a, 27.6.a.a, 3.7.b.a, 27.8.a.a,
+   27.12.a.a, 3.13.b.a.  Other weights follow the same (N,w,char) description.
+
+==============================================================================
+4. Task 4: modular / geometric bridge and honest novelty
+==============================================================================
+Boundary s=0: Re Z_G(0,t;k)=1/2[L(t+k/2,f_k)/((1+eps 2^{-t})zeta(2t))-1]
+  is a Mellin transform of a harmonic theta series: a period of the
+  modular form f_k (Eichler-Shimura / critical L-value when t+k/2 in 1..k).
+Negative-s moments: finite binomial combinations of such L-values; at
+  critical u they are CM periods (Omega_i^k or Omega_3^k times algebraic),
+  as the exact table in section 1 shows.  The generating function kernel
+  1/(1-(X^2/16)sin^2 4theta) is not modular; the interior cone zeta is a
+  Shintani/cone double zeta, with pole hyperplanes 2s+t=u0 from the
+  denominators zeta(2u), L(2u,chi_-3), 1+eps 2^{-u}, 1+eta 3^{-u}.
+Literature check (2026-12-30): no prior occurrence of the exact all-r
+  area-angle moment identities, the exact P0(-m) Catalan/zeta ratios, or
+  the complete twisted dictionaries was found.  Adjacent classical areas:
+  Shintani cone zetas (special values via generalized Bernoulli numbers),
+  Hecke harmonic theta/L-functions, dihedral CM symmetric-power
+  decompositions, and the 2026 Zenodo PAL preprint with a height-angle
+  bivariate zeta (different height variable).  Modest new packaging/identities;
+  no new L-function, functoriality, or modular completion claimed.
+
+Runtime: 6.59 s
+All numerical checks completed.

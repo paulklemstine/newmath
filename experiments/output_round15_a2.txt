@@ -1,0 +1,264 @@
+
+==============================================================================
+ROUND 15: A2 cubic jk(j+k), seed theorem, multiple values, unified tower
+==============================================================================
+Date: 2026-12-30.  Script: pythagorean_zeta_round15_a2.py
+
+==============================================================================
+A. A2 seed theorem, primitive quotient, parity/congruence variants
+==============================================================================
+A2 roots: j, k, j+k.  For p=(p1,p2,p3), D=p1+p2+p3,
+  H_p(j,k)=j^p1 k^p2 (j+k)^p3,  W_p(s)=T(p1 s,p2 s,p3 s),
+  P_p(s)=sum_{gcd(j,k)=1} H_p(j,k)^(-s) = W_p(s)/zeta(D s).
+For p=(1,1,1): Z_prim(s)=xi_A2(s)/zeta(3s), Z_prim(2)=1/3.
+
+Coefficient check of xi_A2(s)=zeta(3s) Z_prim(s) for all n<=60000:
+  nonzero a_n=1488, nonzero b_n=1019, mismatches=0 (0 = exact all-s check).
+
+s=2 direct box M=400: W=0.339114337172143 (err 1.68e-08), seed=0.333333319286 (err 1.40e-08)
+s=4 direct box M=160: W=6.417401327138916e-02, exact 19*pi^12/273648375=6.417401327138927e-02, err 1.11e-16
+  exact primitive quotient Z_prim(2)=xi(2)/zeta(6)=1/3,
+  Z_prim(4)=133/2073 (see Section B).
+
+General exponent tuple checks:
+  p=(2, 1, 1) s=2: W_dir/W_exact-1=-2.03e-07, P_dir/P_exact-1=-1.97e-07
+  p=(1, 2, 1) s=2: W_dir/W_exact-1=-2.03e-07, P_dir/P_exact-1=-1.97e-07
+  p=(1, 1, 2) s=2: W_dir/W_exact-1=-4.62e-11, P_dir/P_exact-1=-3.91e-11
+
+Parity splitting (exact algebraic identities):
+  A_p^{oo,all}=(W-W10-W01+W11)/4,
+  A_p^{eo,all}=(W+W10-W01-W11)/4,
+  A_p^{oe,all}=(W-W10+W01-W11)/4,
+  A_p^{ee,all}=2^(-D s) W_p;  A^{oo}+A^{eo}+A^{oe}=(1-2^(-D s))W_p.
+Primitive parity sectors divide odd-pair sums by (1-2^(-D s))zeta(D s):
+  P_p^{oo,prim}=A_p^{oo,all}/[(1-2^(-D s))zeta(D s)], etc.
+They are alternating (level-2) Mordell-Tornheim values; unlike B2/G2
+there is no sigma involution reducing them to ordinary W_p values.
+
+p=(1,1,1), s=2 (partial-fraction twisted sums, M=12000):
+  W=0.339114353994816375, W10=W01=-0.262601342969485896, W11=0.207282979068831474
+  Aoo=0.267900004750615262 Aeo=0.032957843731456583 Aoe=0.032957843731535874 Aee=0.005298661781208665
+  check Aee/(2^-6 W)-1=7.48e-12;  symmetry |W10-W01|=1.59e-13
+  primitive parity: Poo=0.267512893091871151, Peo=Poe=0.032910220120671699, sum-P=-3.96e-14
+
+Congruence mod 3 variant (contrast with G2 self-similarity):
+  A_p^{(3 nmid j),all}=W_p - 3^(-p1 s) sum_{m,k>=1} m^(-p1 s)k^(-p2 s)(3m+k)^(-p3 s),
+  P_p^{(3 nmid j),prim}=A_p^{(3 nmid j),all}/[(1-3^(-D s))zeta(D s)].
+  There is no linear map of det 3 scaling jk(j+k) by a constant:
+  if a rational matrix maps the three root lines {j=0,k=0,j+k=0}
+  to themselves up to permutation, it is scalar*Weyl, so |det|=scalar^2.
+  p=111 s=2: 3-nmid-j seed sum=0.324177031347, ratio to xi/zeta(3s)=0.97253109
+  p=111 s=3: 3-nmid-j seed sum=0.135244379910, ratio to xi/zeta(3s)=0.99533664
+  (not a constant multiple of the full A2 primitive sum; matches
+  round-11 observation that 3 nmid d breaks A2 self-similarity.)
+
+
+==============================================================================
+B. Multiple A2 values: diagonal, symmetric, weight-8 basis, Eulerian
+==============================================================================
+Conventions: W_p(s)=T(p1 s,p2 s,p3 s); T(a,b,c)=zeta_2(a,b,c;A2).
+Tornheim recurrence T(a,b,c)=T(a-1,b,c+1)+T(a,b-1,c+1) and
+T(2,2,3)=6 zeta(2)zeta(5)-10 zeta(7) are verified below.
+  recurrence T(3,2,2)-T(2,2,3)-T(3,1,3) = 0.00e+00
+  T(2,2,3)-(6 zeta2 zeta5-10 zeta7) = 9.33e-61
+  T(2,1,1)=5/4 zeta(4): err 0.00e+00;  T(1,1,2)=1/2 zeta(4): err 0.00e+00
+
+Diagonal even values xi_A2(2n)=T(2n,2n,2n)=pi^(6n)*[rational]:
+  (Espinosa-Moll Cor. 2.3 / Mordell-Subbarao-Sitaramachandrarao)
+  n=1: xi_A2(2)/pi^6 = 1/2835 ;  Z_prim(2)=xi/zeta(6) = 1/3
+  n=2: xi_A2(4)/pi^12 = 19/273648375 ;  Z_prim(4)=xi/zeta(12) = 133/2073
+  n=3: xi_A2(6)/pi^18 = 2062/116937886440375 ;  Z_prim(6)=xi/zeta(18) = 2062/131601
+  n=4: xi_A2(8)/pi^24 = 32293/7060124893837640625 ;  Z_prim(8)=xi/zeta(24) = 4617899/1181820455
+  n=5: xi_A2(10)/pi^30 = 221912776/186622378175903824419890625 ;  Z_prim(10)=xi/zeta(30) = 5048515654/5169504765603
+  (n=1 -> 1/2835, 1/3; n=2 -> 19/273648375, 133/2073; higher
+   primitive quotients have no prior search hit.)
+
+Symmetric even triple family (Espinosa-Moll Cor. 2.2):
+  T(a,b,c)+T(b,c,a)+T(c,a,b) = pi^(a+b+c) * rational, all a,b,c even.
+  triple (2, 2, 2): coeff=1/945, numeric cyclic sum check err=4.02e-50
+  triple (2, 2, 4): coeff=1/14175, numeric cyclic sum check err=1.14e-51
+  triple (2, 2, 6): coeff=1/155925, numeric cyclic sum check err=1.87e-51
+  triple (2, 4, 6): coeff=43/116093250, numeric cyclic sum check err=4.14e-51
+  triple (2, 4, 4): coeff=2/467775, numeric cyclic sum check err=1.87e-51
+  In particular T(2,2,4)+2T(2,4,2)=pi^8/14175; individual T(2,2,4),
+  T(2,4,2) are NOT rational pi^8 multiples (see weight-8 basis).
+
+Weight-8 exact values in basis [pi^8, pi^2*zeta(3)^2, zeta(3)zeta(5), zeta(3,5)]:
+  T(1, 1, 6) = 1/3780*pi^8 - 2*z3*z5
+  T(1, 2, 5) = 1/21000*pi^8 - 2/5*z3*z5 + 2/5*zeta(3,5)
+  T(1, 3, 4) = -11/189000*pi^8 + 3/5*z3*z5 - 3/5*zeta(3,5)
+  T(1, 4, 3) = -1/20250*pi^8 + 3/5*z3*z5 - 3/5*zeta(3,5)
+  T(1, 5, 2) = -1/20250*pi^8 + 3/5*z3*z5 + 2/5*zeta(3,5)
+  T(1, 6, 1) = 1/4200*pi^8 - 1*z3*z5
+  T(2, 2, 4) = 1/10500*pi^8 - 4/5*z3*z5 + 4/5*zeta(3,5)
+  T(2, 3, 3) = 1/27000*pi^8 - 1/5*z3*z5 + 1/5*zeta(3,5)
+  T(2, 4, 2) = -1/81000*pi^8 + 2/5*z3*z5 - 2/5*zeta(3,5)
+  T(2, 5, 1) = -1/16200*pi^8 + 1*z3*z5
+  T(3, 3, 2) = 1/13500*pi^8 - 2/5*z3*z5 + 2/5*zeta(3,5)
+  T(3, 4, 1) = 1/16200*pi^8
+  Eulerian weight-8 representatives (no zeta(3,5)): [(1, 1, 6), (1, 6, 1), (2, 5, 1), (3, 4, 1)]
+  Note: coefficients of pi^2*zeta(3)^2 vanish in all weight-8 cases;
+  weight-8 space is 4-dimensional (products 3 + one zeta(3,5) direction).
+  Example: T(2,2,4)=pi^8/10500 -(4/5)z3 z5 +(4/5)zeta(3,5),
+           T(2,4,2)=-pi^8/81000 +(2/5)z3 z5 -(2/5)zeta(3,5).
+
+Eulerian membership (PSLQ vs single-zeta products) for W_p(s):
+  s=1 D=3 (weight 3): 1 reps, 1 Eulerian, 0 non-Eulerian 
+  s=1 D=4 (weight 4): 2 reps, 2 Eulerian, 0 non-Eulerian 
+  s=1 D=5 (weight 5): 4 reps, 4 Eulerian, 0 non-Eulerian 
+  s=1 D=6 (weight 6): 6 reps, 6 Eulerian, 0 non-Eulerian 
+  s=1 D=7 (weight 7): 9 reps, 9 Eulerian, 0 non-Eulerian 
+  s=1 D=8 (weight 8): 12 reps, 4 Eulerian, 8 non-Eulerian 
+  s=2 D=3 (weight 6): 1 reps, 1 Eulerian, 0 non-Eulerian 
+  s=2 D=4 (weight 8): 2 reps, 0 Eulerian, 2 non-Eulerian [(1, 1, 2), (1, 2, 1)]
+  Spanning result: all weights <=7 and weight 9 are Eulerian for
+  double zetas; weight 8 has the single new zeta(3,5) direction;
+  weight 10 fails product basis too (new directions beyond products).
+
+Exact rational primitive seed sums P_p(s)=W_p(s)/zeta(D s) found:
+  s=1: P_(1,1,1)=2; P_(1,1,2)=1/2; P_(1,2,1)=P_(2,1,1)=5/4;
+       P_(1,2,3)=P_(2,1,3)=1/6; P_(2,2,2)=1/3; P_(3,4,1)=P_(4,3,1)=7/12.
+    p=(1, 1, 1)  P=2 check err=0.00e+00
+    p=(1, 1, 2)  P=1/2 check err=0.00e+00
+    p=(2, 1, 1)  P=5/4 check err=0.00e+00
+    p=(1, 2, 3)  P=1/6 check err=0.00e+00
+    p=(2, 2, 2)  P=1/3 check err=0.00e+00
+    p=(3, 4, 1)  P=7/12 check err=0.00e+00
+  s=2: only diagonal p=(1,1,1) gives P=1/3 among D=3; weight 8
+       non-diagonal values are non-Eulerian (zeta(3,5) present).
+
+Odd weight-9 collapse: T(3,3,3)=20 zeta(9)-2 pi^2 zeta(7)
+  numeric check err=3.83e-60
+  (matches Romik 2017 omega(3); all weight-9 double zetas are
+   Eulerian, weight-9 MZV product-space dimension 5.)
+
+
+==============================================================================
+C. Unified degree d=2,3,4,6 seed/local-factor table
+==============================================================================
+Uniform theorem: for homogeneous H_p of degree D in a cone chamber,
+  W_p(s)=zeta(D s) P_p(s),  P_p(s)=sum_{gcd=1} H_p^(-s),
+  hence Z_prim(s)=Z_all(s)/zeta(d s) for diagonal p=(1^N).
+Extra local factors occur exactly when a prime-index linear
+self-similarity maps the cone onto a prime-scaled subcone while
+permuting the root factors:
+  B2: (u,v)->(2v,u), q=2, e(p)=p1+p4, sigma_B=(p2,p1,p4,p3);
+      P_p=[W_p-2^(-e(p)s) W_{sigma p}]/[(1-2^(-Ds))zeta(Ds)].
+  G2: (d,n)->(3n,d), q=3, e(p)=p1+p5+p6, sigma_G=(p2,p1,p5,p6,p3,p4);
+      E_p=[W_p-3^(-e(p)s) W_{sigma p}]/[(1-3^(-Ds))zeta(Ds)].
+  A2: all three roots have equal length; no q=2 or q=3 rational map
+      preserving {j=0,k=0,j+k=0} (det must be a rational square).
+      Thus P_p=W_p/zeta(Ds) with no extra local factor.
+
+Table:
+  type      d  root product                     seed condition                 primitive quotient                           extra local factor               split
+  A1xA1/hyp 2  jk  or  m^2+n^2                  gcd=1 (+ parity for primitive triple) Z_all/ zeta(2s)                              none                             no
+  A2        3  j k (j+k)                        gcd(j,k)=1                     xi_A2/ zeta(3s)                              none (no q-self-map)             no sigma; level-2 twisted parity
+  B2        4  u v (u+v)(u+2v)                  u odd, gcd(u,v)=1 (area seed)  xi_B2/ zeta(4s); Z_Delta=xi_B2/[(1+2^(-2s))zeta(4s)] q=2, e=2 for p=1^4: 1/(1+2^(-2s)) sigma_B 2x2 system
+  G2        6  d n(d+n)(d+2n)(d+3n)(2d+3n)      3 nmid d, gcd(d,n)=1 (area*side) A_G2/ zeta(6s); S_R=A_G2/[(1+3^(-3s))zeta(6s)] q=3, e=3 for p=1^6: 1/(1+3^(-3s)) sigma_G 2x2 system
+
+Uniform local factor for diagonal p=(c,...,c): B2/G2 give
+  (1-q^(-e s))/(1-q^(-D s)) = 1/(1+q^(-D s/2)) with (q,D)=(2,4),(3,6);
+  A2 has q absent, so the quotient is just 1/zeta(3s).
+Parity/congruence 2x2 seed theorem is therefore a rank-2 non-simply-
+laced phenomenon (B2: 2, G2: 3); A2 is simply-laced/special.
+
+  local factor check s=2: B2 0.00e+00, G2 0.00e+00
+  local factor check s=3: B2 0.00e+00, G2 7.78e-62
+  B2 seed formula s=2 direct err=3.96e-13
+  G2 seed formula s=2 direct err=5.28e-20
+
+
+==============================================================================
+D. Negative integers: xi_A2, quotient Z_prim, comparison with B2/G2
+==============================================================================
+Exact xi_A2(-n) via Au's Theorem 4.1 (f_A(x)=1+x, d=1):
+  xi_A2(0)=1/3
+  xi_A2(-1..30) all zero? True
+  (Romik 2017 Theorem 1.3: omega(0)=1/3, omega(-n)=0 for all n>=1.)
+
+Quotient Z_prim(s)=xi_A2(s)/zeta(3s):
+  At s=0: xi(0)=1/3, zeta(0)=-1/2 -> Z_prim(0)=-2/3.
+  xi'(0)=log(2 pi) (Au/Onodera); 3*zeta'(0)/zeta(0)=3 log(2pi).
+  Log-derivative xi'/xi - 3 zeta'/zeta = 3log(2pi)-3log(2pi)=0,
+  hence Z_prim'(0)=0 exactly (contrast Z_Delta'(0), S_R'(0)).
+
+Orders/zeros at negative integers (Au Thm 1.2, Conj 1.3):
+  For A2: ord_{s=-2m} xi_A2 >= 2 (rank 2); ord_{s=-(2m+1)} xi_A2 >= 1
+  (delta=floor(rank/2)=1 for A2); Conj 1.3 says exact 2 and exact 1.
+  At s=-2m: 3s=-6m is a trivial zero of zeta, simple zero of zeta(3s);
+    ord Z_prim = ord xi -1 >=1 (simple under exact order 2).
+    leading coeff = xi''(-2m)/(6 zeta'(-6m)).
+  At s=-(2m+1): 3s odd negative, zeta(3s)!=0; ord Z_prim=ord xi >=1
+    (simple under exact order 1); leading coeff = xi'(-a)/zeta(-3a).
+  Thus Z_prim vanishes at EVERY negative integer (conjecturally simple),
+  unlike B2/G2 quotients which have simple poles at negative odd integers.
+
+Additional quotient poles (not cancelled):
+  s=rho/3 for nontrivial zeros rho of zeta (Re=1/6 under RH);
+  s=-2m/3 (trivial zeros of zeta) when 3 nmid m;
+  negative half-integer poles of xi_A2 at s=-1/2,-3/2,... (denominator finite);
+  Witten positive poles at s=2/3,1/2.
+
+Exact leading coefficients at negative integers (Onodera/Au):
+  s=-1: xi'(-1) = (3*zeta(5) + pi**2*zeta(3))/(12*pi**4)
+         leading coefficient of Z_prim = 10*(3*zeta(5) + pi**2*zeta(3))/pi**4 = 1.53729074034647580
+  s=-2: xi''(-2) = -1.5*zeta(3)*zeta(5)/pi**6
+         leading coefficient of Z_prim = 0.0444444444444444*zeta(3)*zeta(5)/zeta(7) = 0.0549389072090020717
+  s=-3: xi'(-3) = (-4*pi**6*zeta(5) - 2835*zeta(11) - 21*pi**4*zeta(7))/(112*pi**10)
+         leading coefficient of Z_prim = 33*(21*pi**4*zeta(7) + 2835*zeta(11) + 4*pi**6*zeta(5))/(28*pi**10) = 0.111839330442223326
+  s=-4: xi''(-4) = (472.5*zeta(5)*zeta(9) + 759.375*zeta(7)**2)/pi**12
+         leading coefficient of Z_prim = (0.00134680134680135*zeta(5)*zeta(9) + 0.00216450216450216*zeta(7)**2)/zeta(13) = 0.00359969586952317463
+
+Comparison table at negative integers:
+  xi_A2: zero order >=2 at -even, >=1 at -odd (no nonzero odd values).
+  xi_B2: zero order >=2 at -even, NONZERO at -odd.
+  xi_G2: zero order >=2 at -even, NONZERO at -odd.
+  Z_prim(A2): zeros at all -n (>=1; simple conjecturally);
+              poles at rho/3 and -2m/3 (3 nmid m) and -1/2,-3/2,...
+  Z_Delta(B2)=xi_B2/[(1+2^(-2s))zeta(4s)]: zeros at -even (>=1),
+              simple poles at -odd; Res_{_m } = xi_B2(-m)(2pi)^(4m)/
+              [(1+2^(2m))2(4m)! zeta(4m+1)].
+  S_R(G2)=A_G2/[(1+3^(-3s))zeta(6s)]: zeros at -even (>=1),
+              simple poles at -odd; analogous residue formula.
+
+
+==============================================================================
+E. Literature/novelty notes printed with the data
+==============================================================================
+Primary inputs:
+  - Romik, arXiv:1503.03776 (Acta Arith. 2017): omega(s)=xi_A2(s),
+    omega(0)=1/3, omega(-n)=0, values omega(1..8), even/odd formulas.
+  - Espinosa-Moll, JNT 116 (2006) and Ramanujan J. 22 (2010): Tornheim
+    even-weight symmetric formula and weight-8 basis/integrals.
+  - Huard-Williams-Zhang, Acta Arith. 75 (1996): Tornheim recurrence
+    and reduction to T(m,0,n)=zeta(n,m).
+  - Komori-Matsumoto-Tsumura, arXiv:0907.0955 and survey (2010):
+    A2 functional relation (3.21) and length-class even values.
+  - Au, arXiv:2412.11879v5 and arXiv:2412.17196v4: negative vanishing,
+    theorem 4.1 values, Onodera formulas; Romik/Au rank-2 vanishing.
+  - Round 11/13/14 reports: primitive quotients and B2/G2 seed tables.
+
+Novelty assessment of items in this report:
+  (1) general A2 seed theorem P_p=W_p/zeta(Ds) and parity/congruence
+      local-factor packaging: elementary/folklore; new integration with
+      B2/G2 sigma theorem and obstruction explanation.
+  (2) exact primitive quotients Z_prim(2n)=xi_A2(2n)/zeta(6n):
+      n=2..5 fractions 133/2073, 2062/131601, 4617899/1181820455,
+      5048515654/5169504765603 have no prior search hit.
+  (3) symmetrized even rational formula and weight-8 explicit basis
+      expressions: follows from Espinosa-Moll/Huard; explicit clean
+      zeta(3,5) fractions are new packaging (prior art gives integrals).
+  (4) rational primitive seed sums at s=1 (P=5/4,1/2,1/6,1/3,7/12):
+      special values of Tornheim sums; no prior search hit for the
+      primitive-seed interpretation.
+  (5) negative-integer quotient behavior (zeros at all -n, Z'(0)=0,
+      exact leading coefficients from Onodera/Au): new corollary;
+      xi(-n)=0 and negative-even order 2 are prior art.
+  (6) unified d=2,3,4,6 table and A2 obstruction to prime-index
+      self-similarity: organizing/packaging result.
+
+
+==============================================================================
+DONE in 65.09 s
+==============================================================================

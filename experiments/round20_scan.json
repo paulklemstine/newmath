@@ -1,0 +1,2492 @@
+{
+  "repos": {
+    "openai-math-full": {
+      "lean_files": 256818,
+      "lean_lines": 45618020,
+      "all_files": 257589
+    },
+    "openai-math": {
+      "lean_files": 610,
+      "lean_lines": 74116,
+      "all_files": 616
+    },
+    "formal-papers": {
+      "lean_files": 43617,
+      "lean_lines": 39137385,
+      "all_files": 84842
+    },
+    "gln": {
+      "lean_files": 129497,
+      "lean_lines": 18202147,
+      "all_files": 129503
+    },
+    "formal-math": {
+      "lean_files": 6480,
+      "lean_lines": 1329081,
+      "all_files": 6584
+    },
+    "crypto-notes": {
+      "lean_files": 139383,
+      "lean_lines": 20576051,
+      "all_files": 193146
+    }
+  },
+  "modules": {
+    "formal-papers": {
+      "PaperLib/NumberTheory/SelbergClass/Basic.lean": {
+        "lines": 1442,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 144,
+        "decls_head": [
+          [
+            83,
+            "desingularizedEval"
+          ],
+          [
+            86,
+            "desingularizedEval_def"
+          ],
+          [
+            90,
+            "desingularizedEval_eq_of_tendsto"
+          ],
+          [
+            94,
+            "desingularizedEval_eq_of_continuousAt"
+          ],
+          [
+            99,
+            "desingularizedEval_congr"
+          ],
+          [
+            105,
+            "desingularizedEval_const"
+          ],
+          [
+            109,
+            "desingularizedEval_eq_of_eventuallyEq_continuousAt"
+          ],
+          [
+            119,
+            "SelbergLFunction"
+          ]
+        ],
+        "decls_tail": [
+          [
+            1424,
+            "exists_not_isSelbergClass"
+          ],
+          [
+            1428,
+            "exists_not_selbergRiemannHypothesis"
+          ],
+          [
+            1433,
+            "exists_not_hasZeroFreeRegion"
+          ],
+          [
+            1437,
+            "exists_not_isSmajlovicClass"
+          ]
+        ]
+      },
+      "PaperLib/NumberTheory/SelbergClass/ExplicitFormula.lean": {
+        "lines": 1477,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 2,
+        "decls_head": [
+          [
+            29,
+            "$\\mathcal"
+          ],
+          [
+            1044,
+            "IsSelbergClass.weilExplicitFormula"
+          ]
+        ],
+        "decls_tail": []
+      },
+      "PaperLib/NumberTheory/SelbergZeta/Defs.lean": {
+        "lines": 1260,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 70,
+        "decls_head": [
+          [
+            95,
+            "IsCocompactTorsionFree"
+          ],
+          [
+            160,
+            "IsCocompactTorsionFree.isCofinite"
+          ],
+          [
+            183,
+            "IsCocompactTorsionFree.exists_ne_one"
+          ],
+          [
+            198,
+            "IsCocompactTorsionFree.exists_pos_systole"
+          ],
+          [
+            251,
+            "IsCocompactTorsionFree.two_lt_abs_trace_of_ne_one"
+          ],
+          [
+            313,
+            "translationLength"
+          ],
+          [
+            317,
+            "translationLength_def"
+          ],
+          [
+            326,
+            "translationLength_nonneg"
+          ]
+        ],
+        "decls_tail": [
+          [
+            1133,
+            "cyclicHyperbolicGroup"
+          ],
+          [
+            1137,
+            "cyclicHyperbolicGroup_def"
+          ],
+          [
+            1193,
+            "nonempty_primitiveGeodesic_cyclicHyperbolicGroup"
+          ],
+          [
+            1226,
+            "not_isCocompactTorsionFree_cyclicHyperbolicGroup"
+          ]
+        ]
+      },
+      "PaperLib/NumberTheory/SelbergZeta/CompactSurfacePillar.lean": {
+        "lines": 321,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 21,
+        "decls_head": [
+          [
+            70,
+            "selbergZeta_bot_fails_simple_zero"
+          ],
+          [
+            86,
+            "selbergZeta_hyperbolicSurfaceGroup_genus_two_covolume"
+          ],
+          [
+            102,
+            "not_isCocompactTorsionFree_ellipticRotationGroup_and_cyclicHyperbolicGroup"
+          ],
+          [
+            130,
+            "selberg_compactSurface_analyticContinuation"
+          ],
+          [
+            155,
+            "two_le_surfaceGenus"
+          ],
+          [
+            161,
+            "covolume_eq_surfaceGenus"
+          ],
+          [
+            168,
+            "summable_primitiveGeodesic_norm_rpow_neg"
+          ],
+          [
+            175,
+            "differentiable_selbergZeta"
+          ]
+        ],
+        "decls_tail": [
+          [
+            262,
+            "meromorphicOrderAt_simpleSelbergZeta_one"
+          ],
+          [
+            284,
+            "meromorphicOrderAt_simpleSelbergZeta_of_one_lt_re"
+          ],
+          [
+            295,
+            "meromorphicOrderAt_selbergZeta_ne_top"
+          ],
+          [
+            310,
+            "meromorphicOrderAt_simpleSelbergZeta_ne_top"
+          ]
+        ]
+      },
+      "PaperLib/NumberTheory/ModularForms/EisensteinLFunction.lean": {
+        "lines": 1267,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 73,
+        "decls_head": [
+          [
+            87,
+            "constantTermAt_one_eq_valueAtInfty"
+          ],
+          [
+            96,
+            "constantTermAt_S_eq_valueAtInfty"
+          ],
+          [
+            108,
+            "valueAtInfty_smul"
+          ],
+          [
+            113,
+            "isStrongFEPair_of_valueAtInfty_eq_zero"
+          ],
+          [
+            122,
+            "differentiable_\u039b_of_valueAtInfty_eq_zero"
+          ],
+          [
+            130,
+            "\u039b_eq_mellin_of_valueAtInfty_eq_zero"
+          ],
+          [
+            138,
+            "differentiable_L_of_valueAtInfty_eq_zero"
+          ],
+          [
+            151,
+            "eq_strictWidthInfty_cpow_mul_L_of_valueAtInfty_eq_zero"
+          ]
+        ],
+        "decls_tail": [
+          [
+            1098,
+            "exists_isStrongFEPair_normalizedCharEisensteinSeriesMF_modFive"
+          ],
+          [
+            1179,
+            "not_isStrongFEPair_charEisensteinSeriesMF_one_one"
+          ],
+          [
+            1209,
+            "not_isStrongFEPair_charEisensteinSeriesMF_one_left"
+          ],
+          [
+            1237,
+            "not_isStrongFEPair_charEisensteinSeriesMF_one_right"
+          ]
+        ]
+      },
+      "PaperLib/NumberTheory/ModularForms/BinaryThetaLevel.lean": {
+        "lines": 988,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 51,
+        "decls_head": [
+          [
+            92,
+            "thetaSeries_map"
+          ],
+          [
+            147,
+            "thetaSeries_slash_modularForm_frickeGL"
+          ],
+          [
+            159,
+            "thetaSeries_slash_frickeGL_of_dual_isometry"
+          ],
+          [
+            207,
+            "representationNumber_zero_eq_one"
+          ],
+          [
+            214,
+            "even_representationNumber_of_ne_zero"
+          ],
+          [
+            222,
+            "even_representationNumber_of_pos"
+          ],
+          [
+            235,
+            "binaryFormGram"
+          ],
+          [
+            237,
+            "binaryFormGram_def"
+          ]
+        ],
+        "decls_tail": [
+          [
+            939,
+            "not_isPosDef_binaryFormLattice_one_three_one"
+          ],
+          [
+            943,
+            "level_binaryFormLattice_two_zero_two"
+          ],
+          [
+            975,
+            "level_binaryFormLattice_two_zero_two_ne_discriminant"
+          ],
+          [
+            982,
+            "not_even_representationNumber_binaryFormLattice_one_zero_one_zero"
+          ]
+        ]
+      },
+      "PaperLib/NumberTheory/ModularForms/JacobiTheta/LatticeTheta.lean": {
+        "lines": 1470,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 57,
+        "decls_head": [
+          [
+            61,
+            "mulIIsometry"
+          ],
+          [
+            71,
+            "mulIIsometry_apply"
+          ],
+          [
+            74,
+            "mulIIsometry_symm_apply"
+          ],
+          [
+            83,
+            "hexagonalPoint"
+          ],
+          [
+            86,
+            "hexagonalPoint_def"
+          ],
+          [
+            89,
+            "hexagonalPoint_re"
+          ],
+          [
+            94,
+            "hexagonalPoint_im"
+          ],
+          [
+            98,
+            "coe_hexagonalPoint"
+          ]
+        ],
+        "decls_tail": [
+          [
+            1315,
+            "hasDerivAt_deriv_latticeTheta_im"
+          ],
+          [
+            1387,
+            "deriv_deriv_latticeTheta_im_add_two_div_im"
+          ],
+          [
+            1449,
+            "deriv_latticeTheta_re_hexagonalPoint"
+          ],
+          [
+            1459,
+            "deriv_latticeTheta_im_hexagonalPoint"
+          ]
+        ]
+      },
+      "PaperLib/NumberTheory/MultipleZeta/MultipleEisenstein/DoubleShuffle.lean": {
+        "lines": 1116,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 73,
+        "decls_head": [
+          [
+            78,
+            "hoffmanDescZ"
+          ],
+          [
+            82,
+            "hoffmanDescZ_def"
+          ],
+          [
+            87,
+            "hoffmanDescWordOfIndex"
+          ],
+          [
+            92,
+            "hoffmanDescWordOfIndex_nil"
+          ],
+          [
+            95,
+            "hoffmanDescWordOfIndex_cons"
+          ],
+          [
+            100,
+            "hoffmanDescWordOfIndex_append"
+          ],
+          [
+            108,
+            "hoffmanWordRev"
+          ],
+          [
+            112,
+            "hoffmanWordRev_def"
+          ]
+        ],
+        "decls_tail": [
+          [
+            876,
+            "hoffmanDescEval_eq_hoffmanEval_rev"
+          ],
+          [
+            899,
+            "hoffmanDescEval_multipleZeta_eq_mzv_rev"
+          ],
+          [
+            907,
+            "hoffmanDescEval_multipleZeta_ds"
+          ],
+          [
+            1104,
+            "hoffmanShuffle_hoffmanDescZ_pair"
+          ]
+        ]
+      },
+      "PaperLib/NumberTheory/MultipleZeta/LevelTwoBlock.lean": {
+        "lines": 1420,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 11,
+        "decls_head": [
+          [
+            266,
+            "sum_neg_one_pow_choose_mul_choose_eq"
+          ],
+          [
+            413,
+            "eval_blockGeneratingKernel"
+          ],
+          [
+            617,
+            "coeff_eq_neg_two_mul_sum_eval_sq_zmod"
+          ],
+          [
+            750,
+            "truncatedMultipleHarmonicList_half_zmod_block_eq_double_sum"
+          ],
+          [
+            1084,
+            "truncatedMultipleHarmonicSum_half_zmod_replicate_two_one_replicate_two"
+          ],
+          [
+            1268,
+            "finiteMultipleZetaLevelTwoList_replicate_two_one_replicate_two"
+          ],
+          [
+            1302,
+            "finiteMultipleZetaLevelTwo_replicate_two_one_replicate_two"
+          ],
+          [
+            1330,
+            "finiteMultipleZetaLevelTwoList_replicate_two_one_replicate_two_eq_bernoulli"
+          ]
+        ],
+        "decls_tail": [
+          [
+            1330,
+            "finiteMultipleZetaLevelTwoList_replicate_two_one_replicate_two_eq_bernoulli"
+          ],
+          [
+            1344,
+            "truncatedMultipleHarmonicList_half_zmod_five_two_one"
+          ],
+          [
+            1372,
+            "truncatedMultipleHarmonicList_half_zmod_five_one_two"
+          ],
+          [
+            1400,
+            "truncatedMultipleHarmonicList_half_zmod_three_two_one_sharp"
+          ]
+        ]
+      },
+      "PaperLib/NumberTheory/MultipleZeta/FiniteLevelTwo.lean": {
+        "lines": 711,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 20,
+        "decls_head": [
+          [
+            74,
+            "finiteMultipleZetaLevelTwoList"
+          ],
+          [
+            79,
+            "finiteMultipleZetaLevelTwoList_def"
+          ],
+          [
+            85,
+            "finiteMultipleZetaLevelTwoList_eq_mkKanekoZagier"
+          ],
+          [
+            98,
+            "finiteMultipleZetaLevelTwoList_nil"
+          ],
+          [
+            105,
+            "finiteMultipleZetaLevelTwoList_singleton"
+          ],
+          [
+            116,
+            "finiteMultipleZetaLevelTwoList_pair"
+          ],
+          [
+            127,
+            "finiteMultipleZetaLevelTwoList_mul"
+          ],
+          [
+            153,
+            "finiteMultipleZetaLevelTwo_singleton_mul_list"
+          ]
+        ],
+        "decls_tail": [
+          [
+            660,
+            "finiteMultipleZetaLevelTwo_two_mul_add_one"
+          ],
+          [
+            667,
+            "truncatedMultipleHarmonicSum_half_zmod_five_two"
+          ],
+          [
+            677,
+            "truncatedMultipleHarmonicSum_half_zmod_five_three"
+          ],
+          [
+            693,
+            "truncatedMultipleHarmonicSum_half_zmod_five_one"
+          ]
+        ]
+      },
+      "PaperLib/NumberTheory/MultipleZeta/MotivicDescent.lean": {
+        "lines": 1218,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 1,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 87,
+        "decls_head": [
+          [
+            80,
+            "SignedIndex.isAlternatingParity"
+          ],
+          [
+            84,
+            "SignedIndex.isAlternatingParity_def"
+          ],
+          [
+            88,
+            "SignedIndex.isAlternatingParity_pos"
+          ],
+          [
+            94,
+            "SignedIndex.isAlternatingParity_neg"
+          ],
+          [
+            105,
+            "levelTwoShuffleReg_neg_one_ne_zero"
+          ],
+          [
+            114,
+            "not_exists_pos_period_zetaWord_one"
+          ],
+          [
+            122,
+            "motivicEulerSum_levelOne_unramified_abstract"
+          ],
+          [
+            411,
+            "zhao_one_neg_two_eval_zero"
+          ]
+        ],
+        "decls_tail": [
+          [
+            1159,
+            "HiroseSatoUnramifiedConjectureFor"
+          ],
+          [
+            1176,
+            "hiroseSatoUnramifiedConjectureFor_def"
+          ],
+          [
+            1198,
+            "HiroseSatoUnramifiedConjecture"
+          ],
+          [
+            1207,
+            "hiroseSatoUnramifiedConjecture_def"
+          ]
+        ]
+      },
+      "PaperLib/NumberTheory/FunctionField/ZetaSeries.lean": {
+        "lines": 973,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 54,
+        "decls_head": [
+          [
+            65,
+            "effectiveDivisorsOfDegree"
+          ],
+          [
+            68,
+            "effectiveDivisorsOfDegree_def"
+          ],
+          [
+            72,
+            "effectiveDivisorCount"
+          ],
+          [
+            75,
+            "effectiveDivisorCount_def"
+          ],
+          [
+            81,
+            "zetaSeries"
+          ],
+          [
+            85,
+            "zetaSeries_def"
+          ],
+          [
+            99,
+            "clearedZetaSeries"
+          ],
+          [
+            103,
+            "clearedZetaSeries_def"
+          ]
+        ],
+        "decls_tail": [
+          [
+            900,
+            "card_sub_one_mul_effectiveDivisorCount_ratFunc"
+          ],
+          [
+            909,
+            "effectiveDivisorCount_ratFunc"
+          ],
+          [
+            952,
+            "Divisor.effectiveDivisorCount_zmod_two_ratFunc_two"
+          ],
+          [
+            957,
+            "natDegree_zetaPolynomial_curveX3SubX_zmod_three"
+          ]
+        ]
+      },
+      "PaperLib/NumberTheory/FunctionField/HayesLFunction.lean": {
+        "lines": 1422,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 29,
+        "decls_head": [
+          [
+            98,
+            "hayesLSeries"
+          ],
+          [
+            103,
+            "hayesLSeries_def"
+          ],
+          [
+            109,
+            "coeff_hayesLSeries"
+          ],
+          [
+            115,
+            "constantCoeff_hayesLSeries"
+          ],
+          [
+            122,
+            "hayesLPoly"
+          ],
+          [
+            128,
+            "hayesLPoly_def"
+          ],
+          [
+            135,
+            "coeff_hayesLPoly"
+          ],
+          [
+            157,
+            "coe_hayesLPoly_eq_hayesLSeries"
+          ]
+        ],
+        "decls_tail": [
+          [
+            961,
+            "norm_card_ne_one_and_ne_sqrt_card"
+          ],
+          [
+            1323,
+            "hayesLPoly_root_norm_inv_eq_one_or_sqrt"
+          ],
+          [
+            1380,
+            "exists_hayesLPoly_eq_prod_and_norm_mem"
+          ],
+          [
+            1394,
+            "norm_sum_divisors_mul_irreducibles_pow_le"
+          ]
+        ]
+      },
+      "PaperLib/NumberTheory/FunctionField/HayesWeilRH.lean": {
+        "lines": 660,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 3,
+        "decls_head": [
+          [
+            409,
+            "hayesLPoly_eq_heckeCompleteLPoly_mul"
+          ],
+          [
+            592,
+            "norm_inv_root_hayesLPoly_eq_one_or_sqrt"
+          ],
+          [
+            648,
+            "hayesLPoly_eq_prod_and_norm_mem"
+          ]
+        ],
+        "decls_tail": []
+      },
+      "PaperLib/NumberTheory/FunctionField/QuadraticClassNumber.lean": {
+        "lines": 735,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 10,
+        "decls_head": [
+          [
+            105,
+            "card_sub_quadInftyChar_mul_classNumber_eq_of_sq_eq"
+          ],
+          [
+            145,
+            "real_classNumber_formula_of_sq_eq"
+          ],
+          [
+            246,
+            "inert_classNumber_formula_of_sq_eq"
+          ],
+          [
+            305,
+            "ramified_classNumber_formula_of_sq_eq"
+          ],
+          [
+            350,
+            "quadKroneckerL_at_one_pos"
+          ],
+          [
+            388,
+            "dirichletL_quadDirichletChar_at_one_pos_of_real"
+          ],
+          [
+            476,
+            "quadraticZeta_real_genus0_zmod3_witness"
+          ],
+          [
+            535,
+            "quadraticZeta_inert_genus0_zmod3_witness"
+          ]
+        ],
+        "decls_tail": [
+          [
+            476,
+            "quadraticZeta_real_genus0_zmod3_witness"
+          ],
+          [
+            535,
+            "quadraticZeta_inert_genus0_zmod3_witness"
+          ],
+          [
+            590,
+            "quadraticZeta_ramified_genus0_zmod3_witness"
+          ],
+          [
+            630,
+            "quadraticZeta_ramified_genus1_zmod3_witness"
+          ]
+        ]
+      },
+      "PaperLib/NumberTheory/ClassFieldHecke/FunctionFieldL.lean": {
+        "lines": 988,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 11,
+        "decls_head": [
+          [
+            65,
+            "exists_finOrder_mul_normTwist_ideleDegree_one"
+          ],
+          [
+            547,
+            "heckeCompleteLRecipPoly"
+          ],
+          [
+            551,
+            "heckeCompleteLRecipPoly_def"
+          ],
+          [
+            558,
+            "heckeCompleteLRecipPoly_monic_and_degree"
+          ],
+          [
+            580,
+            "heckeCompleteLPoly_eq_prod_roots"
+          ],
+          [
+            744,
+            "norm_root_heckeCompleteLRecipPoly_eq_sqrt"
+          ],
+          [
+            801,
+            "coeff_heckeCompleteLPoly_inv"
+          ],
+          [
+            812,
+            "heckeCompleteLPoly_functional_equation"
+          ]
+        ],
+        "decls_tail": [
+          [
+            812,
+            "heckeCompleteLPoly_functional_equation"
+          ],
+          [
+            888,
+            "heckeCompleteL_functional_equation"
+          ],
+          [
+            939,
+            "heckeCompleteL_re_eq_half_of_eq_zero"
+          ],
+          [
+            971,
+            "heckeCompleteL_rosen"
+          ]
+        ]
+      },
+      "PaperLib/NumberTheory/ClassFieldHecke/HeckeAnalytic/ExplicitFormula.lean": {
+        "lines": 1496,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 1,
+        "decls_head": [
+          [
+            1144,
+            "hecke_smooth_explicit_formula"
+          ]
+        ],
+        "decls_tail": []
+      },
+      "PaperLib/NumberTheory/HeckeAnalytic/SecB_1/AnalyticLConvexity.lean": {
+        "lines": 920,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 32,
+        "decls_head": [
+          [
+            294,
+            "feFactor"
+          ],
+          [
+            299,
+            "feFactor_def"
+          ],
+          [
+            306,
+            "HasFunctionalEquation.lFunction_eq_feFactor_mul_dual"
+          ],
+          [
+            316,
+            "analyticAt_feFactor"
+          ],
+          [
+            330,
+            "exists_analyticOnNhd_feFactor"
+          ],
+          [
+            341,
+            "exists_gammaFactor_ratio_strip_bounds"
+          ],
+          [
+            399,
+            "exists_feFactor_strip_bounds"
+          ],
+          [
+            433,
+            "hasVerticalStripGrowth_feFactor"
+          ]
+        ],
+        "decls_tail": [
+          [
+            864,
+            "lindelofMu_iteratedDeriv_lFunction_le_of_nonpos"
+          ],
+          [
+            874,
+            "lindelofMu_iteratedDeriv_lFunction_le_of_mem_Icc"
+          ],
+          [
+            885,
+            "exists_uniform_strip_bound_iteratedDeriv_lFunction"
+          ],
+          [
+            903,
+            "exists_uniform_convexity_bound_iteratedDeriv_lFunction"
+          ]
+        ]
+      },
+      "PaperLib/NumberTheory/HeckeAnalytic/SecB_6_1P2/RayClassB61.lean": {
+        "lines": 530,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 7,
+        "decls_head": [
+          [
+            114,
+            "character"
+          ],
+          [
+            115,
+            "exists_convexity_bound_primitiveRayClass"
+          ],
+          [
+            143,
+            "exists_classical_zeroFreeProfile_primitiveRayClass"
+          ],
+          [
+            197,
+            "norm_logDeriv_heckeLFunctionC_le_log_sq"
+          ],
+          [
+            238,
+            "isBigO_logDeriv_heckeLFunctionC_one_line"
+          ],
+          [
+            266,
+            "exists_deriv_bound_heckeLFunctionC_strip"
+          ],
+          [
+            327,
+            "exists_isBigO_inv_heckeLFunctionC_one_line"
+          ]
+        ],
+        "decls_tail": []
+      },
+      "PaperLib/NumberTheory/RiemannHypothesis/ConditionalBounds.lean": {
+        "lines": 989,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 20,
+        "decls_head": [
+          [
+            84,
+            "norm_le_interp_of_annulus"
+          ],
+          [
+            147,
+            "norm_le_interp_of_annulus_sq_witness"
+          ],
+          [
+            219,
+            "RiemannHypothesis.exists_differentiableOn_logZeta"
+          ],
+          [
+            264,
+            "RiemannHypothesis.logZeta"
+          ],
+          [
+            269,
+            "RiemannHypothesis.differentiableOn_logZeta"
+          ],
+          [
+            275,
+            "RiemannHypothesis.exp_logZeta"
+          ],
+          [
+            282,
+            "RiemannHypothesis.re_logZeta"
+          ],
+          [
+            289,
+            "RiemannHypothesis.deriv_logZeta"
+          ]
+        ],
+        "decls_tail": [
+          [
+            819,
+            "RiemannHypothesis.exists_norm_riemannZeta_le_of_half_le_re"
+          ],
+          [
+            949,
+            "RiemannHypothesis.lindelofHypothesisOn_of_half_le"
+          ],
+          [
+            960,
+            "RiemannHypothesis.lindelofHypothesis"
+          ],
+          [
+            966,
+            "RiemannHypothesis.exists_norm_riemannZeta_le_of_le_half"
+          ]
+        ]
+      },
+      "PaperLib/NumberTheory/ZetaMoments/SmoothedPerron.lean": {
+        "lines": 812,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 12,
+        "decls_head": [
+          [
+            58,
+            "smoothedPerronKernel"
+          ],
+          [
+            63,
+            "smoothedPerronKernel_def"
+          ],
+          [
+            68,
+            "smoothedPerronKernel_zero_height"
+          ],
+          [
+            72,
+            "smoothedPerronKernel_zero"
+          ],
+          [
+            82,
+            "smoothedPerronKernel_neg_height"
+          ],
+          [
+            87,
+            "conj_smoothedPerronKernel"
+          ],
+          [
+            194,
+            "norm_smoothedPerronKernel_sub_max_log_le"
+          ],
+          [
+            330,
+            "meromorphicOrderAt_riemannZeta_neg_two_mul"
+          ]
+        ],
+        "decls_tail": [
+          [
+            658,
+            "norm_logDeriv_riemannZeta_neg_odd_le"
+          ],
+          [
+            679,
+            "norm_logDeriv_riemannZeta_horizontal_left_le"
+          ],
+          [
+            705,
+            "exists_norm_logDeriv_riemannZeta_le_of_re_ge_three_fourths_of_rh"
+          ],
+          [
+            799,
+            "smoothedPerronKernel_nonvacuous"
+          ]
+        ]
+      },
+      "PaperLib/NumberTheory/ZetaZeroCorrelation/RiemannVonMangoldt.lean": {
+        "lines": 979,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 45,
+        "decls_head": [
+          [
+            92,
+            "riemannZetaHorizontalArg"
+          ],
+          [
+            97,
+            "riemannZetaHorizontalArg_def"
+          ],
+          [
+            105,
+            "riemannZetaArg"
+          ],
+          [
+            109,
+            "riemannZetaArg_def"
+          ],
+          [
+            115,
+            "riemannVonMangoldtMain"
+          ],
+          [
+            119,
+            "riemannVonMangoldtMain_def"
+          ],
+          [
+            125,
+            "riemannVonMangoldtMain_eq_sub"
+          ],
+          [
+            135,
+            "hasDerivAt_riemannVonMangoldtMain"
+          ]
+        ],
+        "decls_tail": [
+          [
+            903,
+            "measurableOn_riemannZetaArg_Ici"
+          ],
+          [
+            909,
+            "intervalIntegrable_riemannZetaArg"
+          ],
+          [
+            928,
+            "intervalIntegrable_riemannZetaArg_shift"
+          ],
+          [
+            947,
+            "intervalIntegrable_riemannZetaArg_sub_sq"
+          ]
+        ]
+      },
+      "PaperLib/NumberTheory/EpsteinZeta/SquareLatticeZeta.lean": {
+        "lines": 287,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 6,
+        "decls_head": [
+          [
+            150,
+            "summable_epsteinZeta_origin"
+          ],
+          [
+            194,
+            "epsteinZeta_origin_eq_four_mul_riemannZeta_mul_dirichletBeta"
+          ],
+          [
+            222,
+            "summable_real_epsteinZeta_origin"
+          ],
+          [
+            237,
+            "real_epsteinZeta_origin_eq"
+          ],
+          [
+            267,
+            "epsteinZeta_origin_three_eq"
+          ],
+          [
+            279,
+            "real_epsteinZeta_origin_three_eq"
+          ]
+        ],
+        "decls_tail": []
+      },
+      "PaperLib/NumberTheory/LFunctions/DirichletExplicitFull.lean": {
+        "lines": 1484,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 9,
+        "decls_head": [
+          [
+            82,
+            "dirichletExplicitConst"
+          ],
+          [
+            88,
+            "dirichletExplicitConst_def"
+          ],
+          [
+            228,
+            "neg_logDeriv_LFunction_zero_eq_of_odd"
+          ],
+          [
+            239,
+            "residue_explicitIntegrand_zero_of_odd_eq"
+          ],
+          [
+            289,
+            "residue_explicitIntegrand_zero_of_even_eq"
+          ],
+          [
+            392,
+            "residue_explicitIntegrand_zero_eq"
+          ],
+          [
+            482,
+            "exists_norm_logDeriv_LFunction_left_halfPlane_le"
+          ],
+          [
+            1300,
+            "exists_contour_shift_explicit_formula_all_T"
+          ]
+        ],
+        "decls_tail": [
+          [
+            392,
+            "residue_explicitIntegrand_zero_eq"
+          ],
+          [
+            482,
+            "exists_norm_logDeriv_LFunction_left_halfPlane_le"
+          ],
+          [
+            1300,
+            "exists_contour_shift_explicit_formula_all_T"
+          ],
+          [
+            1430,
+            "exists_psiZero_explicit_formula_all_T"
+          ]
+        ]
+      },
+      "PaperLib/NumberTheory/LSeries/RiemannHypothesis.lean": {
+        "lines": 282,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 1,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 25,
+        "decls_head": [
+          [
+            88,
+            "completedRiemannZeta_one_ne_zero"
+          ],
+          [
+            94,
+            "completedRiemannZeta_zero_ne_zero"
+          ],
+          [
+            100,
+            "completedRiemannZeta_ne_zero_of_one_le_re"
+          ],
+          [
+            111,
+            "completedRiemannZeta_ne_zero_of_re_nonpos"
+          ],
+          [
+            120,
+            "re_mem_Ioo_of_completedRiemannZeta_eq_zero"
+          ],
+          [
+            130,
+            "completedRiemannZeta_eq_zero_iff_riemannZeta_eq_zero"
+          ],
+          [
+            140,
+            "riemannHypothesis_iff_completedRiemannZeta"
+          ],
+          [
+            150,
+            "riemannHypothesis_iff_completedRiemannZeta_ne_zero_of_half_lt_re"
+          ]
+        ],
+        "decls_tail": [
+          [
+            261,
+            "dirichletRiemannHypothesis_modOne"
+          ],
+          [
+            268,
+            "dirichletRiemannHypothesis_one"
+          ],
+          [
+            274,
+            "quasiRiemannHypothesis"
+          ],
+          [
+            279,
+            "quasiRiemannHypothesis_half"
+          ]
+        ]
+      },
+      "PaperLib/NumberTheory/LSeries/GeneralizedRiemannHypothesis.lean": {
+        "lines": 502,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 1,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 35,
+        "decls_head": [
+          [
+            127,
+            "IsPrimitive.completedLFunction_ne_zero_of_one_le_re"
+          ],
+          [
+            146,
+            "IsPrimitive.completedLFunction_ne_zero_of_re_nonpos"
+          ],
+          [
+            161,
+            "IsPrimitive.re_mem_Ioo_of_completedLFunction_eq_zero"
+          ],
+          [
+            172,
+            "riemannHypothesis_iff_completedLFunction"
+          ],
+          [
+            183,
+            "generalizedRiemannHypothesis_iff_completedLFunction"
+          ],
+          [
+            194,
+            "generalizedRiemannHypothesis_iff_gammaFactor_ne_zero"
+          ],
+          [
+            244,
+            "eqOn_LFunction_of_analyticOnNhd_eqOn_LSeries"
+          ],
+          [
+            274,
+            "re_eq_half_of_LFunction_eq_zero"
+          ]
+        ],
+        "decls_tail": [
+          [
+            474,
+            "generalizedQuasiRiemannHypothesis_half"
+          ],
+          [
+            481,
+            "differentiableAt_logDeriv_LFunction_of_half_lt_re"
+          ],
+          [
+            489,
+            "differentiableOn_logDeriv_LFunction_of_half_lt_re"
+          ],
+          [
+            497,
+            "differentiableOn_logDeriv_LFunction_of_half_lt_re_of_ne_one"
+          ]
+        ]
+      }
+    },
+    "gln": {
+      "ForMathlib/NumberTheory/ClassFieldTheory/Existence/ExistenceTheorem.lean": {
+        "lines": 89,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 3,
+        "decls_head": [
+          [
+            10,
+            "IsRayCharacter.exists_injective_galoisCharacter"
+          ],
+          [
+            19,
+            "exists_galoisCharacter_of_isRayCharacter"
+          ],
+          [
+            30,
+            "existence_theorem"
+          ]
+        ],
+        "decls_tail": []
+      },
+      "ForMathlib/NumberTheory/ClassFieldTheory/Reciprocity/ArtinReciprocity.lean": {
+        "lines": 78,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 4,
+        "decls_head": [
+          [
+            11,
+            "exists_isRayCharacter_of_galoisCharacter"
+          ],
+          [
+            27,
+            "exists_rayIdeals_le_ker_artinMap"
+          ],
+          [
+            57,
+            "artin_reciprocity_of_rayIdeals_le_ker"
+          ],
+          [
+            67,
+            "artin_reciprocity"
+          ]
+        ],
+        "decls_tail": []
+      },
+      "ForMathlib/NumberTheory/ClassFieldTheory/Chebotarev.lean": {
+        "lines": 43,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 3,
+        "decls_head": [
+          [
+            10,
+            "hasBoundedErrorDensity_isFrobeniusAbove"
+          ],
+          [
+            23,
+            "chebotarev"
+          ],
+          [
+            36,
+            "exists_isFrobeniusAbove_of_eventually"
+          ]
+        ],
+        "decls_tail": []
+      },
+      "ForMathlib/NumberTheory/Perron/Kernel.lean": {
+        "lines": 141,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 6,
+        "decls_head": [
+          [
+            7,
+            "norm_inv_mul_add_one_le"
+          ],
+          [
+            24,
+            "ne_zero_of_re"
+          ],
+          [
+            35,
+            "integrable_kernel"
+          ],
+          [
+            68,
+            "integral_cpow_kernel"
+          ],
+          [
+            90,
+            "norm_sub_ge"
+          ],
+          [
+            103,
+            "integral_cpow_pole_kernel"
+          ]
+        ],
+        "decls_tail": []
+      },
+      "ForMathlib/NumberTheory/Perron/Riesz.lean": {
+        "lines": 152,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 10,
+        "decls_head": [
+          [
+            10,
+            "norm_cpow_line"
+          ],
+          [
+            13,
+            "norm_term_line"
+          ],
+          [
+            17,
+            "continuous_term_line"
+          ],
+          [
+            26,
+            "continuous_LSeries_line"
+          ],
+          [
+            30,
+            "norm_LSeries_line_le"
+          ],
+          [
+            34,
+            "integrable_mul_kernel"
+          ],
+          [
+            49,
+            "integral_LSeries_kernel"
+          ],
+          [
+            110,
+            "continuous_sub_poles"
+          ]
+        ],
+        "decls_tail": [
+          [
+            49,
+            "integral_LSeries_kernel"
+          ],
+          [
+            110,
+            "continuous_sub_poles"
+          ],
+          [
+            115,
+            "norm_sub_poles_le"
+          ],
+          [
+            124,
+            "integral_sub_poles"
+          ]
+        ]
+      },
+      "ForMathlib/NumberTheory/Perron/Abstract.lean": {
+        "lines": 48,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 3,
+        "decls_head": [
+          [
+            10,
+            "norm_le_of_isLFunction"
+          ],
+          [
+            15,
+            "norm_sum_sub_le_of_zeroFree"
+          ],
+          [
+            29,
+            "norm_sum_sub_le_of_exceptionalZero"
+          ]
+        ],
+        "decls_tail": []
+      },
+      "ForMathlib/NumberTheory/Perron/Explicit.lean": {
+        "lines": 162,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 2,
+        "decls_head": [
+          [
+            10,
+            "norm_rieszError_le_of_line"
+          ],
+          [
+            91,
+            "norm_sum_sub_le_of_rect"
+          ]
+        ],
+        "decls_tail": []
+      },
+      "ForMathlib/NumberTheory/Perron/Unsmooth.lean": {
+        "lines": 157,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 3,
+        "decls_head": [
+          [
+            7,
+            "tsum_norm_term_le"
+          ],
+          [
+            95,
+            "norm_le_of_rieszError_of_short"
+          ],
+          [
+            139,
+            "norm_le_of_rieszError"
+          ]
+        ],
+        "decls_tail": []
+      },
+      "ForMathlib/NumberTheory/ZeroFreeRegion/ZeroFree.lean": {
+        "lines": 288,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 5,
+        "decls_head": [
+          [
+            32,
+            "one_div_add_ge"
+          ],
+          [
+            78,
+            "exists_zeroFree_of_three_four_one"
+          ],
+          [
+            122,
+            "re_one_div_real"
+          ],
+          [
+            201,
+            "exists_zeroFree_or_exceptional"
+          ],
+          [
+            238,
+            "exists_landau_repulsion"
+          ]
+        ],
+        "decls_tail": []
+      },
+      "ForMathlib/LFunction/Dedekind/Completed.lean": {
+        "lines": 121,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 10,
+        "decls_head": [
+          [
+            8,
+            "integral_posPart_mul_exp"
+          ],
+          [
+            27,
+            "truncatedTheta"
+          ],
+          [
+            30,
+            "truncatedTheta_canonical_sub"
+          ],
+          [
+            34,
+            "truncatedTheta_eq"
+          ],
+          [
+            44,
+            "exists_entire_completed_dedekindZeta"
+          ],
+          [
+            89,
+            "dedekindXi"
+          ],
+          [
+            92,
+            "differentiable_dedekindXi"
+          ],
+          [
+            95,
+            "dedekindXi_eq"
+          ]
+        ],
+        "decls_tail": [
+          [
+            92,
+            "differentiable_dedekindXi"
+          ],
+          [
+            95,
+            "dedekindXi_eq"
+          ],
+          [
+            99,
+            "dedekindXi_one_sub"
+          ],
+          [
+            104,
+            "norm_dedekindXi_sub_le"
+          ]
+        ]
+      },
+      "ForMathlib/LFunction/Dedekind/Zeros.lean": {
+        "lines": 201,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 16,
+        "decls_head": [
+          [
+            13,
+            "entireZeta"
+          ],
+          [
+            16,
+            "RiemannHypothesis"
+          ],
+          [
+            19,
+            "differentiable_entireZeta"
+          ],
+          [
+            23,
+            "dedekindXi_eq_mul_entireZeta"
+          ],
+          [
+            33,
+            "dedekindXi_eq_zero_iff"
+          ],
+          [
+            37,
+            "entireZeta_eq_sub_one_mul_dedekindZeta"
+          ],
+          [
+            45,
+            "entireZeta_eq_mul_exp"
+          ],
+          [
+            50,
+            "entireZeta_one_ne_zero"
+          ]
+        ],
+        "decls_tail": [
+          [
+            119,
+            "entireZeta_rat_ne_zero_of_mem_closedBall"
+          ],
+          [
+            136,
+            "norm_dedekindXi_le"
+          ],
+          [
+            143,
+            "norm_entireZeta_mul_le"
+          ],
+          [
+            162,
+            "RiemannHypothesis.norm_iteratedDeriv_logDeriv_entireZeta_le"
+          ]
+        ]
+      },
+      "ForMathlib/LFunction/Hecke/Theorems.lean": {
+        "missing": true
+      },
+      "ForMathlib/LFunction/Hecke/Theta.lean": {
+        "lines": 153,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 10,
+        "decls_head": [
+          [
+            12,
+            "effectivity"
+          ],
+          [
+            15,
+            "theta"
+          ],
+          [
+            18,
+            "effectivity_principal_add"
+          ],
+          [
+            30,
+            "norm_theta_one_mk"
+          ],
+          [
+            37,
+            "exists_basis_discr_eq_absNorm_sq_mul_discr"
+          ],
+          [
+            51,
+            "exists_basis"
+          ],
+          [
+            75,
+            "poisson_summation_gaussian_coset_le"
+          ],
+          [
+            94,
+            "norm_theta_canonical_sub"
+          ]
+        ],
+        "decls_tail": [
+          [
+            75,
+            "poisson_summation_gaussian_coset_le"
+          ],
+          [
+            94,
+            "norm_theta_canonical_sub"
+          ],
+          [
+            106,
+            "integral_effectivity_mul_exp"
+          ],
+          [
+            127,
+            "hecke_integral_formula"
+          ]
+        ]
+      },
+      "ForMathlib/Modular/Forms/Hecke.lean": {
+        "lines": 213,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 14,
+        "decls_head": [
+          [
+            15,
+            "heckeCoeff"
+          ],
+          [
+            24,
+            "coeff_shift"
+          ],
+          [
+            31,
+            "heckeCoeff_eq"
+          ],
+          [
+            43,
+            "hasSum_heckeCoeff"
+          ],
+          [
+            84,
+            "slash"
+          ],
+          [
+            87,
+            "slash_mul"
+          ],
+          [
+            94,
+            "denom_pow_mul_slash"
+          ],
+          [
+            99,
+            "heckeOperator"
+          ]
+        ],
+        "decls_tail": [
+          [
+            129,
+            "exists_heckeOperator"
+          ],
+          [
+            178,
+            "arithmeticModularFunctions.sum_moebiusAct_mem"
+          ],
+          [
+            188,
+            "arithmeticModularFunctions.exists_apply_eq_moebiusAct"
+          ],
+          [
+            206,
+            "jInvariant_moebiusAct_mem"
+          ]
+        ]
+      },
+      "ForMathlib/NumberTheory/RayClassFields/Theorems.lean": {
+        "lines": 269,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 13,
+        "decls_head": [
+          [
+            15,
+            "exists_isRayClassField"
+          ],
+          [
+            27,
+            "IsRayClassField.artinSymbol_eq_iff"
+          ],
+          [
+            35,
+            "nonempty_algHom_of_ker_le"
+          ],
+          [
+            60,
+            "IsRayClassField.nonempty_algHom"
+          ],
+          [
+            69,
+            "exists_modulus"
+          ],
+          [
+            81,
+            "exists_character_descend"
+          ],
+          [
+            112,
+            "map_artinSymbol_span_eq_conj"
+          ],
+          [
+            131,
+            "exists_isHeckeCharacter_idealCharacter"
+          ]
+        ],
+        "decls_tail": [
+          [
+            175,
+            "exists_entire_analyticOrderAt_zero"
+          ],
+          [
+            208,
+            "exists_entire_deriv_zero_ne_zero"
+          ],
+          [
+            217,
+            "exists_entire_of_primitive"
+          ],
+          [
+            245,
+            "exists_entire_of_odd_of_primitive"
+          ]
+        ]
+      },
+      "ForMathlib/NumberTheory/HeckeL/Theorems.lean": {
+        "lines": 180,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 12,
+        "decls_head": [
+          [
+            15,
+            "heckeE_eqOn"
+          ],
+          [
+            86,
+            "differentiableOn_heckeE"
+          ],
+          [
+            92,
+            "heckeE_eq"
+          ],
+          [
+            98,
+            "heckeL_eq_lSeries"
+          ],
+          [
+            106,
+            "hasSum_heckeL"
+          ],
+          [
+            118,
+            "differentiableOn_heckeL_compl"
+          ],
+          [
+            123,
+            "heckeE_one_eq_zero"
+          ],
+          [
+            129,
+            "heckeE_eq_of_ne_principal"
+          ]
+        ],
+        "decls_tail": [
+          [
+            135,
+            "differentiableOn_heckeL"
+          ],
+          [
+            140,
+            "heckeE_principal_one"
+          ],
+          [
+            149,
+            "norm_heckeE_le"
+          ],
+          [
+            158,
+            "norm_heckeL_le"
+          ]
+        ]
+      }
+    },
+    "formal-math": {
+      "zeta23/Zeta23/ExplicitFormula.lean": {
+        "lines": 734,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 49,
+        "decls_head": [
+          [
+            48,
+            "tilde"
+          ],
+          [
+            52,
+            "weilTest"
+          ],
+          [
+            64,
+            "gammaBracket"
+          ],
+          [
+            70,
+            "literatureRHS"
+          ],
+          [
+            81,
+            "EF_lit"
+          ],
+          [
+            88,
+            "EF_paper"
+          ],
+          [
+            99,
+            "cintegral_const_mul"
+          ],
+          [
+            102,
+            "cintegral_mul_const"
+          ]
+        ],
+        "decls_tail": [
+          [
+            661,
+            "integrable_paperFT_mul_PX"
+          ],
+          [
+            668,
+            "integrable_paperFT_mul_nuX"
+          ],
+          [
+            681,
+            "literatureRHS_eq_integral_nu"
+          ],
+          [
+            703,
+            "prop_EF_of_lit"
+          ]
+        ]
+      },
+      "zeta23/Zeta23/ExplicitFormula/Bridge.lean": {
+        "lines": 204,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 8,
+        "decls_head": [
+          [
+            33,
+            "exists_abs_le_of_hasCompactSupport"
+          ],
+          [
+            42,
+            "norm_fourier_mul_one_add_sq_le"
+          ],
+          [
+            65,
+            "continuous_fourier_of_integrable"
+          ],
+          [
+            69,
+            "integrable_fourier_of_contDiff_two"
+          ],
+          [
+            80,
+            "norm_paperFT_mul_one_add_sq_le"
+          ],
+          [
+            94,
+            "abs_mu_le_of_gammaFacts"
+          ],
+          [
+            158,
+            "integrable_paperFT_mul_mu"
+          ],
+          [
+            191,
+            "explicitFormulaPaper_of_lit"
+          ]
+        ],
+        "decls_tail": []
+      },
+      "zeta23/Zeta23/Defs.lean": {
+        "lines": 339,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 70,
+        "decls_head": [
+          [
+            44,
+            "paperFT"
+          ],
+          [
+            49,
+            "l"
+          ],
+          [
+            52,
+            "ell1"
+          ],
+          [
+            55,
+            "Hfun"
+          ],
+          [
+            58,
+            "Ffun"
+          ],
+          [
+            61,
+            "D0"
+          ],
+          [
+            64,
+            "Iwin"
+          ],
+          [
+            67,
+            "Iprime"
+          ]
+        ],
+        "decls_tail": [
+          [
+            328,
+            "s2"
+          ],
+          [
+            330,
+            "p"
+          ],
+          [
+            333,
+            "NIprime"
+          ],
+          [
+            335,
+            "NonIprime"
+          ]
+        ]
+      },
+      "zeta23/Zeta23/Hypotheses.lean": {
+        "lines": 159,
+        "sorry": 0,
+        "axiom": 1,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 6,
+        "decls_head": [
+          [
+            48,
+            "ExplicitFormulaPaper"
+          ],
+          [
+            67,
+            "RiemannVonMangoldt"
+          ],
+          [
+            83,
+            "ChebyshevMertens"
+          ],
+          [
+            107,
+            "MVHilbert"
+          ],
+          [
+            125,
+            "GammaFacts"
+          ],
+          [
+            147,
+            "PaperInputs"
+          ]
+        ],
+        "decls_tail": []
+      },
+      "zeta23/Zeta23/Final.lean": {
+        "lines": 374,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 45,
+        "decls_head": [
+          [
+            50,
+            "PaperInputs.of_literature"
+          ],
+          [
+            66,
+            "thmA"
+          ],
+          [
+            72,
+            "thmA_cumulative"
+          ],
+          [
+            79,
+            "thmA_lam"
+          ],
+          [
+            87,
+            "thmB"
+          ],
+          [
+            93,
+            "thmB_cumulative"
+          ],
+          [
+            99,
+            "thmB_lam"
+          ],
+          [
+            107,
+            "thmC"
+          ]
+        ],
+        "decls_tail": [
+          [
+            341,
+            "thmB\u2083_Nsimple"
+          ],
+          [
+            356,
+            "thmA\u2080_N0"
+          ],
+          [
+            361,
+            "thmB\u2080_Nsimple"
+          ],
+          [
+            369,
+            "thmA_ofInputs"
+          ]
+        ]
+      },
+      "zeta23/Zeta23/Main.lean": {
+        "lines": 317,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 29,
+        "decls_head": [
+          [
+            36,
+            "tendsto_Ncount_zero_atTop"
+          ],
+          [
+            51,
+            "cumulative_of_dyadic"
+          ],
+          [
+            65,
+            "N0star_add'"
+          ],
+          [
+            69,
+            "N0simple_add'"
+          ],
+          [
+            73,
+            "Ndist_add'"
+          ],
+          [
+            78,
+            "thmA_of_lam"
+          ],
+          [
+            86,
+            "thmB_of_lam"
+          ],
+          [
+            95,
+            "thmC_of_lam"
+          ]
+        ],
+        "decls_tail": [
+          [
+            274,
+            "thmA_final_of_traces"
+          ],
+          [
+            289,
+            "thmA_std_of_traces"
+          ],
+          [
+            298,
+            "thmB_std_of_traces"
+          ],
+          [
+            307,
+            "thmC_std_of_traces"
+          ]
+        ]
+      },
+      "lattices/PaperDefs/Common/Lattices.lean": {
+        "lines": 625,
+        "sorry": 0,
+        "axiom": 0,
+        "megatheorem": 0,
+        "native_decide": 0,
+        "unsafe": 0,
+        "decl_count": 76,
+        "decls_head": [
+          [
+            53,
+            "latticeRank"
+          ],
+          [
+            56,
+            "spannedLattice"
+          ],
+          [
+            59,
+            "latticePoint"
+          ],
+          [
+            62,
+            "relations"
+          ],
+          [
+            65,
+            "linearSpan"
+          ],
+          [
+            71,
+            "linearImage"
+          ],
+          [
+            76,
+            "IsSaturated"
+          ],
+          [
+            93,
+            "rationalPoint"
+          ]
+        ],
+        "decls_tail": [
+          [
+            599,
+            "GapSVP"
+          ],
+          [
+            612,
+            "SISIn"
+          ],
+          [
+            616,
+            "SIS"
+          ],
+          [
+            622,
+            "kernelLattice"
+          ]
+        ]
+      }
+    },
+    "crypto-notes": {
+      "notes/000182-polynomial-factoring-under-grh/README.md": {
+        "lines": 53,
+        "note": "markdown"
+      }
+    }
+  }
+}

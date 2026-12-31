@@ -1,0 +1,47 @@
+# `~/newmath/paper/` — paper index
+
+**Updated:** 2026-12-30 (Round 18 revisions). All files are under `~/newmath`; the repository
+`~/lean` was never modified. Line counts are as of this update.
+
+## Status and reading order
+
+| Order | File | Lines | Status | Scope |
+|---:|---|---:|---|---|
+| 1 | `rational-scale-principle-paper.md` | 857 | Round-18 submission-ready synthesis draft | Main paper: rational-scale principle; \(B_2/A_2/G_2\) Witten tower; quarter-scaled zero theorems/numerics; theta lattices; cusp quotients; Selberg/Maass spectra and cancellation; function-field/class-group/ray/number-field inverse theorems; Lean scope; open problems. |
+| 2 | `classgroup-inverse-paper.md` | 478 | Round-18 submission-ready companion draft | Detailed class-group inverse paper: general convolution/inversion proof, data-recovery table, multi-infinity/formal-height caveat, ray-class extension with \(C_4/C_{13}\) examples, genus-1 degeneracy, genus-2 \(C_2\times C_2\) and new \(C_3\) curves, number-field ideal-pair theorem, Hilbert class field/Artin and weight-one dihedral dictionary, function-field vs number-field comparison. |
+| 3 | `cusp-primitive-waves-paper.md` | 280 | Round-18 submission-ready companion draft | Cusp quotients \(Z_{f,d}=L(s,f)/\zeta(ds)\): divisor/residues, smoothed zero waves, vertical/Perron exponents, corrected \(\operatorname{Re}s=1/4\) mean-square \(T^{2+o(1)}\) and signed benchmark \(\zeta(2s)/\zeta(s)\), numerical spectra/non-cancellation, aligned Selberg product and conventions. |
+| 4 | `round17-addendum.md` | 172 | Round-17 late-results ledger (cross-referenced to Round 18) | Concise record of results finalized after the first Round-17 drafts: mean-square \(T^{419/273+\varepsilon}\), general/ray/number-field inverse, Maass II positive expansion and 10 spectra, corrected \(B_2\) ranks/\(D=6\) kernel, \(A_2/G_2\) tables, Lean extension, crypto boundary. |
+| 5 | `round18-addendum.md` | 170 | Round-18 late-results ledger | Mean-square \(T^{3/2}\log^4T\) (later improved), number-field rational-scale theorem, explicit zero-sum/40 zeros, rescaled Maass frequency detection, colored MZV relations, special values/companion matrix, Lean II, corrections. |
+| 6 | `round19-addendum.md` | 152 | Round-19 late-results ledger | Mean-square \(T^{165/119+\varepsilon}\), full \(C_c^\infty\) zero-sum/60 zeros, conditional Maass asymptotic and statistics, number-field unweighted \(X^{1/2+\varepsilon}\), corrected level-2 MZV relation formulas. |
+| 7 | `round21-addendum.md` | 100 | Round-21 late-results ledger | PGL Bruhat–Tits height-zeta rational-scale family, pole lattices, exact log-periodic cusp tail, automatic non-cancellation, reciprocal-zero harmonics link; Lean formal Dirichlet algebra, Artin transport, Hilbert class field interface/models. |
+| 8 | `pgl-height-zeta-rational-scale.md` | 339 | Round-22 focused paper draft | Generalized root-system face theorem for Bruhat–Tits/adjoint height zetas (`A_{d-1}`, `A_3,ω₂`, `B₂/C₂`, `B₃/C₃`, `D₄`, `G₂`), exact cusp-tail identities, non-cancellation, ReciprocalZeroHarmonics/Selberg comparisons. |
+| — | `short-paper.md` | 407 | Historical early draft (kept unchanged) | Early Round-2/3 short paper on Pythagorean tree zetas, imaginary quadratic class-group characters, and initial \(B_2\) observations. |
+| — | `quarter-scaled-zeros-paper.md` | 714 | Historical draft (kept unchanged) | Earlier standalone quarter-scaled-zeros paper; source draft for the main Round-17 synthesis. |
+| — | `explicit-formula-note.md` | 132 | Historical research note (kept unchanged) | Early explicit-formula note for primitive Pythagorean triangles by hypotenuse (\(\rho/2\) poles). |
+
+## Recommended reading paths
+
+- **New reader (main results):** start with `rational-scale-principle-paper.md` §§1–2, then
+  §4 (mean-square/quarter-zero theorems), §6–7 (cusp and Selberg/Maass), and §8 (inverse
+  theorems); consult `round17-addendum.md` for the late Round-17 ledger.
+- **Class-group / number-theory reader:** `classgroup-inverse-paper.md` §§2–3 (general and
+  ray-class function-field theorems), §5 (genus-2 \(C_2\times C_2\) and \(C_3\)), §6
+  (number-field ideal pairs and Hilbert class field dictionary), §8 (comparison table).
+- **Cusp/Selberg reader:** `cusp-primitive-waves-paper.md` §§1–2 (divisor and corrected
+  line exponents/benchmark), §3 (numerical spectra and direct values), §4 (aligned Selberg
+  cancellation and conventions); cross-check `rational-scale-principle-paper.md` §7 and
+  `round17/maass-2.md`.
+- **Audit / provenance:** the underlying reports and scripts are in `~/newmath/round17/`
+  and `~/newmath/experiments/` (prefix `round17`), with the update log in
+  `~/newmath/round18/paper-update-status.md`. Historical drafts in this directory are not
+  rewritten; consult the Round-18 papers above for corrected statements (in particular the
+  cusp line mean-square exponent \(T^{2+o(1)}\) and the corrected \(B_2\) relation setup).
+
+## Status labels used
+
+Statements are labelled **proved**, **proved given cited continuation/Selberg divisor**,
+**conditional** (with explicit hypothesis), **numerical observation**, or **conjecture/open**.
+The Round-18 papers preserve the honest separation between exact identities, finite
+computations, conditional asymptotics, and open targets. No factoring, discrete-logarithm,
+class-group, or quantum-advantage claim is made; the inverse theorems are exact structural
+oracle equivalences, not algorithms.

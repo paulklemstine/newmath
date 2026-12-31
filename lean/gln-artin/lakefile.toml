@@ -1,0 +1,13 @@
+name = "gln-artin"
+defaultTargets = ["GlnArtinAll"]
+
+[[require]]
+name = "mathlib"
+path = "/tmp/opencode/openai384-build/.lake/packages/mathlib"
+
+[[lean_lib]]
+name = "GlnArtinAll"
+roots = ["GlnArtin"]
+globs = ["GlnArtin", "ForMathlib.+", "RationalScale.+", "GlnArtin.+"]
+leanOptions = [{name = "autoImplicit", value = false}, {name = "maxHeartbeats", value = 4000000}, {name = "maxSynthPendingDepth", value = 3}, {name = "synthInstance.maxHeartbeats", value = 400000}]
+weakLeanArgs = ["--tstack=400000"]
