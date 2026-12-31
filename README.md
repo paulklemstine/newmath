@@ -8,13 +8,19 @@ significance, applications, sci-fi brainstorm). Round-6 agent reports live in `r
 theorem `BerggrenZeta.berggren_closed_form`), paper drafts in `paper/short-paper.md`
 and `paper/explicit-formula-note.md`; see `round7/EXECUTION_REPORT.md`.
 
-**Latest — Round 22 (`round22/SUMMARY.md`):** generalized Bruhat–Tits/root-system face
-theorem for adjoint height zetas with explicit `A,B,C,D,G₂` formulas and general cusp-tail
-identity; exact numerical PGL verification and one residue-divisor correction; Lean
-formalization of PGL height zeta/cusp tail (`RationalScale/PGLHeightZeta.lean`); standalone
-Lean v4.34.1 `gln-artin` project hooking gln global class field theory and concrete Hilbert
-class fields `Q(√-5),Q(√-23),Q(ζ₃)`; and MZV formal-paper audit with 110-dps certificates and
-new Lean `mzv` project. Paper: `paper/pgl-height-zeta-rational-scale.md`.
+**Latest — Round 24 (`round24/SUMMARY.md`):** full audit of the submitted Berggren–Riemann
+paper (scaling errors corrected; true square-root-height pole theorem salvaged); exploratory
+results on generalized quadratic-form trees, depth/branch-restricted zetas, Pythagorean
+quadruple zetas (no BSD link), corrected spectral detector (6/6 zero peaks), and negative
+ML/GUE test. **Errata:** non-simply-laced `B/C/G₂` formulas in the Round-22/23 PGL paper
+and `RootSystemHeightZeta.lean` are superseded by `round23/audit-roadmap.md`; see `ERRATA.md`.
+
+**Round 22 (`round22/SUMMARY.md`):** generalized Bruhat–Tits/root-system face theorem for
+adjoint height zetas with explicit `A,B,C,D,G₂` formulas and general cusp-tail identity
+(non-simply-laced entries superseded by Round-23 audit); exact numerical PGL verification
+and residue-divisor correction; Lean `PGLHeightZeta.lean`; standalone Lean v4.34.1
+`gln-artin` project (Hilbert class fields `Q(√-5),Q(√-23),Q(ζ₃)`); MZV certificates and
+Lean `mzv` project.
 
 **Round 21 (`round21/SUMMARY.md`):** PGL Bruhat–Tits height zeta rational-scale family with
 all-rank rational formula, vertical pole lattices, exact log-periodic cusp-tail identity,
@@ -276,6 +282,8 @@ Bridge lemmas B1–B4 identified; gate reuse does not invalidate depth/degree bo
   round20/                              Catalog & AI-lab mining: usable modules, hidden gems, formal audit, deep-dive theorem candidates
   round21/                              PGL height zeta; Lean Artin transport/formal L-series inverse formalization
   round22/                              generalized Bruhat–Tits height zeta, PGL numerics/Lean, gln-artin Lean project, MZV certificates
+  round23/                              OD-T/mean-square 4/3, (L*) attack, PGL audit/corrections, Lean root-system PGL, gln ray/real extension
+  round24/                              audit of submitted Berggren–Riemann paper, corrected detector, generalized forms, depth/branches, quadruples, ML assessment
   lean/berggren-zeta/                   Lean 4 project (main theorem: berggren_closed_form)
   lean/rational-scale/                  standalone Lean project: seed-splitting, rational values, formal class-group L-series inversion, Artin transport, PGL height zeta
   lean/gln-artin/                       Lean v4.34.1 project: gln global class field theory, Hilbert class fields and Artin transport instances

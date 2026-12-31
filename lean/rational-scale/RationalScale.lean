@@ -13,3 +13,5 @@ import RationalScale.HilbertClassField
 import RationalScale.ConcreteArtin
 import RationalScale.ModelExample
 import RationalScale.PGLHeightZeta
+import RationalScale.RootSystemHeightZeta
+import RationalScale.CatalogHeightZeta

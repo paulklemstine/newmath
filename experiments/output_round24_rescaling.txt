@@ -1,0 +1,93 @@
+==============================================================================
+Round 24 rescaling / isolation numerical verification
+mpmath dps=35; direct coefficient sieve N=1000000
+==============================================================================
+[sieve built in 0.6s]
+
+-- Exact coefficient checks (0 mismatches expected for n<=N) --
+  Z_prim(n) = S_odd(n) + S_odd(n/2):       mismatches = 0
+  Z_odd(n)  = Z_all(n) - Z_all(n/2):       mismatches = 0
+  S_odd(n)  = 8*Z_T(n) + 4*[n=1]:          mismatches = 0
+
+-- Direct Dirichlet sums (pole-tail corrected) vs closed forms --
+   u = s/2.  Tail correction: R * N^{1-u}/(u-1).
+      s    object            direct+tail            closed form    abs diff
+      3   Z_T^1/2   0.194019199222692224   0.194019213751024705     1.45e-8
+      3     S_odd    5.55215359378154046    5.55215371000819764     1.16e-7
+      3     Z_all    9.03362163784287523    9.03362168310095031     4.53e-8
+      3    Z_prim    7.51513639921846915    7.51513647927661996     8.01e-8
+      3     Z_odd    5.83975405459990767    5.83975410770369289     5.31e-8
+      4   Z_T^1/2  0.0568403090520485764  0.0568403090661582444    1.41e-11
+      4     S_odd    4.45472247241638811    4.45472247252926596    1.13e-10
+      4     Z_all    6.02681203964666908    6.02681203969194012    4.53e-11
+      4    Z_prim    5.56840309058439069    5.56840309066158244    7.72e-11
+      4     Z_odd    4.52010902971585413    4.52010902976895509    5.31e-11
+      5   Z_T^1/2  0.0214435138462321505  0.0214435138462458349    1.37e-14
+      5     S_odd    4.17154811076985937    4.17154811076996668    1.07e-13
+      5     Z_all    5.09025823366543715    5.09025823366548295    4.58e-14
+      5    Z_prim    4.90898060006273448    4.90898060006281031    7.58e-14
+      5     Z_odd    4.19041920491154828    4.19041920491160281    5.45e-14
+
+-- Quotient / rescaling identities (closed form, 35 dps) --
+  s=3:
+    Z_all/Z_prim - zeta(s)                    = 0.0
+    Z_all/((1+2^(-s/2))*(8 Z_T+4)) - zeta(s) = 0.0
+    Z_odd/((1-2^(-s))*(8 Z_T+4)) - zeta(s)   = 0.0
+    8 Z_T + 4 - S_odd                        = 0.0
+    Z_all,lin/(zeta(s/2)*Z_T) - 1            = 0.0
+    Z_all,sq/(zeta(s)*Z_T) - 1               = 0.0
+    Z_all,sq - 1/2(...)                      = 0.0
+    [paper's Z_prim=4L(s)]: Z_prim - 4L(s,chi) = 3.63935
+    [paper's Z_T^1/2]=2L(s)/...: Z_T - 2L(s)/(1+2^(-s/2)) = -1.23769
+  s=4:
+    Z_all/Z_prim - zeta(s)                    = 0.0
+    Z_all/((1+2^(-s/2))*(8 Z_T+4)) - zeta(s) = 0.0
+    Z_odd/((1-2^(-s))*(8 Z_T+4)) - zeta(s)   = 0.0
+    8 Z_T + 4 - S_odd                        = 0.0
+    Z_all,lin/(zeta(s/2)*Z_T) - 1            = 0.0
+    Z_all,sq/(zeta(s)*Z_T) - 1               = 0.0
+    Z_all,sq - 1/2(...)                      = 9.4e-38
+    [paper's Z_prim=4L(s)]: Z_prim - 4L(s,chi) = 1.61262
+    [paper's Z_T^1/2]=2L(s)/...: Z_T - 2L(s)/(1+2^(-s/2)) = -1.52547
+  s=5:
+    Z_all/Z_prim - zeta(s)                    = 0.0
+    Z_all/((1+2^(-s/2))*(8 Z_T+4)) - zeta(s) = 0.0
+    Z_odd/((1-2^(-s))*(8 Z_T+4)) - zeta(s)   = -1.5e-36
+    8 Z_T + 4 - S_odd                        = 0.0
+    Z_all,lin/(zeta(s/2)*Z_T) - 1            = 0.0
+    Z_all,sq/(zeta(s)*Z_T) - 1               = 0.0
+    Z_all,sq - 1/2(...)                      = 4.23e-37
+    [paper's Z_prim=4L(s)]: Z_prim - 4L(s,chi) = 0.924349
+    [paper's Z_T^1/2]=2L(s)/...: Z_T - 2L(s)/(1+2^(-s/2)) = -1.67158
+
+-- Non-cancellation of numerator at first 5 Riemann zeros s=rho --
+   Z_T^{1/2}(s) has a pole at s=rho with residue
+   Res = (1/2) * zeta(rho/2) L(rho/2,chi) / ((1+2^{-rho/2}) zeta'(rho)).
+  k=1: gamma=14.1347251417 |zeta(rho/2)|=  1.12634 |L(rho/2)|=   1.7574 |Res|= 0.878244
+  k=2: gamma=21.0220396388 |zeta(rho/2)|=  1.65376 |L(rho/2)|= 0.828234 |Res|= 0.372725
+  k=3: gamma=25.0108575801 |zeta(rho/2)|=  1.16165 |L(rho/2)|=   1.3495 |Res|= 0.821151
+  k=4: gamma=30.4248761259 |zeta(rho/2)|=  1.03468 |L(rho/2)|=   3.0922 |Res|=  1.24317
+  k=5: gamma=32.9350615877 |zeta(rho/2)|=  2.11556 |L(rho/2)|= 0.780144 |Res|= 0.386122
+
+-- Selected special values --
+  s=0: Z_T^(1/2) = -3/8 = -0.375;  S_odd = 1
+  s=1: Z_T^(1/2) = -1/2 (simple zero of 1/zeta(s) cancels; regular); S_odd = 0
+  s=4: Z_T^(1/2) = Z_T(2) = 0.0568403090661582444
+  s=6: Z_T^(1/2) = Z_T(3) = 0.0088323572882829861
+  Res_{s=2} Z_T^(1/2) = 0.318309886183791 (1/pi = 0.318309886183791)
+  Res_{s=2} S_odd     = 2.54647908947033
+  Res_{s=2} Z_all     = 6.28318530717959
+  Res_{s=2} Z_prim    = 3.81971863420549
+
+-- Other natural heights: exact series and alpha-scaling --
+  area:   Z_Delta^a(s) = A_B2(a s)/((1+2^{-2 a s}) zeta(4 a s));
+          poles at s=1/(2a), s=rho/(4a) (from 1/zeta(4a s)), local Re=0.
+  legs:   Z_a^a(s)=Z_a(a s), Z_b^a(s)=Z_b(a s) with round-4 closed forms;
+          for a=1/2 denominators become zeta(s), numerators zeta(s/2)^2.
+  perim:  p=2m(m+n)=2uv, u<v<2u, gcd(u,v)=1, v odd:
+          Z_per^a(s)=2^{-a s} sum_{u<v<2u, gcd=1, v odd} (uv)^{-a s}.
+  perimeter(s=2) restricted double sum (U=2000) = 0.0101131447886
+  perimeter(s=2) direct triples p<=8000         = 0.0101043541523
+  [round-5 unrestricted-region value 0.07991341 is NOT Z_per(2)]
+
+[done in 3.4s]

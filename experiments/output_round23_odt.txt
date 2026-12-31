@@ -1,0 +1,98 @@
+# ===== Round 23 OD-T / CL-T and mean square at Re s=1/4 =====
+# k = 1.311028777146   k' = 1.745916789439
+# Zhai: theta=23/146=0.15753425 pointwise, beta=5/4=1.2500 L2
+
+# 0. Exponent arithmetic
+Old R19 (pointwise shell + L2 tail): alpha=292/119=2.453782 lambda=165/119=1.386555 E=211/568=0.371479
+New R23 (L2 one-sided increment + L2 tail): X=T^(8/3) lambda=4/3=1.333333 E=5/14=0.357143
+  P_X bound new: sqrt(X)+T*X^(1/8); at X=T^2 -> T^(5/4)=T^1.25 (old T^(1+23/73)=T^1.3151)
+  Full A new: sqrt(X)+T*X^(1/8)+T^2*X^(-1/4); at X=T^(8/3) all three = T^(4/3).
+General beta (int_D^{2D}|F|^2 << D^beta):
+  beta=5/4   -> X=T^(8/3  ), P_{T^2} exponent=5/4  , full A lambda=4/3  =1.333333, E_Perron=0.357143
+  beta=6/5   -> X=T^(5/2  ), P_{T^2} exponent=6/5  , full A lambda=5/4  =1.250000, E_Perron=0.333333
+  beta=7/6   -> X=T^(12/5 ), P_{T^2} exponent=7/6  , full A lambda=6/5  =1.200000, E_Perron=0.318182
+Conditional cluster/near-collision exponent delta (CL-T_delta: sum_j B_j^2 <= T^(delta+eps) sumM):
+  delta=0    -> lambda=1   =1.000000, E_Perron=0.250000  [CL-T target]
+  delta=1/8  -> lambda=9/8 =1.125000, E_Perron=0.294118
+  delta=1/4  -> lambda=5/4 =1.250000, E_Perron=0.333333
+  delta=1/3  -> lambda=4/3 =1.333333, E_Perron=0.357143
+Perron target X^(1/4+eps) needs delta=0 (lambda=1); but Zhai's RH 127/616=0.206169 is already smaller;
+  family 384 makes RH unconditional, so the mean-square route's unweighted output is an explicit side theorem, not a new record.
+
+# 1a. Synthetic tests of the one-sided increment lemma
+Lemma: if x_{j+1}-x_j >= -m, then sum (dx_j)^2 <= 4 m sum |x_j| + J m^2 + 4 x_0^2 + 4 x_J^2.
+  Random+sawtooth 2000+ tests: max ratio S/(4m sum|x|+Jm^2+4x0^2+4xJ^2)=0.4974; (no violation; ratio<=1)
+  worst tuple (J,m,S,rhs) = (100, 1.0, 10099.0, 20304.0)
+
+# 1b. Actual F blocks: verify endpoint L2 lemma and one-sided increment lemma
+T=1000; bins log-width 1/T over dyadic [D,2D]; exact enumeration Delta<=2e9
+  enumerated Nterms(<=2e9)=56423
+D          J     m=max dm      S=sum(dF)^2   Epts=sum F_j^2   Eint=Int F^2
+           S/(2mSum|F|+Jm^2)   Epts/((T/D)Eint+Jm^2)   S/D^(5/8)
+1.0e+04     693   7.688e-02     5.977e+01       7.872e+02       1.171e+04
+           0.621                 0.670                         1.890e-01
+1.0e+05     693   2.590e-01     1.496e+02       1.541e+03       2.120e+05
+           0.311                 0.711                         1.122e-01
+1.0e+06     693   8.534e-01     5.212e+02       3.155e+03       4.490e+06
+           0.209                 0.632                         9.269e-02
+1.0e+07     693   2.773e+00     1.603e+03       4.915e+03       7.155e+07
+           0.118                 0.394                         6.759e-02
+1.0e+08     693   8.927e+00     5.181e+03       8.884e+03       1.276e+09
+           0.057                 0.131                         5.181e-02
+1.0e+09     693   2.857e+01     1.503e+04       1.543e+04       2.293e+10
+           0.021                 0.026                         3.565e-02
+
+# 2a. Local-shell clusters, X=54 T^2, bins log-width 1/T
+T         terms    ratio=SB2/SM  maxB2/M  maxN  maxr  top_ratio  top_sumN2/T  top_maxN  sumN2/(X/T+X^5/8)
+100            820       1.5564    9.000      9     4     3.7075       11.7600         9  2.7834e-01  (0.0s)
+200           1698       1.5512    8.000     10     4     4.0925       12.5600        10  2.7568e-01  (0.0s)
+400           3493       1.5314   10.000     10     4     4.2071       12.6800        10  2.6328e-01  (0.0s)
+800           7136       1.5258   10.000     12     4     4.3952       13.1250        12  2.4948e-01  (0.0s)
+1600         14511       1.5086   11.000     12     4     4.5962       13.4650        12  2.3316e-01  (0.0s)
+3200         29399       1.4872   12.000     13     4     4.6892       13.5962        13  2.1319e-01  (0.0s)
+6400         59387       1.4675   12.800     16     4     4.7893       13.8061        16  1.9332e-01  (0.0s)
+10000        93285       1.4583   13.000     15     4     4.8214       13.8709        15  1.8115e-01  (0.0s)
+20000       187821       1.4360   14.000     14     5     4.9088       14.0680        14  1.6200e-01  (0.1s)
+50000       472748       1.4044   15.000     15     5     4.9429       14.1273        15  1.3701e-01  (0.1s)
+100000      949196       1.3863   16.000     17     5     4.9876       14.2269        17  1.2038e-01  (0.3s)
+300000     2860652       1.3586   16.000     16     5     5.0223       14.3005        16  9.6586e-02  (0.6s)
+1000000    9568063       1.3319   17.000     17     5     5.0439       14.3466        17  7.4850e-02  (3.3s)
+2000000   19163370       1.3177   17.000     17     5     5.0536       14.3702        17  6.4288e-02  (4.4s)
+3000000   28764914       1.3100   19.000     19     5     5.0568       14.3782        19  5.8731e-02  (8.9s)
+
+# 2b. Dyadic-block profile at T=100000 (D in multiples of T^2)
+D/T^2    D          terms   ratio=SB2/SM  maxN  sumN2/T  sumN2/(D/T)  sumN2/D^(5/8)  bound
+0.0625   6.250e+08    22479      1.1398      4    0.2697      4.3147    8.5784e-02  4.973e+05
+0.2500   2.500e+09    45249      1.3079      6    0.6192      2.4768    8.2818e-02  1.203e+06
+1.0000   1.000e+10    90958      1.6382      8    1.5562      1.5562    8.7514e-02  2.942e+06
+4.0000   4.000e+10   182633      2.2941      9    4.3731      1.0933    1.0340e-01  7.323e+06
+16.0000  1.600e+11   366376      3.6098     15   13.8237      0.8640    1.3742e-01  1.871e+07
+27.0000  2.700e+11   476448      4.4024     17   21.9207      0.8119    1.5713e-01  2.692e+07
+
+# 3. Direct additive spikes N(h) and absolute energy (T<=800)
+T      terms   max_h N(h)  h_argmax   maxN/D^(1/4)  ((N(h) positive pairs only))
+100        820         101      3360            3.73
+200       1698         150     13440            3.91
+400       3493         212    174720            3.91
+800       7136         314   1441440            4.10
+
+# 4. Status / implications
+PROVED unconditional:
+  P_X bound: int_T^{2T}|P_X|^2 << log^C T (sqrt(X)+T*X^(1/8))
+  term-00 at X=T^2: << T^(5/4+eps)  (was T^(1+23/73)=T^1.3151)
+  full A(1/4+it):  <<_eps T^(4/3+eps)  (was T^(165/119+eps)=T^1.3866)
+  averaged local shell: sum_j N_j^2 << D/T + D^(5/8) log^4 D per dyadic block;
+    at D~T^2: sum_j N_j^2 << T^(5/4) (CL-T asks for the T^(1+eps) scale).
+  Perron at sigma=1/4 with lambda=4/3 gives O(X^(5/14+eps)) = O(X^0.357143+eps);
+    conditional lambda=1 gives O(X^(1/4+eps)); Zhai RH 127/616=0.20617 is smaller.
+CONDITIONAL:
+  CL-T (delta=0) on all four balanced-AFE terms => lambda=1 => int |A|^2 << T^(1+eps).
+  CL-T_delta => lambda=1+delta; term-00 averaged shell now gives delta_eff=1/4 only.
+NUMERICAL (finite range):
+  cluster ratio sum B^2/sum M stays ~1.33 at T=1e6 and decreases;
+  top-block ratio and maxN growth recorded in Section 2; no counterexample to CL-T;
+  empirical sum N_j^2 is far below the proved D^(5/8) bound and consistent with O(T).
+OPEN GAP: prove sum_j N_j^2 <<_eps T^(1+eps) (equivalently weighted CL-T; or OD-T)
+  for the four balanced-AFE terms. This would yield T^(1+eps) and O(X^(1/4+eps)).
+
+Done. total wall = 18.4s

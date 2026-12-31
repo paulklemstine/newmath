@@ -31,6 +31,14 @@ algebraic/arithmetic cores of the Round 13–16 results:
   formula and exact finite geometric cusp-tail identity, the complex
   nonvanishing/non-cancellation region `1<|w|<q`, and explicit rank-2/3 forms
   matching the Catalog/Round-21 formulas.
+- **Round 23:** a finite root-datum face-sum model `RootDatumData`/`faceZeta`
+  for the adjoint Bruhat–Tits height zeta, explicit face-sum equivalences for
+  `A₃(ω₂)`, `B₂(ω₁,ω₂)`, `C₂(ω₁,ω₂)` and `G₂(ω₁,ω₂)`, explicit closed forms
+  and real pole-set/numerator-positivity classifications for those types and
+  `D₄(ω₁)`, the exact `C₂,ω₂` two-pole partial fraction, the complex
+  pole-lattice algebra `d s_{k,m}=d²k` iff `m=0` for the primitive quotient
+  residue denominator, and an exact rank-two connection between the copied
+  Catalog `PGLQuotient.heightZeta` definition and `pglF`.
 
 It does **not** formalize analytic convergence, zeta continuation, infinite
 Möbius inversion, actual curve point counts, or Perron/meromorphic arguments.
@@ -285,6 +293,51 @@ The project uses the cached Mathlib at
     fractional-part/log conversion `q^{k{d log_q T}} T^{-kd}=q^{-k⌊d log_q T⌋}`
     are not formalized here.
 
+- `RationalScale/RootSystemHeightZeta.lean` (Round 23)
+  - `RootDatumData`, `faceRatio`, `faceTerm`, `faceZeta`: finite root-datum
+    table with rank `r`, positive-root count `N`, height exponents
+    `H i = ⟨2ρ,ϖ_i^∨⟩`, rational-scale exponents `p i = D⟨ω,ϖ_i^∨⟩`, support
+    counts `Nsub I`, and Levi orders `L I`.
+  - `faceZeta_rankTwo`: closed expansion of the four faces for any rank-two
+    table over a field.
+  - `c2DataW1`, `c2DataW2`, `g2DataW1`, `g2DataW2`, `a3W2Data`, `b2DataW1`,
+    `b2DataW2` and `faceZeta_c2W1`, `faceZeta_c2W2`, `faceZeta_g2W1`,
+    `faceZeta_g2W2`, `faceZeta_a3W2`, `faceZeta_b2W1`, `faceZeta_b2W2`:
+    exact equality between the finite face sum and the explicit rational
+    functions for `C₂(ω₁,ω₂)`, `G₂(ω₁,ω₂)`, `A₃(ω₂)` and the dual `B₂` forms.
+  - `c2W1F`, `c2W2F`, `g2W1F`, `g2W2F`, `a3W2F`, `d4W1F`: explicit closed
+    rational functions (all over any field; `d4W1Den_eq_quartic` gives the
+    factored/quartic denominator identity for `D₄,ω₁`).
+  - Real pole classifications: `c2W1Den_eq_zero_iff_real`,
+    `c2W2Den_eq_zero_iff_real`, `g2W1Den_eq_zero_iff_real`,
+    `g2W2Den_eq_zero_iff_real`, `a3W2Den_eq_zero_iff_real`,
+    `d4W1Den_eq_zero_iff_real`; numerator positivity on `q>1, w>0`:
+    `c2W1Num_pos`, `c2W2Num_pos`, `g2W1Num_pos`, `g2W2Num_pos`,
+    `a3W2Num_pos`, `d4W1Num_pos`.
+  - `c2W2B`, `c2W2C3`, `c2W2C4`, `c2W2_partial_fraction`: exact two-pole
+    partial fraction for `C₂,ω₂` at `w=q³` and `w=q⁴`.
+  - `pglPoleS`, `pglPoleS_exp_eq`, `pglPoleS_d_mul`,
+    `pglPoleS_d_mul_eq_d2k_iff`: complex vertical pole lattice
+    `s_{k,m}=dk+2πimd/log q`, all mapping to `w=q^k`, with
+    `d s_{k,m}=d²k` exactly when `m=0`; this is the algebraic input to the
+    primitive quotient residue denominator distinction `ζ(d s_{k,m})` for
+    `m≠0` vs `ζ(d²k)` at `m=0`.
+  - Not proved here: full general-root-system tsum-to-face-sum analytic
+    identity, and the `D₄(ω₁)` face-sum-to-closed-form equality (its closed
+    form and pole/numerator classification are proved; see Round 23 report).
+
+- `RationalScale/CatalogHeightZeta.lean` (Round 23)
+  - `CatalogPGL.Vertex`, `gapAt`, `lam`, `endDim`, `blockRank`, `autOrder`,
+    `vertexWeight`, `heightExp`, `height`, `heightZeta`: definitions copied
+    from the read-only Catalog `Algebra/PGLQuotient/{VertexModel,
+    HeightZetaRankTwo}.lean` (same formulas, local namespace).
+  - `CatalogPGL.autOrder_rank_two`, `vertexWeight_rank_two`,
+    `height_pow_rank_two`, `summable_rankTwoTerm`: direct rank-two evaluation
+    and summability.
+  - `CatalogPGL.heightZeta_rank_two_eq_pglF`: exact theorem
+    `heightZeta q 2 s = pglF 2 q (q^(s/2))` for `q>1`, `s<2`, linking the
+    copied Catalog vertex sum to the rational-scale function.
+
 - `RationalScale.lean`: imports all modules.
 - `scripts/check_axioms.lean`: `#print axioms` for all main theorems.
 
@@ -348,4 +401,12 @@ the pure involution and root-scaling lemmas use fewer or none.
   primitive quotient, the logarithmic/fractional-part rewrite of the tail, and
   the Fourier/Mellin interpretation are unformalized. The non-cancellation
   theorem is the norm-range algebraic statement for `F_d(w)`; no analytic zeta
-  zeros or nonvanishing of `ζ'` are used or proved.
+  zeros or nonvanishing of `ζ'` are used or proved. Round 23's
+  `CatalogHeightZeta.lean` closes the definition-level connection at `d=2`
+  (exact `heightZeta q 2 s = pglF 2 q (q^(s/2))`), while the arbitrary-rank
+  vertex-sum identification and full root-system tsum-to-face-sum theorem
+  remain open; the `D₄,ω₁` face-sum equivalence is the only explicit-type
+  face equality omitted (its formula and pole/numerator law are formalized).
+
+
+> **ERRATUM (Round 23/24):** `RationalScale/RootSystemHeightZeta.lean` contains the pre-audit transposed `C2/G2/B2/B3/C3` tables/formulas. See `~/newmath/round23/audit-roadmap.md` and `~/newmath/ERRATA.md` before citing these named root-system formulas. The abstract face-sum framework and rank-2 Catalog bridge are unaffected.

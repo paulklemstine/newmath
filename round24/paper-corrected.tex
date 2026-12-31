@@ -1,0 +1,117 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathcal{T}}
+\newcommand{\chis}{\chi_{-4}}
+\title{Poles of the square-root-height Berggren tree zeta function at Riemann zeros}
+\author{Paul Klemstine}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $T(u)=\sum_{(a,b,c)\in\T}c^{-u}$ be the Berggren tree zeta function of primitive Pythagorean triples in the hypotenuse variable $u$. We record its exact closed form
+$T(u)=\frac12\bigl(\zeta(u)L(u,\chis)/((1+2^{-u})\zeta(2u))-1\bigr)$,
+its Gauss-lattice counterpart $Z_{\Z[i]}(s)=4\zeta(s/2)L(s/2,\chis)$ in the Euclidean-height variable $s=2u$, and the primitive-lattice relation
+$Z_{\mathbb Z[i]}(s)=\zeta(s)(1+2^{-s/2})(4+8Z_\T(s))$.
+Consequently, subject to simplicity and non-cancellation, every nontrivial zero $\rho$ of $\zeta$ is a simple pole of the Euclidean-height primitive tree series $Z_\T(s)=T(s/2)$, with residue
+$\zeta(\rho/2)L(\rho/2,\chis)/(2(1+2^{-\rho/2})\zeta'(\rho))$; under RH these poles lie on $\operatorname{Re}s=\tfrac12$.
+We emphasize that primitive restriction does \emph{not} cancel $\zeta$ to isolate $L(s,\chis)$, and that the all-triples quotient at Euclidean height recovers $\zeta(s/2)$, not $\zeta(s)$. These formulas are reparametrizations of the classical Dedekind factorization and the known unscaled closed form; we record them to correct a previous mis-scaled manuscript and withdraw unsupported spectral and table claims.
+\end{abstract}
+
+\section{Exact identities}
+Let $\chis$ be the non-principal character modulo $4$ and put $L(u)=L(u,\chis)$. For $\operatorname{Re}u>1$ define
+\[
+D(u)=\sum_{z\in\Z[i]\setminus\{0\}}N(z)^{-u}=4\zeta(u)L(u),
+\]
+\[
+P(u)=\sum_{\substack{z\in\Z[i]\setminus\{0\}\\ \gcd(\Re z,\Im z)=1}}N(z)^{-u}
+=\frac{D(u)}{\zeta(2u)}=\frac{4\zeta(u)L(u)}{\zeta(2u)},
+\]
+and
+\[
+T(u)=\sum_{(a,b,c)\in\T}c^{-u}
+=\frac12\left(\frac{\zeta(u)L(u)}{(1+2^{-u})\zeta(2u)}-1\right).
+\tag{1}
+\]
+The parity/local-factor identity is
+\[
+P(u)=(1+2^{-u})(4+8T(u)).
+\tag{2}
+\]
+Here $4$ counts the four units $\pm1,\pm i$, $8$ is the generic dihedral orbit size of a primitive odd-norm Gaussian integer, and $1+2^{-u}$ is the contribution of the both-odd sublattice $z=(1+i)w$. Formula (1) is the known closed form of the unscaled tree zeta; (2) is the exact form of the primitive-lattice decomposition.
+
+\section{Euclidean-height variable $s=2u$}
+With $Z_\T(s)=\sum_{\T} c^{-s/2}=T(s/2)$ and $Z_{\mathbb Z[i]}(s)=D(s/2)$, one has for $\operatorname{Re}s>2$
+\begin{align}
+Z_{\mathbb Z[i]}(s)&=4\zeta(s/2)L(s/2,\chis),\tag{3}\\
+Z_{\mathrm{prim}}(s)&=\frac{Z_{\mathbb Z[i]}(s)}{\zeta(s)}
+=\frac{4\zeta(s/2)L(s/2,\chis)}{\zeta(s)},\tag{4}\\
+Z_\T(s)&=\frac12\left(\frac{\zeta(s/2)L(s/2,\chis)}
+{(1+2^{-s/2})\zeta(s)}-1\right),\tag{5}\\
+Z_{\mathbb Z[i]}(s)&=\zeta(s)(1+2^{-s/2})(4+8Z_\T(s)).\tag{6}
+\end{align}
+In particular, (4) shows that primitive restriction leaves $\zeta(s/2)L(s/2,\chis)$ over $\zeta(s)$; it does not isolate $L(s/2,\chis)$ or $L(s,\chis)$.
+
+\begin{theorem}[Square-root-height pole theorem]
+The function $Z_\T(s)$ continues meromorphically to $\mathbb C$. It has a simple pole at $s=2$ with residue $1/\pi$, possible boundary poles from $1+2^{-s/2}=0$ on $\operatorname{Re}s=0$, and possible poles at trivial zeros of $\zeta$. If $\rho$ is a nontrivial zero of $\zeta$ with $\zeta'(\rho)\ne0$ and $\zeta(\rho/2)L(\rho/2,\chis)\ne0$, then $Z_\T$ has a simple pole at $s=\rho$ with
+\[
+\operatorname*{Res}_{s=\rho}Z_\T(s)
+=\frac{\zeta(\rho/2)L(\rho/2,\chis)}
+{2(1+2^{-\rho/2})\zeta'(\rho)}.
+\tag{7}
+\]
+Under RH these poles lie on $\operatorname{Re}s=\tfrac12$.
+\end{theorem}
+\begin{proof}
+Substitute $u=s/2$ in (1); then (7) follows from the simple zero $\zeta(s)=\zeta'(\rho)(s-\rho)+O((s-\rho)^2)$ in the denominator and the assumed nonvanishing of the numerator. The pole at $s=2$ comes from $\zeta(s/2)\sim 2/(s-2)$ together with $L(1,\chis)=\pi/4$ and $(1+2^{-1})\zeta(2)=\pi^2/4$; hence the residue is $\frac12\cdot 2\cdot(\pi/4)/(\pi^2/4)=1/\pi$.
+\end{proof}
+
+\begin{remark}[All triples and the square-scaled family]
+For $\T_{\mathrm{all}}=\{k(a,b,c):k\ge1,\ (a,b,c)\in\T\}$ one has
+\[
+Z_{\T_{\mathrm{all}}}(s)=\sum_{\T}\sum_{k\ge1}(kc)^{-s/2}
+=\zeta(s/2)Z_\T(s),\qquad
+Z_{\T_{\mathrm{all}}}(s)/Z_\T(s)=\zeta(s/2).
+\tag{8}
+\]
+The square-scaled family $C=k^2c$ instead gives
+\[
+Q(s)=\sum_{\T}\sum_{k\ge1}(k^2c)^{-s/2}=\zeta(s)Z_\T(s)
+=\frac12\left(\frac{\zeta(s/2)L(s/2,\chis)}{1+2^{-s/2}}-\zeta(s)\right),
+\tag{9}
+\]
+but this is not the set of all Pythagorean triples (it omits ordinary multiples such as $2(3,4,5)$). Moreover $Q(\rho)$ is generally nonzero (e.g.\ $Q(\rho_1)=0.3906+0.5767i$); the zeros of $\zeta(s)$ are not zeros of $Q$.
+\end{remark}
+
+\section{Logarithmic derivatives}
+From (6), writing $x=2^{-s/2}$ and $B(s)=4+8Z_\T(s)$, we have $Z_{\mathbb Z[i]}(s)=\zeta(s)(1+x)B(s)$. Hence
+\[
+-\frac{Z'_{\mathbb Z[i]}(s)}{Z_{\mathbb Z[i]}(s)}
+=-\frac12\frac{\zeta'(s/2)}{\zeta(s/2)}
+-\frac12\frac{L'(s/2,\chis)}{L(s/2,\chis)}
+=\frac12\sum_{n\ge1}\frac{\Lambda(n)(1+\chis(n))}{n^{s/2}}
+\tag{10}
+\]
+for $\operatorname{Re}s>2$, and
+\[
+-\frac{\zeta'(s)}{\zeta(s)}
+=-\frac{Z'_{\mathbb Z[i]}(s)}{Z_{\mathbb Z[i]}(s)}
+-\frac{\log2}{2}\frac{2^{-s/2}}{1+2^{-s/2}}
++\frac{8Z'_\T(s)}{4+8Z_\T(s)}.
+\tag{11}
+\]
+Equation (11) is the corrected form of the “additive pole decomposition”; the tree derivative enters through $8Z'_\T/(4+8Z_\T)$, not $Z'_\T/Z_\T$.
+
+\section{What is withdrawn}
+This note withdraws the following claims of the earlier manuscript: isolation of $\zeta(s)$ via primitive restriction; cancellation of $\zeta(s)$ in the Euclidean-height tree; the entries of the summary table; and the raw cosine “spectral resonance detector” (no explicit formula is derived, and the sum is a truncation of the analytic series $Q(1/2+it)$ having no pole on the critical line). The valid content is (1)--(11), all of which are reparametrizations of classical identities and the known unscaled tree closed form.
+
+\begin{thebibliography}{9}
+\bibitem{Berggren1934} B. Berggren, \emph{Pythagoreiska trianglar}, Tidskrift f\"or Element\"ar Matematik, Fysik och Kemi \textbf{17} (1934), 129--139.
+\bibitem{KlemstineNewMath} P. Klemstine, \emph{The \texttt{newmath} Research Program}, GitHub repository \texttt{paulklemstine/newmath}, 2026.
+\end{thebibliography}
+\end{document}

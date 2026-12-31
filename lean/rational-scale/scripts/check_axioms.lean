@@ -199,3 +199,33 @@ import RationalScale
 #print axioms RationalScale.pglF_rank_two
 #print axioms RationalScale.pglF_rank_two_catalog
 #print axioms RationalScale.pglF_rank_three
+
+-- RootSystemHeightZeta.lean (Round 23: general root-system face sum and explicit B2/C2/A3/D4/G2)
+#print axioms RationalScale.faceZeta_rankTwo
+#print axioms RationalScale.faceZeta_c2W1
+#print axioms RationalScale.faceZeta_c2W2
+#print axioms RationalScale.faceZeta_g2W1
+#print axioms RationalScale.faceZeta_g2W2
+#print axioms RationalScale.faceZeta_a3W2
+#print axioms RationalScale.faceZeta_b2W1
+#print axioms RationalScale.faceZeta_b2W2
+#print axioms RationalScale.d4W1Den_eq_quartic
+#print axioms RationalScale.c2W1Den_eq_zero_iff_real
+#print axioms RationalScale.c2W2Den_eq_zero_iff_real
+#print axioms RationalScale.g2W1Den_eq_zero_iff_real
+#print axioms RationalScale.g2W2Den_eq_zero_iff_real
+#print axioms RationalScale.a3W2Den_eq_zero_iff_real
+#print axioms RationalScale.d4W1Den_eq_zero_iff_real
+#print axioms RationalScale.c2W1Num_pos
+#print axioms RationalScale.c2W2Num_pos
+#print axioms RationalScale.g2W1Num_pos
+#print axioms RationalScale.g2W2Num_pos
+#print axioms RationalScale.a3W2Num_pos
+#print axioms RationalScale.d4W1Num_pos
+#print axioms RationalScale.c2W2_partial_fraction
+#print axioms RationalScale.pglPoleS_exp_eq
+#print axioms RationalScale.pglPoleS_d_mul
+#print axioms RationalScale.pglPoleS_d_mul_eq_d2k_iff
+
+-- CatalogHeightZeta.lean (Round 23: exact rank-two Catalog heightZeta connection)
+#print axioms RationalScale.CatalogPGL.heightZeta_rank_two_eq_pglF

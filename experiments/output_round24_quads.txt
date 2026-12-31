@@ -1,0 +1,139 @@
+
+==============================================================================
+1. PARAMETRIZATION AND PRIMITIVE COUNTS
+==============================================================================
+Direct enumeration of primitive a^2+b^2+c^2=d^2 for odd d<=101:
+  total primitive ordered signed solutions: 17094
+  P(d)=6*g(d) for every odd d<=101: True
+  sample d, P(d)=6g(d), g(d), factor:
+    d=  1  P(d)=    6  g=   1  []
+    d=  3  P(d)=   24  g=   4  [(3, 1)]
+    d=  5  P(d)=   24  g=   4  [(5, 1)]
+    d=  7  P(d)=   48  g=   8  [(7, 1)]
+    d=  9  P(d)=   72  g=  12  [(3, 2)]
+    d= 15  P(d)=   96  g=  16  [(3, 1), (5, 1)]
+    d= 21  P(d)=  192  g=  32  [(3, 1), (7, 1)]
+    d= 25  P(d)=  120  g=  20  [(5, 2)]
+    d= 45  P(d)=  288  g=  48  [(3, 2), (5, 1)]
+    d= 63  P(d)=  576  g=  96  [(3, 2), (7, 1)]
+    d= 75  P(d)=  480  g=  80  [(3, 1), (5, 2)]
+    d= 99  P(d)=  864  g= 144  [(3, 2), (11, 1)]
+
+Odd-coordinate check (primitive implies d odd and exactly one of a,b,c odd; mod 8):
+  d= 1: solutions with a odd/b odd/c odd = [2, 2, 2]
+  d= 3: solutions with a odd/b odd/c odd = [8, 8, 8]
+  d= 5: solutions with a odd/b odd/c odd = [8, 8, 8]
+  d= 7: solutions with a odd/b odd/c odd = [16, 16, 16]
+  d= 9: solutions with a odd/b odd/c odd = [24, 24, 24]
+  d=15: solutions with a odd/b odd/c odd = [32, 32, 32]
+  d=21: solutions with a odd/b odd/c odd = [64, 64, 64]
+
+Parametrization a=2(mn-pq), b=2(mp+nq), c=m^2+q^2-n^2-p^2, d=m^2+n^2+p^2+q^2.
+  primitive tuples (Gaussian gcd 1, d odd) with d<=101: 22792
+  covered all c-odd primitive solutions: 5698 vs total c-odd = 5698
+  every covered solution has exactly 4 preimages (units {±1,±i}): True
+  theta-free count check: total primitive param tuples = 8*sum g(d): True
+  per-d count equals 8*g(d): True
+
+Hidden-factor example (rational gcd(params)=1 is NOT enough):
+  params=(-4, -4, -3, -2) -> (a,b,c,d)=(20, 40, -5, 45), gcd=5, Gaussian gcd norm=5
+  params=(-4, -4, -1, -2) -> (a,b,c,d)=(28, 24, 3, 37), gcd=1, Gaussian gcd norm=1
+
+==============================================================================
+2. DIRICHLET SERIES, CLASS NUMBERS, POLES AND SPECIAL VALUES
+==============================================================================
+r_3(d^2)=6*f(d) by direct enumeration for d<=80: True
+First r_3(d^2), f(d), and Hurwitz class number H(4d^2)=f(d)/2 (d odd):
+  d= 1: r3=   6, f=   1, H(4d^2)=1/2
+  d= 3: r3=  30, f=   5, H(4d^2)=5/2
+  d= 5: r3=  30, f=   5, H(4d^2)=5/2
+  d= 7: r3=  54, f=   9, H(4d^2)=9/2
+  d= 9: r3= 102, f=  17, H(4d^2)=17/2
+  d=11: r3=  78, f=  13, H(4d^2)=13/2
+  d=15: r3= 150, f=  25, H(4d^2)=25/2
+  d=21: r3= 270, f=  45, H(4d^2)=45/2
+  d=25: r3= 150, f=  25, H(4d^2)=25/2
+  d=27: r3= 318, f=  53, H(4d^2)=53/2
+  d=45: r3= 510, f=  85, H(4d^2)=85/2
+
+Exact identities (Re s > 2 for the all-solution series, Re s > 2 for primitive):
+  F(s)  := sum_{d>=1} r_3(d^2) d^{-s}
+         = 6*zeta(s-1)*zeta(s)*(1-2^{1-s}) / beta(s)
+  Z(s)  := sum_{d odd} P(d) d^{-s} = F(s)/zeta(s)
+         = 6*zeta(s-1)*(1-2^{1-s}) / beta(s),  beta(s)=L(s,chi_{-4}).
+  Local factors of Z(s): p=2:1; p=1(4): (1-p^{-s})/(1-p^{1-s});
+                         p=3(4): (1+p^{-s})/(1-p^{1-s}).
+
+Residues and singularities:
+  Res_{s=2} Z(s) = 3/G = 3.275232191111718304362478
+  Res_{s=2} F(s) = pi^2/(2G) = 5.38754100799762638072803
+  summatory constant: sum_{d<=X} P(d) ~ (3/(2G)) X^2, 3/(2G) = 1.637616095555859152181239
+  Z(s) poles: s=2 (simple), and zeros of beta(s) in the critical strip
+    (beta entire; under GRH for beta all have Re s=1/2; simple expected).
+  Z(s) zeros: s=1 (simple, from 1-2^{1-s}), s=1-2*pi*i*k/log 2 (k!=0,
+    Re=1), and s=1+rho (rho nontrivial zeta zero, Re=3/2 under RH).
+  Cancellation at negative odd integers: numerator zeta(s-1) trivial zero at
+    s=1-2n cancels the trivial zero of beta(s) at the same point; Z is regular there.
+  F(s)=zeta(s)Z(s): pole s=2 only; at s=1 finite (zero of 1-2^{1-s} cancels zeta pole).
+  check Z(0) = 1.0 ; Z(-2) = 0.7 ; limit Z(-1) = 0.93989320837279
+
+Exact special values (verified against formula to 40 digits):
+  Z(3) = 24/pi                        = 7.6394372684109761169064206418807  [diff 0.0]
+  Z(4) = 21/4 * zeta(3)/beta(4)       = 6.3813473975636672378536576514738  [diff 0]
+  Z(5) = 96/(5*pi)                    = 6.1115498147287808935251365135046  [diff 0.0]
+  Z(6) = 93/16 * zeta(5)/beta(6)      = 6.0350773623969241536581621011893  [diff 7.01e-46]
+    check prefactor at s=4: 6*(1-2^(1-s)) = 21/4
+    check prefactor at s=6: 6*(1-2^(1-s)) = 93/16
+
+Direct multiplicative partial sums up to d<=200000:
+  s=4: partial=6.38134739752273 exact(21/4*zeta(3)/beta(4))=6.38134739756367 diff=4.094e-11 (tail ~ N^(2-s))
+  s=6: partial=6.03507736239692 exact(93/16*zeta(5)/beta(6))=6.03507736239692 diff=5.118e-22 (tail ~ N^(2-s))
+  s=3: partial=7.63942089225, exact 24/pi=7.63943726841, diff*N=3.275
+
+Scaling convolution check sum_{d|n} P(d) = r_3(n^2) for n<=399: True
+
+Euler factor check (symbolic coefficient comparison to order 10):
+  p= 3 (3 mod4): match=True, coeffs=[1, 4, 12, 36, 108]
+  p= 5 (1 mod4): match=True, coeffs=[1, 4, 20, 100, 500]
+  p= 7 (3 mod4): match=True, coeffs=[1, 8, 56, 392, 2744]
+  p=13 (1 mod4): match=True, coeffs=[1, 12, 156, 2028, 26364]
+  p=17 (1 mod4): match=True, coeffs=[1, 16, 272, 4624, 78608]
+
+==============================================================================
+3. O(3,1;Z) / SL(2,Z[i]) ACTION: CONNECTIVITY, TREE / ORBITS
+==============================================================================
+Graph on all primitive solutions with d<=41: 2886 vertices, 155024 directed generator edges (including loops/multiplicities).
+Connected components under shears + signed permutations: 1
+  component size 2886, minimum-d vertex (0, -1, 0, 1)
+Interpretation: one orbit on primitive null vectors for d<= 41 ; no ternary Berggren tree / isolated branches; group action has cycles.
+Distinct generator-neighbours of root (0,0,1,1) within d<=41: 13
+  examples: [(0, -1, 0, 1), (0, 1, 0, 1), (0, 0, -1, 1), (1, 0, 0, 1), (-1, 0, 0, 1), (2, -2, -1, 3), (2, 2, -1, 3), (-2, -2, -1, 3)]
+
+==============================================================================
+4. MODULAR FORMS, SHIMURA / WALDSPURGER / BSD AUDIT
+==============================================================================
+theta_{Z^3}(q) = theta_3(q)^3 = sum_n r_3(n) q^n = 1 + 6q + 12q^2 + 8q^3 + 6q^4 + ...
+  weight 3/2 modular form on Gamma_0(4); coefficients r_3(n)=12 H(4n) (class numbers).
+  Square-index subsequence r_3(d^2)=6 f(d) becomes multiplicative with elementary local factors.
+  It is NOT an Euler product for general n (r_3(n) not multiplicative), and theta^3 is
+  holomorphic Eisenstein weight 3/2; its Shimura lift is weight 2 Eisenstein, not cusp.
+  Waldspurger applies to weight 3/2 CUSP forms and fundamental discriminants; indices d^2
+  give nonfundamental discriminants -4d^2 and explicit class numbers, so no central L-value
+  of an elliptic curve is encoded here.
+  Exact Dirichlet series has denominator beta(s)=L(s,chi_{-4}) (Dirichlet L of odd char mod 4),
+  not an elliptic curve L-function (weight 2, gamma factors Gamma(s)Gamma(s-1), symmetry s<->2-s).
+
+Concrete check: E: y^2 = x^3 - x (conductor 32, CM by i)
+  ellglobalred conductor = 32
+  L(E,1) = 0.655514388573030
+  Gamma(1/4)^2/(8 sqrt(2 pi)) = 0.655514388573029952616209897473
+  difference = 4.7384e-17
+  beta(2)=Catalan(G) = 0.915965594177219015054603514932; unrelated numerically/algebraically to L(E,1).
+  Period formula matches CM BSD period; it is not a residue/value of Z(s).
+
+BSD verdict: no BSD/elliptic-curve L-value is hidden in the quadruple zeta identity.
+The exact analytic content is classical class-number/Dirichlet-L theory; any BSD claim
+would require a separate weight-2 cusp form and a genuine Shimura/Waldspurger setup, which
+the theta series of the sphere (Eisenstein) does not supply.
+
+DONE.
