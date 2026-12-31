@@ -9,6 +9,7 @@ import BerggrenZeta.BoundaryCorrection
 import BerggrenZeta.PerronKernel
 import BerggrenZeta.ParabolicSubmonoid
 import BerggrenZeta.TwinForestD5
+import BerggrenZeta.CubicForestD23
 
 /-!
 # The Berggren-tree zeta function
@@ -26,11 +27,21 @@ The combinatorial identification of `g` with the Berggren tree (`2 Z(s) + 1`, wh
 identity is formalized here.
 -/
 
-
 /-! ### Round 26 additions
 
 * `BerggrenZeta.ParabolicSubmonoid.parabolic_height_summable`: absolute convergence
-  of `∑_w c(w)^(-49/50)` over the parabolic submonoid `{A,C}*`.
+  of `∑_w c(w)^(-49/50)` over the parabolic submonoid `{A,C}*` (Round-27 improved
+  to `19/20`; see below).
 * `BerggrenZeta.TwinForestD5`: finite class-group Fourier identity for the
   class-labelled `D=5` difference (not a two-forest geometric theorem).
+-/
+
+/-! ### Round 27 additions
+
+* `BerggrenZeta.Parabolic.parabolic_height_summable`: improved explicit bound
+  `σ₀ = 19/20 < 1` for summability over `{A,C}*` (with the Round-26 `49/50`
+  statement retained as `parabolic_height_summable_49_50`).
+* `BerggrenZeta.CubicForestD23`: finite coefficient symmetry `Z_Q2 = Z_Q3`,
+  signed/class-character coefficient identity for `D = -23`, and cubic
+  character orthogonality (no analytic `L`-function or residue claimed).
 -/

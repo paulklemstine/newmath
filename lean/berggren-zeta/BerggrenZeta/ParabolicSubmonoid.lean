@@ -9,8 +9,9 @@ on the Euclidean seed pair; the corresponding 3x3 Berggren matrices are recorded
 `state w = M_w (2,1)` and `height w = c(w)` are defined for every word `w` over `{A,C}`.
 
 The main theorem `parabolic_height_summable` proves absolute convergence of
-`∑_w c(w)^(-49/50)` over all words in `{A,C}*` (including the empty word) by an
-explicit run-length majorant and Cauchy condensation.  All bounds are rational and
+`∑_w c(w)^(-19/20)` over all words in `{A,C}*` (including the empty word) by an
+explicit run-length majorant and Cauchy condensation; the Round-26 bound `49/50`
+is retained as `parabolic_height_summable_49_50`.  All bounds are rational and
 checked by `norm_num`/`omega`; no analytic number theory is assumed.
 -/
 
@@ -313,25 +314,25 @@ lemma runsOf_alt {w : List Bool} : AltRuns (runsOf w) := by
         exact mem_runsOf hmem
       exact ⟨hp, altFrom_of_chain hchain' hlen⟩
 
-noncomputable def pp : ℝ := 49/25
-noncomputable def ssig : ℝ := 49/50
+noncomputable def pp : ℝ := 19/10
+noncomputable def ssig : ℝ := 19/20
 lemma two_ssig : (2:ℝ) * ssig = pp := by unfold ssig pp; norm_num
 lemma pp_pos : 0 < pp := by unfold pp; norm_num
 lemma rpow_neg_pp_le {x B : ℝ} (hx : 0 < x) (hB : 0 ≤ B)
-    (h : 1 ≤ B ^ 25 * x ^ 49) : x ^ (-pp) ≤ B := by
-  have hx49 : 0 < x ^ 49 := pow_pos hx 49
+    (h : 1 ≤ B ^ 10 * x ^ 19) : x ^ (-pp) ≤ B := by
+  have hx19 : 0 < x ^ 19 := pow_pos hx 19
   have hxpow : 0 < x ^ (-pp) := Real.rpow_pos_of_pos hx _
-  have hle : (x ^ (-pp)) ^ 25 ≤ B ^ 25 := by
-    have hxq : (x ^ (-pp)) ^ 25 = 1 / x ^ 49 := by
+  have hle : (x ^ (-pp)) ^ 10 ≤ B ^ 10 := by
+    have hxq : (x ^ (-pp)) ^ 10 = 1 / x ^ 19 := by
       rw [← Real.rpow_natCast]
       rw [← Real.rpow_mul hx.le]
-      have hpexp : -pp * ((25 : ℕ) : ℝ) = (-49 : ℝ) := by
+      have hpexp : -pp * ((10 : ℕ) : ℝ) = (-19 : ℝ) := by
         unfold pp; norm_num
       rw [hpexp, Real.rpow_neg hx.le]
       simp
-    rw [hxq, div_le_iff₀ hx49]
+    rw [hxq, div_le_iff₀ hx19]
     linarith
-  exact (pow_le_pow_iff_left₀ (le_of_lt hxpow) hB (by norm_num : 25 ≠ 0)).mp hle
+  exact (pow_le_pow_iff_left₀ (le_of_lt hxpow) hB (by norm_num : 10 ≠ 0)).mp hle
 
 noncomputable def factorNext (b : Bool) (ℓ : ℕ) : ℝ :=
   if b then 1 + 2*(ℓ:ℝ)/3 else 1 + (ℓ:ℝ)
@@ -517,20 +518,20 @@ lemma height_rpow_le_runProd {rs : List (Bool × ℕ)} (halt : AltRuns rs) (hne 
         _ ≤ (runWeight (b0, ℓ0)) * (tail.map runWeight).prod := hm_bound
         _ = ((((b0, ℓ0) :: tail).map runWeight).prod) := hprod_eq
 
-lemma two_rpow_le_q : (2 : ℝ) ^ (1 - pp) ≤ (17/33 : ℝ) := by
+lemma two_rpow_le_q : (2 : ℝ) ^ (1 - pp) ≤ (27/50 : ℝ) := by
   have hleftpos : 0 ≤ (2 : ℝ) ^ (1 - pp) := by positivity
-  have hqpos : 0 ≤ (17/33 : ℝ) := by norm_num
-  have hpowle : ((2 : ℝ) ^ (1 - pp)) ^ 25 ≤ (17/33 : ℝ) ^ 25 := by
-    have heq : ((2 : ℝ) ^ (1 - pp)) ^ 25 = (2 : ℝ) ^ (-24 : ℝ) := by
-      rw [← Real.rpow_natCast (x := (2 : ℝ) ^ (1 - pp)) (n := 25)]
+  have hqpos : 0 ≤ (27/50 : ℝ) := by norm_num
+  have hpowle : ((2 : ℝ) ^ (1 - pp)) ^ 10 ≤ (27/50 : ℝ) ^ 10 := by
+    have heq : ((2 : ℝ) ^ (1 - pp)) ^ 10 = (2 : ℝ) ^ (-9 : ℝ) := by
+      rw [← Real.rpow_natCast (x := (2 : ℝ) ^ (1 - pp)) (n := 10)]
       rw [← Real.rpow_mul (by norm_num : (0:ℝ) ≤ 2)]
       congr 1
       unfold pp; norm_num
     rw [heq, Real.rpow_neg (by norm_num : (0:ℝ) ≤ 2)]
-    have h2 : (2 : ℝ) ^ (24 : ℝ) = (2 : ℝ) ^ 24 := Real.rpow_natCast 2 24
-    rw [h2, inv_eq_one_div, div_le_iff₀ (by positivity : (0:ℝ) < (2:ℝ)^24)]
+    have h2 : (2 : ℝ) ^ (9 : ℝ) = (2 : ℝ) ^ 9 := Real.rpow_natCast 2 9
+    rw [h2, inv_eq_one_div, div_le_iff₀ (by positivity : (0:ℝ) < (2:ℝ)^9)]
     norm_num [div_pow]
-  exact (pow_le_pow_iff_left₀ hleftpos hqpos (by norm_num : 25 ≠ 0)).mp hpowle
+  exact (pow_le_pow_iff_left₀ hleftpos hqpos (by norm_num : 10 ≠ 0)).mp hpowle
 
 lemma threehalf_rpow_le : ((3/2 : ℝ) ^ pp) ≤ 9/4 := by
   have hbase : (1:ℝ) ≤ 3/2 := by norm_num
@@ -556,13 +557,13 @@ lemma wC_antitone {a b : ℕ} (ha : 1 ≤ a) (hab : a ≤ b) : wC b ≤ wC a := 
   have hxy : 1 + (a:ℝ) ≤ 1 + (b:ℝ) := by linarith
   exact Real.rpow_le_rpow_of_nonpos (by positivity) hxy (neg_nonpos.mpr (le_of_lt pp_pos))
 
-lemma wA_129_le : wA 129 ≤ (1/5000 : ℝ) := by
-  simp only [wA, show (129:ℕ) ≠ 0 by norm_num, if_false]
+lemma wA_1024_le : wA 1024 ≤ (1/240000 : ℝ) := by
+  simp only [wA, show (1024:ℕ) ≠ 0 by norm_num, if_false]
   apply rpow_neg_pp_le (by positivity) (by norm_num)
   norm_num
 
-lemma wC_129_le : wC 129 ≤ (1/10000 : ℝ) := by
-  simp only [wC, show (129:ℕ) ≠ 0 by norm_num, if_false]
+lemma wC_1024_le : wC 1024 ≤ (1/500000 : ℝ) := by
+  simp only [wC, show (1024:ℕ) ≠ 0 by norm_num, if_false]
   apply rpow_neg_pp_le (by positivity) (by norm_num)
   norm_num
 
@@ -647,15 +648,15 @@ lemma two_pow_mul_rpow_neg (k : ℕ) :
             rw [Real.rpow_mul (le_of_lt h2pos)]
     _ = ((2:ℝ)^(1 - pp)) ^ k := by rw [Real.rpow_natCast]
 
-noncomputable def qconst : ℝ := 17/33
+noncomputable def qconst : ℝ := 27/50
 lemma qconst_nonneg : 0 ≤ qconst := by unfold qconst; norm_num
 lemma qconst_lt_one : qconst < 1 := by unfold qconst; norm_num
 
 noncomputable def tailMajorA (k : ℕ) : ℝ :=
-  if k < 7 then (2:ℝ)^k * (1/5000 : ℝ) else (9/4) * qconst^k
+  if k < 10 then (2:ℝ)^k * (1/240000 : ℝ) else (9/4) * qconst^k
 
 noncomputable def tailMajorC (k : ℕ) : ℝ :=
-  if k < 7 then (2:ℝ)^k * (1/10000 : ℝ) else qconst^k
+  if k < 10 then (2:ℝ)^k * (1/500000 : ℝ) else qconst^k
 
 lemma tailMajorA_nonneg (k : ℕ) : 0 ≤ tailMajorA k := by
   unfold tailMajorA
@@ -670,44 +671,42 @@ lemma tailMajorC_nonneg (k : ℕ) : 0 ≤ tailMajorC k := by
   · exact pow_nonneg qconst_nonneg k
 
 lemma wA_tail_term_le (k : ℕ) :
-    (2:ℝ)^k * wA (2^k + 128) ≤ tailMajorA k := by
-  by_cases hk : k < 7
-  · have hk' : ¬ (7 ≤ k) := by omega
+    (2:ℝ)^k * wA (2^k + 1024) ≤ tailMajorA k := by
+  by_cases hk : k < 10
+  · have hk' : ¬ (10 ≤ k) := by omega
     simp only [tailMajorA, hk, if_true]
-    have h129 : (129:ℕ) ≤ 2^k + 128 := by
-      have hp : 1 ≤ 2^k := Nat.one_le_two_pow
-      omega
-    have hanti : wA (2^k + 128) ≤ wA 129 := wA_antitone (by norm_num) h129
-    have h129b : wA 129 ≤ (1/5000 : ℝ) := wA_129_le
+    have h1024 : (1024:ℕ) ≤ 2^k + 1024 := Nat.le_add_left 1024 (2^k)
+    have hanti : wA (2^k + 1024) ≤ wA 1024 := wA_antitone (by norm_num) h1024
+    have h1024b : wA 1024 ≤ (1/240000 : ℝ) := wA_1024_le
     have hpowpos : (0:ℝ) ≤ (2:ℝ)^k := by positivity
     calc
-      (2:ℝ)^k * wA (2^k + 128) ≤ (2:ℝ)^k * wA 129 := by gcongr
-      _ ≤ (2:ℝ)^k * (1/5000 : ℝ) := by gcongr
-  · have hk7 : 7 ≤ k := by omega
+      (2:ℝ)^k * wA (2^k + 1024) ≤ (2:ℝ)^k * wA 1024 := by gcongr
+      _ ≤ (2:ℝ)^k * (1/240000 : ℝ) := by gcongr
+  · have hk10 : 10 ≤ k := by omega
     simp only [tailMajorA, hk, if_false]
     have hpowpos : (0:ℝ) < (2:ℝ)^k := by positivity
     have hbasepos : (0:ℝ) < (2/3 : ℝ) * ((2:ℝ)^k) := by positivity
-    have hbasele : (2/3 : ℝ) * ((2:ℝ)^k) ≤ 1 + 2*((2:ℝ)^k + 128)/3 := by
+    have hbasele : (2/3 : ℝ) * ((2:ℝ)^k) ≤ 1 + 2*((2:ℝ)^k + 1024)/3 := by
       nlinarith
     have hneg : -pp ≤ 0 := neg_nonpos.mpr (le_of_lt pp_pos)
-    have h1 : (1 + 2*((2:ℝ)^k + 128)/3) ^ (-pp) ≤ (((2/3 : ℝ)*((2:ℝ)^k))) ^ (-pp) :=
+    have h1 : (1 + 2*((2:ℝ)^k + 1024)/3) ^ (-pp) ≤ (((2/3 : ℝ)*((2:ℝ)^k))) ^ (-pp) :=
       Real.rpow_le_rpow_of_nonpos hbasepos hbasele hneg
     have h2 : (((2/3 : ℝ)*((2:ℝ)^k))) ^ (-pp) =
         ((2/3 : ℝ)^(-pp)) * (((2:ℝ)^k) ^ (-pp)) := by
       rw [Real.mul_rpow (by norm_num : (0:ℝ) ≤ 2/3) (le_of_lt hpowpos)]
     have h32 : ((2/3 : ℝ)^(-pp)) = (3/2:ℝ)^pp := inv_two_thirds_rpow
-    have hw : wA (2^k + 128) = (1 + 2*((2:ℝ)^k + 128)/3) ^ (-pp) := by
-      simp [wA, show 2^k + 128 ≠ 0 by positivity]
+    have hw : wA (2^k + 1024) = (1 + 2*((2:ℝ)^k + 1024)/3) ^ (-pp) := by
+      simp [wA, show 2^k + 1024 ≠ 0 by positivity]
     calc
-      (2:ℝ)^k * wA (2^k + 128)
-          = (2:ℝ)^k * (1 + 2*((2:ℝ)^k + 128)/3) ^ (-pp) := by rw [hw]
+      (2:ℝ)^k * wA (2^k + 1024)
+          = (2:ℝ)^k * (1 + 2*((2:ℝ)^k + 1024)/3) ^ (-pp) := by rw [hw]
       _ ≤ (2:ℝ)^k * (((2/3 : ℝ)*((2:ℝ)^k)) ^ (-pp)) := by gcongr
       _ = ((3/2:ℝ)^pp) * (((2:ℝ)^k) * (((2:ℝ)^k) ^ (-pp))) := by
             rw [h2, h32]; ring
       _ = ((3/2:ℝ)^pp) * ((2:ℝ)^(1 - pp))^k := by rw [two_pow_mul_rpow_neg]
       _ ≤ (9/4) * qconst^k := by
             have hqle : (2:ℝ)^(1-pp) ≤ qconst := by
-              change (2:ℝ)^(1-pp) ≤ (17/33:ℝ)
+              change (2:ℝ)^(1-pp) ≤ (27/50:ℝ)
               exact two_rpow_le_q
             have hqpow : ((2:ℝ)^(1 - pp))^k ≤ qconst^k :=
               pow_le_pow_left₀ (by positivity) hqle k
@@ -715,123 +714,125 @@ lemma wA_tail_term_le (k : ℕ) :
             exact threehalf_rpow_le
 
 lemma wC_tail_term_le (k : ℕ) :
-    (2:ℝ)^k * wC (2^k + 128) ≤ tailMajorC k := by
-  by_cases hk : k < 7
+    (2:ℝ)^k * wC (2^k + 1024) ≤ tailMajorC k := by
+  by_cases hk : k < 10
   · simp only [tailMajorC, hk, if_true]
-    have h129 : (129:ℕ) ≤ 2^k + 128 := by
-      have hp : 1 ≤ 2^k := Nat.one_le_two_pow
-      omega
-    have hanti : wC (2^k + 128) ≤ wC 129 := wC_antitone (by norm_num) h129
-    have h129b : wC 129 ≤ (1/10000 : ℝ) := wC_129_le
+    have h1024 : (1024:ℕ) ≤ 2^k + 1024 := Nat.le_add_left 1024 (2^k)
+    have hanti : wC (2^k + 1024) ≤ wC 1024 := wC_antitone (by norm_num) h1024
+    have h1024b : wC 1024 ≤ (1/500000 : ℝ) := wC_1024_le
     calc
-      (2:ℝ)^k * wC (2^k + 128) ≤ (2:ℝ)^k * wC 129 := by gcongr
-      _ ≤ (2:ℝ)^k * (1/10000 : ℝ) := by gcongr
+      (2:ℝ)^k * wC (2^k + 1024) ≤ (2:ℝ)^k * wC 1024 := by gcongr
+      _ ≤ (2:ℝ)^k * (1/500000 : ℝ) := by gcongr
   · simp only [tailMajorC, hk, if_false]
     have hpowpos : (0:ℝ) < (2:ℝ)^k := by positivity
-    have hbase : ((2:ℝ)^k) ≤ 1 + ((2:ℝ)^k + 128) := by linarith
+    have hbase : ((2:ℝ)^k) ≤ 1 + ((2:ℝ)^k + 1024) := by linarith
     have hneg : -pp ≤ 0 := neg_nonpos.mpr (le_of_lt pp_pos)
-    have h1 : (1 + ((2:ℝ)^k + 128)) ^ (-pp) ≤ ((2:ℝ)^k) ^ (-pp) :=
+    have h1 : (1 + ((2:ℝ)^k + 1024)) ^ (-pp) ≤ ((2:ℝ)^k) ^ (-pp) :=
       Real.rpow_le_rpow_of_nonpos hpowpos hbase hneg
-    have hw : wC (2^k + 128) = (1 + ((2:ℝ)^k + 128)) ^ (-pp) := by
+    have hw : wC (2^k + 1024) = (1 + ((2:ℝ)^k + 1024)) ^ (-pp) := by
       simp [wC]
     calc
-      (2:ℝ)^k * wC (2^k + 128)
-          = (2:ℝ)^k * (1 + ((2:ℝ)^k + 128)) ^ (-pp) := by rw [hw]
+      (2:ℝ)^k * wC (2^k + 1024)
+          = (2:ℝ)^k * (1 + ((2:ℝ)^k + 1024)) ^ (-pp) := by rw [hw]
       _ ≤ (2:ℝ)^k * (((2:ℝ)^k) ^ (-pp)) := by gcongr
       _ = ((2:ℝ)^(1 - pp))^k := two_pow_mul_rpow_neg k
       _ ≤ qconst^k := by
             have hqle : (2:ℝ)^(1-pp) ≤ qconst := by
-              change (2:ℝ)^(1-pp) ≤ (17/33:ℝ)
+              change (2:ℝ)^(1-pp) ≤ (27/50:ℝ)
               exact two_rpow_le_q
             exact pow_le_pow_left₀ (by positivity) hqle k
 
 lemma tailMajorA_summable : Summable tailMajorA := by
   have hgeo0 : Summable (fun n : ℕ => qconst^n) :=
     summable_geometric_of_lt_one qconst_nonneg qconst_lt_one
-  have hgeo : Summable (fun n : ℕ => (9/4) * qconst^(n+7)) := by
-    have heq : (fun n : ℕ => (9/4) * qconst^(n+7)) =
-        (fun n : ℕ => ((9/4) * qconst^7) * qconst^n) := by
+  have hgeo : Summable (fun n : ℕ => (9/4) * qconst^(n+10)) := by
+    have heq : (fun n : ℕ => (9/4) * qconst^(n+10)) =
+        (fun n : ℕ => ((9/4) * qconst^10) * qconst^n) := by
       funext n; rw [pow_add]; ring
     rw [heq]; exact hgeo0.mul_left _
-  have hshift : Summable (fun n : ℕ => tailMajorA (n+7)) := by
-    have heq : (fun n : ℕ => tailMajorA (n+7)) =
-        (fun n : ℕ => (9/4) * qconst^(n+7)) := by
+  have hshift : Summable (fun n : ℕ => tailMajorA (n+10)) := by
+    have heq : (fun n : ℕ => tailMajorA (n+10)) =
+        (fun n : ℕ => (9/4) * qconst^(n+10)) := by
       funext n
-      simp only [tailMajorA, show ¬ (n + 7 < 7) by omega, if_false]
+      simp only [tailMajorA, show ¬ (n + 10 < 10) by omega, if_false]
     rw [heq]; exact hgeo
-  exact (summable_nat_add_iff 7).mp hshift
+  exact (summable_nat_add_iff 10).mp hshift
 
 lemma tailMajorC_summable : Summable tailMajorC := by
   have hgeo0 : Summable (fun n : ℕ => qconst^n) :=
     summable_geometric_of_lt_one qconst_nonneg qconst_lt_one
-  have hgeo : Summable (fun n : ℕ => qconst^(n+7)) := by
-    have heq : (fun n : ℕ => qconst^(n+7)) =
-        (fun n : ℕ => (qconst^7) * qconst^n) := by
+  have hgeo : Summable (fun n : ℕ => qconst^(n+10)) := by
+    have heq : (fun n : ℕ => qconst^(n+10)) =
+        (fun n : ℕ => (qconst^10) * qconst^n) := by
       funext n; rw [pow_add]; ring
     rw [heq]; exact hgeo0.mul_left _
-  have hshift : Summable (fun n : ℕ => tailMajorC (n+7)) := by
-    have heq : (fun n : ℕ => tailMajorC (n+7)) =
-        (fun n : ℕ => qconst^(n+7)) := by
+  have hshift : Summable (fun n : ℕ => tailMajorC (n+10)) := by
+    have heq : (fun n : ℕ => tailMajorC (n+10)) =
+        (fun n : ℕ => qconst^(n+10)) := by
       funext n
-      simp only [tailMajorC, show ¬ (n + 7 < 7) by omega, if_false]
+      simp only [tailMajorC, show ¬ (n + 10 < 10) by omega, if_false]
     rw [heq]; exact hgeo
-  exact (summable_nat_add_iff 7).mp hshift
+  exact (summable_nat_add_iff 10).mp hshift
 
 lemma tsum_tailMajorA_eq :
     (∑' k : ℕ, tailMajorA k) =
-      (127/5000 : ℝ) + (9/4) * qconst^7 * (1 - qconst)⁻¹ := by
-  have hs := tailMajorA_summable.sum_add_tsum_nat_add 7
+      (1023/240000 : ℝ) + (9/4) * qconst^10 * (1 - qconst)⁻¹ := by
+  have hs := tailMajorA_summable.sum_add_tsum_nat_add 10
   rw [← hs]
-  have hfin : (∑ i ∈ Finset.range 7, tailMajorA i) = (127/5000 : ℝ) := by
-    simp only [tailMajorA, show (0:ℕ)<7 by norm_num, show (1:ℕ)<7 by norm_num,
-      show (2:ℕ)<7 by norm_num, show (3:ℕ)<7 by norm_num, show (4:ℕ)<7 by norm_num,
-      show (5:ℕ)<7 by norm_num, show (6:ℕ)<7 by norm_num, if_true]
+  have hfin : (∑ i ∈ Finset.range 10, tailMajorA i) = (1023/240000 : ℝ) := by
+    simp only [tailMajorA, show (0:ℕ)<10 by norm_num, show (1:ℕ)<10 by norm_num,
+      show (2:ℕ)<10 by norm_num, show (3:ℕ)<10 by norm_num,
+      show (4:ℕ)<10 by norm_num, show (5:ℕ)<10 by norm_num,
+      show (6:ℕ)<10 by norm_num, show (7:ℕ)<10 by norm_num,
+      show (8:ℕ)<10 by norm_num, show (9:ℕ)<10 by norm_num, if_true]
     norm_num [Finset.sum_range_succ]
-  have htail : (∑' n : ℕ, tailMajorA (n+7)) =
-      (9/4) * qconst^7 * (1 - qconst)⁻¹ := by
-    have heq : (fun n : ℕ => tailMajorA (n+7)) =
-        (fun n : ℕ => ((9/4) * qconst^7) * qconst^n) := by
+  have htail : (∑' n : ℕ, tailMajorA (n+10)) =
+      (9/4) * qconst^10 * (1 - qconst)⁻¹ := by
+    have heq : (fun n : ℕ => tailMajorA (n+10)) =
+        (fun n : ℕ => ((9/4) * qconst^10) * qconst^n) := by
       funext n
-      simp only [tailMajorA, show ¬ (n + 7 < 7) by omega, if_false, pow_add]
+      simp only [tailMajorA, show ¬ (n + 10 < 10) by omega, if_false, pow_add]
       ring
     rw [heq, tsum_mul_left, tsum_geometric_of_lt_one qconst_nonneg qconst_lt_one]
   rw [hfin, htail]
 
 lemma tsum_tailMajorC_eq :
     (∑' k : ℕ, tailMajorC k) =
-      (127/10000 : ℝ) + qconst^7 * (1 - qconst)⁻¹ := by
-  have hs := tailMajorC_summable.sum_add_tsum_nat_add 7
+      (1023/500000 : ℝ) + qconst^10 * (1 - qconst)⁻¹ := by
+  have hs := tailMajorC_summable.sum_add_tsum_nat_add 10
   rw [← hs]
-  have hfin : (∑ i ∈ Finset.range 7, tailMajorC i) = (127/10000 : ℝ) := by
-    simp only [tailMajorC, show (0:ℕ)<7 by norm_num, show (1:ℕ)<7 by norm_num,
-      show (2:ℕ)<7 by norm_num, show (3:ℕ)<7 by norm_num, show (4:ℕ)<7 by norm_num,
-      show (5:ℕ)<7 by norm_num, show (6:ℕ)<7 by norm_num, if_true]
+  have hfin : (∑ i ∈ Finset.range 10, tailMajorC i) = (1023/500000 : ℝ) := by
+    simp only [tailMajorC, show (0:ℕ)<10 by norm_num, show (1:ℕ)<10 by norm_num,
+      show (2:ℕ)<10 by norm_num, show (3:ℕ)<10 by norm_num,
+      show (4:ℕ)<10 by norm_num, show (5:ℕ)<10 by norm_num,
+      show (6:ℕ)<10 by norm_num, show (7:ℕ)<10 by norm_num,
+      show (8:ℕ)<10 by norm_num, show (9:ℕ)<10 by norm_num, if_true]
     norm_num [Finset.sum_range_succ]
-  have htail : (∑' n : ℕ, tailMajorC (n+7)) =
-      qconst^7 * (1 - qconst)⁻¹ := by
-    have heq : (fun n : ℕ => tailMajorC (n+7)) =
-        (fun n : ℕ => (qconst^7) * qconst^n) := by
+  have htail : (∑' n : ℕ, tailMajorC (n+10)) =
+      qconst^10 * (1 - qconst)⁻¹ := by
+    have heq : (fun n : ℕ => tailMajorC (n+10)) =
+        (fun n : ℕ => (qconst^10) * qconst^n) := by
       funext n
-      simp only [tailMajorC, show ¬ (n + 7 < 7) by omega, if_false, pow_add]
+      simp only [tailMajorC, show ¬ (n + 10 < 10) by omega, if_false, pow_add]
       ring
     rw [heq, tsum_mul_left, tsum_geometric_of_lt_one qconst_nonneg qconst_lt_one]
   rw [hfin, htail]
 
-lemma tsum_tailMajorA_bound : (∑' k : ℕ, tailMajorA k) ≤ (19/250 : ℝ) := by
+lemma tsum_tailMajorA_bound : (∑' k : ℕ, tailMajorA k) ≤ (3/200 : ℝ) := by
   rw [tsum_tailMajorA_eq]
   unfold qconst
   norm_num
 
-lemma tsum_tailMajorC_bound : (∑' k : ℕ, tailMajorC k) ≤ (1/25 : ℝ) := by
+lemma tsum_tailMajorC_bound : (∑' k : ℕ, tailMajorC k) ≤ (7/1000 : ℝ) := by
   rw [tsum_tailMajorC_eq]
   unfold qconst
   norm_num
 
-lemma tsum_tail_wA_le : (∑' k : ℕ, wA (k + 128)) ≤ (2/25 : ℝ) := by
-  have hnonneg : ∀ k : ℕ, 0 ≤ wA (k + 128) := fun k => wA_nonneg _
+lemma tsum_tail_wA_le : (∑' k : ℕ, wA (k + 1024)) ≤ (2/125 : ℝ) := by
+  have hnonneg : ∀ k : ℕ, 0 ≤ wA (k + 1024) := fun k => wA_nonneg _
   apply Real.tsum_le_of_sum_range_le hnonneg
   intro N
-  let f : ℕ → ℝ := fun k => wA (k + 128)
+  let f : ℕ → ℝ := fun k => wA (k + 1024)
   have hfnonneg : ∀ k, 0 ≤ f k := fun k => wA_nonneg _
   have hfmono : ∀ ⦃m n : ℕ⦄, 0 < m → m ≤ n → f n ≤ f m := by
     intro m n hm hmn
@@ -861,26 +862,22 @@ lemma tsum_tail_wA_le : (∑' k : ℕ, wA (k + 128)) ≤ (2/25 : ℝ) := by
       _ ≤ ∑' k : ℕ, tailMajorA k :=
             tailMajorA_summable.sum_le_tsum (Finset.range N)
               (fun i hi => tailMajorA_nonneg i)
-  have hf0 : f 0 ≤ (1/5000 : ℝ) := by
-    have h : wA 128 ≤ (1/5000 : ℝ) := by
-      simp only [wA, show (128:ℕ) ≠ 0 by norm_num, if_false]
-      apply rpow_neg_pp_le (by positivity) (by norm_num)
-      norm_num
-    simpa [f] using h
+  have hf0 : f 0 ≤ (1/240000 : ℝ) := by
+    simpa [f] using wA_1024_le
   calc
     (∑ k ∈ Finset.range N, f k)
         ≤ ∑ k ∈ Finset.range (2^N), f k := hsubset
     _ ≤ f 0 + ∑ k ∈ Finset.range N, (2:ℝ)^k * f (2^k) := hcond'
     _ ≤ f 0 + ∑' k : ℕ, tailMajorA k := add_le_add le_rfl hsumterm
-    _ ≤ (1/5000 : ℝ) + (19/250 : ℝ) :=
+    _ ≤ (1/240000 : ℝ) + (3/200 : ℝ) :=
           add_le_add hf0 tsum_tailMajorA_bound
-    _ ≤ (2/25 : ℝ) := by norm_num
+    _ ≤ (2/125 : ℝ) := by norm_num
 
-lemma tsum_tail_wC_le : (∑' k : ℕ, wC (k + 128)) ≤ (1/20 : ℝ) := by
-  have hnonneg : ∀ k : ℕ, 0 ≤ wC (k + 128) := fun k => wC_nonneg _
+lemma tsum_tail_wC_le : (∑' k : ℕ, wC (k + 1024)) ≤ (1/125 : ℝ) := by
+  have hnonneg : ∀ k : ℕ, 0 ≤ wC (k + 1024) := fun k => wC_nonneg _
   apply Real.tsum_le_of_sum_range_le hnonneg
   intro N
-  let f : ℕ → ℝ := fun k => wC (k + 128)
+  let f : ℕ → ℝ := fun k => wC (k + 1024)
   have hfnonneg : ∀ k, 0 ≤ f k := fun k => wC_nonneg _
   have hfmono : ∀ ⦃m n : ℕ⦄, 0 < m → m ≤ n → f n ≤ f m := by
     intro m n hm hmn
@@ -910,20 +907,16 @@ lemma tsum_tail_wC_le : (∑' k : ℕ, wC (k + 128)) ≤ (1/20 : ℝ) := by
       _ ≤ ∑' k : ℕ, tailMajorC k :=
             tailMajorC_summable.sum_le_tsum (Finset.range N)
               (fun i hi => tailMajorC_nonneg i)
-  have hf0 : f 0 ≤ (1/10000 : ℝ) := by
-    have h : wC 128 ≤ (1/10000 : ℝ) := by
-      simp only [wC, show (128:ℕ) ≠ 0 by norm_num, if_false]
-      apply rpow_neg_pp_le (by positivity) (by norm_num)
-      norm_num
-    simpa [f] using h
+  have hf0 : f 0 ≤ (1/500000 : ℝ) := by
+    simpa [f] using wC_1024_le
   calc
     (∑ k ∈ Finset.range N, f k)
         ≤ ∑ k ∈ Finset.range (2^N), f k := hsubset
     _ ≤ f 0 + ∑ k ∈ Finset.range N, (2:ℝ)^k * f (2^k) := hcond'
     _ ≤ f 0 + ∑' k : ℕ, tailMajorC k := add_le_add le_rfl hsumterm
-    _ ≤ (1/10000 : ℝ) + (1/25 : ℝ) :=
+    _ ≤ (1/500000 : ℝ) + (7/1000 : ℝ) :=
           add_le_add hf0 tsum_tailMajorC_bound
-    _ ≤ (1/20 : ℝ) := by norm_num
+    _ ≤ (1/125 : ℝ) := by norm_num
 
 
 def chunkSum (f : ℕ → ℝ) (start : ℕ) : List ℕ → ℝ
@@ -939,781 +932,1379 @@ lemma chunkSum_eq (f : ℕ → ℝ) (start : ℕ) (lens : List ℕ) :
       ring_nf
 
 lemma wA_le_of (ℓ : ℕ) (B : ℝ) (hℓ : ℓ ≠ 0) (hB : 0 ≤ B)
-    (h : 1 ≤ B ^ 25 * (1 + 2*(ℓ:ℝ)/3) ^ 49) : wA ℓ ≤ B := by
+    (h : 1 ≤ B ^ 10 * (1 + 2*(ℓ:ℝ)/3) ^ 19) : wA ℓ ≤ B := by
   simp only [wA, hℓ, if_false]
   exact rpow_neg_pp_le (by positivity) hB h
 
 lemma wC_le_of (ℓ : ℕ) (B : ℝ) (hℓ : ℓ ≠ 0) (hB : 0 ≤ B)
-    (h : 1 ≤ B ^ 25 * (1 + (ℓ:ℝ)) ^ 49) : wC ℓ ≤ B := by
+    (h : 1 ≤ B ^ 10 * (1 + (ℓ:ℝ)) ^ 19) : wC ℓ ≤ B := by
   simp only [wC, hℓ, if_false]
   exact rpow_neg_pp_le (by positivity) hB h
 
 
-lemma head_bounds : (∑ l ∈ Finset.range 128, wA l) ≤ (1.16 : ℝ) ∧ (∑ l ∈ Finset.range 128, wC l) ≤ (0.69 : ℝ) := by
-  have hbA0 : (∑ j ∈ Finset.range 1, wA (1 + j)) ≤ (1 : ℝ) * 0.367432 := by
-    have hterm : ∀ j ∈ Finset.range 1, wA (1 + j) ≤ (0.367432 : ℝ) := by
+lemma head_bounds : (∑ l ∈ Finset.range 1024, wA l) ≤ (1.28 : ℝ) ∧ (∑ l ∈ Finset.range 1024, wC l) ≤ (0.756 : ℝ) := by
+  have hbA0 : (∑ j ∈ Finset.range 1, wA (1 + j)) ≤ (1 : ℝ) * 0.37886754 := by
+    have hterm : ∀ j ∈ Finset.range 1, wA (1 + j) ≤ (0.37886754 : ℝ) := by
       intro j hj
       have hjlt : j < 1 := Finset.mem_range.mp hj
       have hle : (1 : ℕ) ≤ 1 + j := Nat.le_add_right _ _
       have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 1) hle
-      have hb : wA (1 : ℕ) ≤ (0.367432 : ℝ) := by
+      have hb : wA (1 : ℕ) ≤ (0.37886754 : ℝ) := by
         apply wA_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 1, wA (1 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.367432 : ℝ) := Finset.sum_le_sum hterm
-      _ = (1 : ℝ) * 0.367432 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 1, wA (1 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.37886754 : ℝ) := Finset.sum_le_sum hterm
+      _ = (1 : ℝ) * 0.37886754 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbC0 : (∑ j ∈ Finset.range 1, wC (1 + j)) ≤ (1 : ℝ) * 0.257029 := by
-    have hterm : ∀ j ∈ Finset.range 1, wC (1 + j) ≤ (0.257029 : ℝ) := by
+  have hbC0 : (∑ j ∈ Finset.range 1, wC (1 + j)) ≤ (1 : ℝ) * 0.26794338 := by
+    have hterm : ∀ j ∈ Finset.range 1, wC (1 + j) ≤ (0.26794338 : ℝ) := by
       intro j hj
       have hjlt : j < 1 := Finset.mem_range.mp hj
       have hle : (1 : ℕ) ≤ 1 + j := Nat.le_add_right _ _
       have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 1) hle
-      have hb : wC (1 : ℕ) ≤ (0.257029 : ℝ) := by
+      have hb : wC (1 : ℕ) ≤ (0.26794338 : ℝ) := by
         apply wC_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 1, wC (1 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.257029 : ℝ) := Finset.sum_le_sum hterm
-      _ = (1 : ℝ) * 0.257029 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 1, wC (1 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.26794338 : ℝ) := Finset.sum_le_sum hterm
+      _ = (1 : ℝ) * 0.26794338 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbA1 : (∑ j ∈ Finset.range 1, wA (2 + j)) ≤ (1 : ℝ) * 0.190006 := by
-    have hterm : ∀ j ∈ Finset.range 1, wA (2 + j) ≤ (0.190006 : ℝ) := by
+  have hbA1 : (∑ j ∈ Finset.range 1, wA (2 + j)) ≤ (1 : ℝ) * 0.19991443 := by
+    have hterm : ∀ j ∈ Finset.range 1, wA (2 + j) ≤ (0.19991443 : ℝ) := by
       intro j hj
       have hjlt : j < 1 := Finset.mem_range.mp hj
       have hle : (2 : ℕ) ≤ 2 + j := Nat.le_add_right _ _
       have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 2) hle
-      have hb : wA (2 : ℕ) ≤ (0.190006 : ℝ) := by
+      have hb : wA (2 : ℕ) ≤ (0.19991443 : ℝ) := by
         apply wA_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 1, wA (2 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.190006 : ℝ) := Finset.sum_le_sum hterm
-      _ = (1 : ℝ) * 0.190006 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 1, wA (2 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.19991443 : ℝ) := Finset.sum_le_sum hterm
+      _ = (1 : ℝ) * 0.19991443 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbC1 : (∑ j ∈ Finset.range 1, wC (2 + j)) ≤ (1 : ℝ) * 0.116103 := by
-    have hterm : ∀ j ∈ Finset.range 1, wC (2 + j) ≤ (0.116103 : ℝ) := by
+  have hbC1 : (∑ j ∈ Finset.range 1, wC (2 + j)) ≤ (1 : ℝ) * 0.1240137 := by
+    have hterm : ∀ j ∈ Finset.range 1, wC (2 + j) ≤ (0.1240137 : ℝ) := by
       intro j hj
       have hjlt : j < 1 := Finset.mem_range.mp hj
       have hle : (2 : ℕ) ≤ 2 + j := Nat.le_add_right _ _
       have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 2) hle
-      have hb : wC (2 : ℕ) ≤ (0.116103 : ℝ) := by
+      have hb : wC (2 : ℕ) ≤ (0.1240137 : ℝ) := by
         apply wC_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 1, wC (2 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.116103 : ℝ) := Finset.sum_le_sum hterm
-      _ = (1 : ℝ) * 0.116103 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 1, wC (2 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.1240137 : ℝ) := Finset.sum_le_sum hterm
+      _ = (1 : ℝ) * 0.1240137 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbA2 : (∑ j ∈ Finset.range 1, wA (3 + j)) ≤ (1 : ℝ) * 0.116103 := by
-    have hterm : ∀ j ∈ Finset.range 1, wA (3 + j) ≤ (0.116103 : ℝ) := by
+  have hbA2 : (∑ j ∈ Finset.range 1, wA (3 + j)) ≤ (1 : ℝ) * 0.1240137 := by
+    have hterm : ∀ j ∈ Finset.range 1, wA (3 + j) ≤ (0.1240137 : ℝ) := by
       intro j hj
       have hjlt : j < 1 := Finset.mem_range.mp hj
       have hle : (3 : ℕ) ≤ 3 + j := Nat.le_add_right _ _
       have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 3) hle
-      have hb : wA (3 : ℕ) ≤ (0.116103 : ℝ) := by
+      have hb : wA (3 : ℕ) ≤ (0.1240137 : ℝ) := by
         apply wA_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 1, wA (3 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.116103 : ℝ) := Finset.sum_le_sum hterm
-      _ = (1 : ℝ) * 0.116103 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 1, wA (3 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.1240137 : ℝ) := Finset.sum_le_sum hterm
+      _ = (1 : ℝ) * 0.1240137 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbC2 : (∑ j ∈ Finset.range 1, wC (3 + j)) ≤ (1 : ℝ) * 0.066064 := by
-    have hterm : ∀ j ∈ Finset.range 1, wC (3 + j) ≤ (0.066064 : ℝ) := by
+  have hbC2 : (∑ j ∈ Finset.range 1, wC (3 + j)) ≤ (1 : ℝ) * 0.07179366 := by
+    have hterm : ∀ j ∈ Finset.range 1, wC (3 + j) ≤ (0.07179366 : ℝ) := by
       intro j hj
       have hjlt : j < 1 := Finset.mem_range.mp hj
       have hle : (3 : ℕ) ≤ 3 + j := Nat.le_add_right _ _
       have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 3) hle
-      have hb : wC (3 : ℕ) ≤ (0.066064 : ℝ) := by
+      have hb : wC (3 : ℕ) ≤ (0.07179366 : ℝ) := by
         apply wC_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 1, wC (3 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.066064 : ℝ) := Finset.sum_le_sum hterm
-      _ = (1 : ℝ) * 0.066064 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 1, wC (3 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.07179366 : ℝ) := Finset.sum_le_sum hterm
+      _ = (1 : ℝ) * 0.07179366 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbA3 : (∑ j ∈ Finset.range 1, wA (4 + j)) ≤ (1 : ℝ) * 0.078349 := by
-    have hterm : ∀ j ∈ Finset.range 1, wA (4 + j) ≤ (0.078349 : ℝ) := by
+  have hbA3 : (∑ j ∈ Finset.range 1, wA (4 + j)) ≤ (1 : ℝ) * 0.08470019 := by
+    have hterm : ∀ j ∈ Finset.range 1, wA (4 + j) ≤ (0.08470019 : ℝ) := by
       intro j hj
       have hjlt : j < 1 := Finset.mem_range.mp hj
       have hle : (4 : ℕ) ≤ 4 + j := Nat.le_add_right _ _
       have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 4) hle
-      have hb : wA (4 : ℕ) ≤ (0.078349 : ℝ) := by
+      have hb : wA (4 : ℕ) ≤ (0.08470019 : ℝ) := by
         apply wA_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 1, wA (4 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.078349 : ℝ) := Finset.sum_le_sum hterm
-      _ = (1 : ℝ) * 0.078349 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 1, wA (4 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.08470019 : ℝ) := Finset.sum_le_sum hterm
+      _ = (1 : ℝ) * 0.08470019 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbC3 : (∑ j ∈ Finset.range 1, wC (4 + j)) ≤ (1 : ℝ) * 0.042660 := by
-    have hterm : ∀ j ∈ Finset.range 1, wC (4 + j) ≤ (0.042660 : ℝ) := by
+  have hbC3 : (∑ j ∈ Finset.range 1, wC (4 + j)) ≤ (1 : ℝ) * 0.04698477 := by
+    have hterm : ∀ j ∈ Finset.range 1, wC (4 + j) ≤ (0.04698477 : ℝ) := by
       intro j hj
       have hjlt : j < 1 := Finset.mem_range.mp hj
       have hle : (4 : ℕ) ≤ 4 + j := Nat.le_add_right _ _
       have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 4) hle
-      have hb : wC (4 : ℕ) ≤ (0.042660 : ℝ) := by
+      have hb : wC (4 : ℕ) ≤ (0.04698477 : ℝ) := by
         apply wC_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 1, wC (4 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.042660 : ℝ) := Finset.sum_le_sum hterm
-      _ = (1 : ℝ) * 0.042660 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 1, wC (4 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.04698477 : ℝ) := Finset.sum_le_sum hterm
+      _ = (1 : ℝ) * 0.04698477 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbA4 : (∑ j ∈ Finset.range 1, wA (5 + j)) ≤ (1 : ℝ) * 0.056472 := by
-    have hterm : ∀ j ∈ Finset.range 1, wA (5 + j) ≤ (0.056472 : ℝ) := by
+  have hbA4 : (∑ j ∈ Finset.range 1, wA (5 + j)) ≤ (1 : ℝ) * 0.06166491 := by
+    have hterm : ∀ j ∈ Finset.range 1, wA (5 + j) ≤ (0.06166491 : ℝ) := by
       intro j hj
       have hjlt : j < 1 := Finset.mem_range.mp hj
       have hle : (5 : ℕ) ≤ 5 + j := Nat.le_add_right _ _
       have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 5) hle
-      have hb : wA (5 : ℕ) ≤ (0.056472 : ℝ) := by
+      have hb : wA (5 : ℕ) ≤ (0.06166491 : ℝ) := by
         apply wA_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 1, wA (5 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.056472 : ℝ) := Finset.sum_le_sum hterm
-      _ = (1 : ℝ) * 0.056472 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 1, wA (5 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.06166491 : ℝ) := Finset.sum_le_sum hterm
+      _ = (1 : ℝ) * 0.06166491 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbC4 : (∑ j ∈ Finset.range 1, wC (5 + j)) ≤ (1 : ℝ) * 0.029842 := by
-    have hterm : ∀ j ∈ Finset.range 1, wC (5 + j) ≤ (0.029842 : ℝ) := by
+  have hbC4 : (∑ j ∈ Finset.range 1, wC (5 + j)) ≤ (1 : ℝ) * 0.03322866 := by
+    have hterm : ∀ j ∈ Finset.range 1, wC (5 + j) ≤ (0.03322866 : ℝ) := by
       intro j hj
       have hjlt : j < 1 := Finset.mem_range.mp hj
       have hle : (5 : ℕ) ≤ 5 + j := Nat.le_add_right _ _
       have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 5) hle
-      have hb : wC (5 : ℕ) ≤ (0.029842 : ℝ) := by
+      have hb : wC (5 : ℕ) ≤ (0.03322866 : ℝ) := by
         apply wC_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 1, wC (5 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.029842 : ℝ) := Finset.sum_le_sum hterm
-      _ = (1 : ℝ) * 0.029842 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 1, wC (5 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.03322866 : ℝ) := Finset.sum_le_sum hterm
+      _ = (1 : ℝ) * 0.03322866 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbA5 : (∑ j ∈ Finset.range 1, wA (6 + j)) ≤ (1 : ℝ) * 0.042660 := by
-    have hterm : ∀ j ∈ Finset.range 1, wA (6 + j) ≤ (0.042660 : ℝ) := by
+  have hbA5 : (∑ j ∈ Finset.range 1, wA (6 + j)) ≤ (1 : ℝ) * 0.04698477 := by
+    have hterm : ∀ j ∈ Finset.range 1, wA (6 + j) ≤ (0.04698477 : ℝ) := by
       intro j hj
       have hjlt : j < 1 := Finset.mem_range.mp hj
       have hle : (6 : ℕ) ≤ 6 + j := Nat.le_add_right _ _
       have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 6) hle
-      have hb : wA (6 : ℕ) ≤ (0.042660 : ℝ) := by
+      have hb : wA (6 : ℕ) ≤ (0.04698477 : ℝ) := by
         apply wA_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 1, wA (6 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.042660 : ℝ) := Finset.sum_le_sum hterm
-      _ = (1 : ℝ) * 0.042660 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 1, wA (6 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.04698477 : ℝ) := Finset.sum_le_sum hterm
+      _ = (1 : ℝ) * 0.04698477 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbC5 : (∑ j ∈ Finset.range 1, wC (6 + j)) ≤ (1 : ℝ) * 0.022061 := by
-    have hterm : ∀ j ∈ Finset.range 1, wC (6 + j) ≤ (0.022061 : ℝ) := by
+  have hbC5 : (∑ j ∈ Finset.range 1, wC (6 + j)) ≤ (1 : ℝ) * 0.02479214 := by
+    have hterm : ∀ j ∈ Finset.range 1, wC (6 + j) ≤ (0.02479214 : ℝ) := by
       intro j hj
       have hjlt : j < 1 := Finset.mem_range.mp hj
       have hle : (6 : ℕ) ≤ 6 + j := Nat.le_add_right _ _
       have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 6) hle
-      have hb : wC (6 : ℕ) ≤ (0.022061 : ℝ) := by
+      have hb : wC (6 : ℕ) ≤ (0.02479214 : ℝ) := by
         apply wC_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 1, wC (6 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.022061 : ℝ) := Finset.sum_le_sum hterm
-      _ = (1 : ℝ) * 0.022061 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 1, wC (6 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.02479214 : ℝ) := Finset.sum_le_sum hterm
+      _ = (1 : ℝ) * 0.02479214 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbA6 : (∑ j ∈ Finset.range 1, wA (7 + j)) ≤ (1 : ℝ) * 0.033380 := by
-    have hterm : ∀ j ∈ Finset.range 1, wA (7 + j) ≤ (0.033380 : ℝ) := by
+  have hbA6 : (∑ j ∈ Finset.range 1, wA (7 + j)) ≤ (1 : ℝ) * 0.03704057 := by
+    have hterm : ∀ j ∈ Finset.range 1, wA (7 + j) ≤ (0.03704057 : ℝ) := by
       intro j hj
       have hjlt : j < 1 := Finset.mem_range.mp hj
       have hle : (7 : ℕ) ≤ 7 + j := Nat.le_add_right _ _
       have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 7) hle
-      have hb : wA (7 : ℕ) ≤ (0.033380 : ℝ) := by
+      have hb : wA (7 : ℕ) ≤ (0.03704057 : ℝ) := by
         apply wA_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 1, wA (7 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.033380 : ℝ) := Finset.sum_le_sum hterm
-      _ = (1 : ℝ) * 0.033380 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 1, wA (7 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.03704057 : ℝ) := Finset.sum_le_sum hterm
+      _ = (1 : ℝ) * 0.03704057 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbC6 : (∑ j ∈ Finset.range 1, wC (7 + j)) ≤ (1 : ℝ) * 0.016981 := by
-    have hterm : ∀ j ∈ Finset.range 1, wC (7 + j) ≤ (0.016981 : ℝ) := by
+  have hbC6 : (∑ j ∈ Finset.range 1, wC (7 + j)) ≤ (1 : ℝ) * 0.01923665 := by
+    have hterm : ∀ j ∈ Finset.range 1, wC (7 + j) ≤ (0.01923665 : ℝ) := by
       intro j hj
       have hjlt : j < 1 := Finset.mem_range.mp hj
       have hle : (7 : ℕ) ≤ 7 + j := Nat.le_add_right _ _
       have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 7) hle
-      have hb : wC (7 : ℕ) ≤ (0.016981 : ℝ) := by
+      have hb : wC (7 : ℕ) ≤ (0.01923665 : ℝ) := by
         apply wC_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 1, wC (7 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.016981 : ℝ) := Finset.sum_le_sum hterm
-      _ = (1 : ℝ) * 0.016981 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 1, wC (7 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.01923665 : ℝ) := Finset.sum_le_sum hterm
+      _ = (1 : ℝ) * 0.01923665 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbA7 : (∑ j ∈ Finset.range 1, wA (8 + j)) ≤ (1 : ℝ) * 0.026842 := by
-    have hterm : ∀ j ∈ Finset.range 1, wA (8 + j) ≤ (0.026842 : ℝ) := by
+  have hbA7 : (∑ j ∈ Finset.range 1, wA (8 + j)) ≤ (1 : ℝ) * 0.02998463 := by
+    have hterm : ∀ j ∈ Finset.range 1, wA (8 + j) ≤ (0.02998463 : ℝ) := by
       intro j hj
       have hjlt : j < 1 := Finset.mem_range.mp hj
       have hle : (8 : ℕ) ≤ 8 + j := Nat.le_add_right _ _
       have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 8) hle
-      have hb : wA (8 : ℕ) ≤ (0.026842 : ℝ) := by
+      have hb : wA (8 : ℕ) ≤ (0.02998463 : ℝ) := by
         apply wA_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 1, wA (8 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.026842 : ℝ) := Finset.sum_le_sum hterm
-      _ = (1 : ℝ) * 0.026842 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 1, wA (8 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.02998463 : ℝ) := Finset.sum_le_sum hterm
+      _ = (1 : ℝ) * 0.02998463 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbC7 : (∑ j ∈ Finset.range 1, wC (8 + j)) ≤ (1 : ℝ) * 0.013480 := by
-    have hterm : ∀ j ∈ Finset.range 1, wC (8 + j) ≤ (0.013480 : ℝ) := by
+  have hbC7 : (∑ j ∈ Finset.range 1, wC (8 + j)) ≤ (1 : ℝ) * 0.01537941 := by
+    have hterm : ∀ j ∈ Finset.range 1, wC (8 + j) ≤ (0.01537941 : ℝ) := by
       intro j hj
       have hjlt : j < 1 := Finset.mem_range.mp hj
       have hle : (8 : ℕ) ≤ 8 + j := Nat.le_add_right _ _
       have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 8) hle
-      have hb : wC (8 : ℕ) ≤ (0.013480 : ℝ) := by
+      have hb : wC (8 : ℕ) ≤ (0.01537941 : ℝ) := by
         apply wC_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 1, wC (8 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.013480 : ℝ) := Finset.sum_le_sum hterm
-      _ = (1 : ℝ) * 0.013480 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 1, wC (8 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.01537941 : ℝ) := Finset.sum_le_sum hterm
+      _ = (1 : ℝ) * 0.01537941 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbA8 : (∑ j ∈ Finset.range 1, wA (9 + j)) ≤ (1 : ℝ) * 0.022061 := by
-    have hterm : ∀ j ∈ Finset.range 1, wA (9 + j) ≤ (0.022061 : ℝ) := by
+  have hbA8 : (∑ j ∈ Finset.range 1, wA (9 + j)) ≤ (1 : ℝ) * 0.02479214 := by
+    have hterm : ∀ j ∈ Finset.range 1, wA (9 + j) ≤ (0.02479214 : ℝ) := by
       intro j hj
       have hjlt : j < 1 := Finset.mem_range.mp hj
       have hle : (9 : ℕ) ≤ 9 + j := Nat.le_add_right _ _
       have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 9) hle
-      have hb : wA (9 : ℕ) ≤ (0.022061 : ℝ) := by
+      have hb : wA (9 : ℕ) ≤ (0.02479214 : ℝ) := by
         apply wA_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 1, wA (9 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.022061 : ℝ) := Finset.sum_le_sum hterm
-      _ = (1 : ℝ) * 0.022061 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 1, wA (9 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.02479214 : ℝ) := Finset.sum_le_sum hterm
+      _ = (1 : ℝ) * 0.02479214 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbC8 : (∑ j ∈ Finset.range 1, wC (9 + j)) ≤ (1 : ℝ) * 0.010965 := by
-    have hterm : ∀ j ∈ Finset.range 1, wC (9 + j) ≤ (0.010965 : ℝ) := by
+  have hbC8 : (∑ j ∈ Finset.range 1, wC (9 + j)) ≤ (1 : ℝ) * 0.01258927 := by
+    have hterm : ∀ j ∈ Finset.range 1, wC (9 + j) ≤ (0.01258927 : ℝ) := by
       intro j hj
       have hjlt : j < 1 := Finset.mem_range.mp hj
       have hle : (9 : ℕ) ≤ 9 + j := Nat.le_add_right _ _
       have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 9) hle
-      have hb : wC (9 : ℕ) ≤ (0.010965 : ℝ) := by
+      have hb : wC (9 : ℕ) ≤ (0.01258927 : ℝ) := by
         apply wC_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 1, wC (9 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.010965 : ℝ) := Finset.sum_le_sum hterm
-      _ = (1 : ℝ) * 0.010965 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 1, wC (9 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.01258927 : ℝ) := Finset.sum_le_sum hterm
+      _ = (1 : ℝ) * 0.01258927 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbA9 : (∑ j ∈ Finset.range 1, wA (10 + j)) ≤ (1 : ℝ) * 0.018458 := by
-    have hterm : ∀ j ∈ Finset.range 1, wA (10 + j) ≤ (0.018458 : ℝ) := by
+  have hbA9 : (∑ j ∈ Finset.range 1, wA (10 + j)) ≤ (1 : ℝ) * 0.02085681 := by
+    have hterm : ∀ j ∈ Finset.range 1, wA (10 + j) ≤ (0.02085681 : ℝ) := by
       intro j hj
       have hjlt : j < 1 := Finset.mem_range.mp hj
       have hle : (10 : ℕ) ≤ 10 + j := Nat.le_add_right _ _
       have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 10) hle
-      have hb : wA (10 : ℕ) ≤ (0.018458 : ℝ) := by
+      have hb : wA (10 : ℕ) ≤ (0.02085681 : ℝ) := by
         apply wA_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 1, wA (10 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.018458 : ℝ) := Finset.sum_le_sum hterm
-      _ = (1 : ℝ) * 0.018458 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 1, wA (10 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.02085681 : ℝ) := Finset.sum_le_sum hterm
+      _ = (1 : ℝ) * 0.02085681 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbC9 : (∑ j ∈ Finset.range 1, wC (10 + j)) ≤ (1 : ℝ) * 0.009097 := by
-    have hterm : ∀ j ∈ Finset.range 1, wC (10 + j) ≤ (0.009097 : ℝ) := by
+  have hbC9 : (∑ j ∈ Finset.range 1, wC (10 + j)) ≤ (1 : ℝ) * 0.010504 := by
+    have hterm : ∀ j ∈ Finset.range 1, wC (10 + j) ≤ (0.010504 : ℝ) := by
       intro j hj
       have hjlt : j < 1 := Finset.mem_range.mp hj
       have hle : (10 : ℕ) ≤ 10 + j := Nat.le_add_right _ _
       have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 10) hle
-      have hb : wC (10 : ℕ) ≤ (0.009097 : ℝ) := by
+      have hb : wC (10 : ℕ) ≤ (0.010504 : ℝ) := by
         apply wC_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 1, wC (10 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.009097 : ℝ) := Finset.sum_le_sum hterm
-      _ = (1 : ℝ) * 0.009097 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 1, wC (10 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.010504 : ℝ) := Finset.sum_le_sum hterm
+      _ = (1 : ℝ) * 0.010504 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbA10 : (∑ j ∈ Finset.range 1, wA (11 + j)) ≤ (1 : ℝ) * 0.015675 := by
-    have hterm : ∀ j ∈ Finset.range 1, wA (11 + j) ≤ (0.015675 : ℝ) := by
+  have hbA10 : (∑ j ∈ Finset.range 1, wA (11 + j)) ≤ (1 : ℝ) * 0.01780101 := by
+    have hterm : ∀ j ∈ Finset.range 1, wA (11 + j) ≤ (0.01780101 : ℝ) := by
       intro j hj
       have hjlt : j < 1 := Finset.mem_range.mp hj
       have hle : (11 : ℕ) ≤ 11 + j := Nat.le_add_right _ _
       have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 11) hle
-      have hb : wA (11 : ℕ) ≤ (0.015675 : ℝ) := by
+      have hb : wA (11 : ℕ) ≤ (0.01780101 : ℝ) := by
         apply wA_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 1, wA (11 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.015675 : ℝ) := Finset.sum_le_sum hterm
-      _ = (1 : ℝ) * 0.015675 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 1, wA (11 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.01780101 : ℝ) := Finset.sum_le_sum hterm
+      _ = (1 : ℝ) * 0.01780101 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbC10 : (∑ j ∈ Finset.range 1, wC (11 + j)) ≤ (1 : ℝ) * 0.007671 := by
-    have hterm : ∀ j ∈ Finset.range 1, wC (11 + j) ≤ (0.007671 : ℝ) := by
+  have hbC10 : (∑ j ∈ Finset.range 1, wC (11 + j)) ≤ (1 : ℝ) * 0.00890341 := by
+    have hterm : ∀ j ∈ Finset.range 1, wC (11 + j) ≤ (0.00890341 : ℝ) := by
       intro j hj
       have hjlt : j < 1 := Finset.mem_range.mp hj
       have hle : (11 : ℕ) ≤ 11 + j := Nat.le_add_right _ _
       have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 11) hle
-      have hb : wC (11 : ℕ) ≤ (0.007671 : ℝ) := by
+      have hb : wC (11 : ℕ) ≤ (0.00890341 : ℝ) := by
         apply wC_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 1, wC (11 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.007671 : ℝ) := Finset.sum_le_sum hterm
-      _ = (1 : ℝ) * 0.007671 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 1, wC (11 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.00890341 : ℝ) := Finset.sum_le_sum hterm
+      _ = (1 : ℝ) * 0.00890341 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbA11 : (∑ j ∈ Finset.range 2, wA (12 + j)) ≤ (2 : ℝ) * 0.013480 := by
-    have hterm : ∀ j ∈ Finset.range 2, wA (12 + j) ≤ (0.013480 : ℝ) := by
+  have hbA11 : (∑ j ∈ Finset.range 1, wA (12 + j)) ≤ (1 : ℝ) * 0.01537941 := by
+    have hterm : ∀ j ∈ Finset.range 1, wA (12 + j) ≤ (0.01537941 : ℝ) := by
       intro j hj
-      have hjlt : j < 2 := Finset.mem_range.mp hj
+      have hjlt : j < 1 := Finset.mem_range.mp hj
       have hle : (12 : ℕ) ≤ 12 + j := Nat.le_add_right _ _
       have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 12) hle
-      have hb : wA (12 : ℕ) ≤ (0.013480 : ℝ) := by
+      have hb : wA (12 : ℕ) ≤ (0.01537941 : ℝ) := by
         apply wA_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 2, wA (12 + j)) ≤ ∑ _j ∈ Finset.range 2, (0.013480 : ℝ) := Finset.sum_le_sum hterm
-      _ = (2 : ℝ) * 0.013480 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 1, wA (12 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.01537941 : ℝ) := Finset.sum_le_sum hterm
+      _ = (1 : ℝ) * 0.01537941 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbC11 : (∑ j ∈ Finset.range 2, wC (12 + j)) ≤ (2 : ℝ) * 0.006557 := by
-    have hterm : ∀ j ∈ Finset.range 2, wC (12 + j) ≤ (0.006557 : ℝ) := by
+  have hbC11 : (∑ j ∈ Finset.range 1, wC (12 + j)) ≤ (1 : ℝ) * 0.00764731 := by
+    have hterm : ∀ j ∈ Finset.range 1, wC (12 + j) ≤ (0.00764731 : ℝ) := by
       intro j hj
-      have hjlt : j < 2 := Finset.mem_range.mp hj
+      have hjlt : j < 1 := Finset.mem_range.mp hj
       have hle : (12 : ℕ) ≤ 12 + j := Nat.le_add_right _ _
       have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 12) hle
-      have hb : wC (12 : ℕ) ≤ (0.006557 : ℝ) := by
+      have hb : wC (12 : ℕ) ≤ (0.00764731 : ℝ) := by
         apply wC_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 2, wC (12 + j)) ≤ ∑ _j ∈ Finset.range 2, (0.006557 : ℝ) := Finset.sum_le_sum hterm
-      _ = (2 : ℝ) * 0.006557 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 1, wC (12 + j)) ≤ ∑ _j ∈ Finset.range 1, (0.00764731 : ℝ) := Finset.sum_le_sum hterm
+      _ = (1 : ℝ) * 0.00764731 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbA12 : (∑ j ∈ Finset.range 2, wA (14 + j)) ≤ (2 : ℝ) * 0.010283 := by
-    have hterm : ∀ j ∈ Finset.range 2, wA (14 + j) ≤ (0.010283 : ℝ) := by
+  have hbA12 : (∑ j ∈ Finset.range 2, wA (13 + j)) ≤ (2 : ℝ) * 0.01342687 := by
+    have hterm : ∀ j ∈ Finset.range 2, wA (13 + j) ≤ (0.01342687 : ℝ) := by
       intro j hj
       have hjlt : j < 2 := Finset.mem_range.mp hj
-      have hle : (14 : ℕ) ≤ 14 + j := Nat.le_add_right _ _
-      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 14) hle
-      have hb : wA (14 : ℕ) ≤ (0.010283 : ℝ) := by
+      have hle : (13 : ℕ) ≤ 13 + j := Nat.le_add_right _ _
+      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 13) hle
+      have hb : wA (13 : ℕ) ≤ (0.01342687 : ℝ) := by
         apply wA_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 2, wA (14 + j)) ≤ ∑ _j ∈ Finset.range 2, (0.010283 : ℝ) := Finset.sum_le_sum hterm
-      _ = (2 : ℝ) * 0.010283 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 2, wA (13 + j)) ≤ ∑ _j ∈ Finset.range 2, (0.01342687 : ℝ) := Finset.sum_le_sum hterm
+      _ = (2 : ℝ) * 0.01342687 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbC12 : (∑ j ∈ Finset.range 2, wC (14 + j)) ≤ (2 : ℝ) * 0.004953 := by
-    have hterm : ∀ j ∈ Finset.range 2, wC (14 + j) ≤ (0.004953 : ℝ) := by
+  have hbC12 : (∑ j ∈ Finset.range 2, wC (13 + j)) ≤ (2 : ℝ) * 0.0066429 := by
+    have hterm : ∀ j ∈ Finset.range 2, wC (13 + j) ≤ (0.0066429 : ℝ) := by
       intro j hj
       have hjlt : j < 2 := Finset.mem_range.mp hj
-      have hle : (14 : ℕ) ≤ 14 + j := Nat.le_add_right _ _
-      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 14) hle
-      have hb : wC (14 : ℕ) ≤ (0.004953 : ℝ) := by
+      have hle : (13 : ℕ) ≤ 13 + j := Nat.le_add_right _ _
+      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 13) hle
+      have hb : wC (13 : ℕ) ≤ (0.0066429 : ℝ) := by
         apply wC_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 2, wC (14 + j)) ≤ ∑ _j ∈ Finset.range 2, (0.004953 : ℝ) := Finset.sum_le_sum hterm
-      _ = (2 : ℝ) * 0.004953 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 2, wC (13 + j)) ≤ ∑ _j ∈ Finset.range 2, (0.0066429 : ℝ) := Finset.sum_le_sum hterm
+      _ = (2 : ℝ) * 0.0066429 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbA13 : (∑ j ∈ Finset.range 2, wA (16 + j)) ≤ (2 : ℝ) * 0.008106 := by
-    have hterm : ∀ j ∈ Finset.range 2, wA (16 + j) ≤ (0.008106 : ℝ) := by
+  have hbA13 : (∑ j ∈ Finset.range 2, wA (15 + j)) ≤ (2 : ℝ) * 0.010504 := by
+    have hterm : ∀ j ∈ Finset.range 2, wA (15 + j) ≤ (0.010504 : ℝ) := by
       intro j hj
       have hjlt : j < 2 := Finset.mem_range.mp hj
-      have hle : (16 : ℕ) ≤ 16 + j := Nat.le_add_right _ _
-      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 16) hle
-      have hb : wA (16 : ℕ) ≤ (0.008106 : ℝ) := by
+      have hle : (15 : ℕ) ≤ 15 + j := Nat.le_add_right _ _
+      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 15) hle
+      have hb : wA (15 : ℕ) ≤ (0.010504 : ℝ) := by
         apply wA_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 2, wA (16 + j)) ≤ ∑ _j ∈ Finset.range 2, (0.008106 : ℝ) := Finset.sum_le_sum hterm
-      _ = (2 : ℝ) * 0.008106 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 2, wA (15 + j)) ≤ ∑ _j ∈ Finset.range 2, (0.010504 : ℝ) := Finset.sum_le_sum hterm
+      _ = (2 : ℝ) * 0.010504 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbC13 : (∑ j ∈ Finset.range 2, wC (16 + j)) ≤ (2 : ℝ) * 0.003876 := by
-    have hterm : ∀ j ∈ Finset.range 2, wC (16 + j) ≤ (0.003876 : ℝ) := by
+  have hbC13 : (∑ j ∈ Finset.range 2, wC (15 + j)) ≤ (2 : ℝ) * 0.00515434 := by
+    have hterm : ∀ j ∈ Finset.range 2, wC (15 + j) ≤ (0.00515434 : ℝ) := by
       intro j hj
       have hjlt : j < 2 := Finset.mem_range.mp hj
-      have hle : (16 : ℕ) ≤ 16 + j := Nat.le_add_right _ _
-      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 16) hle
-      have hb : wC (16 : ℕ) ≤ (0.003876 : ℝ) := by
+      have hle : (15 : ℕ) ≤ 15 + j := Nat.le_add_right _ _
+      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 15) hle
+      have hb : wC (15 : ℕ) ≤ (0.00515434 : ℝ) := by
         apply wC_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 2, wC (16 + j)) ≤ ∑ _j ∈ Finset.range 2, (0.003876 : ℝ) := Finset.sum_le_sum hterm
-      _ = (2 : ℝ) * 0.003876 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 2, wC (15 + j)) ≤ ∑ _j ∈ Finset.range 2, (0.00515434 : ℝ) := Finset.sum_le_sum hterm
+      _ = (2 : ℝ) * 0.00515434 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbA14 : (∑ j ∈ Finset.range 3, wA (18 + j)) ≤ (3 : ℝ) * 0.006557 := by
-    have hterm : ∀ j ∈ Finset.range 3, wA (18 + j) ≤ (0.006557 : ℝ) := by
+  have hbA14 : (∑ j ∈ Finset.range 2, wA (17 + j)) ≤ (2 : ℝ) * 0.00845177 := by
+    have hterm : ∀ j ∈ Finset.range 2, wA (17 + j) ≤ (0.00845177 : ℝ) := by
       intro j hj
-      have hjlt : j < 3 := Finset.mem_range.mp hj
-      have hle : (18 : ℕ) ≤ 18 + j := Nat.le_add_right _ _
-      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 18) hle
-      have hb : wA (18 : ℕ) ≤ (0.006557 : ℝ) := by
+      have hjlt : j < 2 := Finset.mem_range.mp hj
+      have hle : (17 : ℕ) ≤ 17 + j := Nat.le_add_right _ _
+      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 17) hle
+      have hb : wA (17 : ℕ) ≤ (0.00845177 : ℝ) := by
         apply wA_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 3, wA (18 + j)) ≤ ∑ _j ∈ Finset.range 3, (0.006557 : ℝ) := Finset.sum_le_sum hterm
-      _ = (3 : ℝ) * 0.006557 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 2, wA (17 + j)) ≤ ∑ _j ∈ Finset.range 2, (0.00845177 : ℝ) := Finset.sum_le_sum hterm
+      _ = (2 : ℝ) * 0.00845177 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbC14 : (∑ j ∈ Finset.range 3, wC (18 + j)) ≤ (3 : ℝ) * 0.003117 := by
-    have hterm : ∀ j ∈ Finset.range 3, wC (18 + j) ≤ (0.003117 : ℝ) := by
+  have hbC14 : (∑ j ∈ Finset.range 2, wC (17 + j)) ≤ (2 : ℝ) * 0.00412082 := by
+    have hterm : ∀ j ∈ Finset.range 2, wC (17 + j) ≤ (0.00412082 : ℝ) := by
       intro j hj
-      have hjlt : j < 3 := Finset.mem_range.mp hj
-      have hle : (18 : ℕ) ≤ 18 + j := Nat.le_add_right _ _
-      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 18) hle
-      have hb : wC (18 : ℕ) ≤ (0.003117 : ℝ) := by
+      have hjlt : j < 2 := Finset.mem_range.mp hj
+      have hle : (17 : ℕ) ≤ 17 + j := Nat.le_add_right _ _
+      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 17) hle
+      have hb : wC (17 : ℕ) ≤ (0.00412082 : ℝ) := by
         apply wC_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 3, wC (18 + j)) ≤ ∑ _j ∈ Finset.range 3, (0.003117 : ℝ) := Finset.sum_le_sum hterm
-      _ = (3 : ℝ) * 0.003117 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 2, wC (17 + j)) ≤ ∑ _j ∈ Finset.range 2, (0.00412082 : ℝ) := Finset.sum_le_sum hterm
+      _ = (2 : ℝ) * 0.00412082 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbA15 : (∑ j ∈ Finset.range 3, wA (21 + j)) ≤ (3 : ℝ) * 0.004953 := by
-    have hterm : ∀ j ∈ Finset.range 3, wA (21 + j) ≤ (0.004953 : ℝ) := by
+  have hbA15 : (∑ j ∈ Finset.range 2, wA (19 + j)) ≤ (2 : ℝ) * 0.00695412 := by
+    have hterm : ∀ j ∈ Finset.range 2, wA (19 + j) ≤ (0.00695412 : ℝ) := by
+      intro j hj
+      have hjlt : j < 2 := Finset.mem_range.mp hj
+      have hle : (19 : ℕ) ≤ 19 + j := Nat.le_add_right _ _
+      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 19) hle
+      have hb : wA (19 : ℕ) ≤ (0.00695412 : ℝ) := by
+        apply wA_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 2, wA (19 + j)) ≤ ∑ _j ∈ Finset.range 2, (0.00695412 : ℝ) := Finset.sum_le_sum hterm
+      _ = (2 : ℝ) * 0.00695412 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbC15 : (∑ j ∈ Finset.range 2, wC (19 + j)) ≤ (2 : ℝ) * 0.00337322 := by
+    have hterm : ∀ j ∈ Finset.range 2, wC (19 + j) ≤ (0.00337322 : ℝ) := by
+      intro j hj
+      have hjlt : j < 2 := Finset.mem_range.mp hj
+      have hle : (19 : ℕ) ≤ 19 + j := Nat.le_add_right _ _
+      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 19) hle
+      have hb : wC (19 : ℕ) ≤ (0.00337322 : ℝ) := by
+        apply wC_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 2, wC (19 + j)) ≤ ∑ _j ∈ Finset.range 2, (0.00337322 : ℝ) := Finset.sum_le_sum hterm
+      _ = (2 : ℝ) * 0.00337322 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbA16 : (∑ j ∈ Finset.range 3, wA (21 + j)) ≤ (3 : ℝ) * 0.00582677 := by
+    have hterm : ∀ j ∈ Finset.range 3, wA (21 + j) ≤ (0.00582677 : ℝ) := by
       intro j hj
       have hjlt : j < 3 := Finset.mem_range.mp hj
       have hle : (21 : ℕ) ≤ 21 + j := Nat.le_add_right _ _
       have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 21) hle
-      have hb : wA (21 : ℕ) ≤ (0.004953 : ℝ) := by
+      have hb : wA (21 : ℕ) ≤ (0.00582677 : ℝ) := by
         apply wA_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 3, wA (21 + j)) ≤ ∑ _j ∈ Finset.range 3, (0.004953 : ℝ) := Finset.sum_le_sum hterm
-      _ = (3 : ℝ) * 0.004953 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 3, wA (21 + j)) ≤ ∑ _j ∈ Finset.range 3, (0.00582677 : ℝ) := Finset.sum_le_sum hterm
+      _ = (3 : ℝ) * 0.00582677 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbC15 : (∑ j ∈ Finset.range 3, wC (21 + j)) ≤ (3 : ℝ) * 0.002339 := by
-    have hterm : ∀ j ∈ Finset.range 3, wC (21 + j) ≤ (0.002339 : ℝ) := by
+  have hbC16 : (∑ j ∈ Finset.range 3, wC (21 + j)) ≤ (3 : ℝ) * 0.00281449 := by
+    have hterm : ∀ j ∈ Finset.range 3, wC (21 + j) ≤ (0.00281449 : ℝ) := by
       intro j hj
       have hjlt : j < 3 := Finset.mem_range.mp hj
       have hle : (21 : ℕ) ≤ 21 + j := Nat.le_add_right _ _
       have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 21) hle
-      have hb : wC (21 : ℕ) ≤ (0.002339 : ℝ) := by
+      have hb : wC (21 : ℕ) ≤ (0.00281449 : ℝ) := by
         apply wC_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 3, wC (21 + j)) ≤ ∑ _j ∈ Finset.range 3, (0.002339 : ℝ) := Finset.sum_le_sum hterm
-      _ = (3 : ℝ) * 0.002339 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 3, wC (21 + j)) ≤ ∑ _j ∈ Finset.range 3, (0.00281449 : ℝ) := Finset.sum_le_sum hterm
+      _ = (3 : ℝ) * 0.00281449 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbA16 : (∑ j ∈ Finset.range 4, wA (24 + j)) ≤ (4 : ℝ) * 0.003876 := by
-    have hterm : ∀ j ∈ Finset.range 4, wA (24 + j) ≤ (0.003876 : ℝ) := by
+  have hbA17 : (∑ j ∈ Finset.range 3, wA (24 + j)) ≤ (3 : ℝ) * 0.00459355 := by
+    have hterm : ∀ j ∈ Finset.range 3, wA (24 + j) ≤ (0.00459355 : ℝ) := by
       intro j hj
-      have hjlt : j < 4 := Finset.mem_range.mp hj
+      have hjlt : j < 3 := Finset.mem_range.mp hj
       have hle : (24 : ℕ) ≤ 24 + j := Nat.le_add_right _ _
       have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 24) hle
-      have hb : wA (24 : ℕ) ≤ (0.003876 : ℝ) := by
+      have hb : wA (24 : ℕ) ≤ (0.00459355 : ℝ) := by
         apply wA_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 4, wA (24 + j)) ≤ ∑ _j ∈ Finset.range 4, (0.003876 : ℝ) := Finset.sum_le_sum hterm
-      _ = (4 : ℝ) * 0.003876 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 3, wA (24 + j)) ≤ ∑ _j ∈ Finset.range 3, (0.00459355 : ℝ) := Finset.sum_le_sum hterm
+      _ = (3 : ℝ) * 0.00459355 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbC16 : (∑ j ∈ Finset.range 4, wC (24 + j)) ≤ (4 : ℝ) * 0.001820 := by
-    have hterm : ∀ j ∈ Finset.range 4, wC (24 + j) ≤ (0.001820 : ℝ) := by
+  have hbC17 : (∑ j ∈ Finset.range 3, wC (24 + j)) ≤ (3 : ℝ) * 0.00220758 := by
+    have hterm : ∀ j ∈ Finset.range 3, wC (24 + j) ≤ (0.00220758 : ℝ) := by
       intro j hj
-      have hjlt : j < 4 := Finset.mem_range.mp hj
+      have hjlt : j < 3 := Finset.mem_range.mp hj
       have hle : (24 : ℕ) ≤ 24 + j := Nat.le_add_right _ _
       have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 24) hle
-      have hb : wC (24 : ℕ) ≤ (0.001820 : ℝ) := by
+      have hb : wC (24 : ℕ) ≤ (0.00220758 : ℝ) := by
         apply wC_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 4, wC (24 + j)) ≤ ∑ _j ∈ Finset.range 4, (0.001820 : ℝ) := Finset.sum_le_sum hterm
-      _ = (4 : ℝ) * 0.001820 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 3, wC (24 + j)) ≤ ∑ _j ∈ Finset.range 3, (0.00220758 : ℝ) := Finset.sum_le_sum hterm
+      _ = (3 : ℝ) * 0.00220758 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbA17 : (∑ j ∈ Finset.range 4, wA (28 + j)) ≤ (4 : ℝ) * 0.002913 := by
-    have hterm : ∀ j ∈ Finset.range 4, wA (28 + j) ≤ (0.002913 : ℝ) := by
+  have hbA18 : (∑ j ∈ Finset.range 3, wA (27 + j)) ≤ (3 : ℝ) * 0.00371852 := by
+    have hterm : ∀ j ∈ Finset.range 3, wA (27 + j) ≤ (0.00371852 : ℝ) := by
+      intro j hj
+      have hjlt : j < 3 := Finset.mem_range.mp hj
+      have hle : (27 : ℕ) ≤ 27 + j := Nat.le_add_right _ _
+      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 27) hle
+      have hb : wA (27 : ℕ) ≤ (0.00371852 : ℝ) := by
+        apply wA_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 3, wA (27 + j)) ≤ ∑ _j ∈ Finset.range 3, (0.00371852 : ℝ) := Finset.sum_le_sum hterm
+      _ = (3 : ℝ) * 0.00371852 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbC18 : (∑ j ∈ Finset.range 3, wC (27 + j)) ≤ (3 : ℝ) * 0.00177993 := by
+    have hterm : ∀ j ∈ Finset.range 3, wC (27 + j) ≤ (0.00177993 : ℝ) := by
+      intro j hj
+      have hjlt : j < 3 := Finset.mem_range.mp hj
+      have hle : (27 : ℕ) ≤ 27 + j := Nat.le_add_right _ _
+      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 27) hle
+      have hb : wC (27 : ℕ) ≤ (0.00177993 : ℝ) := by
+        apply wC_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 3, wC (27 + j)) ≤ ∑ _j ∈ Finset.range 3, (0.00177993 : ℝ) := Finset.sum_le_sum hterm
+      _ = (3 : ℝ) * 0.00177993 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbA19 : (∑ j ∈ Finset.range 4, wA (30 + j)) ≤ (4 : ℝ) * 0.00307458 := by
+    have hterm : ∀ j ∈ Finset.range 4, wA (30 + j) ≤ (0.00307458 : ℝ) := by
       intro j hj
       have hjlt : j < 4 := Finset.mem_range.mp hj
-      have hle : (28 : ℕ) ≤ 28 + j := Nat.le_add_right _ _
-      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 28) hle
-      have hb : wA (28 : ℕ) ≤ (0.002913 : ℝ) := by
+      have hle : (30 : ℕ) ≤ 30 + j := Nat.le_add_right _ _
+      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 30) hle
+      have hb : wA (30 : ℕ) ≤ (0.00307458 : ℝ) := by
         apply wA_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 4, wA (28 + j)) ≤ ∑ _j ∈ Finset.range 4, (0.002913 : ℝ) := Finset.sum_le_sum hterm
-      _ = (4 : ℝ) * 0.002913 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 4, wA (30 + j)) ≤ ∑ _j ∈ Finset.range 4, (0.00307458 : ℝ) := Finset.sum_le_sum hterm
+      _ = (4 : ℝ) * 0.00307458 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbC17 : (∑ j ∈ Finset.range 4, wC (28 + j)) ≤ (4 : ℝ) * 0.001361 := by
-    have hterm : ∀ j ∈ Finset.range 4, wC (28 + j) ≤ (0.001361 : ℝ) := by
+  have hbC19 : (∑ j ∈ Finset.range 4, wC (30 + j)) ≤ (4 : ℝ) * 0.00146696 := by
+    have hterm : ∀ j ∈ Finset.range 4, wC (30 + j) ≤ (0.00146696 : ℝ) := by
       intro j hj
       have hjlt : j < 4 := Finset.mem_range.mp hj
-      have hle : (28 : ℕ) ≤ 28 + j := Nat.le_add_right _ _
-      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 28) hle
-      have hb : wC (28 : ℕ) ≤ (0.001361 : ℝ) := by
+      have hle : (30 : ℕ) ≤ 30 + j := Nat.le_add_right _ _
+      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 30) hle
+      have hb : wC (30 : ℕ) ≤ (0.00146696 : ℝ) := by
         apply wC_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 4, wC (28 + j)) ≤ ∑ _j ∈ Finset.range 4, (0.001361 : ℝ) := Finset.sum_le_sum hterm
-      _ = (4 : ℝ) * 0.001361 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 4, wC (30 + j)) ≤ ∑ _j ∈ Finset.range 4, (0.00146696 : ℝ) := Finset.sum_le_sum hterm
+      _ = (4 : ℝ) * 0.00146696 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbA18 : (∑ j ∈ Finset.range 5, wA (32 + j)) ≤ (5 : ℝ) * 0.002271 := by
-    have hterm : ∀ j ∈ Finset.range 5, wA (32 + j) ≤ (0.002271 : ℝ) := by
+  have hbA20 : (∑ j ∈ Finset.range 4, wA (34 + j)) ≤ (4 : ℝ) * 0.00244987 := by
+    have hterm : ∀ j ∈ Finset.range 4, wA (34 + j) ≤ (0.00244987 : ℝ) := by
       intro j hj
-      have hjlt : j < 5 := Finset.mem_range.mp hj
-      have hle : (32 : ℕ) ≤ 32 + j := Nat.le_add_right _ _
-      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 32) hle
-      have hb : wA (32 : ℕ) ≤ (0.002271 : ℝ) := by
+      have hjlt : j < 4 := Finset.mem_range.mp hj
+      have hle : (34 : ℕ) ≤ 34 + j := Nat.le_add_right _ _
+      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 34) hle
+      have hb : wA (34 : ℕ) ≤ (0.00244987 : ℝ) := by
         apply wA_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 5, wA (32 + j)) ≤ ∑ _j ∈ Finset.range 5, (0.002271 : ℝ) := Finset.sum_le_sum hterm
-      _ = (5 : ℝ) * 0.002271 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 4, wA (34 + j)) ≤ ∑ _j ∈ Finset.range 4, (0.00244987 : ℝ) := Finset.sum_le_sum hterm
+      _ = (4 : ℝ) * 0.00244987 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbC18 : (∑ j ∈ Finset.range 5, wC (32 + j)) ≤ (5 : ℝ) * 0.001057 := by
-    have hterm : ∀ j ∈ Finset.range 5, wC (32 + j) ≤ (0.001057 : ℝ) := by
+  have hbC20 : (∑ j ∈ Finset.range 4, wC (34 + j)) ≤ (4 : ℝ) * 0.00116487 := by
+    have hterm : ∀ j ∈ Finset.range 4, wC (34 + j) ≤ (0.00116487 : ℝ) := by
       intro j hj
-      have hjlt : j < 5 := Finset.mem_range.mp hj
-      have hle : (32 : ℕ) ≤ 32 + j := Nat.le_add_right _ _
-      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 32) hle
-      have hb : wC (32 : ℕ) ≤ (0.001057 : ℝ) := by
+      have hjlt : j < 4 := Finset.mem_range.mp hj
+      have hle : (34 : ℕ) ≤ 34 + j := Nat.le_add_right _ _
+      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 34) hle
+      have hb : wC (34 : ℕ) ≤ (0.00116487 : ℝ) := by
         apply wC_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 5, wC (32 + j)) ≤ ∑ _j ∈ Finset.range 5, (0.001057 : ℝ) := Finset.sum_le_sum hterm
-      _ = (5 : ℝ) * 0.001057 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 4, wC (34 + j)) ≤ ∑ _j ∈ Finset.range 4, (0.00116487 : ℝ) := Finset.sum_le_sum hterm
+      _ = (4 : ℝ) * 0.00116487 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbA19 : (∑ j ∈ Finset.range 6, wA (37 + j)) ≤ (6 : ℝ) * 0.001729 := by
-    have hterm : ∀ j ∈ Finset.range 6, wA (37 + j) ≤ (0.001729 : ℝ) := by
+  have hbA21 : (∑ j ∈ Finset.range 5, wA (38 + j)) ≤ (5 : ℝ) * 0.00200006 := by
+    have hterm : ∀ j ∈ Finset.range 5, wA (38 + j) ≤ (0.00200006 : ℝ) := by
       intro j hj
-      have hjlt : j < 6 := Finset.mem_range.mp hj
-      have hle : (37 : ℕ) ≤ 37 + j := Nat.le_add_right _ _
-      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 37) hle
-      have hb : wA (37 : ℕ) ≤ (0.001729 : ℝ) := by
+      have hjlt : j < 5 := Finset.mem_range.mp hj
+      have hle : (38 : ℕ) ≤ 38 + j := Nat.le_add_right _ _
+      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 38) hle
+      have hb : wA (38 : ℕ) ≤ (0.00200006 : ℝ) := by
         apply wA_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 6, wA (37 + j)) ≤ ∑ _j ∈ Finset.range 6, (0.001729 : ℝ) := Finset.sum_le_sum hterm
-      _ = (6 : ℝ) * 0.001729 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 5, wA (38 + j)) ≤ ∑ _j ∈ Finset.range 5, (0.00200006 : ℝ) := Finset.sum_le_sum hterm
+      _ = (5 : ℝ) * 0.00200006 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbC19 : (∑ j ∈ Finset.range 6, wC (37 + j)) ≤ (6 : ℝ) * 0.000801 := by
-    have hterm : ∀ j ∈ Finset.range 6, wC (37 + j) ≤ (0.000801 : ℝ) := by
+  have hbC21 : (∑ j ∈ Finset.range 5, wC (38 + j)) ≤ (5 : ℝ) * 0.00094838 := by
+    have hterm : ∀ j ∈ Finset.range 5, wC (38 + j) ≤ (0.00094838 : ℝ) := by
       intro j hj
-      have hjlt : j < 6 := Finset.mem_range.mp hj
-      have hle : (37 : ℕ) ≤ 37 + j := Nat.le_add_right _ _
-      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 37) hle
-      have hb : wC (37 : ℕ) ≤ (0.000801 : ℝ) := by
+      have hjlt : j < 5 := Finset.mem_range.mp hj
+      have hle : (38 : ℕ) ≤ 38 + j := Nat.le_add_right _ _
+      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 38) hle
+      have hb : wC (38 : ℕ) ≤ (0.00094838 : ℝ) := by
         apply wC_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 6, wC (37 + j)) ≤ ∑ _j ∈ Finset.range 6, (0.000801 : ℝ) := Finset.sum_le_sum hterm
-      _ = (6 : ℝ) * 0.000801 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 5, wC (38 + j)) ≤ ∑ _j ∈ Finset.range 5, (0.00094838 : ℝ) := Finset.sum_le_sum hterm
+      _ = (5 : ℝ) * 0.00094838 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbA20 : (∑ j ∈ Finset.range 7, wA (43 + j)) ≤ (7 : ℝ) * 0.001302 := by
-    have hterm : ∀ j ∈ Finset.range 7, wA (43 + j) ≤ (0.001302 : ℝ) := by
+  have hbA22 : (∑ j ∈ Finset.range 5, wA (43 + j)) ≤ (5 : ℝ) * 0.00159475 := by
+    have hterm : ∀ j ∈ Finset.range 5, wA (43 + j) ≤ (0.00159475 : ℝ) := by
       intro j hj
-      have hjlt : j < 7 := Finset.mem_range.mp hj
+      have hjlt : j < 5 := Finset.mem_range.mp hj
       have hle : (43 : ℕ) ≤ 43 + j := Nat.le_add_right _ _
       have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 43) hle
-      have hb : wA (43 : ℕ) ≤ (0.001302 : ℝ) := by
+      have hb : wA (43 : ℕ) ≤ (0.00159475 : ℝ) := by
         apply wA_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 7, wA (43 + j)) ≤ ∑ _j ∈ Finset.range 7, (0.001302 : ℝ) := Finset.sum_le_sum hterm
-      _ = (7 : ℝ) * 0.001302 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 5, wA (43 + j)) ≤ ∑ _j ∈ Finset.range 5, (0.00159475 : ℝ) := Finset.sum_le_sum hterm
+      _ = (5 : ℝ) * 0.00159475 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbC20 : (∑ j ∈ Finset.range 7, wC (43 + j)) ≤ (7 : ℝ) * 0.000601 := by
-    have hterm : ∀ j ∈ Finset.range 7, wC (43 + j) ≤ (0.000601 : ℝ) := by
+  have hbC22 : (∑ j ∈ Finset.range 5, wC (43 + j)) ≤ (5 : ℝ) * 0.00075413 := by
+    have hterm : ∀ j ∈ Finset.range 5, wC (43 + j) ≤ (0.00075413 : ℝ) := by
       intro j hj
-      have hjlt : j < 7 := Finset.mem_range.mp hj
+      have hjlt : j < 5 := Finset.mem_range.mp hj
       have hle : (43 : ℕ) ≤ 43 + j := Nat.le_add_right _ _
       have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 43) hle
-      have hb : wC (43 : ℕ) ≤ (0.000601 : ℝ) := by
+      have hb : wC (43 : ℕ) ≤ (0.00075413 : ℝ) := by
         apply wC_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 7, wC (43 + j)) ≤ ∑ _j ∈ Finset.range 7, (0.000601 : ℝ) := Finset.sum_le_sum hterm
-      _ = (7 : ℝ) * 0.000601 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 5, wC (43 + j)) ≤ ∑ _j ∈ Finset.range 5, (0.00075413 : ℝ) := Finset.sum_le_sum hterm
+      _ = (5 : ℝ) * 0.00075413 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbA21 : (∑ j ∈ Finset.range 8, wA (50 + j)) ≤ (8 : ℝ) * 0.000978 := by
-    have hterm : ∀ j ∈ Finset.range 8, wA (50 + j) ≤ (0.000978 : ℝ) := by
+  have hbA23 : (∑ j ∈ Finset.range 6, wA (48 + j)) ≤ (6 : ℝ) * 0.00130265 := by
+    have hterm : ∀ j ∈ Finset.range 6, wA (48 + j) ≤ (0.00130265 : ℝ) := by
       intro j hj
-      have hjlt : j < 8 := Finset.mem_range.mp hj
-      have hle : (50 : ℕ) ≤ 50 + j := Nat.le_add_right _ _
-      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 50) hle
-      have hb : wA (50 : ℕ) ≤ (0.000978 : ℝ) := by
+      have hjlt : j < 6 := Finset.mem_range.mp hj
+      have hle : (48 : ℕ) ≤ 48 + j := Nat.le_add_right _ _
+      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 48) hle
+      have hb : wA (48 : ℕ) ≤ (0.00130265 : ℝ) := by
         apply wA_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 8, wA (50 + j)) ≤ ∑ _j ∈ Finset.range 8, (0.000978 : ℝ) := Finset.sum_le_sum hterm
-      _ = (8 : ℝ) * 0.000978 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 6, wA (48 + j)) ≤ ∑ _j ∈ Finset.range 6, (0.00130265 : ℝ) := Finset.sum_le_sum hterm
+      _ = (6 : ℝ) * 0.00130265 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbC21 : (∑ j ∈ Finset.range 8, wC (50 + j)) ≤ (8 : ℝ) * 0.000450 := by
-    have hterm : ∀ j ∈ Finset.range 8, wC (50 + j) ≤ (0.000450 : ℝ) := by
+  have hbC23 : (∑ j ∈ Finset.range 6, wC (48 + j)) ≤ (6 : ℝ) * 0.00061466 := by
+    have hterm : ∀ j ∈ Finset.range 6, wC (48 + j) ≤ (0.00061466 : ℝ) := by
       intro j hj
-      have hjlt : j < 8 := Finset.mem_range.mp hj
-      have hle : (50 : ℕ) ≤ 50 + j := Nat.le_add_right _ _
-      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 50) hle
-      have hb : wC (50 : ℕ) ≤ (0.000450 : ℝ) := by
+      have hjlt : j < 6 := Finset.mem_range.mp hj
+      have hle : (48 : ℕ) ≤ 48 + j := Nat.le_add_right _ _
+      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 48) hle
+      have hb : wC (48 : ℕ) ≤ (0.00061466 : ℝ) := by
         apply wC_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 8, wC (50 + j)) ≤ ∑ _j ∈ Finset.range 8, (0.000450 : ℝ) := Finset.sum_le_sum hterm
-      _ = (8 : ℝ) * 0.000450 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 6, wC (48 + j)) ≤ ∑ _j ∈ Finset.range 6, (0.00061466 : ℝ) := Finset.sum_le_sum hterm
+      _ = (6 : ℝ) * 0.00061466 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbA22 : (∑ j ∈ Finset.range 9, wA (58 + j)) ≤ (9 : ℝ) * 0.000737 := by
-    have hterm : ∀ j ∈ Finset.range 9, wA (58 + j) ≤ (0.000737 : ℝ) := by
+  have hbA24 : (∑ j ∈ Finset.range 6, wA (54 + j)) ≤ (6 : ℝ) * 0.00104815 := by
+    have hterm : ∀ j ∈ Finset.range 6, wA (54 + j) ≤ (0.00104815 : ℝ) := by
       intro j hj
-      have hjlt : j < 9 := Finset.mem_range.mp hj
-      have hle : (58 : ℕ) ≤ 58 + j := Nat.le_add_right _ _
-      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 58) hle
-      have hb : wA (58 : ℕ) ≤ (0.000737 : ℝ) := by
+      have hjlt : j < 6 := Finset.mem_range.mp hj
+      have hle : (54 : ℕ) ≤ 54 + j := Nat.le_add_right _ _
+      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 54) hle
+      have hb : wA (54 : ℕ) ≤ (0.00104815 : ℝ) := by
         apply wA_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 9, wA (58 + j)) ≤ ∑ _j ∈ Finset.range 9, (0.000737 : ℝ) := Finset.sum_le_sum hterm
-      _ = (9 : ℝ) * 0.000737 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 6, wA (54 + j)) ≤ ∑ _j ∈ Finset.range 6, (0.00104815 : ℝ) := Finset.sum_le_sum hterm
+      _ = (6 : ℝ) * 0.00104815 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbC22 : (∑ j ∈ Finset.range 9, wC (58 + j)) ≤ (9 : ℝ) * 0.000339 := by
-    have hterm : ∀ j ∈ Finset.range 9, wC (58 + j) ≤ (0.000339 : ℝ) := by
+  have hbC24 : (∑ j ∈ Finset.range 6, wC (54 + j)) ≤ (6 : ℝ) * 0.00049354 := by
+    have hterm : ∀ j ∈ Finset.range 6, wC (54 + j) ≤ (0.00049354 : ℝ) := by
       intro j hj
-      have hjlt : j < 9 := Finset.mem_range.mp hj
-      have hle : (58 : ℕ) ≤ 58 + j := Nat.le_add_right _ _
-      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 58) hle
-      have hb : wC (58 : ℕ) ≤ (0.000339 : ℝ) := by
+      have hjlt : j < 6 := Finset.mem_range.mp hj
+      have hle : (54 : ℕ) ≤ 54 + j := Nat.le_add_right _ _
+      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 54) hle
+      have hb : wC (54 : ℕ) ≤ (0.00049354 : ℝ) := by
         apply wC_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 9, wC (58 + j)) ≤ ∑ _j ∈ Finset.range 9, (0.000339 : ℝ) := Finset.sum_le_sum hterm
-      _ = (9 : ℝ) * 0.000339 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 6, wC (54 + j)) ≤ ∑ _j ∈ Finset.range 6, (0.00049354 : ℝ) := Finset.sum_le_sum hterm
+      _ = (6 : ℝ) * 0.00049354 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbA23 : (∑ j ∈ Finset.range 11, wA (67 + j)) ≤ (11 : ℝ) * 0.000559 := by
-    have hterm : ∀ j ∈ Finset.range 11, wA (67 + j) ≤ (0.000559 : ℝ) := by
+  have hbA25 : (∑ j ∈ Finset.range 7, wA (60 + j)) ≤ (7 : ℝ) * 0.00086242 := by
+    have hterm : ∀ j ∈ Finset.range 7, wA (60 + j) ≤ (0.00086242 : ℝ) := by
       intro j hj
-      have hjlt : j < 11 := Finset.mem_range.mp hj
+      have hjlt : j < 7 := Finset.mem_range.mp hj
+      have hle : (60 : ℕ) ≤ 60 + j := Nat.le_add_right _ _
+      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 60) hle
+      have hb : wA (60 : ℕ) ≤ (0.00086242 : ℝ) := by
+        apply wA_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 7, wA (60 + j)) ≤ ∑ _j ∈ Finset.range 7, (0.00086242 : ℝ) := Finset.sum_le_sum hterm
+      _ = (7 : ℝ) * 0.00086242 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbC25 : (∑ j ∈ Finset.range 7, wC (60 + j)) ≤ (7 : ℝ) * 0.00040541 := by
+    have hterm : ∀ j ∈ Finset.range 7, wC (60 + j) ≤ (0.00040541 : ℝ) := by
+      intro j hj
+      have hjlt : j < 7 := Finset.mem_range.mp hj
+      have hle : (60 : ℕ) ≤ 60 + j := Nat.le_add_right _ _
+      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 60) hle
+      have hb : wC (60 : ℕ) ≤ (0.00040541 : ℝ) := by
+        apply wC_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 7, wC (60 + j)) ≤ ∑ _j ∈ Finset.range 7, (0.00040541 : ℝ) := Finset.sum_le_sum hterm
+      _ = (7 : ℝ) * 0.00040541 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbA26 : (∑ j ∈ Finset.range 8, wA (67 + j)) ≤ (8 : ℝ) * 0.0007027 := by
+    have hterm : ∀ j ∈ Finset.range 8, wA (67 + j) ≤ (0.0007027 : ℝ) := by
+      intro j hj
+      have hjlt : j < 8 := Finset.mem_range.mp hj
       have hle : (67 : ℕ) ≤ 67 + j := Nat.le_add_right _ _
       have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 67) hle
-      have hb : wA (67 : ℕ) ≤ (0.000559 : ℝ) := by
+      have hb : wA (67 : ℕ) ≤ (0.0007027 : ℝ) := by
         apply wA_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 11, wA (67 + j)) ≤ ∑ _j ∈ Finset.range 11, (0.000559 : ℝ) := Finset.sum_le_sum hterm
-      _ = (11 : ℝ) * 0.000559 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 8, wA (67 + j)) ≤ ∑ _j ∈ Finset.range 8, (0.0007027 : ℝ) := Finset.sum_le_sum hterm
+      _ = (8 : ℝ) * 0.0007027 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbC23 : (∑ j ∈ Finset.range 11, wC (67 + j)) ≤ (11 : ℝ) * 0.000257 := by
-    have hterm : ∀ j ∈ Finset.range 11, wC (67 + j) ≤ (0.000257 : ℝ) := by
+  have hbC26 : (∑ j ∈ Finset.range 8, wC (67 + j)) ≤ (8 : ℝ) * 0.0003298 := by
+    have hterm : ∀ j ∈ Finset.range 8, wC (67 + j) ≤ (0.0003298 : ℝ) := by
       intro j hj
-      have hjlt : j < 11 := Finset.mem_range.mp hj
+      have hjlt : j < 8 := Finset.mem_range.mp hj
       have hle : (67 : ℕ) ≤ 67 + j := Nat.le_add_right _ _
       have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 67) hle
-      have hb : wC (67 : ℕ) ≤ (0.000257 : ℝ) := by
+      have hb : wC (67 : ℕ) ≤ (0.0003298 : ℝ) := by
         apply wC_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 11, wC (67 + j)) ≤ ∑ _j ∈ Finset.range 11, (0.000257 : ℝ) := Finset.sum_le_sum hterm
-      _ = (11 : ℝ) * 0.000257 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 8, wC (67 + j)) ≤ ∑ _j ∈ Finset.range 8, (0.0003298 : ℝ) := Finset.sum_le_sum hterm
+      _ = (8 : ℝ) * 0.0003298 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbA24 : (∑ j ∈ Finset.range 13, wA (78 + j)) ≤ (13 : ℝ) * 0.000418 := by
-    have hterm : ∀ j ∈ Finset.range 13, wA (78 + j) ≤ (0.000418 : ℝ) := by
+  have hbA27 : (∑ j ∈ Finset.range 9, wA (75 + j)) ≤ (9 : ℝ) * 0.00056968 := by
+    have hterm : ∀ j ∈ Finset.range 9, wA (75 + j) ≤ (0.00056968 : ℝ) := by
+      intro j hj
+      have hjlt : j < 9 := Finset.mem_range.mp hj
+      have hle : (75 : ℕ) ≤ 75 + j := Nat.le_add_right _ _
+      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 75) hle
+      have hb : wA (75 : ℕ) ≤ (0.00056968 : ℝ) := by
+        apply wA_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 9, wA (75 + j)) ≤ ∑ _j ∈ Finset.range 9, (0.00056968 : ℝ) := Finset.sum_le_sum hterm
+      _ = (9 : ℝ) * 0.00056968 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbC27 : (∑ j ∈ Finset.range 9, wC (75 + j)) ≤ (9 : ℝ) * 0.00026698 := by
+    have hterm : ∀ j ∈ Finset.range 9, wC (75 + j) ≤ (0.00026698 : ℝ) := by
+      intro j hj
+      have hjlt : j < 9 := Finset.mem_range.mp hj
+      have hle : (75 : ℕ) ≤ 75 + j := Nat.le_add_right _ _
+      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 75) hle
+      have hb : wC (75 : ℕ) ≤ (0.00026698 : ℝ) := by
+        apply wC_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 9, wC (75 + j)) ≤ ∑ _j ∈ Finset.range 9, (0.00026698 : ℝ) := Finset.sum_le_sum hterm
+      _ = (9 : ℝ) * 0.00026698 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbA28 : (∑ j ∈ Finset.range 10, wA (84 + j)) ≤ (10 : ℝ) * 0.00046116 := by
+    have hterm : ∀ j ∈ Finset.range 10, wA (84 + j) ≤ (0.00046116 : ℝ) := by
+      intro j hj
+      have hjlt : j < 10 := Finset.mem_range.mp hj
+      have hle : (84 : ℕ) ≤ 84 + j := Nat.le_add_right _ _
+      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 84) hle
+      have hb : wA (84 : ℕ) ≤ (0.00046116 : ℝ) := by
+        apply wA_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 10, wA (84 + j)) ≤ ∑ _j ∈ Finset.range 10, (0.00046116 : ℝ) := Finset.sum_le_sum hterm
+      _ = (10 : ℝ) * 0.00046116 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbC28 : (∑ j ∈ Finset.range 10, wC (84 + j)) ≤ (10 : ℝ) * 0.00021584 := by
+    have hterm : ∀ j ∈ Finset.range 10, wC (84 + j) ≤ (0.00021584 : ℝ) := by
+      intro j hj
+      have hjlt : j < 10 := Finset.mem_range.mp hj
+      have hle : (84 : ℕ) ≤ 84 + j := Nat.le_add_right _ _
+      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 84) hle
+      have hb : wC (84 : ℕ) ≤ (0.00021584 : ℝ) := by
+        apply wC_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 10, wC (84 + j)) ≤ ∑ _j ∈ Finset.range 10, (0.00021584 : ℝ) := Finset.sum_le_sum hterm
+      _ = (10 : ℝ) * 0.00021584 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbA29 : (∑ j ∈ Finset.range 11, wA (94 + j)) ≤ (11 : ℝ) * 0.00037375 := by
+    have hterm : ∀ j ∈ Finset.range 11, wA (94 + j) ≤ (0.00037375 : ℝ) := by
+      intro j hj
+      have hjlt : j < 11 := Finset.mem_range.mp hj
+      have hle : (94 : ℕ) ≤ 94 + j := Nat.le_add_right _ _
+      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 94) hle
+      have hb : wA (94 : ℕ) ≤ (0.00037375 : ℝ) := by
+        apply wA_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 11, wA (94 + j)) ≤ ∑ _j ∈ Finset.range 11, (0.00037375 : ℝ) := Finset.sum_le_sum hterm
+      _ = (11 : ℝ) * 0.00037375 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbC29 : (∑ j ∈ Finset.range 11, wC (94 + j)) ≤ (11 : ℝ) * 0.00017473 := by
+    have hterm : ∀ j ∈ Finset.range 11, wC (94 + j) ≤ (0.00017473 : ℝ) := by
+      intro j hj
+      have hjlt : j < 11 := Finset.mem_range.mp hj
+      have hle : (94 : ℕ) ≤ 94 + j := Nat.le_add_right _ _
+      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 94) hle
+      have hb : wC (94 : ℕ) ≤ (0.00017473 : ℝ) := by
+        apply wC_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 11, wC (94 + j)) ≤ ∑ _j ∈ Finset.range 11, (0.00017473 : ℝ) := Finset.sum_le_sum hterm
+      _ = (11 : ℝ) * 0.00017473 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbA30 : (∑ j ∈ Finset.range 13, wA (105 + j)) ≤ (13 : ℝ) * 0.00030383 := by
+    have hterm : ∀ j ∈ Finset.range 13, wA (105 + j) ≤ (0.00030383 : ℝ) := by
       intro j hj
       have hjlt : j < 13 := Finset.mem_range.mp hj
-      have hle : (78 : ℕ) ≤ 78 + j := Nat.le_add_right _ _
-      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 78) hle
-      have hb : wA (78 : ℕ) ≤ (0.000418 : ℝ) := by
+      have hle : (105 : ℕ) ≤ 105 + j := Nat.le_add_right _ _
+      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 105) hle
+      have hb : wA (105 : ℕ) ≤ (0.00030383 : ℝ) := by
         apply wA_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 13, wA (78 + j)) ≤ ∑ _j ∈ Finset.range 13, (0.000418 : ℝ) := Finset.sum_le_sum hterm
-      _ = (13 : ℝ) * 0.000418 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 13, wA (105 + j)) ≤ ∑ _j ∈ Finset.range 13, (0.00030383 : ℝ) := Finset.sum_le_sum hterm
+      _ = (13 : ℝ) * 0.00030383 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbC24 : (∑ j ∈ Finset.range 13, wC (78 + j)) ≤ (13 : ℝ) * 0.000191 := by
-    have hterm : ∀ j ∈ Finset.range 13, wC (78 + j) ≤ (0.000191 : ℝ) := by
+  have hbC30 : (∑ j ∈ Finset.range 13, wC (105 + j)) ≤ (13 : ℝ) * 0.00014189 := by
+    have hterm : ∀ j ∈ Finset.range 13, wC (105 + j) ≤ (0.00014189 : ℝ) := by
       intro j hj
       have hjlt : j < 13 := Finset.mem_range.mp hj
-      have hle : (78 : ℕ) ≤ 78 + j := Nat.le_add_right _ _
-      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 78) hle
-      have hb : wC (78 : ℕ) ≤ (0.000191 : ℝ) := by
+      have hle : (105 : ℕ) ≤ 105 + j := Nat.le_add_right _ _
+      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 105) hle
+      have hb : wC (105 : ℕ) ≤ (0.00014189 : ℝ) := by
         apply wC_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 13, wC (78 + j)) ≤ ∑ _j ∈ Finset.range 13, (0.000191 : ℝ) := Finset.sum_le_sum hterm
-      _ = (13 : ℝ) * 0.000191 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 13, wC (105 + j)) ≤ ∑ _j ∈ Finset.range 13, (0.00014189 : ℝ) := Finset.sum_le_sum hterm
+      _ = (13 : ℝ) * 0.00014189 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbA25 : (∑ j ∈ Finset.range 15, wA (91 + j)) ≤ (15 : ℝ) * 0.000311 := by
-    have hterm : ∀ j ∈ Finset.range 15, wA (91 + j) ≤ (0.000311 : ℝ) := by
+  have hbA31 : (∑ j ∈ Finset.range 14, wA (118 + j)) ≤ (14 : ℝ) * 0.00024412 := by
+    have hterm : ∀ j ∈ Finset.range 14, wA (118 + j) ≤ (0.00024412 : ℝ) := by
       intro j hj
-      have hjlt : j < 15 := Finset.mem_range.mp hj
-      have hle : (91 : ℕ) ≤ 91 + j := Nat.le_add_right _ _
-      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 91) hle
-      have hb : wA (91 : ℕ) ≤ (0.000311 : ℝ) := by
+      have hjlt : j < 14 := Finset.mem_range.mp hj
+      have hle : (118 : ℕ) ≤ 118 + j := Nat.le_add_right _ _
+      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 118) hle
+      have hb : wA (118 : ℕ) ≤ (0.00024412 : ℝ) := by
         apply wA_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 15, wA (91 + j)) ≤ ∑ _j ∈ Finset.range 15, (0.000311 : ℝ) := Finset.sum_le_sum hterm
-      _ = (15 : ℝ) * 0.000311 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 14, wA (118 + j)) ≤ ∑ _j ∈ Finset.range 14, (0.00024412 : ℝ) := Finset.sum_le_sum hterm
+      _ = (14 : ℝ) * 0.00024412 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbC25 : (∑ j ∈ Finset.range 15, wC (91 + j)) ≤ (15 : ℝ) * 0.000142 := by
-    have hterm : ∀ j ∈ Finset.range 15, wC (91 + j) ≤ (0.000142 : ℝ) := by
+  have hbC31 : (∑ j ∈ Finset.range 14, wC (118 + j)) ≤ (14 : ℝ) * 0.0001139 := by
+    have hterm : ∀ j ∈ Finset.range 14, wC (118 + j) ≤ (0.0001139 : ℝ) := by
       intro j hj
-      have hjlt : j < 15 := Finset.mem_range.mp hj
-      have hle : (91 : ℕ) ≤ 91 + j := Nat.le_add_right _ _
-      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 91) hle
-      have hb : wC (91 : ℕ) ≤ (0.000142 : ℝ) := by
+      have hjlt : j < 14 := Finset.mem_range.mp hj
+      have hle : (118 : ℕ) ≤ 118 + j := Nat.le_add_right _ _
+      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 118) hle
+      have hb : wC (118 : ℕ) ≤ (0.0001139 : ℝ) := by
         apply wC_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 15, wC (91 + j)) ≤ ∑ _j ∈ Finset.range 15, (0.000142 : ℝ) := Finset.sum_le_sum hterm
-      _ = (15 : ℝ) * 0.000142 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 14, wC (118 + j)) ≤ ∑ _j ∈ Finset.range 14, (0.0001139 : ℝ) := Finset.sum_le_sum hterm
+      _ = (14 : ℝ) * 0.0001139 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbA26 : (∑ j ∈ Finset.range 17, wA (106 + j)) ≤ (17 : ℝ) * 0.000231 := by
-    have hterm : ∀ j ∈ Finset.range 17, wA (106 + j) ≤ (0.000231 : ℝ) := by
+  have hbA32 : (∑ j ∈ Finset.range 16, wA (132 + j)) ≤ (16 : ℝ) * 0.00019778 := by
+    have hterm : ∀ j ∈ Finset.range 16, wA (132 + j) ≤ (0.00019778 : ℝ) := by
       intro j hj
-      have hjlt : j < 17 := Finset.mem_range.mp hj
-      have hle : (106 : ℕ) ≤ 106 + j := Nat.le_add_right _ _
-      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 106) hle
-      have hb : wA (106 : ℕ) ≤ (0.000231 : ℝ) := by
+      have hjlt : j < 16 := Finset.mem_range.mp hj
+      have hle : (132 : ℕ) ≤ 132 + j := Nat.le_add_right _ _
+      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 132) hle
+      have hb : wA (132 : ℕ) ≤ (0.00019778 : ℝ) := by
         apply wA_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 17, wA (106 + j)) ≤ ∑ _j ∈ Finset.range 17, (0.000231 : ℝ) := Finset.sum_le_sum hterm
-      _ = (17 : ℝ) * 0.000231 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 16, wA (132 + j)) ≤ ∑ _j ∈ Finset.range 16, (0.00019778 : ℝ) := Finset.sum_le_sum hterm
+      _ = (16 : ℝ) * 0.00019778 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbC26 : (∑ j ∈ Finset.range 17, wC (106 + j)) ≤ (17 : ℝ) * 0.000106 := by
-    have hterm : ∀ j ∈ Finset.range 17, wC (106 + j) ≤ (0.000106 : ℝ) := by
+  have hbC32 : (∑ j ∈ Finset.range 16, wC (132 + j)) ≤ (16 : ℝ) * 0.0000922 := by
+    have hterm : ∀ j ∈ Finset.range 16, wC (132 + j) ≤ (0.0000922 : ℝ) := by
       intro j hj
-      have hjlt : j < 17 := Finset.mem_range.mp hj
-      have hle : (106 : ℕ) ≤ 106 + j := Nat.le_add_right _ _
-      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 106) hle
-      have hb : wC (106 : ℕ) ≤ (0.000106 : ℝ) := by
+      have hjlt : j < 16 := Finset.mem_range.mp hj
+      have hle : (132 : ℕ) ≤ 132 + j := Nat.le_add_right _ _
+      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 132) hle
+      have hb : wC (132 : ℕ) ≤ (0.0000922 : ℝ) := by
         apply wC_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 17, wC (106 + j)) ≤ ∑ _j ∈ Finset.range 17, (0.000106 : ℝ) := Finset.sum_le_sum hterm
-      _ = (17 : ℝ) * 0.000106 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 16, wC (132 + j)) ≤ ∑ _j ∈ Finset.range 16, (0.0000922 : ℝ) := Finset.sum_le_sum hterm
+      _ = (16 : ℝ) * 0.0000922 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbA27 : (∑ j ∈ Finset.range 5, wA (123 + j)) ≤ (5 : ℝ) * 0.000174 := by
-    have hterm : ∀ j ∈ Finset.range 5, wA (123 + j) ≤ (0.000174 : ℝ) := by
+  have hbA33 : (∑ j ∈ Finset.range 18, wA (148 + j)) ≤ (18 : ℝ) * 0.00015951 := by
+    have hterm : ∀ j ∈ Finset.range 18, wA (148 + j) ≤ (0.00015951 : ℝ) := by
       intro j hj
-      have hjlt : j < 5 := Finset.mem_range.mp hj
-      have hle : (123 : ℕ) ≤ 123 + j := Nat.le_add_right _ _
-      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 123) hle
-      have hb : wA (123 : ℕ) ≤ (0.000174 : ℝ) := by
+      have hjlt : j < 18 := Finset.mem_range.mp hj
+      have hle : (148 : ℕ) ≤ 148 + j := Nat.le_add_right _ _
+      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 148) hle
+      have hb : wA (148 : ℕ) ≤ (0.00015951 : ℝ) := by
         apply wA_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 5, wA (123 + j)) ≤ ∑ _j ∈ Finset.range 5, (0.000174 : ℝ) := Finset.sum_le_sum hterm
-      _ = (5 : ℝ) * 0.000174 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 18, wA (148 + j)) ≤ ∑ _j ∈ Finset.range 18, (0.00015951 : ℝ) := Finset.sum_le_sum hterm
+      _ = (18 : ℝ) * 0.00015951 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  have hbC27 : (∑ j ∈ Finset.range 5, wC (123 + j)) ≤ (5 : ℝ) * 0.000079 := by
-    have hterm : ∀ j ∈ Finset.range 5, wC (123 + j) ≤ (0.000079 : ℝ) := by
+  have hbC33 : (∑ j ∈ Finset.range 18, wC (148 + j)) ≤ (18 : ℝ) * 0.00007431 := by
+    have hterm : ∀ j ∈ Finset.range 18, wC (148 + j) ≤ (0.00007431 : ℝ) := by
       intro j hj
-      have hjlt : j < 5 := Finset.mem_range.mp hj
-      have hle : (123 : ℕ) ≤ 123 + j := Nat.le_add_right _ _
-      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 123) hle
-      have hb : wC (123 : ℕ) ≤ (0.000079 : ℝ) := by
+      have hjlt : j < 18 := Finset.mem_range.mp hj
+      have hle : (148 : ℕ) ≤ 148 + j := Nat.le_add_right _ _
+      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 148) hle
+      have hb : wC (148 : ℕ) ≤ (0.00007431 : ℝ) := by
         apply wC_le_of <;> norm_num
       exact le_trans hm hb
     calc
-      (∑ j ∈ Finset.range 5, wC (123 + j)) ≤ ∑ _j ∈ Finset.range 5, (0.000079 : ℝ) := Finset.sum_le_sum hterm
-      _ = (5 : ℝ) * 0.000079 := by simp [Finset.sum_const, nsmul_eq_mul]
+      (∑ j ∈ Finset.range 18, wC (148 + j)) ≤ ∑ _j ∈ Finset.range 18, (0.00007431 : ℝ) := Finset.sum_le_sum hterm
+      _ = (18 : ℝ) * 0.00007431 := by simp [Finset.sum_const, nsmul_eq_mul]
 
-  let lens : List ℕ := [1,1,1,1,1,1,1,1,1,1,1,2,2,2,3,3,4,4,5,6,7,8,9,11,13,15,17,5]
-  have hheadA : (∑ l ∈ Finset.range 128, wA l) ≤ (1.16 : ℝ) := by
-    have hsplit : (∑ l ∈ Finset.range 128, wA l) = chunkSum wA 1 lens := by
-      have h1 := Finset.sum_range_add wA 1 127
+  have hbA34 : (∑ j ∈ Finset.range 20, wA (166 + j)) ≤ (20 : ℝ) * 0.00012853 := by
+    have hterm : ∀ j ∈ Finset.range 20, wA (166 + j) ≤ (0.00012853 : ℝ) := by
+      intro j hj
+      have hjlt : j < 20 := Finset.mem_range.mp hj
+      have hle : (166 : ℕ) ≤ 166 + j := Nat.le_add_right _ _
+      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 166) hle
+      have hb : wA (166 : ℕ) ≤ (0.00012853 : ℝ) := by
+        apply wA_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 20, wA (166 + j)) ≤ ∑ _j ∈ Finset.range 20, (0.00012853 : ℝ) := Finset.sum_le_sum hterm
+      _ = (20 : ℝ) * 0.00012853 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbC34 : (∑ j ∈ Finset.range 20, wC (166 + j)) ≤ (20 : ℝ) * 0.00005983 := by
+    have hterm : ∀ j ∈ Finset.range 20, wC (166 + j) ≤ (0.00005983 : ℝ) := by
+      intro j hj
+      have hjlt : j < 20 := Finset.mem_range.mp hj
+      have hle : (166 : ℕ) ≤ 166 + j := Nat.le_add_right _ _
+      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 166) hle
+      have hb : wC (166 : ℕ) ≤ (0.00005983 : ℝ) := by
+        apply wC_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 20, wC (166 + j)) ≤ ∑ _j ∈ Finset.range 20, (0.00005983 : ℝ) := Finset.sum_le_sum hterm
+      _ = (20 : ℝ) * 0.00005983 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbA35 : (∑ j ∈ Finset.range 22, wA (186 + j)) ≤ (22 : ℝ) * 0.00010374 := by
+    have hterm : ∀ j ∈ Finset.range 22, wA (186 + j) ≤ (0.00010374 : ℝ) := by
+      intro j hj
+      have hjlt : j < 22 := Finset.mem_range.mp hj
+      have hle : (186 : ℕ) ≤ 186 + j := Nat.le_add_right _ _
+      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 186) hle
+      have hb : wA (186 : ℕ) ≤ (0.00010374 : ℝ) := by
+        apply wA_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 22, wA (186 + j)) ≤ ∑ _j ∈ Finset.range 22, (0.00010374 : ℝ) := Finset.sum_le_sum hterm
+      _ = (22 : ℝ) * 0.00010374 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbC35 : (∑ j ∈ Finset.range 22, wC (186 + j)) ≤ (22 : ℝ) * 0.00004827 := by
+    have hterm : ∀ j ∈ Finset.range 22, wC (186 + j) ≤ (0.00004827 : ℝ) := by
+      intro j hj
+      have hjlt : j < 22 := Finset.mem_range.mp hj
+      have hle : (186 : ℕ) ≤ 186 + j := Nat.le_add_right _ _
+      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 186) hle
+      have hb : wC (186 : ℕ) ≤ (0.00004827 : ℝ) := by
+        apply wC_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 22, wC (186 + j)) ≤ ∑ _j ∈ Finset.range 22, (0.00004827 : ℝ) := Finset.sum_le_sum hterm
+      _ = (22 : ℝ) * 0.00004827 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbA36 : (∑ j ∈ Finset.range 25, wA (208 + j)) ≤ (25 : ℝ) * 0.00008402 := by
+    have hterm : ∀ j ∈ Finset.range 25, wA (208 + j) ≤ (0.00008402 : ℝ) := by
+      intro j hj
+      have hjlt : j < 25 := Finset.mem_range.mp hj
+      have hle : (208 : ℕ) ≤ 208 + j := Nat.le_add_right _ _
+      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 208) hle
+      have hb : wA (208 : ℕ) ≤ (0.00008402 : ℝ) := by
+        apply wA_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 25, wA (208 + j)) ≤ ∑ _j ∈ Finset.range 25, (0.00008402 : ℝ) := Finset.sum_le_sum hterm
+      _ = (25 : ℝ) * 0.00008402 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbC36 : (∑ j ∈ Finset.range 25, wC (208 + j)) ≤ (25 : ℝ) * 0.00003907 := by
+    have hterm : ∀ j ∈ Finset.range 25, wC (208 + j) ≤ (0.00003907 : ℝ) := by
+      intro j hj
+      have hjlt : j < 25 := Finset.mem_range.mp hj
+      have hle : (208 : ℕ) ≤ 208 + j := Nat.le_add_right _ _
+      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 208) hle
+      have hb : wC (208 : ℕ) ≤ (0.00003907 : ℝ) := by
+        apply wC_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 25, wC (208 + j)) ≤ ∑ _j ∈ Finset.range 25, (0.00003907 : ℝ) := Finset.sum_le_sum hterm
+      _ = (25 : ℝ) * 0.00003907 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbA37 : (∑ j ∈ Finset.range 28, wA (233 + j)) ≤ (28 : ℝ) * 0.00006783 := by
+    have hterm : ∀ j ∈ Finset.range 28, wA (233 + j) ≤ (0.00006783 : ℝ) := by
+      intro j hj
+      have hjlt : j < 28 := Finset.mem_range.mp hj
+      have hle : (233 : ℕ) ≤ 233 + j := Nat.le_add_right _ _
+      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 233) hle
+      have hb : wA (233 : ℕ) ≤ (0.00006783 : ℝ) := by
+        apply wA_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 28, wA (233 + j)) ≤ ∑ _j ∈ Finset.range 28, (0.00006783 : ℝ) := Finset.sum_le_sum hterm
+      _ = (28 : ℝ) * 0.00006783 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbC37 : (∑ j ∈ Finset.range 28, wC (233 + j)) ≤ (28 : ℝ) * 0.00003153 := by
+    have hterm : ∀ j ∈ Finset.range 28, wC (233 + j) ≤ (0.00003153 : ℝ) := by
+      intro j hj
+      have hjlt : j < 28 := Finset.mem_range.mp hj
+      have hle : (233 : ℕ) ≤ 233 + j := Nat.le_add_right _ _
+      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 233) hle
+      have hb : wC (233 : ℕ) ≤ (0.00003153 : ℝ) := by
+        apply wC_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 28, wC (233 + j)) ≤ ∑ _j ∈ Finset.range 28, (0.00003153 : ℝ) := Finset.sum_le_sum hterm
+      _ = (28 : ℝ) * 0.00003153 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbA38 : (∑ j ∈ Finset.range 31, wA (261 + j)) ≤ (31 : ℝ) * 0.00005475 := by
+    have hterm : ∀ j ∈ Finset.range 31, wA (261 + j) ≤ (0.00005475 : ℝ) := by
+      intro j hj
+      have hjlt : j < 31 := Finset.mem_range.mp hj
+      have hle : (261 : ℕ) ≤ 261 + j := Nat.le_add_right _ _
+      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 261) hle
+      have hb : wA (261 : ℕ) ≤ (0.00005475 : ℝ) := by
+        apply wA_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 31, wA (261 + j)) ≤ ∑ _j ∈ Finset.range 31, (0.00005475 : ℝ) := Finset.sum_le_sum hterm
+      _ = (31 : ℝ) * 0.00005475 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbC38 : (∑ j ∈ Finset.range 31, wC (261 + j)) ≤ (31 : ℝ) * 0.00002544 := by
+    have hterm : ∀ j ∈ Finset.range 31, wC (261 + j) ≤ (0.00002544 : ℝ) := by
+      intro j hj
+      have hjlt : j < 31 := Finset.mem_range.mp hj
+      have hle : (261 : ℕ) ≤ 261 + j := Nat.le_add_right _ _
+      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 261) hle
+      have hb : wC (261 : ℕ) ≤ (0.00002544 : ℝ) := by
+        apply wC_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 31, wC (261 + j)) ≤ ∑ _j ∈ Finset.range 31, (0.00002544 : ℝ) := Finset.sum_le_sum hterm
+      _ = (31 : ℝ) * 0.00002544 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbA39 : (∑ j ∈ Finset.range 35, wA (292 + j)) ≤ (35 : ℝ) * 0.00004429 := by
+    have hterm : ∀ j ∈ Finset.range 35, wA (292 + j) ≤ (0.00004429 : ℝ) := by
+      intro j hj
+      have hjlt : j < 35 := Finset.mem_range.mp hj
+      have hle : (292 : ℕ) ≤ 292 + j := Nat.le_add_right _ _
+      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 292) hle
+      have hb : wA (292 : ℕ) ≤ (0.00004429 : ℝ) := by
+        apply wA_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 35, wA (292 + j)) ≤ ∑ _j ∈ Finset.range 35, (0.00004429 : ℝ) := Finset.sum_le_sum hterm
+      _ = (35 : ℝ) * 0.00004429 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbC39 : (∑ j ∈ Finset.range 35, wC (292 + j)) ≤ (35 : ℝ) * 0.00002057 := by
+    have hterm : ∀ j ∈ Finset.range 35, wC (292 + j) ≤ (0.00002057 : ℝ) := by
+      intro j hj
+      have hjlt : j < 35 := Finset.mem_range.mp hj
+      have hle : (292 : ℕ) ≤ 292 + j := Nat.le_add_right _ _
+      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 292) hle
+      have hb : wC (292 : ℕ) ≤ (0.00002057 : ℝ) := by
+        apply wC_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 35, wC (292 + j)) ≤ ∑ _j ∈ Finset.range 35, (0.00002057 : ℝ) := Finset.sum_le_sum hterm
+      _ = (35 : ℝ) * 0.00002057 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbA40 : (∑ j ∈ Finset.range 39, wA (327 + j)) ≤ (39 : ℝ) * 0.00003576 := by
+    have hterm : ∀ j ∈ Finset.range 39, wA (327 + j) ≤ (0.00003576 : ℝ) := by
+      intro j hj
+      have hjlt : j < 39 := Finset.mem_range.mp hj
+      have hle : (327 : ℕ) ≤ 327 + j := Nat.le_add_right _ _
+      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 327) hle
+      have hb : wA (327 : ℕ) ≤ (0.00003576 : ℝ) := by
+        apply wA_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 39, wA (327 + j)) ≤ ∑ _j ∈ Finset.range 39, (0.00003576 : ℝ) := Finset.sum_le_sum hterm
+      _ = (39 : ℝ) * 0.00003576 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbC40 : (∑ j ∈ Finset.range 39, wC (327 + j)) ≤ (39 : ℝ) * 0.0000166 := by
+    have hterm : ∀ j ∈ Finset.range 39, wC (327 + j) ≤ (0.0000166 : ℝ) := by
+      intro j hj
+      have hjlt : j < 39 := Finset.mem_range.mp hj
+      have hle : (327 : ℕ) ≤ 327 + j := Nat.le_add_right _ _
+      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 327) hle
+      have hb : wC (327 : ℕ) ≤ (0.0000166 : ℝ) := by
+        apply wC_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 39, wC (327 + j)) ≤ ∑ _j ∈ Finset.range 39, (0.0000166 : ℝ) := Finset.sum_le_sum hterm
+      _ = (39 : ℝ) * 0.0000166 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbA41 : (∑ j ∈ Finset.range 44, wA (366 + j)) ≤ (44 : ℝ) * 0.00002889 := by
+    have hterm : ∀ j ∈ Finset.range 44, wA (366 + j) ≤ (0.00002889 : ℝ) := by
+      intro j hj
+      have hjlt : j < 44 := Finset.mem_range.mp hj
+      have hle : (366 : ℕ) ≤ 366 + j := Nat.le_add_right _ _
+      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 366) hle
+      have hb : wA (366 : ℕ) ≤ (0.00002889 : ℝ) := by
+        apply wA_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 44, wA (366 + j)) ≤ ∑ _j ∈ Finset.range 44, (0.00002889 : ℝ) := Finset.sum_le_sum hterm
+      _ = (44 : ℝ) * 0.00002889 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbC41 : (∑ j ∈ Finset.range 44, wC (366 + j)) ≤ (44 : ℝ) * 0.00001342 := by
+    have hterm : ∀ j ∈ Finset.range 44, wC (366 + j) ≤ (0.00001342 : ℝ) := by
+      intro j hj
+      have hjlt : j < 44 := Finset.mem_range.mp hj
+      have hle : (366 : ℕ) ≤ 366 + j := Nat.le_add_right _ _
+      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 366) hle
+      have hb : wC (366 : ℕ) ≤ (0.00001342 : ℝ) := by
+        apply wC_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 44, wC (366 + j)) ≤ ∑ _j ∈ Finset.range 44, (0.00001342 : ℝ) := Finset.sum_le_sum hterm
+      _ = (44 : ℝ) * 0.00001342 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbA42 : (∑ j ∈ Finset.range 49, wA (410 + j)) ≤ (49 : ℝ) * 0.00002331 := by
+    have hterm : ∀ j ∈ Finset.range 49, wA (410 + j) ≤ (0.00002331 : ℝ) := by
+      intro j hj
+      have hjlt : j < 49 := Finset.mem_range.mp hj
+      have hle : (410 : ℕ) ≤ 410 + j := Nat.le_add_right _ _
+      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 410) hle
+      have hb : wA (410 : ℕ) ≤ (0.00002331 : ℝ) := by
+        apply wA_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 49, wA (410 + j)) ≤ ∑ _j ∈ Finset.range 49, (0.00002331 : ℝ) := Finset.sum_le_sum hterm
+      _ = (49 : ℝ) * 0.00002331 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbC42 : (∑ j ∈ Finset.range 49, wC (410 + j)) ≤ (49 : ℝ) * 0.00001082 := by
+    have hterm : ∀ j ∈ Finset.range 49, wC (410 + j) ≤ (0.00001082 : ℝ) := by
+      intro j hj
+      have hjlt : j < 49 := Finset.mem_range.mp hj
+      have hle : (410 : ℕ) ≤ 410 + j := Nat.le_add_right _ _
+      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 410) hle
+      have hb : wC (410 : ℕ) ≤ (0.00001082 : ℝ) := by
+        apply wC_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 49, wC (410 + j)) ≤ ∑ _j ∈ Finset.range 49, (0.00001082 : ℝ) := Finset.sum_le_sum hterm
+      _ = (49 : ℝ) * 0.00001082 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbA43 : (∑ j ∈ Finset.range 55, wA (459 + j)) ≤ (55 : ℝ) * 0.00001883 := by
+    have hterm : ∀ j ∈ Finset.range 55, wA (459 + j) ≤ (0.00001883 : ℝ) := by
+      intro j hj
+      have hjlt : j < 55 := Finset.mem_range.mp hj
+      have hle : (459 : ℕ) ≤ 459 + j := Nat.le_add_right _ _
+      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 459) hle
+      have hb : wA (459 : ℕ) ≤ (0.00001883 : ℝ) := by
+        apply wA_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 55, wA (459 + j)) ≤ ∑ _j ∈ Finset.range 55, (0.00001883 : ℝ) := Finset.sum_le_sum hterm
+      _ = (55 : ℝ) * 0.00001883 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbC43 : (∑ j ∈ Finset.range 55, wC (459 + j)) ≤ (55 : ℝ) * 0.00000874 := by
+    have hterm : ∀ j ∈ Finset.range 55, wC (459 + j) ≤ (0.00000874 : ℝ) := by
+      intro j hj
+      have hjlt : j < 55 := Finset.mem_range.mp hj
+      have hle : (459 : ℕ) ≤ 459 + j := Nat.le_add_right _ _
+      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 459) hle
+      have hb : wC (459 : ℕ) ≤ (0.00000874 : ℝ) := by
+        apply wC_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 55, wC (459 + j)) ≤ ∑ _j ∈ Finset.range 55, (0.00000874 : ℝ) := Finset.sum_le_sum hterm
+      _ = (55 : ℝ) * 0.00000874 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbA44 : (∑ j ∈ Finset.range 62, wA (514 + j)) ≤ (62 : ℝ) * 0.0000152 := by
+    have hterm : ∀ j ∈ Finset.range 62, wA (514 + j) ≤ (0.0000152 : ℝ) := by
+      intro j hj
+      have hjlt : j < 62 := Finset.mem_range.mp hj
+      have hle : (514 : ℕ) ≤ 514 + j := Nat.le_add_right _ _
+      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 514) hle
+      have hb : wA (514 : ℕ) ≤ (0.0000152 : ℝ) := by
+        apply wA_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 62, wA (514 + j)) ≤ ∑ _j ∈ Finset.range 62, (0.0000152 : ℝ) := Finset.sum_le_sum hterm
+      _ = (62 : ℝ) * 0.0000152 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbC44 : (∑ j ∈ Finset.range 62, wC (514 + j)) ≤ (62 : ℝ) * 0.00000705 := by
+    have hterm : ∀ j ∈ Finset.range 62, wC (514 + j) ≤ (0.00000705 : ℝ) := by
+      intro j hj
+      have hjlt : j < 62 := Finset.mem_range.mp hj
+      have hle : (514 : ℕ) ≤ 514 + j := Nat.le_add_right _ _
+      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 514) hle
+      have hb : wC (514 : ℕ) ≤ (0.00000705 : ℝ) := by
+        apply wC_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 62, wC (514 + j)) ≤ ∑ _j ∈ Finset.range 62, (0.00000705 : ℝ) := Finset.sum_le_sum hterm
+      _ = (62 : ℝ) * 0.00000705 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbA45 : (∑ j ∈ Finset.range 69, wA (576 + j)) ≤ (69 : ℝ) * 0.00001225 := by
+    have hterm : ∀ j ∈ Finset.range 69, wA (576 + j) ≤ (0.00001225 : ℝ) := by
+      intro j hj
+      have hjlt : j < 69 := Finset.mem_range.mp hj
+      have hle : (576 : ℕ) ≤ 576 + j := Nat.le_add_right _ _
+      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 576) hle
+      have hb : wA (576 : ℕ) ≤ (0.00001225 : ℝ) := by
+        apply wA_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 69, wA (576 + j)) ≤ ∑ _j ∈ Finset.range 69, (0.00001225 : ℝ) := Finset.sum_le_sum hterm
+      _ = (69 : ℝ) * 0.00001225 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbC45 : (∑ j ∈ Finset.range 69, wC (576 + j)) ≤ (69 : ℝ) * 0.00000569 := by
+    have hterm : ∀ j ∈ Finset.range 69, wC (576 + j) ≤ (0.00000569 : ℝ) := by
+      intro j hj
+      have hjlt : j < 69 := Finset.mem_range.mp hj
+      have hle : (576 : ℕ) ≤ 576 + j := Nat.le_add_right _ _
+      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 576) hle
+      have hb : wC (576 : ℕ) ≤ (0.00000569 : ℝ) := by
+        apply wC_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 69, wC (576 + j)) ≤ ∑ _j ∈ Finset.range 69, (0.00000569 : ℝ) := Finset.sum_le_sum hterm
+      _ = (69 : ℝ) * 0.00000569 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbA46 : (∑ j ∈ Finset.range 77, wA (645 + j)) ≤ (77 : ℝ) * 0.00000989 := by
+    have hterm : ∀ j ∈ Finset.range 77, wA (645 + j) ≤ (0.00000989 : ℝ) := by
+      intro j hj
+      have hjlt : j < 77 := Finset.mem_range.mp hj
+      have hle : (645 : ℕ) ≤ 645 + j := Nat.le_add_right _ _
+      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 645) hle
+      have hb : wA (645 : ℕ) ≤ (0.00000989 : ℝ) := by
+        apply wA_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 77, wA (645 + j)) ≤ ∑ _j ∈ Finset.range 77, (0.00000989 : ℝ) := Finset.sum_le_sum hterm
+      _ = (77 : ℝ) * 0.00000989 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbC46 : (∑ j ∈ Finset.range 77, wC (645 + j)) ≤ (77 : ℝ) * 0.00000459 := by
+    have hterm : ∀ j ∈ Finset.range 77, wC (645 + j) ≤ (0.00000459 : ℝ) := by
+      intro j hj
+      have hjlt : j < 77 := Finset.mem_range.mp hj
+      have hle : (645 : ℕ) ≤ 645 + j := Nat.le_add_right _ _
+      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 645) hle
+      have hb : wC (645 : ℕ) ≤ (0.00000459 : ℝ) := by
+        apply wC_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 77, wC (645 + j)) ≤ ∑ _j ∈ Finset.range 77, (0.00000459 : ℝ) := Finset.sum_le_sum hterm
+      _ = (77 : ℝ) * 0.00000459 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbA47 : (∑ j ∈ Finset.range 87, wA (722 + j)) ≤ (87 : ℝ) * 0.00000799 := by
+    have hterm : ∀ j ∈ Finset.range 87, wA (722 + j) ≤ (0.00000799 : ℝ) := by
+      intro j hj
+      have hjlt : j < 87 := Finset.mem_range.mp hj
+      have hle : (722 : ℕ) ≤ 722 + j := Nat.le_add_right _ _
+      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 722) hle
+      have hb : wA (722 : ℕ) ≤ (0.00000799 : ℝ) := by
+        apply wA_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 87, wA (722 + j)) ≤ ∑ _j ∈ Finset.range 87, (0.00000799 : ℝ) := Finset.sum_le_sum hterm
+      _ = (87 : ℝ) * 0.00000799 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbC47 : (∑ j ∈ Finset.range 87, wC (722 + j)) ≤ (87 : ℝ) * 0.00000371 := by
+    have hterm : ∀ j ∈ Finset.range 87, wC (722 + j) ≤ (0.00000371 : ℝ) := by
+      intro j hj
+      have hjlt : j < 87 := Finset.mem_range.mp hj
+      have hle : (722 : ℕ) ≤ 722 + j := Nat.le_add_right _ _
+      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 722) hle
+      have hb : wC (722 : ℕ) ≤ (0.00000371 : ℝ) := by
+        apply wC_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 87, wC (722 + j)) ≤ ∑ _j ∈ Finset.range 87, (0.00000371 : ℝ) := Finset.sum_le_sum hterm
+      _ = (87 : ℝ) * 0.00000371 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbA48 : (∑ j ∈ Finset.range 97, wA (809 + j)) ≤ (97 : ℝ) * 0.00000644 := by
+    have hterm : ∀ j ∈ Finset.range 97, wA (809 + j) ≤ (0.00000644 : ℝ) := by
+      intro j hj
+      have hjlt : j < 97 := Finset.mem_range.mp hj
+      have hle : (809 : ℕ) ≤ 809 + j := Nat.le_add_right _ _
+      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 809) hle
+      have hb : wA (809 : ℕ) ≤ (0.00000644 : ℝ) := by
+        apply wA_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 97, wA (809 + j)) ≤ ∑ _j ∈ Finset.range 97, (0.00000644 : ℝ) := Finset.sum_le_sum hterm
+      _ = (97 : ℝ) * 0.00000644 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbC48 : (∑ j ∈ Finset.range 97, wC (809 + j)) ≤ (97 : ℝ) * 0.00000299 := by
+    have hterm : ∀ j ∈ Finset.range 97, wC (809 + j) ≤ (0.00000299 : ℝ) := by
+      intro j hj
+      have hjlt : j < 97 := Finset.mem_range.mp hj
+      have hle : (809 : ℕ) ≤ 809 + j := Nat.le_add_right _ _
+      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 809) hle
+      have hb : wC (809 : ℕ) ≤ (0.00000299 : ℝ) := by
+        apply wC_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 97, wC (809 + j)) ≤ ∑ _j ∈ Finset.range 97, (0.00000299 : ℝ) := Finset.sum_le_sum hterm
+      _ = (97 : ℝ) * 0.00000299 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbA49 : (∑ j ∈ Finset.range 109, wA (906 + j)) ≤ (109 : ℝ) * 0.0000052 := by
+    have hterm : ∀ j ∈ Finset.range 109, wA (906 + j) ≤ (0.0000052 : ℝ) := by
+      intro j hj
+      have hjlt : j < 109 := Finset.mem_range.mp hj
+      have hle : (906 : ℕ) ≤ 906 + j := Nat.le_add_right _ _
+      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 906) hle
+      have hb : wA (906 : ℕ) ≤ (0.0000052 : ℝ) := by
+        apply wA_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 109, wA (906 + j)) ≤ ∑ _j ∈ Finset.range 109, (0.0000052 : ℝ) := Finset.sum_le_sum hterm
+      _ = (109 : ℝ) * 0.0000052 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbC49 : (∑ j ∈ Finset.range 109, wC (906 + j)) ≤ (109 : ℝ) * 0.00000242 := by
+    have hterm : ∀ j ∈ Finset.range 109, wC (906 + j) ≤ (0.00000242 : ℝ) := by
+      intro j hj
+      have hjlt : j < 109 := Finset.mem_range.mp hj
+      have hle : (906 : ℕ) ≤ 906 + j := Nat.le_add_right _ _
+      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 906) hle
+      have hb : wC (906 : ℕ) ≤ (0.00000242 : ℝ) := by
+        apply wC_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 109, wC (906 + j)) ≤ ∑ _j ∈ Finset.range 109, (0.00000242 : ℝ) := Finset.sum_le_sum hterm
+      _ = (109 : ℝ) * 0.00000242 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbA50 : (∑ j ∈ Finset.range 9, wA (1015 + j)) ≤ (9 : ℝ) * 0.00000419 := by
+    have hterm : ∀ j ∈ Finset.range 9, wA (1015 + j) ≤ (0.00000419 : ℝ) := by
+      intro j hj
+      have hjlt : j < 9 := Finset.mem_range.mp hj
+      have hle : (1015 : ℕ) ≤ 1015 + j := Nat.le_add_right _ _
+      have hm := wA_antitone (by norm_num : (1:ℕ) ≤ 1015) hle
+      have hb : wA (1015 : ℕ) ≤ (0.00000419 : ℝ) := by
+        apply wA_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 9, wA (1015 + j)) ≤ ∑ _j ∈ Finset.range 9, (0.00000419 : ℝ) := Finset.sum_le_sum hterm
+      _ = (9 : ℝ) * 0.00000419 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  have hbC50 : (∑ j ∈ Finset.range 9, wC (1015 + j)) ≤ (9 : ℝ) * 0.00000195 := by
+    have hterm : ∀ j ∈ Finset.range 9, wC (1015 + j) ≤ (0.00000195 : ℝ) := by
+      intro j hj
+      have hjlt : j < 9 := Finset.mem_range.mp hj
+      have hle : (1015 : ℕ) ≤ 1015 + j := Nat.le_add_right _ _
+      have hm := wC_antitone (by norm_num : (1:ℕ) ≤ 1015) hle
+      have hb : wC (1015 : ℕ) ≤ (0.00000195 : ℝ) := by
+        apply wC_le_of <;> norm_num
+      exact le_trans hm hb
+    calc
+      (∑ j ∈ Finset.range 9, wC (1015 + j)) ≤ ∑ _j ∈ Finset.range 9, (0.00000195 : ℝ) := Finset.sum_le_sum hterm
+      _ = (9 : ℝ) * 0.00000195 := by simp [Finset.sum_const, nsmul_eq_mul]
+
+  let lens : List ℕ := [1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,3,3,3,4,4,5,5,6,6,7,8,9,10,11,13,14,16,18,20,22,25,28,31,35,39,44,49,55,62,69,77,87,97,109,9]
+  have hheadA : (∑ l ∈ Finset.range 1024, wA l) ≤ (1.28 : ℝ) := by
+    have hsplit : (∑ l ∈ Finset.range 1024, wA l) = chunkSum wA 1 lens := by
+      have h1 := Finset.sum_range_add wA 1 1023
       norm_num at h1
       rw [h1, chunkSum_eq]
       simp [wA, lens]
     rw [hsplit]
     simp only [chunkSum, lens]
-    linarith [hbA0,hbA1,hbA2,hbA3,hbA4,hbA5,hbA6,hbA7,hbA8,hbA9,hbA10,hbA11,hbA12,hbA13,hbA14,hbA15,hbA16,hbA17,hbA18,hbA19,hbA20,hbA21,hbA22,hbA23,hbA24,hbA25,hbA26,hbA27]
-  have hheadC : (∑ l ∈ Finset.range 128, wC l) ≤ (0.69 : ℝ) := by
-    have hsplit : (∑ l ∈ Finset.range 128, wC l) = chunkSum wC 1 lens := by
-      have h1 := Finset.sum_range_add wC 1 127
+    linarith [hbA0,hbA1,hbA2,hbA3,hbA4,hbA5,hbA6,hbA7,hbA8,hbA9,hbA10,hbA11,hbA12,hbA13,hbA14,hbA15,hbA16,hbA17,hbA18,hbA19,hbA20,hbA21,hbA22,hbA23,hbA24,hbA25,hbA26,hbA27,hbA28,hbA29,hbA30,hbA31,hbA32,hbA33,hbA34,hbA35,hbA36,hbA37,hbA38,hbA39,hbA40,hbA41,hbA42,hbA43,hbA44,hbA45,hbA46,hbA47,hbA48,hbA49,hbA50]
+  have hheadC : (∑ l ∈ Finset.range 1024, wC l) ≤ (0.756 : ℝ) := by
+    have hsplit : (∑ l ∈ Finset.range 1024, wC l) = chunkSum wC 1 lens := by
+      have h1 := Finset.sum_range_add wC 1 1023
       norm_num at h1
       rw [h1, chunkSum_eq]
       simp [wC, lens]
     rw [hsplit]
     simp only [chunkSum, lens]
-    linarith [hbC0,hbC1,hbC2,hbC3,hbC4,hbC5,hbC6,hbC7,hbC8,hbC9,hbC10,hbC11,hbC12,hbC13,hbC14,hbC15,hbC16,hbC17,hbC18,hbC19,hbC20,hbC21,hbC22,hbC23,hbC24,hbC25,hbC26,hbC27]
+    linarith [hbC0,hbC1,hbC2,hbC3,hbC4,hbC5,hbC6,hbC7,hbC8,hbC9,hbC10,hbC11,hbC12,hbC13,hbC14,hbC15,hbC16,hbC17,hbC18,hbC19,hbC20,hbC21,hbC22,hbC23,hbC24,hbC25,hbC26,hbC27,hbC28,hbC29,hbC30,hbC31,hbC32,hbC33,hbC34,hbC35,hbC36,hbC37,hbC38,hbC39,hbC40,hbC41,hbC42,hbC43,hbC44,hbC45,hbC46,hbC47,hbC48,hbC49,hbC50]
   exact ⟨hheadA, hheadC⟩
 
-lemma tsum_wA_le : (∑' k : ℕ, wA k) ≤ (5/4 : ℝ) := by
-  have hs := summable_wA.sum_add_tsum_nat_add 128
+lemma tsum_wA_le : (∑' k : ℕ, wA k) ≤ (13/10 : ℝ) := by
+  have hs := summable_wA.sum_add_tsum_nat_add 1024
   rw [← hs]
   calc
-    (∑ k ∈ Finset.range 128, wA k) + (∑' k : ℕ, wA (k + 128))
-        ≤ (1.16 : ℝ) + (2/25 : ℝ) := add_le_add head_bounds.1 tsum_tail_wA_le
-    _ ≤ (5/4 : ℝ) := by norm_num
+    (∑ k ∈ Finset.range 1024, wA k) + (∑' k : ℕ, wA (k + 1024))
+        ≤ (1.28 : ℝ) + (2/125 : ℝ) := add_le_add head_bounds.1 tsum_tail_wA_le
+    _ ≤ (13/10 : ℝ) := by norm_num
 
-lemma tsum_wC_le : (∑' k : ℕ, wC k) ≤ (3/4 : ℝ) := by
-  have hs := summable_wC.sum_add_tsum_nat_add 128
+lemma tsum_wC_le : (∑' k : ℕ, wC k) ≤ (153/200 : ℝ) := by
+  have hs := summable_wC.sum_add_tsum_nat_add 1024
   rw [← hs]
   calc
-    (∑ k ∈ Finset.range 128, wC k) + (∑' k : ℕ, wC (k + 128))
-        ≤ (0.69 : ℝ) + (1/20 : ℝ) := add_le_add head_bounds.2 tsum_tail_wC_le
-    _ ≤ (3/4 : ℝ) := by norm_num
+    (∑ k ∈ Finset.range 1024, wC k) + (∑' k : ℕ, wC (k + 1024))
+        ≤ (0.756 : ℝ) + (1/125 : ℝ) := add_le_add head_bounds.2 tsum_tail_wC_le
+    _ ≤ (153/200 : ℝ) := by norm_num
 
 def listWeight {γ : Type*} (w : γ → ℝ) (l : List γ) : ℝ :=
   (l.map w).prod
@@ -2038,15 +2629,16 @@ lemma tsum_pairWeight_eq (start : Bool) :
       exact h.symm
 
 lemma tsum_pairWeight_le (start : Bool) :
-    (∑' q : ℕ × ℕ, pairWeight start q) ≤ (15/16 : ℝ) := by
+    (∑' q : ℕ × ℕ, pairWeight start q) ≤ (199/200 : ℝ) := by
   rw [tsum_pairWeight_eq]
   have hAn : 0 ≤ (∑' a : ℕ, wA a) := tsum_nonneg (fun a => wA_nonneg a)
   have hCn : 0 ≤ (∑' a : ℕ, wC a) := tsum_nonneg (fun a => wC_nonneg a)
   calc
     (∑' a : ℕ, wA a) * (∑' b : ℕ, wC b)
-        ≤ (5/4 : ℝ) * (3/4 : ℝ) :=
+        ≤ (13/10 : ℝ) * (153/200 : ℝ) :=
           mul_le_mul tsum_wA_le tsum_wC_le hCn (by linarith)
-    _ = (15/16 : ℝ) := by norm_num
+    _ = (1989/2000 : ℝ) := by norm_num
+    _ ≤ (199/200 : ℝ) := by norm_num
 
 lemma pairList_summable (start : Bool) :
     Summable (fun l : List (ℕ × ℕ) => (l.map (pairWeight start)).prod) := by
@@ -2127,8 +2719,55 @@ lemma summable_height_rpow : Summable (fun w : List Bool => height w ^ (-ssig)) 
     _ ≤ ∑' c, codeWeight c := hsum3
 
 theorem parabolic_height_summable :
-    Summable (fun w : List Bool => (height w) ^ (-(49/50 : ℝ))) := by
+    Summable (fun w : List Bool => (height w) ^ (-(19/20 : ℝ))) := by
   have h := summable_height_rpow
   exact h
+
+/-- The previous Round-26 exponent is weaker than the Round-27 bound. -/
+lemma foldl_gen_pos (l : List Bool) :
+    Pos (l.foldl (fun s b => gen b s) seed) := by
+  suffices h : ∀ (l : List Bool) (s : Z2), Pos s →
+      Pos (l.foldl (fun s b => gen b s) s) by
+    exact h l seed seed_pos
+  intro l
+  induction l with
+  | nil => intro s hs; exact hs
+  | cons b t ih =>
+      intro s hs
+      exact ih (gen b s) (gen_pos hs)
+
+lemma wordState_pos (w : List Bool) : Pos (wordState w) :=
+  foldl_gen_pos w
+
+lemma one_le_height (w : List Bool) : 1 ≤ height w := by
+  have hpos := wordState_pos w
+  rcases hpos with ⟨hm, hn, _⟩
+  have hm1 : (1 : ℤ) ≤ (wordState w).1 := by omega
+  have hn1 : (1 : ℤ) ≤ (wordState w).2 := by omega
+  have hm1R : (1 : ℝ) ≤ ((wordState w).1 : ℝ) := by exact_mod_cast hm1
+  have hn1R : (1 : ℝ) ≤ ((wordState w).2 : ℝ) := by exact_mod_cast hn1
+  unfold height
+  change (1 : ℝ) ≤ ((wordState w).1 : ℝ) ^ 2 + ((wordState w).2 : ℝ) ^ 2
+  have hx2 : (1 : ℝ) ≤ ((wordState w).1 : ℝ) ^ 2 := by
+    have := mul_le_mul hm1R hm1R (by norm_num) (by linarith)
+    nlinarith
+  have hy2 : 0 ≤ ((wordState w).2 : ℝ) ^ 2 := sq_nonneg _
+  linarith
+
+lemma height_rpow_49_50_le (w : List Bool) :
+    height w ^ (-(49/50 : ℝ)) ≤ height w ^ (-(19/20 : ℝ)) := by
+  exact Real.rpow_le_rpow_of_exponent_le (one_le_height w) (by norm_num)
+
+theorem parabolic_height_summable_49_50 :
+    Summable (fun w : List Bool => (height w) ^ (-(49/50 : ℝ))) := by
+  refine Summable.of_nonneg_of_le
+    (f := fun w : List Bool => height w ^ (-(19/20 : ℝ)))
+    (g := fun w : List Bool => height w ^ (-(49/50 : ℝ))) ?_ ?_ parabolic_height_summable
+  · intro w
+    apply Real.rpow_nonneg
+    unfold height
+    positivity
+  · intro w
+    exact height_rpow_49_50_le w
 
 end BerggrenZeta.Parabolic

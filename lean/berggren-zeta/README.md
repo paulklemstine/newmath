@@ -111,15 +111,19 @@ submonoid Dirichlet convergence theorem
 
 ```lean
 theorem BerggrenZeta.Parabolic.parabolic_height_summable :
-  Summable (fun w : List Bool => (height w) ^ (-(49/50 : ℝ)))
+  Summable (fun w : List Bool => (height w) ^ (-(19/20 : ℝ)))
 ```
 
-with explicit rational exponent `σ₀ = 49/50 < 1`.  The proof decomposes words
+with explicit rational exponent `σ₀ = 19/20 < 1` (Round 27 improvement; the
+Round-26 `49/50` statement is retained as
+`parabolic_height_summable_49_50`).  The proof decomposes words
 into `A`/`C` runs, proves exact run-height inequalities, bounds the total
 `A`- and `C`-run weights by rational numbers (`∑ wA ≤ 5/4`, `∑ wC ≤ 3/4`,
 using dyadic Cauchy condensation and a `norm_num` block table over depths
-`1..127`), and injects words into a summable two-state/paired code space.
+`1..1023`), and injects words into a summable two-state/paired code space.
 All main declarations depend only on `[propext, Classical.choice, Quot.sound]`.
+The improved Round-27 constants are `∑ wA ≤ 13/10`, `∑ wC ≤ 153/200`, with
+product `≤ 199/200 < 1`; see the Round 27 section below.
 
 `BerggrenZeta/TwinForestD5.lean` does **not** formalize the false "two
 geometric forests" statement.  It records the correct finite-group Fourier
@@ -128,3 +132,40 @@ identity `T₁ − T_g = ∑ wt · χ_g` for the two ideal classes `G = ZMod 2` 
 coefficient identity `local_factor_identity` for `(1-X²)/(1-aX)²` with
 `a² = 1`.  Analytic Euler-product convergence and the genus Hecke L-function
 identification remain classical analytic inputs and are not formalized.
+
+
+## Round 27 addition: improved parabolic bound and `D = -23` coefficient model
+
+`BerggrenZeta/ParabolicSubmonoid.lean` now proves the improved explicit bound
+
+```lean
+theorem BerggrenZeta.Parabolic.parabolic_height_summable :
+  Summable (fun w : List Bool => (height w) ^ (-(19/20 : ℝ)))
+```
+
+using the same exact run-length majorant with a 51-block rational head certificate
+over depths `1..1023`, tail cutoff `1024`, and dyadic ratio `q = 27/50`.  The
+Round-26 `49/50` theorem is kept as `parabolic_height_summable_49_50`.  The false
+plan bracket `0.68 < δ < 0.72` is **not** formalized; the theorem is only an
+upper bound `δ ≤ 19/20`, not the true value `δ ≈ 0.82895`, and no lower bound or
+analytic continuation is claimed.
+
+`BerggrenZeta/CubicForestD23.lean` formalizes the finite/algebraic part of the
+`D = -23` class-character story:
+
+- `Q1`, `Q2`, `Q3` and the reflection symmetry `Q2 x y = Q3 x (-y)`;
+- representation-count functions `repCount` / `primRepCount` and the bijections
+  proving `repCount_Q2_eq_Q3` and `primRepCount_Q2_eq_Q3`;
+- coefficient-level identities `formalZ_Q2_eq_Q3`,
+  `signedCoeff_eq_two_lCoeff` and `signedCoeff_eq_two_classCharacter`;
+- finite `C_3` character orthogonality (`chi3_sum_zero`, `chi3_sq_sum_zero`,
+  `chi3_cube`) and the character-combination identity
+  `characterCombination_eq_signed`.
+
+The analytic statements (infinite Epstein series convergence, residue
+`2π/√23`, identification with the `S_3` Artin `L`-function of
+`η(τ)η(23τ)`, and the primitive `1/ζ(2s)` factor) remain outside Lean and are
+documented as an analytic gap in the module docstring.  No `sorry`, `admit`,
+`native_decide`, or new `axiom` is used in either Round-27 file; all checked
+declarations depend only on standard axioms (`[propext, Classical.choice,
+Quot.sound]`, with `Q2_eq_Q3_neg_y` using only `[propext, Quot.sound]`).

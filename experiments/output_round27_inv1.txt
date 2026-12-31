@@ -1,0 +1,114 @@
+==============================================================================
+ROUND 27 INVESTIGATION 1: D=23,31,47 non-abelian zero detection / Galois forests
+==============================================================================
+
+A. CLASS NUMBERS, REDUCED FORMS, PARI CLASS GROUPS
+disc -23: h=3, #reduced_forms=3, bnf.cyc=[3], forms=[(1, 1, 6), (2, -1, 3), (2, 1, 3)]
+disc -31: h=3, #reduced_forms=3, bnf.cyc=[3], forms=[(1, 1, 8), (2, -1, 4), (2, 1, 4)]
+disc -47: h=5, #reduced_forms=5, bnf.cyc=[5], forms=[(1, 1, 12), (2, -1, 6), (2, 1, 6), (3, -1, 4), (3, 1, 4)]
+disc -92: h=3, #reduced_forms=3, bnf.cyc=[3], forms=[(1, 0, 23), (3, -2, 8), (3, 2, 8)]
+disc -124: h=3, #reduced_forms=3, bnf.cyc=[3], forms=[(1, 0, 31), (5, -4, 7), (5, 4, 7)]
+disc -188: h=5, #reduced_forms=5, bnf.cyc=[5], forms=[(1, 0, 47), (3, -2, 16), (3, 2, 16), (7, -6, 8), (7, 6, 8)]
+Verified h(-23)=3 (Cl=C3), h(-31)=3 (Cl=C3), h(-47)=5 (Cl=C5); h(-188)=5.
+
+==============================================================================
+B. D=23: a23(n)=(r_Q1-r_Q2)/2, L(s,f23), zeros
+==============================================================================
+eta23 coefficients computed to n<=8000000 in 0.06s; nonzero=1360232
+D=23 exact coefficient check (forms vs eta product) n<= 1000000: mismatches=0
+First a23(1..20): [1, -1, -1, 0, 0, 1, 0, 1, 0, 0, 0, 0, -1, 0, 0, -1, 0, 0, 0, 0]
+D=23 primitive identity (c1-c2)/2 = [n^-s]L(f23)/zeta(2s), n<= 1000000: mismatches=0
+D=23 L(f23) zeros from PARI lfunzeros: count=15 (first 15):
+  5.1156833288, 7.1592622905, 8.8813965737, 10.2820274009, 11.4300363530, 12.9344096677, 14.6624809546, 16.4982325134, 17.1012633036, 18.0806617434, 19.1102037840, 20.3025554183, 22.0199531927, 22.7103606931, 23.8498789266
+D=23 L(f23,1/2) = 0.174036326987934 (nonzero; root number +1)
+
+==============================================================================
+C. D=31 (h=3): theta/class-character identity, label 31.1.b.a, zeros
+==============================================================================
+D=31 r[2,1,4]==r[2,-1,4]: True
+First a31(1..20): [1, -1, 0, 0, -1, 0, -1, 1, 1, 1, 0, 0, 0, 1, 0, -1, 0, -1, -1, 0]
+D=31 dim S1(Gamma0(31),chi_-31) = 1; coefficient match theta vs PARI mfcoefs n<= 2000: mismatches=0
+D=31 primitive identity (c0-c1)/2 = L/ζ(2s): mismatches=0
+D=31 newform 31.1.b.a (PARI character Mod(30,31), order 2): L(1/2)=0.217749473689204
+  first 15 zeros: 4.166215, 6.925720, 8.198165, 9.568263, 10.639654, 12.318888, 13.476438, 15.369550, 16.187299, 17.300447, 18.762985, 19.126826, 20.149904, 21.731605, 22.858704
+
+==============================================================================
+D. D=47 (h=5, D5): 5 forms -> 3 norm-distinct Epstein zetas -> cos(2pi/5), cos(4pi/5) combos
+==============================================================================
+D=47 r_Q1==r_Q4: True; r_Q2==r_Q3: True
+D=47 exact form: L1+L2=T47=r0-(r1+r2)/2 (integer), L1-L2=sqrt5*(r1-r2)/2; max formula error=0.00e+00
+First L1 coefficients n=1..15: [1.0, 0.618034, -1.618034, -0.618034, 0.0, -1.0, 0.618034, -1.0, 1.618034, 0.0, 0.0, 1.0, 0.0, 0.381966, 0.0]
+First L2 coefficients n=1..15: [1.0, -1.618034, 0.618034, 1.618034, 0.0, -1.0, -1.618034, -1.0, -0.618034, 0.0, 0.0, 1.0, 0.0, 2.618034, 0.0]
+Loaded cached LMFDB record label=47.1.b.a dim=2 char_order=2 field_poly=[-1, -1, 1] artin_image=10.1
+D=47 LMFDB 47.1.b.a trace check n=1..2000: mismatches=0, max|Tr-LMFDB|=0.000e+00
+  LMFDB traces first 15: [2, -1, -1, 1, 0, -2, -1, -2, 1, 0, 0, 2, 0, 3, 0]
+D=47 primitive combos (replace Z_Qj by Z_Qj^prim=Z_Qj/zeta(2s)) vs mobius(L1,L2): max err=0.00e+00
+First L1_prim coefficients n=1..12: [1.0, 0.618034, -1.618034, -1.618034, 0.0, -1.0, 0.618034, -1.618034, 0.618034, 0.0, 0.0, 2.618034]
+D=47 residue of each all-rep Z_Qj: 2*pi/sqrt47 = 0.9164967714; primitive Z_Qj^prim: 12/(pi*sqrt47) = 0.5571632261
+  weighted cos(2pi/5) combo residue all-rep: 1.018e-16 (exact 0)
+  weighted cos(2pi/5) combo residue primitive: 6.186e-17 (exact 0)
+D=47 dim S1(Gamma0(47),chi_-47) = 2 (2 rational Q-basis forms; one Q(sqrt5) newform orbit 47.1.b.a)
+  PARI basis q-coeffs n=1..15:
+    basis[0] = [1, 0, -1, 0, 0, -1, 0, -1, 1, 0, 0, 1, 0, 1, 0]
+    basis[1] = [0, 1, -1, -1, 0, 0, 1, 0, 1, 0, 0, 0, 0, -1, 0]
+  47.1.b.a embedding 0: L(1/2)=0.247742642522895; first 15 zeros (PARI):
+    2.98743470, 6.34108979, 7.70850801, 8.97411680, 9.66769551, 10.84649756, 12.42821255, 13.81816516, 15.30703877, 16.39761300, 17.03809805, 18.42502008, 19.18906243, 19.86125118, 20.64046340
+  47.1.b.a embedding 1: L(1/2)=0.359728385187674; first 15 zeros (PARI):
+    4.44331728, 5.40411667, 6.73380655, 8.81022396, 10.50369075, 11.52817428, 12.50277346, 13.54757721, 14.90531003, 16.07886949, 17.42805958, 17.78661401, 18.85664185, 20.60813210, 21.75225071
+Round13 first zeros agree with embeddings 1 (chi1) and 0 (chi2); we now have 15 each.
+D=47 a^2+47b^2=c^2 primitive absolute solutions c<=500: total=45, odd_c=22, even_c=23
+  odd-c solutions equal O=Z[sqrt(-47)] square parametrization: True (missing 0, extra 0)
+  even-c solutions equal maximal-order square parametrization: True (missing 0, extra 0); first solutions=[(23, 1, 24), (19, 3, 28), (11, 5, 36), (1, 7, 48), (43, 4, 51), (31, 8, 63), (17, 9, 64), (11, 12, 83)]
+  (No h=5 forest partition of solutions: odd-c/even-c are two principal square parametrizations; h=5 appears only in ideal/Epstein class decomposition.)
+
+==============================================================================
+E. D=23 SPECTRAL TESTS: Gaussian-smoothed raw cosine vs log-derivative
+==============================================================================
+-L'/L coefficients built to n<=8000000 in 0.05s; nonzero prime powers=270218
+Verification of Euler/local identity (c*a)(n)=a(n)log n for n<=300: max error=1.78e-15
+
+E1. Raw Gaussian-smoothed Mellin-cosine detector S_X(t)=sum a(n)n^-1/2 e^-n/X e^{it log n}
+    (no residue subtraction; L(f23) entire; |S_X| minima expected at zeros)
+  X=  10000 M=   80000: max|min-offset|=0.00410, mean|offset|=0.00134, max|S_X(zero)|=0.03906, median_bg=1.2197
+    offsets: -0.0000 -0.0000 +0.0000 -0.0001 -0.0009 -0.0006 +0.0001 +0.0041 -0.0011 -0.0017 -0.0022 -0.0018 +0.0037 -0.0025 -0.0013
+  X= 100000 M=  800000: max|min-offset|=0.00026, mean|offset|=0.00009, max|S_X(zero)|=0.00396, median_bg=1.2234
+    offsets: -0.0000 -0.0000 +0.0000 -0.0000 -0.0001 -0.0000 +0.0000 +0.0003 -0.0001 -0.0001 -0.0001 -0.0001 +0.0002 -0.0002 -0.0001
+  X=1000000 M= 8000000: max|min-offset|=0.00002, mean|offset|=0.00001, max|S_X(zero)|=0.00039, median_bg=1.2237
+    offsets: -0.0000 +0.0000 +0.0000 -0.0000 -0.0000 -0.0000 +0.0000 +0.0000 -0.0000 -0.0000 -0.0000 -0.0000 +0.0000 -0.0000 -0.0000
+  Raw drift fits over X=1e4..1e6: offset ~ X^(-1.109), max|S_X(zero)| ~ X^(-0.999)
+  Raw null sign-shuffles X=1e5 (1000 draws, 1.02s): shuffle mean|S|=2.0424, std=1.0506, min=0.01172; max true |S(zero)|=0.00396
+    fraction of shuffles with any zero-frequency |S| <= max true: 0.00000
+    null Rayleigh P(|S|<=true|) per zero: range [4.69e-09,2.94e-06]; worst Rayleigh-equivalent z=5.05; log10(product of 15 p)=-99.9
+    empirical shuffle fraction <= true per zero: max=0.0000 (1000-shuffle floor <1e-3)
+
+E2. Log-derivative / explicit-formula weighted detector G_X(t)=sum c(n)n^-1/2 e^-n/X e^{it log n}
+    with c(n) coefficients of -L'/L (prime powers); zeros are poles of -L'/L -> |G| peaks
+  X=  10000 M=   80000: max|peak-offset|=0.30230, mean|offset|=0.13317, heights(min,med,max)=(5.25,6.51,7.29), median_bg=5.184, Voronoi-boundary-hits=0
+    offsets: -0.0216 +0.0123 -0.0820 +0.0347 +0.0975 +0.1268 -0.1065 -0.2560 +0.2145 +0.0858 +0.1148 +0.2504 -0.2572 +0.3023 +0.0351
+  X= 100000 M=  800000: max|peak-offset|=0.14476, mean|offset|=0.05633, heights(min,med,max)=(7.34,8.89,10.20), median_bg=5.546, Voronoi-boundary-hits=0
+    offsets: -0.0090 -0.0095 +0.0027 -0.0453 +0.0742 +0.0522 +0.0038 -0.1448 +0.0701 +0.0441 +0.0944 +0.0832 -0.0815 +0.0281 +0.1022
+  X=1000000 M= 8000000: max|peak-offset|=0.05346, mean|offset|=0.02315, heights(min,med,max)=(10.27,11.26,12.45), median_bg=5.578, Voronoi-boundary-hits=0
+    offsets: -0.0003 -0.0124 -0.0175 +0.0250 +0.0212 +0.0189 -0.0078 -0.0502 -0.0057 +0.0281 +0.0535 +0.0404 -0.0364 +0.0218 -0.0079
+  Full scan X=10000 [4,25] dt=0.01: top-15 local maxima matching distinct first 15 zeros within 0.5: 15/15; top15 h_min=5.87, 16th=5.25, range=7.29
+  Full scan X=100000 [4,25] dt=0.01: top-15 local maxima matching distinct first 15 zeros within 0.5: 15/15; top15 h_min=8.33, 16th=7.34, range=10.20
+  Log-derivative peak-offset fit over X=1e4..1e6: offset ~ X^(-0.376) (no positive drift)
+
+  Log-derivative null sign-shuffles X=1e5 (1000 draws, 0.26s): shuffle mean|G|=6.165, std=3.199, max=21.918
+    true |G(zero)| range [7.295,9.508]; z-scores (true-mean)/std: [0.35,1.04]
+    individual exact-frequency peaks do NOT reach 5 sigma against the sign-shuffle complex Gaussian null.
+    Coarse-grid alignment null (100 shuffles, 1.45s, dt=0.05): true top15 aligned (<=0.25)=15/15; shuffled matches mean=5.60, max=9, fraction >= true=0.000
+    true coarse max |G|=10.20; shuffled max |G| mean=14.93, fraction shuffled max >= true max=0.990
+
+E3. Pole-free advantage and comparison with Gaussian primitive tree at same X/cutoff
+    Gaussian primitive tree: primitive Pythagorean triples c=m^2+n^2 (m>n, gcd=1, m+n odd),
+    weight c^{-1/4} e^{-c/X} e^{i t log sqrt(c)} (Euclidean critical weight, poles at zeta zeros).
+  primitive triples up to c<=8000000: 1273232
+  first 15 zeta zeros: 14.1347, 21.0220, 25.0109, 30.4249, 32.9351, 37.5862, 40.9187, 43.3271, 48.0052, 49.7738, 52.9703, 56.4462, 59.3470, 60.8318, 65.1125
+  Tree X=10000 M=80000: |T(zeta zero)| range [1.068,4.756], median=1.756, median_bg=1.341, contrast(|T(0)|/bg)=145.1, T(0)=194.59, peak offsets max=0.550, mean|off|=0.187, boundary_hits=2
+  Tree X=100000 M=800000: |T(zeta zero)| range [1.073,6.221], median=2.167, median_bg=1.292, contrast(|T(0)|/bg)=848.4, T(0)=1096.16, peak offsets max=0.550, mean|off|=0.175, boundary_hits=2
+  Tree null sign-shuffles X=1e5 (500 draws, 0.57s): shuffle mean|T|=7.045, std=3.627, true range [1.073,6.221], z range [-1.65,-0.23]
+  Pole leakage test at t=0 (raw Gaussian-smoothed sums):
+    X=  10000: D23 raw S_X(0)=+0.17404 (O(1), ->L(1/2)=0.174036); Gaussian lattice Z_X(0)=552.90 (pole pred 556.83, grows like X^0.5)
+    X= 100000: D23 raw S_X(0)=+0.17403 (O(1), ->L(1/2)=0.174036); Gaussian lattice Z_X(0)=1756.85 (pole pred 1760.86, grows like X^0.5)
+    X=1000000: D23 raw S_X(0)=+0.17404 (O(1), ->L(1/2)=0.174036); Gaussian lattice Z_X(0)=5564.08 (pole pred 5568.33, grows like X^0.5)
+

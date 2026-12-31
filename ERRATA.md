@@ -72,3 +72,16 @@ This file records known corrections that override earlier drafts in this reposit
 - Lean scope: `BoundaryCorrection.lean` coefficient-level only; `PerronKernel.lean`
   algebraic bound only; `RootSystemHeightZeta.lean` non-simply-laced errata remain;
   `TwinForestD5.lean` only finite-group Fourier/local identity, not analytic two-forest.
+
+## 6. Round-26 paper / Round-27 plan corrections
+
+- `round27/latest-paper.tex` and `round27/plan.md` contain errors corrected in
+  `paper/pythagorean-trees-rational-scaling-audited-v26.tex`, `round27/latest-audit-plan.md`,
+  and `paper/round27-addendum.md`: D=23 "forest" wording/raw peak claim; harmonic lower
+  weights/BSD link; δ_AC 0.703 vs exact `0.8289509287±2e-9`; BGS misapplication;
+  0.68<δ<0.72 bracket false; Tunnell vs quadruple-shell mismatch (counterexamples);
+  Maass r2/group/length formula corrections; E8 octonion wording; TwinForestD5 Lean scope.
+- True new results: explicit 8D W(E8)-harmonic `P8` with `θ_{E8,P8}=34560 Δ` (exact n≤60);
+  D=47 cos-weighted L1,L2 match `47.1.b.a`; D=31 matches `31.1.b.a`; Tunnell verified to
+  n≤2000 while quadruple-shell BSD claim falsified; Lean `CubicForestD23.lean`; parabolic
+  summability improved to 19/20.

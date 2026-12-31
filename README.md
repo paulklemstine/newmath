@@ -8,8 +8,10 @@ significance, applications, sci-fi brainstorm). Round-6 agent reports live in `r
 theorem `BerggrenZeta.berggren_closed_form`), paper drafts in `paper/short-paper.md`
 and `paper/explicit-formula-note.md`; see `round7/EXECUTION_REPORT.md`.
 
-**Latest — Round 26 (`round26/SUMMARY.md`):** audit/correction of the latest synthesis
-paper (`paper/pythagorean-trees-rational-scaling-audited-v25.tex`, 421 lines) and the five
+**Latest — Round 27 (`round27/SUMMARY.md`):** audit and scientific tests of the Round-26 paper/plan (`paper/pythagorean-trees-rational-scaling-audited-v26.tex`, 503 lines). Results: \(D=23\) raw cosine sums give dips resolving 15 zeros (offset 2e-5 at X=1e6), \(D=47\) exact cos-weighted \(L_1,L_2\) match `47.1.b.a`, \(D=31\) matches `31.1.b.a`; BGS misapplied to \(\Gamma_\theta\) (phase diagrams corrected), Tunnell theorem verified (0 mismatches n≤2000) but quadruple-shell BSD claim falsified; exact 8D harmonic \(P_8\) gives \(\theta_{E_8,P_8}=34560\Delta\); Maass \(r_2\)/group/length claims corrected; Lean `CubicForestD23.lean` added and parabolic bound improved to 19/20.
+
+**Round 26 (`round26/SUMMARY.md`):** audit/correction of the latest synthesis paper
+(`paper/pythagorean-trees-rational-scaling-audited-v25.tex`, 421 lines) and the five
 Frontier tests: exact \(D=-23,h=3\) class-character identity \(Z_{Q_1}-\frac12(Z_{Q_2}+Z_{Q_3})=2L(s,\eta\eta_{23})\); harmonic \(k=4\) quadruple cusp identity \(\theta_{H_4}=12f_{11/2}\); exact \(\delta_{AC}=0.8289509287\pm2e-9\) plus Ruelle resonance/phase diagram; Leech–\(E_8^3\) primitive difference \(-720L(\Delta,s)/\zeta(2s)\); and Lean `ParabolicSubmonoid.lean` proving summability of \(\{A,C\}^*\) at \(49/50\) (no sorry, standard axioms).
 
 **Round 25 (`round25/SUMMARY.md`):** audit of the revised synthesis paper and five-track
@@ -300,7 +302,8 @@ Bridge lemmas B1–B4 identified; gate reuse does not invalidate depth/degree bo
   round24/                              audit of submitted Berggren–Riemann paper, corrected detector, generalized forms, depth/branches, quadruples, ML assessment
   round25/                              revised-paper audit/corrected LaTeX, D=5 forests, Hurwitz/Waldspurger negative, transfer/subtree dynamics, Lean boundary/Perron
   round26/                              latest-paper audit, D=23 GL2 identity, harmonic quadruples, Ruelle resonances, E8/Leech/Delta, Lean ParabolicSubmonoid
-  lean/berggren-zeta/                   Lean 4 project (main theorem: berggren_closed_form; BoundaryCorrection, PerronKernel, ParabolicSubmonoid, TwinForestD5)
+  round27/                              Round-26 paper/plan audit, D=23/31/47 zeros, BGS/Ruelle phase diagram, Tunnell/BSD tests, 8D E8 P8 harmonic, Maass corrections, Lean CubicForestD23/19-20 bound
+  lean/berggren-zeta/                   Lean 4 project (main theorem: berggren_closed_form; BoundaryCorrection, PerronKernel, ParabolicSubmonoid, TwinForestD5, CubicForestD23)
   lean/rational-scale/                  standalone Lean project: seed-splitting, rational values, formal class-group L-series inversion, Artin transport, PGL height zeta
   lean/gln-artin/                       Lean v4.34.1 project: gln global class field theory, Hilbert class fields and Artin transport instances
   lean/mzv/                             Lean project: MZV double-shuffle certificate fragments
