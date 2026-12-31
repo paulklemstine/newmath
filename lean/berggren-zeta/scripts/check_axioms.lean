@@ -98,3 +98,34 @@ import BerggrenZeta
 #print axioms BerggrenZeta.E8HarmonicTower.E8RootShell_grouped_counts
 #print axioms BerggrenZeta.E8HarmonicTower.shellSum12_eq
 #print axioms BerggrenZeta.E8HarmonicTower.e8_shell_P12_ne_zero
+
+-- Round 30: D=-71 finite dihedral class-character model
+#print axioms BerggrenZeta.DihedralForestD71.Q2p_eq_Q2m_neg_y
+#print axioms BerggrenZeta.DihedralForestD71.Q3p_eq_Q3m_neg_y
+#print axioms BerggrenZeta.DihedralForestD71.Q4p_eq_Q4m_neg_y
+#print axioms BerggrenZeta.DihedralForestD71.repCount_Q2p_eq_Q2m
+#print axioms BerggrenZeta.DihedralForestD71.repCount_Q3p_eq_Q3m
+#print axioms BerggrenZeta.DihedralForestD71.repCount_Q4p_eq_Q4m
+#print axioms BerggrenZeta.DihedralForestD71.primRepCount_Q2p_eq_Q2m
+#print axioms BerggrenZeta.DihedralForestD71.primRepCount_Q3p_eq_Q3m
+#print axioms BerggrenZeta.DihedralForestD71.primRepCount_Q4p_eq_Q4m
+#print axioms BerggrenZeta.DihedralForestD71.formalZ_Q2p_eq_Q2m
+#print axioms BerggrenZeta.DihedralForestD71.formalZ_Q3p_eq_Q3m
+#print axioms BerggrenZeta.DihedralForestD71.formalZ_Q4p_eq_Q4m
+#print axioms BerggrenZeta.DihedralForestD71.primFormalZ_Q2p_eq_Q2m
+#print axioms BerggrenZeta.DihedralForestD71.primFormalZ_Q3p_eq_Q3m
+#print axioms BerggrenZeta.DihedralForestD71.primFormalZ_Q4p_eq_Q4m
+#print axioms BerggrenZeta.DihedralForestD71.zeta7_isPrimitiveRoot
+#print axioms BerggrenZeta.DihedralForestD71.zeta7_pow_sum_zero
+#print axioms BerggrenZeta.DihedralForestD71.cos_sum_zero
+#print axioms BerggrenZeta.DihedralForestD71.heptagonal_cancellation_general
+#print axioms BerggrenZeta.DihedralForestD71.heptagonal_cancellation_1
+#print axioms BerggrenZeta.DihedralForestD71.heptagonal_cancellation_2
+#print axioms BerggrenZeta.DihedralForestD71.heptagonal_cancellation_3
+#print axioms BerggrenZeta.DihedralForestD71.heptagonal_cancellation_all
+#print axioms BerggrenZeta.DihedralForestD71.heptagonalCombination_diagonal_zero
+#print axioms BerggrenZeta.DihedralForestD71.seventh_root_pow_seven
+#print axioms BerggrenZeta.DihedralForestD71.chi7_sum_zero
+#print axioms BerggrenZeta.DihedralForestD71.chi7_sq_sum_zero
+#print axioms BerggrenZeta.DihedralForestD71.chi7_pow_seven
+#print axioms BerggrenZeta.DihedralForestD71.symmetricCharacterCombination_diagonal_zero

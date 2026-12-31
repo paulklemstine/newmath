@@ -184,3 +184,53 @@ This file records known corrections that override earlier drafts in this reposit
   standard axioms, no sorry). No newmath theorem found on platform. RH/ERH marked
   Proved on platform require dependency/axiom audit; some theorem names are trivial or
   vacuous. Strong open target: `LefebvreVariations.gegenbauer_positive_definite`.
+
+## 10. Round 30 Track 1 Lean audit notes
+
+- **`DihedralForestD71.lean` is finite/algebraic only.** It proves the exact
+  reflection bijections for `Q2±, Q3±, Q4±`, the representation-count and
+  formal coefficient equalities, the exact real heptagonal cosine
+  cancellations for `j ∈ {1,2,3}`, and finite `C_7` character algebra. It
+  does **not** prove Epstein series convergence, the residue `2π/√71`, the
+  transition to `1/ζ(2s)` primitivity, or the newform identification with
+  LMFDB orbit `71.1.b.a`; those remain the stated analytic gap.
+- **`GenericPoleCancellation.lean` is finite-group algebra.** The general
+  theorem proves vanishing of the character sum and hence of
+  `(∑ χ(g)) * R` for an arbitrary common residue parameter `R`, and the odd
+  cosine identity `1 + 2∑_{r=1}^m cos(2πjr/n) = 0` for `n = 2m+1` and
+  `n ∤ j`. It is not an analytic zeta or pole-continuation theorem.
+- **`NewmathLinks.lean` E8 scope.** The `E_8` lattice is the explicit
+  `ℤ`-span of the eight Bourbaki simple roots. `E8_shortest_vec_dominance`
+  proves `0 < shortestNonzeroLength E8Lattice ≤ √2` and the lower-bound
+  property for all nonzero vectors; it does **not** prove the exact minimum
+  `shortestNonzeroLength = √2` (the global minimum proof is not formalized).
+  `normShellCount_eq_zero_of_lt_shortest` is therefore stated for
+  `0 < r < shortestNonzeroLength`, not for all `r < √2`. The bridge README
+  check count is 40 declarations (13 original + 8 NewmathLinks additions + 19
+  GenericPoleCancellation additions), all on standard axioms only.
+
+## 11. Round 30 Part A corrections and falsifications (Tracks 2, 4, 5; baseline)
+
+- **Baseline directive errors:** `Z_T(2)=0.056840309066158...` not `0.05684015`; `D=5`
+  class-labelled difference not entire; `δ_AC=0.8289509286538317`, not `0.703`/two-sided
+  Lean bracket; `D=71` listed `Q3/Q4` order swapped relative to class-group order
+  (ascending weights on listed order match traces but fail Hecke multiplicativity: 9
+  violations p≤19); `Gal(H/Q)=D7` ≠ `Cl=C7`.
+- **Track 1 Lean:** finite/algebraic only (no analytic Epstein/newform theorem); all
+  builds and axiom checks standard (`berggren-zeta` 8044 jobs, 108 decls;
+  `prove2me-bridge` 8728 jobs, 40 decls). `E8Lattice` shortest-vector theorem gives
+  `0<shortest≤√2`, not exact minimum `√2`.
+- **Track 2 falsifications:** uint24 codec parity PASS (85,900 bytes, exhaustive
+  16,773,120). H2A global-scale Leech 1.02 bpw gives R@10 0.1040 vs binary sign 0.2358
+  (FAILS +15%); per-24D-scale Leech 1.67 bpw gives 0.3638 (+54.28% relative). >3% recall
+  loss occurs already at 2 blocks/scale. H2B router only dominates at τ=2 (+0.9601 dB);
+  fails at most other thresholds and at Model A α=1.0 (E8 +3.5408 dB over Leech despite
+  identical κ_diag=1).
+- **Track 4:** H4A/H4B confirmed (S28 det value; quaternion B=(-1,-11) forms with
+  θ_Q0−θ_Q1=4η²η11² for n≤200). H4C uniform suppression falsified: under unit-covolume
+  normalization at σ=0.25 only A2 improves; under standard GKP lattice √π L_unit at
+  σ=0.25 A2/D4/E8/Leech gain +3.04/+4.37/+12.89/+38.51 dB, but at σ=0.35 D4/E8 become
+  worse than square (−0.38/−0.56 dB) while A2/Leech stay better.
+- **Track 5:** H5A cavity-to-Ruelle gap correlation falsified (max gap 0.06847 vs
+  nearest Δ=0.202107; G_max truncation-dependent ×9.73); H5B PASS (<0.21% error vs 1.5%);
+  OpenSCAD refined but not rendered (no binary).

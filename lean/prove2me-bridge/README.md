@@ -36,6 +36,44 @@ are used.
   positivity and tail bound for the 2D square lattice at argument `2s`, `s > 1`.
 - `NewmathBridge.mobius_coprime_detector_2_3` and
   `..._2_4`: Möbius primitivity detector at `gcd = 1` and `gcd = 2`.
+- `NewmathBridge.E8_shortest_vec_dominance`: the explicit Bourbaki `E_8` root
+  lattice `E8Lattice` has `0 < shortestNonzeroLength E8Lattice`, shortest
+  length `≤ √2` (attained by a root of squared norm `2`), and shortest length
+  is a lower bound for the norm of every nonzero lattice vector; corollary
+  `normShellCount_eq_zero_of_lt_shortest`: no lattice vectors of norm `r`
+  when `0 < r < shortestNonzeroLength`, and `E8_root_exists`: a nonzero root
+  of norm `√2` exists in `E8Lattice`.
+- `NewmathBridge.E8_epsteinZeta`: Epstein-zeta summability, positivity and
+  shortest-length tail dominance for `E_8` at every `s > 8`.
+- `NewmathBridge.gaussianPrimitiveCount_eq_mobiusSum`: the
+  `RationalLargeSieve.coprime_detector` Möbius sum over Gaussian norm
+  representations `x² + y² = N` equals the primitive Berggren parameter count
+  (coprime `(m,n)` pairs with `m² + n² = N`).
+
+`Prove2meBridge/GenericPoleCancellation.lean` adds the general finite cyclic
+group character orthogonality and pole-cancellation theorem:
+
+- `GenericPoleCancellation.character_orthogonality`: for `C_n` (`n ≥ 2`), any
+  nontrivial character `χ : Multiplicative (ZMod n) →* ℂˣ` satisfies
+  `(∑ g, (χ g : ℂ)) * R = 0` for every common residue `R`, proved via
+  `GenericPoleCancellation.character_sum_zero` and Mathlib's
+  `sum_hom_units_eq_zero`.
+- `GenericPoleCancellation.cyclic_character_sum_zero`,
+  `cyclic_cos_sum_zero`: the concrete additive character
+  `ζ_n = exp(2πi/n)` and `AddChar.zmodChar` give vanishing character and
+  cosine sums on `ZMod n`.
+- `GenericPoleCancellation.odd_cosine_combination`: for odd `n = 2m+1` and
+  `n ∤ j`, `1 + 2∑_{r=1}^m cos(2πjr/n) = 0`.
+- `GenericPoleCancellation.CyclicFormModel`, `model_character_orthogonality`,
+  `model_odd_cosine_pole_cancellation`: finite models carrying a negative
+  discriminant, order `n ≥ 2`, and a reduced primitive BQF set of cardinality
+  `n`; five concrete models `modelD5`, `modelD23`, `modelD31`, `modelD47`,
+  `modelD71` (discriminants `-20, -23, -31, -47, -71`, orders
+  `2, 3, 3, 5, 7`) and corollaries
+  `D5_character_pole_cancellation` … `D71_character_pole_cancellation`,
+  `D5_cosine_pole_cancellation` … `D71_cosine_pole_cancellation`,
+  `five_models_summary`.  This is finite-group algebra only, not an analytic
+  zeta proof.
 
 ## Build and axiom check
 
@@ -45,5 +83,5 @@ lake build
 lake env lean scripts/check_axioms.lean
 ```
 
-All 13 checked declarations depend only on the standard axioms
+All 40 checked declarations depend only on the standard axioms
 `[propext, Classical.choice, Quot.sound]`.

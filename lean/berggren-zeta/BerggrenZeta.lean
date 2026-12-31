@@ -11,6 +11,7 @@ import BerggrenZeta.ParabolicSubmonoid
 import BerggrenZeta.TwinForestD5
 import BerggrenZeta.CubicForestD23
 import BerggrenZeta.DihedralForestD47
+import BerggrenZeta.DihedralForestD71
 import BerggrenZeta.E8HarmonicDelta
 import BerggrenZeta.InducedJumpMap
 import BerggrenZeta.E8HarmonicTower
@@ -89,4 +90,14 @@ identity is formalized here.
   `C12_eq_sum`, and the conditional E8 root-shell witness
   `shellSum12_eq : shellSum12 R v = 1053696`, `e8_shell_P12_ne_zero`
   (explicit 240-root set and distribution not constructed here).
+-/
+
+/-! ### Round 30 additions
+
+* `BerggrenZeta.DihedralForestD71`: finite `D = -71` reflection symmetries
+  `Z_{Q2+} = Z_{Q2-}`, `Z_{Q3+} = Z_{Q3-}`, `Z_{Q4+} = Z_{Q4-}`, the exact
+  heptagonal cosine cancellation
+  `1 + 2 cos(2πj/7) + 2 cos(4πj/7) + 2 cos(6πj/7) = 0` for `j ∈ {1,2,3}`,
+  and finite `C_7` character algebra (no analytic `L`-function identification or
+  residue theorem claimed).
 -/

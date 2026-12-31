@@ -270,3 +270,39 @@ enumeration, and the `E4Δ`/`E6Δ`/`E4E6Δ` identifications remain outside this
 finite module.  All Round-29 declarations depend only on
 `[propext, Classical.choice, Quot.sound]`; no `sorry`, `admit`,
 `native_decide`, or new `axiom` occurs in either new module.
+
+## Round 30 Track 1 addition: finite `D = -71` dihedral class model
+
+`BerggrenZeta/DihedralForestD71.lean` formalizes the finite/algebraic `D = -71`
+`C_7`-class-character story:
+
+- reduced forms `Q1 = [1,1,18]`, `Q2± = [2,±1,9]`, `Q3± = [3,±1,6]`,
+  `Q4± = [4,±3,5]`, all of discriminant `-71`, and reflection symmetries
+  `Q2+/Q2-`, `Q3+/Q3-`, `Q4+/Q4-` via `(x,y) ↦ (x,-y)`;
+- representation-count and primitive-count bijections
+  `repCount_Q2p_eq_Q2m`, `repCount_Q3p_eq_Q3m`, `repCount_Q4p_eq_Q4m`, their
+  primitive versions, and formal coefficient equalities
+  `formalZ_Q2p_eq_Q2m`, `formalZ_Q3p_eq_Q3m`, `formalZ_Q4p_eq_Q4m` (and
+  primitive versions);
+- the primitive seventh root of unity `zeta7 = exp(2πi/7)` with
+  `zeta7_isPrimitiveRoot`, `zeta7_pow_sum_zero`, `cos_sum_zero`, and the exact
+  heptagonal pole-residue cancellation
+  `heptagonal_cancellation_1`, `heptagonal_cancellation_2`,
+  `heptagonal_cancellation_3`,
+  `heptagonal_cancellation_all :
+  1 + 2 cos(2πj/7) + 2 cos(4πj/7) + 2 cos(6πj/7) = 0` for `j ∈ {1,2,3}`,
+  together with `heptagonalCombination` and
+  `heptagonalCombination_diagonal_zero`;
+- finite `C_7` character algebra: `chi7`, `seventh_root_pow_seven`,
+  `chi7_sum_zero`, `chi7_sq_sum_zero`, `chi7_pow_seven`,
+  `symmetricCharacterCombination_eq_pair_sums`, `pair_sums_add`,
+  `chi7_coefficients_sum_zero`, and
+  `symmetricCharacterCombination_diagonal_zero`.
+
+Only the finite coefficient/character algebra is formalized.  Analytic
+Epstein series convergence, the common residue `2π/√71`, the identification
+with the three embeddings of LMFDB orbit `71.1.b.a` (dimension 3 over
+`3.3.49.1`), the primitive `1/ζ(2s)` factor, and entireness remain outside
+Lean and are stated as an analytic gap in the module docstring.  All Round-30
+declarations depend only on `[propext, Classical.choice, Quot.sound]`; no
+`sorry`, `admit`, `native_decide`, or new `axiom` occurs in the new module.
