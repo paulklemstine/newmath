@@ -85,3 +85,53 @@ This file records known corrections that override earlier drafts in this reposit
   D=47 cos-weighted L1,L2 match `47.1.b.a`; D=31 matches `31.1.b.a`; Tunnell verified to
   n≤2000 while quadruple-shell BSD claim falsified; Lean `CubicForestD23.lean`; parabolic
   summability improved to 19/20.
+
+## 7. Round 28 Track 2 Lean audit notes
+
+- **Directive E8 Gegenbauer formula correction.** The Round-28 directive quotes
+  `C_8^{(3)}(t) = 1/2(3003 t^8 - 5460 t^6 + 3150 t^4 - 588 t^2 + 21)`. This is
+  not the `d = 8` (`λ = (d-2)/2 = 3`) Gegenbauer polynomial: it fails the
+  Gegenbauer ODE `(1-t²)y'' - 7t y' + 112y = 0` and the 8D zonal Laplacian PDE.
+  The correct polynomial, used in `BerggrenZeta/E8HarmonicDelta.lean`, is
+  `11520 t^8 - 16128 t^6 + 6720 t^4 - 840 t^2 + 15` (with `C_8^{(3)}(1)=1287`).
+- **E8 root-shell Lean scope.** `E8HarmonicDelta.lean` proves the genuine
+  vector Laplacian vanishing for the zonal polynomial and evaluates the
+  root-power-sum `P8(v) = sum_r (r·v)^8 - 30(v·v)^4 = 144` and the zonal sum
+  `sum_r ‖v‖^8 C_8^{(3)}((r·v)/2) = 103680` **conditionally** on an abstract
+  `E8RootShell` carrying the exact multiplicities `(126,56,56,1,1)`. It does
+  not construct the explicit 240-root set or prove the distribution, the
+  power-sum invariant equivalence, weighted theta modularity, or `34560 Δ`.
+- **D = -47 and baseline scope.** `DihedralForestD47.lean` proves only finite
+  reflection bijections, coefficient equalities, golden-ratio residue-sum
+  algebra and `C_5` character identities; no analytic Epstein convergence,
+  residues, newform identification, or pole-free entireness is formalized.
+  The Round-27 `ParabolicSubmonoid.lean` bound remains only an upper bound
+  `δ ≤ 19/20` (no lower bound, sharp abscissa, continuation or spectral gap),
+  and `TwinForestD5.lean` remains a finite `ZMod 2` coefficient/local-factor
+  model, not an analytic two-forest identity.
+
+## 8. Round 28 directives, results and falsified claims
+
+- **Baseline corrections:** true `δ_AC=0.8289509287±2e-9`, not 0.703; Lean
+  `ParabolicSubmonoid` proves only an upper bound (`19/20`), not a two-sided bracket;
+  `TwinForestD5.lean` is finite Z/2 algebra only; no analytic “pole-free twin forest”
+  theorem; D=5 class-labelled difference has local/ζ(2s) factors and is not entire.
+- **Gegenbauer \(C_8^{(3)}\) directive formula is not the standard polynomial**; correct
+  `11520t^8-16128t^6+6720t^4-840t^2+15` (C8(1)=1287), giving `P8_zon=720 P8_Round27`.
+- **Turyn formula** literal `{(a+x,b+x,a+b+x)}` with full E8 gives `E8^3` (720 roots), not
+  Leech; corrected polarized Lepowsky–Meurman/Turyn construction.
+- **Track 1 correction to Round 27:** for p≥7 the reported resonance was a real |λ|=1
+  spectral-radius crossing, not a zero of det(I−L_{s,ρ}); corrected gaps larger by
+  ~0.015–0.042; Δ_p∈[0.202,0.287] for p=5..31 (corrected leading zeros; no uniform proof).
+- **LLM quantization falsifications:** Leech shell-3 1 bpw SQNR gain is +1.082 dB (Track4)
+  / +1.089 to +1.273 dB (Application2), below the +1.5 dB threshold; E8 shell6 is a single
+  W-orbit so balanced truncation infeasible; P8 bias unchanged. High-rate lattice G gains
+  are not fixed-rate SQNR gains. Leech 16.7M LUT hardware decode unverified; exhaustive
+  decode ~1.28 ms/block, 402.6 MB int8 codebook.
+- **Filter/device falsifications:** Λ_AC shows no consistent stopband/ripple advantage over
+  symmetric Cantor/quarter-wave controls; 30cm N=2 acoustic tube does not block low hum
+  (60 Hz T=.971, 200 Hz T=.771); high-whine only partial with transparent 3.414 kHz needle.
+  Low-hum blocking claim falsified. 2D fractal Weyl exponent would be 1+δ/2 or 1+δ, not δ;
+  no rigorous PR-to-cavity correspondence; lasing-gap claim speculative.
+- **E8 tower:** shell sums match E4Δ (k12), E6Δ (k14), E4E6Δ (k18), weight24 eigenforms
+  a2=540±12√144169 (k20); H20^W dim2 so P20 nonunique.

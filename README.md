@@ -8,7 +8,15 @@ significance, applications, sci-fi brainstorm). Round-6 agent reports live in `r
 theorem `BerggrenZeta.berggren_closed_form`), paper drafts in `paper/short-paper.md`
 and `paper/explicit-formula-note.md`; see `round7/EXECUTION_REPORT.md`.
 
-**Latest — Round 27 (`round27/SUMMARY.md`):** audit and scientific tests of the Round-26 paper/plan (`paper/pythagorean-trees-rational-scaling-audited-v26.tex`, 503 lines). Results: \(D=23\) raw cosine sums give dips resolving 15 zeros (offset 2e-5 at X=1e6), \(D=47\) exact cos-weighted \(L_1,L_2\) match `47.1.b.a`, \(D=31\) matches `31.1.b.a`; BGS misapplied to \(\Gamma_\theta\) (phase diagrams corrected), Tunnell theorem verified (0 mismatches n≤2000) but quadruple-shell BSD claim falsified; exact 8D harmonic \(P_8\) gives \(\theta_{E_8,P_8}=34560\Delta\); Maass \(r_2\)/group/length claims corrected; Lean `CubicForestD23.lean` added and parabolic bound improved to 19/20.
+**Latest — Round 28 (`round28/SUMMARY.md`):** five tracks + two application audits.
+Induced congruence Ruelle operator (corrected p≥7 resonance error; Δ_p∈[0.202,0.287]);
+Lean `DihedralForestD47.lean` and `E8HarmonicDelta.lean` (corrected C8, Laplacian theorem,
+8041 jobs); E8 harmonic tower P12/P14/P18/P20 (exact E4Δ, E6Δ, E4E6Δ, weight24 eigenforms);
+LLM quantization falsification (Leech shell3 +1.082 dB <1.5 dB criterion, E8 2-bit gains);
+TMM fractal filter (no consistent advantage, acoustic low-hum claim falsified); Application
+2/3 audits; 36/36 mandatory audit checks pass.
+
+**Round 27 (`round27/SUMMARY.md`):** audit and scientific tests of the Round-26 paper/plan (`paper/pythagorean-trees-rational-scaling-audited-v26.tex`, 503 lines). Results: \(D=23\) raw cosine sums give dips resolving 15 zeros (offset 2e-5 at X=1e6), \(D=47\) exact cos-weighted \(L_1,L_2\) match `47.1.b.a`, \(D=31\) matches `31.1.b.a`; BGS misapplied to \(\Gamma_\theta\) (phase diagrams corrected), Tunnell theorem verified (0 mismatches n≤2000) but quadruple-shell BSD claim falsified; exact 8D harmonic \(P_8\) gives \(\theta_{E_8,P_8}=34560\Delta\); Maass \(r_2\)/group/length claims corrected; Lean `CubicForestD23.lean` added and parabolic bound improved to 19/20.
 
 **Round 26 (`round26/SUMMARY.md`):** audit/correction of the latest synthesis paper
 (`paper/pythagorean-trees-rational-scaling-audited-v25.tex`, 421 lines) and the five
@@ -303,12 +311,13 @@ Bridge lemmas B1–B4 identified; gate reuse does not invalidate depth/degree bo
   round25/                              revised-paper audit/corrected LaTeX, D=5 forests, Hurwitz/Waldspurger negative, transfer/subtree dynamics, Lean boundary/Perron
   round26/                              latest-paper audit, D=23 GL2 identity, harmonic quadruples, Ruelle resonances, E8/Leech/Delta, Lean ParabolicSubmonoid
   round27/                              Round-26 paper/plan audit, D=23/31/47 zeros, BGS/Ruelle phase diagram, Tunnell/BSD tests, 8D E8 P8 harmonic, Maass corrections, Lean CubicForestD23/19-20 bound
-  lean/berggren-zeta/                   Lean 4 project (main theorem: berggren_closed_form; BoundaryCorrection, PerronKernel, ParabolicSubmonoid, TwinForestD5, CubicForestD23)
+  round28/                              induced Ruelle, Lean D=47/E8 harmonic, E8 tower P12-P20, LLM lattice quant, TMM fractal filter, Application 2/3 audits
+  lean/berggren-zeta/                   Lean 4 project (main theorem: berggren_closed_form; BoundaryCorrection, PerronKernel, ParabolicSubmonoid, TwinForestD5, CubicForestD23, DihedralForestD47, E8HarmonicDelta)
   lean/rational-scale/                  standalone Lean project: seed-splitting, rational values, formal class-group L-series inversion, Artin transport, PGL height zeta
   lean/gln-artin/                       Lean v4.34.1 project: gln global class field theory, Hilbert class fields and Artin transport instances
   lean/mzv/                             Lean project: MZV double-shuffle certificate fragments
   lean/catalog-additions/               standalone B2/G2 Witten instances + B2 spine (Catalog untouched)
-  paper/                                quarter-scaled-zeros-paper.md, rational-scale-principle-paper.md, pgl-height-zeta-rational-scale.md, classgroup-inverse-paper.md, cusp-primitive-waves-paper.md, round17-addendum.md, round18-addendum.md, round19-addendum.md, round21-addendum.md, README.md, short-paper.md, explicit-formula-note.md
+  paper/                                quarter-scaled-zeros-paper.md, rational-scale-principle-paper.md, pgl-height-zeta-rational-scale.md, classgroup-inverse-paper.md, cusp-primitive-waves-paper.md, round17-addendum.md, round18-addendum.md, round19-addendum.md, round21-addendum.md, round26-addendum.md, round27-addendum.md, round28-addendum.md, README.md, short-paper.md, explicit-formula-note.md
   FINAL_REPORT.md                       the consolidated final report (start here)
   briefs/                                the six raw research briefs + synthesis
     00-synthesis.md

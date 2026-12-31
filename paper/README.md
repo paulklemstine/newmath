@@ -20,6 +20,7 @@
 | 11 | `round26-addendum.md` | 100 | Round-26 results ledger | Corrections to latest synthesis paper and Frontier 1–5 outcomes (D=23, harmonic quadruples, Ruelle, E8/Leech, Lean parabolic). |
 | 12 | `pythagorean-trees-rational-scaling-audited-v26.tex` | 503 | Round-27 corrected LaTeX paper | Updated Round-26/27 audit version; see `round27-addendum.md`. |
 | 13 | `round27-addendum.md` | 100 | Round-27 results ledger | D=23/31/47 identifications and spectral tests, Ruelle/BGS phase diagram, Tunnell verification vs quadruple-shell falsification, 8D E8 P8 identity, Maass corrections, Lean CubicForestD23/19-20 bound. |
+| 14 | `round28-addendum.md` | 100 | Round-28 results ledger | Induced Ruelle, Lean D=47/E8 harmonic, E8 tower, LLM quantization, TMM fractal filter, Application 2/3 audits; see `round28/SUMMARY.md` and `ERRATA.md` §8. |
 | — | `short-paper.md` | 407 | Historical early draft (kept unchanged) | Early Round-2/3 short paper on Pythagorean tree zetas, imaginary quadratic class-group characters, and initial \(B_2\) observations. |
 | — | `quarter-scaled-zeros-paper.md` | 714 | Historical draft (kept unchanged) | Earlier standalone quarter-scaled-zeros paper; source draft for the main Round-17 synthesis. |
 | — | `explicit-formula-note.md` | 132 | Historical research note (kept unchanged) | Early explicit-formula note for primitive Pythagorean triangles by hypotenuse (\(\rho/2\) poles). |

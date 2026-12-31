@@ -41,3 +41,29 @@ import BerggrenZeta
 #print axioms BerggrenZeta.CubicForestD23.classCharacterCoeff_eq_lCoeff
 #print axioms BerggrenZeta.CubicForestD23.signedCoeff_eq_two_classCharacter
 #print axioms BerggrenZeta.CubicForestD23.primSigned_eq_two_primClassCharacter
+
+
+-- Round 28: D=-47 coefficient/class-character model
+#print axioms BerggrenZeta.DihedralForestD47.Q2p_eq_Q2m_neg_y
+#print axioms BerggrenZeta.DihedralForestD47.Q3p_eq_Q3m_neg_y
+#print axioms BerggrenZeta.DihedralForestD47.repCount_Q2p_eq_Q2m
+#print axioms BerggrenZeta.DihedralForestD47.repCount_Q3p_eq_Q3m
+#print axioms BerggrenZeta.DihedralForestD47.primRepCount_Q2p_eq_Q2m
+#print axioms BerggrenZeta.DihedralForestD47.formalZ_Q2p_eq_Q2m
+#print axioms BerggrenZeta.DihedralForestD47.phi_pole_residue_cancellation
+#print axioms BerggrenZeta.DihedralForestD47.goldenConj_eq_one_sub_goldenRatio
+#print axioms BerggrenZeta.DihedralForestD47.goldenRatio_quadratic
+#print axioms BerggrenZeta.DihedralForestD47.weight_sum_zero_at_phi
+#print axioms BerggrenZeta.DihedralForestD47.L1Combination_diagonal_zero
+#print axioms BerggrenZeta.DihedralForestD47.chi5_sum_zero
+#print axioms BerggrenZeta.DihedralForestD47.chi5_sq_sum_zero
+#print axioms BerggrenZeta.DihedralForestD47.pair_sum_quadratic
+#print axioms BerggrenZeta.DihedralForestD47.symmetric_coefficients_sum_zero
+#print axioms BerggrenZeta.DihedralForestD47.symmetricCharacterCombination_diagonal_zero
+
+-- Round 28: E8 degree-8 zonal harmonic and root-shell evaluation
+#print axioms BerggrenZeta.E8HarmonicDelta.zonal8_eq_C8
+#print axioms BerggrenZeta.E8HarmonicDelta.zonal8_harmonic
+#print axioms BerggrenZeta.E8HarmonicDelta.P8RootSum_eq_144
+#print axioms BerggrenZeta.E8HarmonicDelta.e8_root_shell_P8_ne_zero
+#print axioms BerggrenZeta.E8HarmonicDelta.P8ZonalShell_eq_103680

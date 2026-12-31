@@ -1,0 +1,38 @@
+PASS - exists pythagorean_zeta_round28_induced_ruelle.py 
+PASS - exists pythagorean_zeta_round28_e8_tower.py 
+PASS - exists round28_llm_lattice_quant.py 
+PASS - exists round28_photonic_tmm.py 
+PASS - exists round28_application2_llm_compression.py 
+PASS - exists round28_application3_devices.py 
+PASS - exists output_round28_induced_ruelle.txt 
+PASS - exists output_round28_e8_tower.txt 
+PASS - exists output_round28_llm_lattice_quant.txt 
+PASS - exists output_round28_photonic_tmm.txt 
+PASS - exists output_round28_application2_llm_compression.txt 
+PASS - exists output_round28_application3_devices.txt 
+PASS - theta_E8^3 q1=720 
+PASS - Leech theta q1=0 
+PASS - Leech shell n=2 = 196560 
+PASS - Leech shell n=3 = 16773120 
+PASS - 2^24 - Leech shell3 = 4096 
+PASS - E8 cumulative shells 0..5 = 56881 : 56881
+PASS - E8 shell 6 = 60480 
+PASS - 16-bit leftover = 8655 
+PASS - delta_AC 0.8289509287 in Track1 output 
+PASS - E8 tower ratios 1,-24,252,-1472,4830 present 
+PASS - E8 tower P8 zonal = 720*34560 tau 
+PASS - TMM optical energy rows parsed (12) : 12
+PASS - TMM max |R+T-1| < 1e-12 : 3.65e-13
+PASS - Application3 TMM energy 1.87e-14 reported 
+PASS - Application2 theta/Leech checks present 
+PASS - Track4 Leech SQNR 5.664 and scalar 4.582 present 
+PASS - Track4 Leech gain <1.5 dB falsification 
+PASS - Track1 delta range entries present 
+PASS - lake build exit 0 : Build completed successfully (8041 jobs).
+PASS - check_axioms exit 0 
+PASS - DihedralForestD47.lean exists 
+PASS - DihedralForestD47.lean no sorry/admit/native_decide 
+PASS - E8HarmonicDelta.lean exists 
+PASS - E8HarmonicDelta.lean no sorry/admit/native_decide 
+
+SUMMARY: 36 passed, 0 failed

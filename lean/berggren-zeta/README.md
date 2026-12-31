@@ -169,3 +169,50 @@ documented as an analytic gap in the module docstring.  No `sorry`, `admit`,
 `native_decide`, or new `axiom` is used in either Round-27 file; all checked
 declarations depend only on standard axioms (`[propext, Classical.choice,
 Quot.sound]`, with `Q2_eq_Q3_neg_y` using only `[propext, Quot.sound]`).
+
+## Round 28 Track 2 addition: `D = -47` dihedral class model and E8 zonal harmonic
+
+`BerggrenZeta/DihedralForestD47.lean` formalizes the finite/algebraic `D = -47`
+`C_5`-class-character story:
+
+- reduced forms `Q1 = [1,1,12]`, `Q2± = [2,±1,6]`, `Q3± = [3,±1,4]`, all
+  discriminant `-47`, and reflection symmetries `Q2⁺(x,y) = Q2⁻(x,-y)`,
+  `Q3⁺(x,y) = Q3⁻(x,-y)`;
+- representation-count and primitive-count bijections
+  `repCount_Q2p_eq_Q2m`, `repCount_Q3p_eq_Q3m`, their primitive versions, and
+  formal coefficient equalities `formalZ_Q2p_eq_Q2m`, `formalZ_Q3p_eq_Q3m`;
+- golden-ratio pole cancellation `phi_pole_residue_cancellation :
+  1 + (phi - 1) - phi = 0`, conjugate `goldenConj_eq_one_sub_goldenRatio`,
+  real weights `weight1`, `weight2` with `weight_sum_zero_at_phi` and
+  `L1Combination_diagonal_zero`, plus the conjugate `L2Combination`;
+- finite `C_5` character algebra: `chi5_sum_zero`, `chi5_sq_sum_zero`,
+  `chi5_pow_five`, pair-sum quadratics `pair_sum_quadratic` /
+  `pair_sum2_quadratic`, and `symmetricCharacterCombination_diagonal_zero`.
+
+Only the finite coefficient/character algebra is formalized.  Analytic
+Epstein series convergence, residues `2π/√47`, the identification with the
+two embeddings of LMFDB orbit `47.1.b.a`, primitive `1/ζ(2s)`, and entireness
+remain outside Lean and are stated as an analytic gap in the module docstring.
+
+`BerggrenZeta/E8HarmonicDelta.lean` uses the **corrected** degree-8
+Gegenbauer polynomial
+
+`C8(t) = 11520 t^8 - 16128 t^6 + 6720 t^4 - 840 t^2 + 15`
+
+(note: the `1/2(3003 t^8 - 5460 t^6 + 3150 t^4 - 588 t^2 + 21)` formula in
+some Round-28 drafts is not `C_8^{(3)}` and fails harmonicity).  It proves:
+
+- `zonal8_eq_C8` and the genuine Mathlib Fréchet-Laplacian theorem
+  `zonal8_harmonic`: for `‖u‖ = 1`, `Laplacian.laplacian (zonal8 u) = 0` on
+  `EuclideanSpace ℝ (Fin 8)`;
+- conditional on `E8RootShell R v` (240 roots, exact inner-product
+  multiplicities `(126,56,56,1,1)` at values `(0,1,-1,2,-2)`), the root-power
+  sum `P8RootSum R v = 144` (`P8RootSum_eq_144`) and nonvanishing
+  `e8_root_shell_P8_ne_zero`;
+- the zonal shell sum `P8ZonalShell R v = 103680` (`P8ZonalShell_eq_103680`).
+
+The explicit 240-root E8 set, its distribution proof, the power-sum invariant
+equivalence, weighted-theta modularity and the `34560 Δ` identity are not
+formalized here.  All Round-28 declarations depend only on standard axioms
+`[propext, Classical.choice, Quot.sound]`; no `sorry`, `admit`,
+`native_decide`, or new `axiom` occurs in the new modules.
