@@ -22,6 +22,8 @@ import BerggrenZeta.QuaternionX015
 import BerggrenZeta.QuaternionNormBounds
 import BerggrenZeta.BrandtHeckeCommutativity
 import BerggrenZeta.Gegenbauer24DTower
+import BerggrenZeta.SchottkyGenus4Gram
+import BerggrenZeta.BrandtLevel14Commutativity
 
 /-!
 # The Berggren-tree zeta function
@@ -172,4 +174,21 @@ identity is formalized here.
   Laplacian, and `laplacianPoly_Zpoly : laplacianPoly d (Zpoly d k u) = 0`
   for all `d ≥ 3`, all `k`, and unit `u`; explicit `d = 24` (`λ = 11`) tower
   `laplacianPoly_Zpoly24` and degree-2 witness `P2_24`, `laplacianPoly_P2_24`.
+-/
+
+
+/-! ### Round 35 additions
+
+* `BerggrenZeta.SchottkyGenus4Gram`: `4 × 4` Gram matrix `T4` of four real
+  vectors, positive semidefiniteness, `GL₄(ℤ)` determinant invariance
+  (`det(Uᵀ T U) = det T` for `det U = ±1`), even-lattice diagonal parity, and
+  the canonical `D₄` root Gram matrix `TD4` with exact determinant `4`, leading
+  principal minors `2, 3, 4, 4`, and positive definiteness via an exact
+  sum-of-squares completion (`TD4R_posDef`).
+* `BerggrenZeta.BrandtLevel14Commutativity`: level-14 (`X₀(14)`, `h = 2`)
+  Brandt matrices `B14(3) = [[1,3],[3,1]]`, `B14(5) = [[3,3],[3,3]]`,
+  commutativity, Eisenstein eigenvectors with eigenvalues `p + 1`, cusp
+  eigenvectors with `a₃(f14) = -2`, `a₅(f14) = 0`, Ramanujan–Petersson checks,
+  finite eta-product coefficients of `f14 = η(τ)η(2τ)η(7τ)η(14τ)`, and
+  theta-vector identities.
 -/

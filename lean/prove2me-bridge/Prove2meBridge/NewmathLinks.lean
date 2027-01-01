@@ -8,6 +8,7 @@ import Prove2meBridge.FiniteAbelianPoleCancellation
 import Prove2meBridge.NonAbelianTraceCancellation
 import Prove2meBridge.SiegelGramInvariance
 import Prove2meBridge.AffineCoboundaryInvariance
+import Prove2meBridge.MacWilliamsDualCertificate
 
 /-!
 # Newmath bridge corollaries
@@ -561,5 +562,55 @@ theorem affine_conj_right_mod_p (p : ℕ)
         (AffineCoboundaryInvariance.translation v0) =
       (g.1, g.2 + AffineCoboundaryInvariance.coboundary g.1 v0) :=
   AffineCoboundaryInvariance.conj_right_mod_p p g v0
+
+/-! ## Finite-dimensional LP weak duality and Round-34 MacWilliams dual certificate (Round 35) -/
+
+/-- General finite-dimensional LP weak duality over `ℚ`: primal `A x ≤ b`,
+`x ≥ 0` and dual `Aᵀ y ≥ c`, `y ≥ 0` imply `c ⬝ᵥ x ≤ b ⬝ᵥ y`. -/
+theorem macwilliams_lp_weak_duality {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℚ)
+    (b : Fin m → ℚ) (c : Fin n → ℚ) (x : Fin n → ℚ) (y : Fin m → ℚ)
+    (hx : ∀ j, 0 ≤ x j)
+    (hAx : ∀ i, (A *ᵥ x) i ≤ b i)
+    (hy : ∀ i, 0 ≤ y i)
+    (hAty : ∀ j, c j ≤ (Aᵀ *ᵥ y) j) :
+    c ⬝ᵥ x ≤ b ⬝ᵥ y :=
+  MacWilliamsDualCertificate.lp_weak_duality A b c x y hx hAx hy hAty
+
+/-- The exact Round-34 constants `alphaCert = 5009/400`,
+`yCert = 423299135319721/604462909807314587353088` and `U1 = 1/S₂₄(α/4)`
+satisfy all four hypotheses of the concrete two-shell LP. -/
+theorem macwilliams_concrete_lp_hypotheses :
+    (∀ j, 0 ≤ MacWilliamsDualCertificate.lpx j) ∧
+    (∀ i, (MacWilliamsDualCertificate.lpA *ᵥ MacWilliamsDualCertificate.lpx) i ≤
+      MacWilliamsDualCertificate.lpb i) ∧
+    (∀ i, 0 ≤ MacWilliamsDualCertificate.lpy i) ∧
+    (∀ j, MacWilliamsDualCertificate.lpc j ≤
+      (MacWilliamsDualCertificate.lpAᵀ *ᵥ MacWilliamsDualCertificate.lpy) j) :=
+  MacWilliamsDualCertificate.concrete_lp_hypotheses
+
+/-- Concrete weak-duality conclusion for the Round-34 two-shell subproblem. -/
+theorem macwilliams_concrete_weak_duality :
+    MacWilliamsDualCertificate.lpc ⬝ᵥ MacWilliamsDualCertificate.lpx ≤
+      MacWilliamsDualCertificate.lpb ⬝ᵥ MacWilliamsDualCertificate.lpy :=
+  MacWilliamsDualCertificate.concrete_weak_duality
+
+/-- The explicit numerical weak-duality upper bound
+`1/16777216 ≤ 520 y + (1-y)/16777216 + (16777215/16777216)(U₁ - y)`. -/
+theorem macwilliams_concrete_lp_upper_bound :
+    (1 / 16777216 : ℚ) ≤ 520 * MacWilliamsDualCertificate.yCert +
+      (1 / 16777216) * (1 - MacWilliamsDualCertificate.yCert) +
+      (16777215 / 16777216) *
+        (MacWilliamsDualCertificate.U1 - MacWilliamsDualCertificate.yCert) :=
+  MacWilliamsDualCertificate.concrete_lp_upper_bound
+
+/-- Every primal-feasible point of the concrete two-shell LP obeys the dual
+upper bound. -/
+theorem macwilliams_concrete_lp_optimal_upper_bound (x : Fin 2 → ℚ)
+    (hx : ∀ j, 0 ≤ x j)
+    (hAx : ∀ i, (MacWilliamsDualCertificate.lpA *ᵥ x) i ≤
+      MacWilliamsDualCertificate.lpb i) :
+    MacWilliamsDualCertificate.lpc ⬝ᵥ x ≤
+      MacWilliamsDualCertificate.lpb ⬝ᵥ MacWilliamsDualCertificate.lpy :=
+  MacWilliamsDualCertificate.concrete_lp_optimal_upper_bound x hx hAx
 
 end NewmathBridge

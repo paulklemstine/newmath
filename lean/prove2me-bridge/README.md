@@ -240,3 +240,40 @@ formalized here, and the relation to the Round-33 numerical null control is
 the algebraic conjugacy stated above. All new declarations depend only on
 `[propext, Classical.choice, Quot.sound]` (or a subset); no `sorry`, `admit`,
 `native_decide`, or new `axiom` occurs in the new module.
+
+## Round 35 Track 1 addition: finite-dimensional LP weak duality and MacWilliams certificate
+
+`Prove2meBridge/MacWilliamsDualCertificate.lean` proves over `ℚ`:
+
+- **General weak duality** `lp_weak_duality`: for
+  `A : Matrix (Fin m) (Fin n) ℚ`, `b : Fin m → ℚ`, `c : Fin n → ℚ`, if
+  `x ≥ 0`, `A *ᵥ x ≤ b`, `y ≥ 0`, and `c ≤ Aᵀ *ᵥ y`, then
+  `c ⬝ᵥ x ≤ b ⬝ᵥ y`, using the exact identity
+  `b·y - c·x = ∑ i, yᵢ (bᵢ - (Ax)ᵢ) + ∑ j, xⱼ ((Aᵀy)ⱼ - cⱼ)`.
+- **Round-34 constants**: `alphaCert = 5009/400` and
+  `yCert = 423299135319721/604462909807314587353088` from
+  `experiments/output_round34_leech_macwilliams.txt` (benchmark
+  `(Δ,σ)=(0.15,0.20)`), and `U1 = 1/S₂₄(α/4)` with
+  `U1_eq_inv_taylor24`.
+- **Concrete two-shell LP**: `shellW0 = 1/16777216`,
+  `shellW1 = 16777215/16777216`, `lpA = [[shellW0,shellW1],[1,0],[0,1]]`,
+  `lpb = [520,1,1]`, `lpc = [shellW0,shellW1*U1]`, `lpx = [1,0]`,
+  `lpy = [yCert,shellW0*(1-yCert),shellW1*(U1-yCert)]`; Lean proves all four
+  hypotheses (`concrete_lp_hypotheses`), weak duality
+  (`concrete_weak_duality`), `c ⬝ᵥ x = 1/16777216` (`concrete_left_value`),
+  and the explicit bound
+  `1/16777216 ≤ 520*y + (1-y)/16777216 + (16777215/16777216)*(U1-y)`
+  (`concrete_lp_upper_bound`), plus the universal primal-feasible version
+  `concrete_lp_optimal_upper_bound`.
+
+`NewmathBridge` re-exports `macwilliams_lp_weak_duality`,
+`macwilliams_concrete_lp_hypotheses`,
+`macwilliams_concrete_weak_duality`,
+`macwilliams_concrete_lp_upper_bound`, and
+`macwilliams_concrete_lp_optimal_upper_bound`.
+
+Honest scope: only the general finite-dimensional LP duality theorem and the
+small exact two-shell subproblem are formalized in Lean. The full 10000-shell
+24D Leech LP, the continuous dual certificate with rational `π`/`ln y`
+brackets, `F_hi`, and the Monte-Carlo fidelity remain Python-certified in
+Round 34; they are not re-proved here.

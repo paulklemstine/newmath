@@ -1,0 +1,196 @@
+====================================================================================================
+ROUND 35 / TRACK 2: MULTI-GRAM GENUS-4 SCHOTTKY J8, GL4(Z) INVARIANCE,
+                       GENUS-3 NIEMEIER MIYAWAKI ALIGNMENT AND 3-LOOP LEECH GAP
+====================================================================================================
+Python 3.12.3; numpy 2.5.2; fpylll True; sympy True
+Convention: for an even lattice L and half-integral symmetric g x g T,
+  r_L^{(g)}(T) = #{(v1,...,vg) in L^g : v_i.v_j = (2T)_{ij}} = coefficient of q^T
+  in Theta_L^{(g)}(Omega) = sum_{(v_i)} exp(pi i tr(Gram(v) Omega)), q^T=exp(2pi i tr(T Omega)).
+  G = 2T is the integral Gram matrix of the ordered tuple; det(2T)=det(G).
+Reuses exact lattice/root enumerations from
+  experiments/pythagorean_zeta_round34_genus34_schottky.py
+/home/raver1975/lean is read-only and is never touched.
+
+====================================================================================================
+H2A: GENUS-4 SCHOTTKY FORM J8 AND GL4(Z) INVARIANCE
+====================================================================================================
+[H2A-0] Aut(L)-orbit certification for shell-2 helper counts
+  W(E8) BFS on E8 shell2: visited=2160 of 2160 (single orbit: True)
+  W(D16) BFS on D16+ shell2 from 4e: visited=32 (orbit size 32; total shell2 61920)
+  W(D16) BFS on D16+ shell2 from four+-2: visited=29120 (orbit size 29120; total shell2 61920)
+  W(D16) BFS on D16+ shell2 from spinor: visited=32768 (orbit size 32768; total shell2 61920)
+  Note: W(D16) is a subgroup of Aut(D16+); the BFS confirms the exact W(D16)-orbits.
+  Orbits used: E8^2 under W(E8)^2 x S2 sizes 2160,2160,57600;
+                 D16+ under W(D16) sizes 32,29120,32768.
+
+[H2A-1] The four unimodular-inequivalent positive-definite Gram matrices G=2T
+  D4: G=2T=[[2, -1, 0, 0], [-1, 2, -1, -1], [0, -1, 2, 0], [0, -1, 0, 2]]; det=4; leading minors=[2, 3, 4, 4]; positive definite=True; published J8 ratio=1
+  A4: G=2T=[[2, -1, 0, 0], [-1, 2, -1, 0], [0, -1, 2, -1], [0, 0, -1, 2]]; det=5; leading minors=[2, 3, 4, 5]; positive definite=True; published J8 ratio=-1
+  A3+A1: G=2T=[[2, -1, 0, 0], [-1, 2, -1, 0], [0, -1, 2, 0], [0, 0, 0, 2]]; det=8; leading minors=[2, 3, 4, 8]; positive definite=True; published J8 ratio=2
+  A2+A2: G=2T=[[2, -1, 0, 0], [-1, 2, 0, 0], [0, 0, 2, -1], [0, 0, -1, 2]]; det=9; leading minors=[2, 3, 6, 9]; positive definite=True; published J8 ratio=6
+  Pairwise unimodular inequivalence: det(G) = 4, 5, 8, 9 are pairwise distinct,
+  and det(U^T G U) = det(U)^2 det(G) = det(G) for every U in GL4(Z).
+
+[H2A-2] Genus-4 counts on the Schottky Gram matrices
+  Igusa: 5160960 J8 = Theta_{E8^2}^{(4)} - Theta_{D16+}^{(4)}, 5160960 = 2^14 * 3^2 * 5 * 7
+  name | G=2T | r_E8^2^(4) | r_D16+^(4) | difference | difference/5160960 | published
+  D4 | [[2, -1, 0, 0], [-1, 2, -1, -1], [0, -1, 2, 0], [0, -1, 0, 2]] | 7257600 | 2096640 | 5160960 | 1 | 1
+  A4 | [[2, -1, 0, 0], [-1, 2, -1, 0], [0, -1, 2, -1], [0, 0, -1, 2]] | 11612160 | 16773120 | -5160960 | -1 | -1
+  A3+A1 | [[2, -1, 0, 0], [-1, 2, -1, 0], [0, -1, 2, 0], [0, 0, 0, 2]] | 203212800 | 192890880 | 10321920 | 2 | 2
+  A2+A2 | [[2, -1, 0, 0], [-1, 2, 0, 0], [0, 0, 2, -1], [0, 0, -1, 2]] | 399974400 | 369008640 | 30965760 | 6 | 6
+  A2+2A1 | [[2, -1, 0, 0], [-1, 2, 0, 0], [0, 0, 2, 0], [0, 0, 0, 2]] | 1799884800 | 1861816320 | -61931520 | -12 | -12
+  A1^4 | [[2, 0, 0, 0], [0, 2, 0, 0], [0, 0, 2, 0], [0, 0, 0, 2]] | 9064742400 | 8858304000 | 206438400 | 40 | 40
+  All four required ratios match [1,-1,2,6]: True
+  All six ratios match [-1,2,6,-12,40]+D4: True
+  Consistency with Igusa J8: constant term 1-1=0 (cusp form);
+  nonzero at D4: r_E8^2-r_D16+ = 5160960 = 2^14*3^2*5*7;
+  dim S8(Sp8(Z)) = 1 and J8 is its generator in this normalization.
+
+[H2A-3] Falsification check: g<=3 vanishing r_E8^2 - r_D16+ = 0
+  g=1: 1 matrix, 0 differences; g=2: 5 matrices; g=3: 27 matrices with off-diag in {-1,0,1}
+  total g=1..3 tested=33, nonzero differences=0
+  Reason: S8(Sp_2)=S8(Sp_4)=S8(Sp_6)={0}, and both theta series have constant term 1.
+
+[H2A-4] Exact GL4(Z) invariance under random unimodular basis changes U
+  Transformation: G -> G' = U^T G U, det(U)=+-1; for (v1..v4) with Gram G,
+  the tuple w_i = sum_j U_{ji} v_j has Gram G'; this bijection proves r_L(G')=r_L(G).
+  base | trial | det(U) | diag(G') | G' | r_E8^2(G') | r_D16+(G') | diff | invariant?
+  D4 | 0 | U=[[1, 1, 0, 0], [0, 1, 0, 0], [0, 0, 1, 1], [0, 0, 0, 1]] | det(U)=1 | diag(G')=[2, 2, 2, 4] | G'=[[2, 1, 0, 0], [1, 2, -1, -2], [0, -1, 2, 2], [0, -2, 2, 4]] | r_E8^2=7257600 | r_D16+=2096640 | diff=5160960 | invariant=True
+  D4 | 1 | U=[[0, 0, -1, 1], [0, 1, 0, 0], [0, 0, 1, 0], [1, 0, 0, 0]] | det(U)=-1 | diag(G')=[2, 2, 2, 4] | G'=[[2, -1, 0, 0], [-1, 2, 0, -1], [0, 0, 4, -2], [0, -1, -2, 2]] | r_E8^2=7257600 | r_D16+=2096640 | diff=5160960 | invariant=True
+  D4 | 2 | U=[[0, 1, 1, 0], [1, 0, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]] | det(U)=-1 | diag(G')=[2, 2, 2, 4] | G'=[[2, -1, -2, -1], [-1, 2, 2, 0], [-2, 2, 4, 0], [-1, 0, 0, 2]] | r_E8^2=7257600 | r_D16+=2096640 | diff=5160960 | invariant=True
+  D4 | 3 | U=[[1, 0, 0, 0], [0, 1, 1, 0], [0, 0, 1, 0], [0, 0, 0, 1]] | det(U)=1 | diag(G')=[2, 2, 2, 2] | G'=[[2, -1, -1, 0], [-1, 2, 1, -1], [-1, 1, 2, -1], [0, -1, -1, 2]] | r_E8^2=7257600 | r_D16+=2096640 | diff=5160960 | invariant=True
+    base counts for D4: E8^2=7257600, D16+=2096640, diff=5160960; tries=6
+  A4 | 0 | U=[[1, 0, 0, 0], [0, 1, 0, -1], [0, 0, 1, 0], [0, 0, 0, 1]] | det(U)=1 | diag(G')=[2, 2, 2, 4] | G'=[[2, -1, 0, 1], [-1, 2, -1, -2], [0, -1, 2, 0], [1, -2, 0, 4]] | r_E8^2=11612160 | r_D16+=16773120 | diff=-5160960 | invariant=True
+  A4 | 1 | U=[[0, 0, 1, 0], [0, 1, 0, -1], [1, 0, 0, 0], [0, 0, 0, 1]] | det(U)=-1 | diag(G')=[2, 2, 2, 4] | G'=[[2, -1, 0, 0], [-1, 2, -1, -2], [0, -1, 2, 1], [0, -2, 1, 4]] | r_E8^2=11612160 | r_D16+=16773120 | diff=-5160960 | invariant=True
+  A4 | 2 | U=[[0, 0, 0, 1], [-1, 1, 0, 0], [0, 0, 1, 0], [1, 0, 0, 0]] | det(U)=-1 | diag(G')=[2, 2, 2, 4] | G'=[[4, -2, 0, 1], [-2, 2, -1, -1], [0, -1, 2, 0], [1, -1, 0, 2]] | r_E8^2=11612160 | r_D16+=16773120 | diff=-5160960 | invariant=True
+  A4 | 3 | U=[[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 1], [0, 0, 0, 1]] | det(U)=1 | diag(G')=[2, 2, 2, 2] | G'=[[2, -1, 0, 0], [-1, 2, -1, -1], [0, -1, 2, 1], [0, -1, 1, 2]] | r_E8^2=11612160 | r_D16+=16773120 | diff=-5160960 | invariant=True
+    base counts for A4: E8^2=11612160, D16+=16773120, diff=-5160960; tries=9
+  A3+A1 | 0 | U=[[1, 0, 0, 0], [0, -1, 0, 0], [0, 0, 1, -1], [0, 0, 0, 1]] | det(U)=-1 | diag(G')=[2, 2, 2, 4] | G'=[[2, 1, 0, 0], [1, 2, 1, -1], [0, 1, 2, -2], [0, -1, -2, 4]] | r_E8^2=203212800 | r_D16+=192890880 | diff=10321920 | invariant=True
+  A3+A1 | 1 | U=[[1, 0, 0, 0], [0, 0, 1, 0], [-1, 1, 0, 0], [0, 0, 0, 1]] | det(U)=-1 | diag(G')=[2, 2, 2, 4] | G'=[[4, -2, 0, 0], [-2, 2, -1, 0], [0, -1, 2, 0], [0, 0, 0, 2]] | r_E8^2=203212800 | r_D16+=192890880 | diff=10321920 | invariant=True
+  A3+A1 | 2 | U=[[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, -1, 1]] | det(U)=1 | diag(G')=[2, 2, 2, 4] | G'=[[2, -1, 0, 0], [-1, 2, -1, 0], [0, -1, 4, -2], [0, 0, -2, 2]] | r_E8^2=203212800 | r_D16+=192890880 | diff=10321920 | invariant=True
+  A3+A1 | 3 | U=[[0, 0, 0, 1], [0, -1, 1, 0], [0, 0, 1, 0], [-1, 0, 0, 0]] | det(U)=-1 | diag(G')=[2, 2, 2, 2] | G'=[[2, 0, 0, 0], [0, 2, -1, 1], [0, -1, 2, -1], [0, 1, -1, 2]] | r_E8^2=203212800 | r_D16+=192890880 | diff=10321920 | invariant=True
+    base counts for A3+A1: E8^2=203212800, D16+=192890880, diff=10321920; tries=25
+  A2+A2 | 0 | U=[[0, 0, 0, 1], [0, 0, 1, 0], [1, 0, 0, 0], [0, 1, 1, 0]] | det(U)=-1 | diag(G')=[2, 2, 2, 4] | G'=[[2, -1, -1, 0], [-1, 2, 2, 0], [-1, 2, 4, -1], [0, 0, -1, 2]] | r_E8^2=399974400 | r_D16+=369008640 | diff=30965760 | invariant=True
+  A2+A2 | 1 | U=[[0, 0, 0, 1], [0, 1, 0, 0], [0, 0, 1, 0], [1, 0, 0, 1]] | det(U)=-1 | diag(G')=[2, 2, 2, 4] | G'=[[2, 0, -1, 2], [0, 2, 0, -1], [-1, 0, 2, -1], [2, -1, -1, 4]] | r_E8^2=399974400 | r_D16+=369008640 | diff=30965760 | invariant=True
+  A2+A2 | 2 | U=[[0, 0, 0, 1], [0, 1, -1, 0], [1, 0, 0, 0], [0, 0, 1, 0]] | det(U)=1 | diag(G')=[2, 2, 2, 4] | G'=[[2, 0, -1, 0], [0, 2, -2, -1], [-1, -2, 4, 1], [0, -1, 1, 2]] | r_E8^2=399974400 | r_D16+=369008640 | diff=30965760 | invariant=True
+  A2+A2 | 3 | U=[[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 1, 1]] | det(U)=1 | diag(G')=[2, 2, 2, 2] | G'=[[2, -1, 0, 0], [-1, 2, 0, 0], [0, 0, 2, 1], [0, 0, 1, 2]] | r_E8^2=399974400 | r_D16+=369008640 | diff=30965760 | invariant=True
+    base counts for A2+A2: E8^2=399974400, D16+=369008640, diff=30965760; tries=8
+  GL4(Z) invariance summary: tested=16, failures=0
+  FALSIFICATION: PASS
+
+====================================================================================================
+H2B: 24D NIEMEIER GENUS-3 GRAM DIFFERENCES, MIYAWAKI F12 AND 3-LOOP LEECH GAP
+====================================================================================================
+[H2B-1] Root counts and genus-1 theta constants of the 24D Niemeier lattices
+  Lattice | roots | c_L in theta_L=E4^3+c_L Delta
+  E8^3 | 720 | 0
+  D24+ | 1104 | 384
+  A24 | 600 | -120
+  D12^2 | 528 | -192
+  Lambda24 | 0 | -720
+
+[H2B-2] Exact genus-3 root-shell counts r_L^{(3)}(T3) = coefficient at q^T3
+  T3 label | G=2T3 | E8^3 | D24+ | A24 | D12^2 | Lambda24
+  A3 Cartan | [[2, -1, 0], [-1, 2, -1], [0, -1, 2]] | 1088640 | 4177536 | 607200 | 401280 | 0
+  A3 alt (N0) | [[2, 1, 1], [1, 2, 1], [1, 1, 2]] | 1088640 | 4177536 | 607200 | 401280 | 0
+  A2+A1 | [[2, -1, 0], [-1, 2, 0], [0, 0, 2]] | 22256640 | 81607680 | 12751200 | 8616960 | 0
+  A2+A1 alt | [[2, 1, 0], [1, 2, 0], [0, 0, 2]] | 22256640 | 81607680 | 12751200 | 8616960 | 0
+  A1^3 | [[2, 0, 0], [0, 2, 0], [0, 0, 2]] | 219024000 | 781393536 | 127512000 | 87322752 | 0
+  Consistency: A3 Cartan == A3 alt counts; A2+A1 Cartan == A2+A1 alt counts:
+    A3 equal: True; A2+A1 equal: True
+  Lambda24 column is 0 for every root-shell Gram matrix because Leech has no roots.
+
+[H2B-3] Pairwise 3x3 Gram-matrix differences among E8^3, D24+, D12^2, Lambda24
+  pair | root counts | genus-1 theta difference | diff(A3) | diff(A2+A1) | diff(A1^3)
+  E8^3 - D24+ | 720,1104 | -384*Delta | -3088896 | -59351040 | -562369536
+  E8^3 - D12^2 | 720,528 | 192*Delta | 687360 | 13639680 | 131701248
+  E8^3 - Lambda24 | 720,0 | 720*Delta | 1088640 | 22256640 | 219024000
+  D24+ - D12^2 | 1104,528 | 576*Delta | 3776256 | 72990720 | 694070784
+  D24+ - Lambda24 | 1104,0 | 1104*Delta | 4177536 | 81607680 | 781393536
+  D12^2 - Lambda24 | 528,0 | 528*Delta | 401280 | 8616960 | 87322752
+  None of the 6 pairwise differences is a scalar multiple of F12:
+  each has nonzero genus-1 theta (root count difference != 0), while F12 is a genus-3 cusp form
+  with zero genus-1 theta (Phi(F12)=0).
+
+[H2B-4] Nagaoka-Takemori decomposition and Miyawaki F12 alignment
+  Theta_L^(3) = E4(3)^3 + c0(h) Y12 + c1(h) X12 + c2(h) F12
+  c0=24h-720, c1=48(h-30)^2, c2=24(h-30)(2h^2+48h+1571)
+  T3 | (Y12,X12,F12) recovered | published Miyawaki
+  A3 alt (N0) | (Fraction(1, 1), Fraction(1, 1), Fraction(1, 1)) | (1, 1, 1)
+  A2+A1 alt | (Fraction(7674, 1), Fraction(84, 1), Fraction(18, 1)) | (7674, 84, 18)
+  A1^3 | (Fraction(114476, 1), Fraction(1132, 1), Fraction(164, 1)) | (114476, 1132, 164)
+  Exact match with published Miyawaki table: True
+  Pure-F12 combination: 253*Theta_E8^3 - 55*Theta_D24+ - 230*Theta_D12^2 + 32*Theta_Lambda24
+  (kills E4^3, Y12, X12 exactly by the c0,c1 linear system)
+  T3 | value | value/(-46632960) | F12(T3)
+  A3 alt (N0) | -46632960 | 1 | 1
+  A2+A1 alt | -839393280 | 18 | 18
+  A1^3 | -7647805440 | 164 | 164
+  Since S12(Sp6(Z)) = C F12 is 1-dimensional (Miyawaki lift), this is an exact
+  alignment with the unique normalized weight-12 genus-3 cusp form.
+  Round-34 genus-1-cancelling combination F = 15 D24+ - 23 E8^3 + 8 Lambda24:
+  T3 | F(T3) | F(T3)/529920 = X12(T3)+70 F12(T3)
+  A3 alt (N0) | 37624320 | 71
+  A2+A1 alt | 712212480 | 1344
+  A1^3 | 6683351040 | 12612
+
+[H2B-5] 3-loop Leech spectral gap min det(2T3) over T3>0 with r_Lambda24^(3)(T3)>0
+  Leech minimum norm^2 = 4, so every nonzero vector has G_ii = 2*T_ii >= 4 (even).
+  Enumerating Minkowski-reduced integral even-diagonal 3x3 Gram matrices with diagonal >=4
+  and det < 32 gives only two GL3(Z)-equivalence classes:
+    det 20: diag (4,4,4), off-diag class of (+-2,+-2,+-1)
+    det 24: diag (4,4,6), off-diag class of (+-2,+-2,+-2)
+  (sign/permutation equivalence verified below).
+  reduced matrices with 0<det<32: count=16, det values=[20, 24]
+  equivalence classes under sign flips/permutations:
+    det=20 diag=((4, 4, 4),) off-canonical=(-2, -2, -1) multiplicity=12
+    det=24 diag=((4, 4, 6),) off-canonical=(-2, -2, -2) multiplicity=4
+  All det<32 reduced matrices are sign/permutation equivalent to one of:
+    rep20 = [[4,-2,-2],[-2,4,-1],[-2,-1,4]] (det 20)
+    rep24 = [[4,-2,-2],[-2,4,-2],[-2,-2,6]] (det 24)
+  All reduced det<32 equivalent to rep20/rep24: True
+  Completeness bound: for a Minkowski-reduced form with A=g11<=B=g22<=C=g33, |a|,|b|<=A/2, |c|<=B/2,
+  det = (AB-a^2)C + 2abc - A c^2 - B b^2 >= (3/4) A B (B-A).  If B>A then A>=4,B>=6 gives
+  det >= (3/4)*4*6*2 = 36 > 31.  Hence det<32 forces A=B=4; then direct enumeration of
+  a,b,c in [-2,2] and even C>=4 gives only (C=4,det=20) and (C=6,det=24) below 32.
+
+  Leech integer basis determinant det(B) = 68719476736 = 2^36 (scaled by 1/sqrt(8): covolume 1)
+  Leech shell-2 count = 196560; histogram (standard inner products) = {-4: 1, -2: 4600, -1: 47104, 0: 93150, 1: 47104, 2: 4600, 4: 1}
+  r_Leech(rep20, det 20) = 0; sample mismatches=0; per fixed v2=0
+  r_Leech(rep32=2*A3, det 32, T3=[[2, 1, 1], [1, 2, 1], [1, 1, 2]]) = 805620816000; sample mismatches=0; per fixed v2=891
+  Computing Leech shell-3 count for rep24 (norms 4,4,6; dots -2,-2,-2):
+    Leech shell-3 total (unconstrained) = 16773120 (theta coefficient 16773120; match=True; time 23.82 s)
+    r_Leech(v1 shell2, v2 shell2 with v1.v2=-2; v3 shell3 with dots -2,-2) = 0 (time 24.05 s)
+    By Co0 pair transitivity on shell-2 pairs with inner product -2, this is the
+    coefficient r_Leech^(3)(rep24) for all sign/permutation equivalents.
+  Leech minimum det(2T3) with r>0: 32 (rep20=0, rep24=0, rep32=805620816000>0)
+
+  Root-bearing Niemeier lattices: minimum det(2T3) with r>0
+  Gram A3 = [[2,-1,0],[-1,2,-1],[0,-1,2]] has det=4; positive-definite even-diagonal
+  integral 3x3 matrices with diag >=2 have determinant even and min positive determinant 4
+  (reduced enumeration: det 6,4,8 for diag (2,2,2); no det 2).
+  rep A3 Gram [[2, -1, 0], [-1, 2, -1], [0, -1, 2]], det=4:
+    r_E8^3^(3)(A3) = 1088640
+    r_D24+^(3)(A3) = 4177536
+    r_A24^(3)(A3) = 607200
+    r_D12^2^(3)(A3) = 401280
+  All root-bearing Niemeier lattices here attain det=4; Leech min is 32 = 8*4.
+  Genus-2 analogue from Round 33: Leech min 12 vs rootful min 3 (ratio 4).
+
+====================================================================================================
+VERDICTS / FALSIFICATION CHECKS
+====================================================================================================
+H2A: four unimodular-inequivalent Gram matrices (det 4,5,8,9) give
+     E8^2-D16+ differences 5160960*(1,-1,2,6), matching Igusa J8.
+     GL4(Z) invariance: tested=16, failures=0.
+     g<=3 vanishing: tested=33 (g=1:1, g=2:5, g=3:27), nonzero differences=0.
+H2B: Niemeier genus-3 counts match Nagaoka-Takemori/Miyawaki exactly:
+     (Y12,X12,F12) exact match=True.
+     Pure F12 combination 253E8^3 - 55D24+ - 230D12^2 + 32Lambda24 = -46632960 F12;
+     ratios at A3, A2+A1, A1^3 = 1, 18, 164 exactly.
+     3-loop Leech spectral gap min det(2T3)=32 (at T3=[[2,1,1],[1,2,1],[1,1,2]]),
+     vs min 4 for root-bearing Niemeier lattices (ratio 8).
+
+====================================================================================================
+TOTAL RUNTIME: 208.75 s; output lines: 196
+====================================================================================================

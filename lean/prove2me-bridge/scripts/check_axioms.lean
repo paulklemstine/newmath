@@ -168,3 +168,27 @@ import Prove2meBridge.FiniteAbelianPoleCancellation
 #print axioms NewmathBridge.affine_coboundary_fixed_point
 #print axioms NewmathBridge.affine_coboundary_eq_conj_right
 #print axioms NewmathBridge.affine_conj_right_mod_p
+
+-- Round 35 Track 1: finite-dimensional LP weak duality and MacWilliams rational certificate
+#print axioms MacWilliamsDualCertificate.lp_weak_duality
+#print axioms MacWilliamsDualCertificate.U1_eq_inv_taylor24
+#print axioms MacWilliamsDualCertificate.yCert_pos
+#print axioms MacWilliamsDualCertificate.yCert_lt_one
+#print axioms MacWilliamsDualCertificate.U1_pos
+#print axioms MacWilliamsDualCertificate.yCert_lt_U1
+#print axioms MacWilliamsDualCertificate.concrete_x_nonneg
+#print axioms MacWilliamsDualCertificate.concrete_A_mulVec_le_b
+#print axioms MacWilliamsDualCertificate.concrete_y_nonneg
+#print axioms MacWilliamsDualCertificate.lpA_transpose_mulVec_lpy
+#print axioms MacWilliamsDualCertificate.concrete_A_transpose_mulVec_ge_c
+#print axioms MacWilliamsDualCertificate.concrete_lp_hypotheses
+#print axioms MacWilliamsDualCertificate.concrete_weak_duality
+#print axioms MacWilliamsDualCertificate.concrete_left_value
+#print axioms MacWilliamsDualCertificate.concrete_right_value
+#print axioms MacWilliamsDualCertificate.concrete_lp_upper_bound
+#print axioms MacWilliamsDualCertificate.concrete_lp_optimal_upper_bound
+#print axioms NewmathBridge.macwilliams_lp_weak_duality
+#print axioms NewmathBridge.macwilliams_concrete_lp_hypotheses
+#print axioms NewmathBridge.macwilliams_concrete_weak_duality
+#print axioms NewmathBridge.macwilliams_concrete_lp_upper_bound
+#print axioms NewmathBridge.macwilliams_concrete_lp_optimal_upper_bound

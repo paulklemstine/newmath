@@ -557,3 +557,42 @@ theta-series modularity, no construction of the Leech lattice, and no shell
 counts are formalized. All Round-34 declarations depend only on
 `[propext, Classical.choice, Quot.sound]` (or a subset); no `sorry`, `admit`,
 `native_decide`, or new `axiom` occurs in the new modules.
+
+## Round 35 Track 1 additions: `SchottkyGenus4Gram` and `BrandtLevel14Commutativity`
+
+`BerggrenZeta/SchottkyGenus4Gram.lean` extends the `2 × 2` Siegel Gram
+invariance to `4 × 4` Gram matrices `T4 v1 v2 v3 v4`:
+
+- `dotProduct_T4_mulVec` identifies the quadratic form with
+  `∑ k, (x₀ v₁ k + x₁ v₂ k + x₂ v₃ k + x₃ v₄ k)²`, giving
+  `T4_posSemidef` and `T4_det_nonneg`;
+- `liftInt4`, `det_liftInt4`, `det_conj_transpose_mul_4` and
+  `det_conj_transpose_mul_eq_of_det_pm_one` prove
+  `det(Uᵀ T U) = det T * (det U)²` and `det(Uᵀ T U) = det T` for `det U = ±1`;
+  `det_T4_conj_unimodular` specializes to `T4`, with the explicit unimodular
+  swap `swapU` (`swapU_det = -1`);
+- even-lattice diagonal parity: `IsEvenLattice`, `evenLattice_gramInt4_diag_even`
+  (integer Gram diagonals) and `evenLattice_T4_diagonal_even` (real diagonals
+  `2 m`);
+- canonical `D₄` root Gram matrix `TD4` with `det_TD4 = 4`, `det_TD4R = 4`,
+  leading principal minors `2, 3, 4, 4`
+  (`TD4_leading_minor_det_1..4`, `TD4_leading_minors`), exact SOS completion
+  `twelve_mul_quad_TD4`, integral positive definiteness
+  `TD4_quadForm_pos_of_ne_zero`, and real positive definiteness
+  `TD4R_posDef : TD4R.PosDef`.
+
+`BerggrenZeta/BrandtLevel14Commutativity.lean` formalizes level-14 Brandt
+matrices matching `QuaternionX014`: `B14_3 = [[1,3],[3,1]]`,
+`B14_5 = [[3,3],[3,3]]`, commutativity
+`B14_3_mul_B14_5_eq_B14_5_mul_B14_3`, common Eisenstein eigenvectors `(1,1)`
+with eigenvalues `4, 6`, common cusp eigenvectors `(1,-1)` with eigenvalues
+`a3 = -2`, `a5 = 0`, traces/determinants `2, -8, 6, 0`, Ramanujan–Petersson
+bounds `a3² ≤ 12`, `a5² ≤ 20`, finite eta-product coefficients
+`f14Coeff_values = [0,1,-1,-2,1,0]` (`f14Coeff_3 = -2`, `f14Coeff_5 = 0`),
+the link `a3_eq_normalizedDiff3` to `QuaternionX014`, and the theta-vector
+identities `B14_3 *ᵥ ![6,0] = ![6,18]`,
+`B14_5 *ᵥ ![6,0] = ![18,18]`. The exact neighbor-count derivation is in
+`~/newmath/round35/brandt_level14_check.py` /
+`output_brandt_level14_check.txt`. Honest scope: finite matrix algebra and
+finite eta coefficients only; analytic Hecke theory/modularity is not
+formalized.

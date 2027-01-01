@@ -545,3 +545,90 @@ This file records known corrections that override earlier drafts in this reposit
     flat_single max|σ|=0.005%.
   * All Hermiticity/Lindblad/Kubo/flat-null/spectral-sum-rule checks PASS.
 - **Mandatory audit `experiments/round34_audit.py`: 72/72 PASS.**
+
+## 18. Round 35 corrections, falsifications and new results
+
+- **Baseline audit (`round35/baseline-audit.md`, 103/103 PASS):**
+  * Recurring caveats still requiring explicit discipline: `D=5` class-labelled difference is
+    **not entire** (pole at $s=2\pi i/\log 2$, `TwinForestD5` is finite `ZMod 2`); `D=31` has
+    no dedicated Lean file (only `GenericPoleCancellation.modelD31`); among `S12..S24` only
+    `S24` is 2D over $\mathbb{Q}(\sqrt{144169})$ (`S12,S16,S18,S22` are 1D rational; `S28`
+    over $\mathbb{Q}(\sqrt{18209})$); $\delta_{AC}=0.8289509286538316$ (never `0.703`), and
+    Lean `ParabolicSubmonoid.lean` proves only upper bounds ($\le 19/20, 49/50$), not a
+    two-sided bracket.
+- **Track 1 Lean 40-module milestone (`round35/lean-track1.md`, 26 + 14 = 40 modules):**
+  * `MacWilliamsDualCertificate.lean`, `SchottkyGenus4Gram.lean`, and
+    `BrandtLevel14Commutativity.lean` build cleanly (`berggren-zeta` 8053 jobs;
+    `prove2me-bridge` 8733 jobs) with zero `sorry`/`admit`/`native_decide`/new `axiom` and
+    standard axioms only (`propext`, `Classical.choice`, `Quot.sound`).
+  * **Honest scope caveats:** `MacWilliamsDualCertificate.lean` proves general finite-dimensional
+    LP weak duality over $\mathbb{Q}$ and instantiates an exact two-shell rational subproblem
+    using Round-34 constants (`alphaCert=5009/400`, `yCert`), yielding a coarse radial-integral
+    bound rather than the full 10,000-shell transcendental $F_{\mathrm{LP}}^{(24)}=0.987627464698640$.
+    `SchottkyGenus4Gram.lean` formalizes $4\times 4$ Gram algebra, $\mathrm{GL}_4(\mathbb{Z})$
+    invariance, and $T_{D_4}$ positive-definiteness (not Siegel modularity).
+    `BrandtLevel14Commutativity.lean` formalizes finite $2\times 2$ Hecke algebra for
+    $p\in\{3,5\}$ ($B_{14}(3)=[[1,3],[3,1]]$, $B_{14}(5)=[[3,3],[3,3]]$, $a_3=-2, a_5=0$),
+    excluding $p\in\{2,7\}$ dividing level 14 and analytic modularity.
+- **Track 2 genus-4 Schottky & genus-3 Miyawaki (`round35/track2-schottky-miyawaki.md`):**
+  * **H2A PASS:** $E_8^{\oplus 2}-D_{16}^+$ across $D_4,A_4,A_3+A_1,A_2+A_2$ (plus $A_2+2A_1,A_1^4$)
+    yields $5{,}160{,}960\cdot(1,-1,2,6,-12,40)$ matching Igusa's $J_8$; $g\le 3$ vanishes
+    across 33/33 matrices; $\mathrm{GL}_4(\mathbb{Z})$ invariance passes 16/16 unimodular trials.
+  * **H2B PASS with structural clarification:** None of the 6 pairwise differences among
+    $\{E_8^{\oplus 3}, D_{24}^+, D_{12}^{\oplus 2}, \Lambda_{24}\}$ is proportional to $F_{12}$
+    (nonzero genus-1 theta); pure $F_{12}$ requires
+    $253\Theta_{E_8^3}-55\Theta_{D_{24}^+}-230\Theta_{D_{12}^2}+32\Theta_{\Lambda_{24}}=-46{,}632{,}960\,F_{12}$
+    (exact ratios `1, 18, 164` on $A_3, A_2+A_1, A_1^3$). The 3-loop Leech spectral gap is
+    $\min\det(2T_3)=32$ (not 8; `rep20=0, rep24=0, rep32=805,620,816,000`), vs `4` for
+    root-bearing Niemeier lattices (ratio `8`).
+- **Track 3 12-mode Leech-GKP + Steane vs 24D MacWilliams LP (`experiments/output_round35_leech_concat_qec.txt`):**
+  * Golay-coordinate Leech Voronoi decoder matches independent Fincke–Pohst with `0` mismatches
+    across 300,000 samples; soft-syndrome MAP beats hard-decision Steane on `96/96` grid points;
+    single-block fidelities obey the 8D/24D MacWilliams ceilings at all `32/32` points
+    ($\min(F_{\mathrm{LP}}^{(8)}-F_{E_8})=1.0608\times 10^{-3}$,
+    $\min(F_{\mathrm{LP}}^{(24)}-F_{\Lambda_{24}})=2.3421\times 10^{-4}$).
+  * **Exact $\Lambda_{24}$ vs $E_8$ crossover (high-dimensional kissing-number degradation):**
+    Single-block $\sigma^* = 0.215542$ `[0.215037, 0.216082]` ($\gamma^* = 0.1124/0.1086$ at
+    $\Delta=0.20$ for $\bar{n}_{\mathrm{th}}=0/0.02$; $\gamma^*=0.0941/0.0908$ at $\Delta=0.25$);
+    soft-syndrome Steane $\sigma^* = 0.213614$ `[0.171816, 0.214989]` ($\gamma^* = 0.1083/0.1046$
+    at $\Delta=0.20$; $0.0898/0.0866$ at $\Delta=0.25$). Above $\sigma^*$, $\Lambda_{24}$
+    underperforms $E_8$.
+  * **Threshold gain caveat:** Single-block $\Delta\gamma_{\mathrm{th}}(\Lambda_{24}-E_8)$ is
+    strongly positive at target `0.01` (`+0.0223` to `+0.0245`) and modestly positive at `0.05`
+    (`+0.0040` to `+0.0054`), but turns **negative** at `0.10` (`-0.0089` to `-0.0093`). For
+    soft-syndrome Steane, $\Delta\gamma_{\mathrm{th}}(\Lambda_{24}-E_8)$ is marginal/mixed at
+    target `0.01` (`-0.00049` to `+0.00334`) and **negative** at `0.05` (`-0.0147` to `-0.0153`)
+    and `0.10` (`-0.0258` to `-0.0267`); moreover, 1-mode $A_2$+Steane outperforms both $E_8$
+    and $\Lambda_{24}$ at target `0.01` ($\Delta\gamma_{\mathrm{th}}(\Lambda_{24}-A_2)\in[-0.0231,-0.0180]$).
+  * **Scope boundary:** Concatenated 7-block $F_{\mathrm{soft}}$ exceeds the single-block LP
+    ceiling on `32/32` ($E_8$) and `30/32` ($\Lambda_{24}$) points because the LP bounds a
+    single block only; outer `[[7,1,3]]` Steane uses 7 independent inner blocks (84 modes for
+    $\Lambda_{24}$+Steane).
+- **Track 4 SFF ramp/plateau, number variance & affine $p=23$ (`experiments/output_round35_sff_affine.txt`):**
+  * **H4A NEGATIVE / INCONCLUSIVE for genuine long-range RMT ramp:** Extending $\mathcal{W}_{\mathrm{no\text{-}run}}$
+    to $T=300$ ($N=128/160$) yields only `61` stabilized levels in the strict leading band
+    ($<120$) and `128` in the exploratory extended band ($\mathrm{Re}\ge 0.20$). Neither
+    $\mathcal{W}_{AC}$ ($n=137$, ramp slope `0.0736`, $p_{\mathrm{shuffle}}=0.289$,
+    $p_{\mathrm{GOE}}=0.952$, $p_{\mathrm{GUE}}=0.988$) nor $\mathcal{W}_{\mathrm{no\text{-}run}}$
+    extended ($n=128$, ramp slope `0.0904`, $p_{\mathrm{shuffle}}=0.585$,
+    $p_{\mathrm{GOE}}=0.902$, $p_{\mathrm{GUE}}=0.970$) separates a linear ramp from the
+    shuffled-spacing null control. Long-range number variance $\Sigma^2(L=10)$ (`3.3064` for
+    $\mathcal{W}_{AC}$, `4.8538` for $\mathcal{W}_{\mathrm{no\text{-}run}}$ extended) far
+    exceeds GOE/GUE (`~0.57–0.90`), reflecting finite-size fluctuations and unfolding sensitivity.
+  * **H4B PASS:** Affine $\mathrm{SL}_2(\mathbb{Z})\ltimes\mathbb{Z}^2$ gap at $p=23$ is
+    $\Delta_{23}^{\mathrm{aff}}=0.154832045569$ (`|s32-s40|=2.415e-15 < 1e-6`, accepted at
+    $N\in\{24,32,40\}$); coboundary null control passes exactly ($\max|\Delta_{\mathrm{null}}|=0$,
+    $\max|\lambda-1|=5.774\times 10^{-15} < 10^{-10}$); all gaps $p\in\{5,7,11,13,17,19,23\}$
+    are positive ($\min=0.105806$ at $p=5$).
+- **Track 5 Topological 2D Cavity QED (`experiments/output_round35_cavity_qed_topological.txt`):**
+  * **H5A NEGATIVE for 3-aperture-specific topological gap modulation:**
+    $\max|\Delta_{\mathrm{top}}(\text{3ap}-\text{single})|=3.4066\%$ ($\Phi=1/4$) and $1.9637\%$
+    ($\Phi=1/3$), both `<5%` across $g_{\mathrm{LM}}\in[0,1.5]$. Spatial focusing vs the uniform
+    `flat` null (`9.3691%` at $\Phi=1/4$) is equally present in the matched $\frac{17}{60}$
+    single-aperture control (`12.3548%`). Bott index and Kubo $\sigma_{xy}$ remain quantized at
+    `-1` ($e^2/h$) with residuals $\le 3.33\times 10^{-15}$ (no topological phase transition).
+  * **H5B NEGATIVE for 3-aperture-specific Hubbard-$U$ effect:** Charge-density IPR difference
+    vs matched single is $\le 0.0302\%$ (occupied-orbital IPR $\le 8.0402\%$, sign-dependent);
+    unrestricted HF magnetic-seed check reveals restricted-HF metastability at $\Phi=1/3, U=4$
+    ($\max|n_\uparrow-n_\downarrow|=0.2516$, $\min\Delta E/N=-5.716\times 10^{-5}$).
+- **Mandatory audit `experiments/round35_audit.py` → `experiments/output_round35_audit.txt`: 74/74 PASS.**
