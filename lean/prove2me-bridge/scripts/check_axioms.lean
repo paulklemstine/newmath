@@ -251,3 +251,12 @@ import Prove2meBridge.FiniteAbelianPoleCancellation
 #print axioms MittagLefflerMemoryBound.mittagLeffler_zero
 #print axioms NewmathBridge.mittagLeffler_init_one
 #print axioms NewmathBridge.mittagLeffler_markovian_exp
+
+-- Round 40 (Module #54 — Gem 4): Weil Parity & Odd-Dim Majorana Zero Forcing
+#print axioms WeilParityZeroForcing.weil_parity_central_zero
+#print axioms WeilParityZeroForcing.majorana_odd_dim_det_zero
+#print axioms WeilParityZeroForcing.majorana_odd_dim_zero_mode
+#print axioms WeilParityZeroForcing.majorana_odd_dim_unitary_det_zero
+#print axioms WeilParityZeroForcing.even_dim_anticomm_invertible
+#print axioms NewmathBridge.weil_parity_forces_central_zero
+#print axioms NewmathBridge.majorana_odd_dim_protected_zero_mode

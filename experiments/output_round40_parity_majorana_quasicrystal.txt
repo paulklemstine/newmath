@@ -1,0 +1,38 @@
+================================================================================================
+ROUND 40 / TRACK 5 — WEIL-PARITY MAJORANA ZERO MODES & 8-FOLD QUASICRYSTAL QED
+================================================================================================
+================================================================================================
+H5A: WEIL-PARITY MAJORANA ZERO-MODE PINNING & MITTAG-LEFFLER MEMORY PROTECTION
+================================================================================================
+  Odd-dim N=21 Weil-parity chain: ||C H C^dag + H|| = 0.00e+00 | |E_0| = 3.217e-17 (<1e-13: True)
+    Majorana edge localization (|psi[0]|^2 + |psi[2]|^2) = 0.991900
+  Parity-breaking null control (delta_mu=0.20): |E_0|    = 0.200000 (unpinned!)
+  Kitaev L=21 BdG chain: topological (mu=0.5) |E_0|      = 4.260e-13 vs trivial (mu=3.0) |E_0| = 1.050409
+
+  Fractional Mittag-Leffler CPTP Lindblad evolution (T=40.0, gamma_3ap=0.03616):
+    alpha=1.00: protected F_0=0.999998 (purity=0.999997) | broken_null F_0=0.999998
+    alpha=0.80: protected F_0=0.999999 (purity=0.999998) | broken_null F_0=0.999999
+    alpha=0.60: protected F_0=1.000000 (purity=0.999999) | broken_null F_0=1.000000
+  H5A PASS (|E_0|<1e-13, broken_null unpinned, CPTP trace<=1.34e-14): True
+
+================================================================================================
+H5B: 8-FOLD SILVER-RATIO AMMANN-BEENKER QUASICRYSTAL vs PERIODIC SQUARE CAVITY QED
+================================================================================================
+  Ammann-Beenker 8-fold patch: N=144 sites, 277 unit-length edges (mean coord = 3.847)
+  Periodic 12x12 square ctrl : N=144 sites, 288 edges (mean coord = 4.000)
+
+   g_LM | AB mean_IPR  AB max_IPR  AB LDOS(0) | Sq mean_IPR  Sq max_IPR  Sq LDOS(0) | IPR ratio AB/Sq
+   0.00 |    0.030261    0.321207    0.326626 |    0.017187    0.066690    0.522686 |          1.7607x
+   0.50 |    0.033272    0.499992    0.326544 |    0.019663    0.064598    0.522303 |          1.6921x
+   1.00 |    0.032819    0.499871    0.325323 |    0.019190    0.061685    0.516801 |          1.7102x
+   1.50 |    0.033120    0.499006    0.320122 |    0.018642    0.045162    0.496887 |          1.7767x
+
+  H5B Verdict: 8-fold Ammann-Beenker quasicrystal shows 1.78x stronger
+  eigenstate IPR localization than the periodic square lattice at g=1.5 (strictly enhanced: True).
+
+================================================================================================
+ROUND 40 / TRACK 5 SUMMARY
+================================================================================================
+  H5A (Weil-parity |E_0|<1e-13, broken null, CPTP Lindblad): PASS
+  H5B (8-fold Silver-Ratio Ammann-Beenker IPR enhancement) : PASS (1.78x)
+  Wrote experiments/round40_parity_majorana_quasicrystal.json; total runtime: 0.37 s

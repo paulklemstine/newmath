@@ -1,0 +1,102 @@
+{
+  "script": "pythagorean_zeta_round40_mzv_boson_sampling.py",
+  "H4A_mzv": {
+    "max_identity_err": 2.383959012432595e-43,
+    "max_pslq_span_err": 2.820003683011169e-42,
+    "dims": {
+      "2": {
+        "n_admissible": 1,
+        "dim": 1,
+        "basis_indep": true,
+        "all_in_span": true,
+        "max_span_err": 0.0
+      },
+      "3": {
+        "n_admissible": 2,
+        "dim": 1,
+        "basis_indep": true,
+        "all_in_span": true,
+        "max_span_err": 1.7516230804060213e-46
+      },
+      "4": {
+        "n_admissible": 4,
+        "dim": 1,
+        "basis_indep": true,
+        "all_in_span": true,
+        "max_span_err": 3.9061194693054276e-44
+      },
+      "5": {
+        "n_admissible": 8,
+        "dim": 2,
+        "basis_indep": true,
+        "all_in_span": true,
+        "max_span_err": 6.6903243556107985e-43
+      },
+      "6": {
+        "n_admissible": 16,
+        "dim": 2,
+        "basis_indep": true,
+        "all_in_span": true,
+        "max_span_err": 8.004315357021628e-43
+      },
+      "7": {
+        "n_admissible": 32,
+        "dim": 3,
+        "basis_indep": true,
+        "all_in_span": true,
+        "max_span_err": 2.820003683011169e-42
+      },
+      "8": {
+        "n_admissible": 64,
+        "dim": 4,
+        "basis_indep": true,
+        "all_in_span": true,
+        "max_span_err": 1.6903929061015784e-42
+      }
+    },
+    "zagier_seq": [
+      1,
+      1,
+      1,
+      2,
+      2,
+      3,
+      4
+    ],
+    "pass": true
+  },
+  "H4B_boson_sampling": {
+    "m": 8,
+    "k": 4,
+    "n_bosonic_states": 330,
+    "n_fermionic_states": 70,
+    "u_err_berg": 7.146332313134598e-17,
+    "u_err_haar": 9.714660357973922e-16,
+    "sum_bos_berg": 0.999999999999999,
+    "sum_ferm_berg": 0.9999999999999994,
+    "sum_bos_haar": 0.9999999999999998,
+    "sum_ferm_haar": 0.9999999999999996,
+    "berggren_boson": {
+      "H": 0.36872732700293404,
+      "M2": 295.13968470766804,
+      "max_p": 0.9456072804279663
+    },
+    "berggren_fermion": {
+      "H": 0.0994923280748315,
+      "M2": 68.09507381608734,
+      "max_p": 0.986284573420897
+    },
+    "haar_boson": {
+      "H": 5.396315091746727,
+      "M2": 1.901682647012454,
+      "max_p": 0.014640301311150792
+    },
+    "haar_fermion": {
+      "H": 3.8836890586712665,
+      "M2": 1.8760642642288035,
+      "max_p": 0.06490717840182994
+    },
+    "pass": true
+  },
+  "runtime_seconds": 0.7328155040740967
+}

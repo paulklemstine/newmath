@@ -31,6 +31,8 @@ import BerggrenZeta.BrandtGenus2D23
 import BerggrenZeta.CSSOrthogonalityQLDPC
 import BerggrenZeta.NahmRogersRamanujanBridge
 import BerggrenZeta.PrimeChordIncommensurability
+import BerggrenZeta.MZVStuffleIdentity
+import BerggrenZeta.SilverRatioPellSpine
 
 /-!
 # The Berggren-tree zeta function

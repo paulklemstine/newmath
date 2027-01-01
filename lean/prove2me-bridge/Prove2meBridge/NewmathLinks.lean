@@ -15,6 +15,7 @@ import Prove2meBridge.ArtinTraceFactorization
 import Prove2meBridge.FloquetUnitarySpectrum
 import Prove2meBridge.ExceptionalPointJordanBlock
 import Prove2meBridge.MittagLefflerMemoryBound
+import Prove2meBridge.WeilParityZeroForcing
 
 /-!
 # Newmath bridge corollaries
@@ -669,5 +670,16 @@ theorem mittagLeffler_init_one (α : ℝ) : FractionalCalc.mittagLefflerOne α 0
 
 theorem mittagLeffler_markovian_exp (x : ℝ) : FractionalCalc.mittagLefflerOne 1 x = Real.exp x :=
   MittagLefflerMemoryBound.mittagLefflerOne_one_eq_exp x
+
+/-- Round 40 (Module #54 — Gem 4): Analytic Weil parity & odd-dim Majorana zero forcing. -/
+theorem weil_parity_forces_central_zero (Λ : ℂ → ℂ) (hodd : ∀ s : ℂ, Λ s = -Λ (1 - s)) :
+    Λ (1 / 2 : ℂ) = 0 :=
+  WeilParityZeroForcing.weil_parity_central_zero Λ hodd
+
+theorem majorana_odd_dim_protected_zero_mode (k : ℕ)
+    (H C Cinv : Matrix (Fin (2 * k + 1)) (Fin (2 * k + 1)) ℂ)
+    (hinv : C * Cinv = 1) (hanti : C * H * Cinv = -H) :
+    ∃ v : Fin (2 * k + 1) → ℂ, v ≠ 0 ∧ H *ᵥ v = 0 :=
+  WeilParityZeroForcing.majorana_odd_dim_zero_mode k H C Cinv hinv hanti
 
 end NewmathBridge

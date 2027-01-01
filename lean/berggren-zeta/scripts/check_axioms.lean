@@ -433,3 +433,18 @@ import BerggrenZeta
 #print axioms BerggrenZeta.NahmRogersRamanujanBridge.rogers_ramanujan_mod_q10
 #print axioms BerggrenZeta.PrimeChordIncommensurability.prime_log_linear_independent_int
 #print axioms BerggrenZeta.PrimeChordIncommensurability.prime_log_linear_independent_rat
+
+-- Round 40 (Modules #55 and #56 — Gems 6 & 7): MZV Stuffle & Silver-Ratio Pell Spine
+#print axioms BerggrenZeta.MZVStuffleIdentity.mzv_stuffle_identity
+#print axioms BerggrenZeta.MZVStuffleIdentity.mzv_stuffle_2_2
+#print axioms BerggrenZeta.MZVStuffleIdentity.mzv_stuffle_2_3
+#print axioms BerggrenZeta.MZVStuffleIdentity.harmSum_2_3_val
+#print axioms BerggrenZeta.MZVStuffleIdentity.doubleHarmSum_2_2_3_val
+#print axioms BerggrenZeta.SilverRatioPellSpine.MB_det
+#print axioms BerggrenZeta.SilverRatioPellSpine.MB_trace
+#print axioms BerggrenZeta.SilverRatioPellSpine.deltaS_sq
+#print axioms BerggrenZeta.SilverRatioPellSpine.silver_hypotenuse_eigenvalue
+#print axioms BerggrenZeta.SilverRatioPellSpine.MB_silver_eigenvector
+#print axioms BerggrenZeta.SilverRatioPellSpine.bTriple_pythagorean
+#print axioms BerggrenZeta.SilverRatioPellSpine.bTriple_leg_diff_alternating
+#print axioms BerggrenZeta.SilverRatioPellSpine.bTriple_leg_diff_abs_one
