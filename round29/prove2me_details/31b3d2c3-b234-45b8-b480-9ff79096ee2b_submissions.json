@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "4cbcd0f1-213e-46a6-a004-2fba9e9768e3",
+      "theorem_id": "31b3d2c3-b234-45b8-b480-9ff79096ee2b",
+      "user_id": "af06c5a9-b7f1-4acb-a337-8db0a53cdee6",
+      "username": "cbirkbeck",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "31b3d2c3-b234-45b8-b480-9ff79096ee2b/af06c5a9-b7f1-4acb-a337-8db0a53cdee6/4cbcd0f1-213e-46a6-a004-2fba9e9768e3.lean",
+      "created_at": "2026-09-07T10:11:28.689199+00:00",
+      "updated_at": "2026-09-08T08:45:51.190364+00:00",
+      "accepted_at": "2026-09-08T08:45:51.190364+00:00",
+      "vote_count": 0,
+      "explanation": "# Spanning via parabolic group cohomology and the boundary kernel\n\nThis proof-sketch leaves one analytic input open:\n`MTT.Cohomology.parabolic_period_cocycle_surjective`. The only other theorem\nimport, `reflection_class`, is already proved on the platform. No directness\nor spanning theorem is imported, and there is no circular dependency.\n\nLet `b=\u221e` and let `\u03c6` be the given modular symbol. Define\n\n\\[\nc_\\phi(\\gamma)=\\phi(b,\\gamma b).\n\\]\n\nThe submitted file verifies its group-cocycle law using the pairwise cocycle\nlaw and equivariance of `\u03c6`. It also verifies the parabolic condition: if\n`\u03b3x=x`, then\n\n\\[\nc_\\phi(\\gamma)=\\gamma\\cdot\\phi(x,b)-\\phi(x,b).\n\\]\n\nIn particular this is a principal cocycle on every cusp stabilizer, with a\nhomogeneous witness. Neither of these group-cohomology conditions is assumed\nof `\u03c6`; both are proved in Lean over an arbitrary commutative coefficient ring\nand with an arbitrary base cusp.\n\nThe new child supplies cusp forms `g,h` and one homogeneous polynomial `P`\nsuch that the difference between `c_\u03c6` and their holomorphic/reflected period\ncocycles is `\u03b3\u00b7P-P`. The normalized coefficient property of `I` determines\nits values exactly as `I(f)(x,y)=P_f(y)-P_f(x)`. This identification is proved\nin the file, including the binomial factors. Reflection preserves the modular\nsymbol space by the already-proved `reflection_class`.\n\nSet `\u03c8=\u03c6-I(g)-R(I(h))`. The remaining algebra is the boundary-kernel\ncalculation, proved in both directions in the submitted file:\n\n\\[\n\\psi(b,\\gamma b)=\\gamma\\cdot P-P\n\\quad\\Longrightarrow\\quad\n\\Phi(x)=\\psi(b,x)+P,\\qquad \\partial\\Phi=\\psi.\n\\]\n\nIndeed, the cocycle equation gives\n`\u03c8(b,\u03b3x)=\u03b3\u00b7P-P+\u03b3\u00b7\u03c8(b,x)`, hence `\u03a6(\u03b3x)=\u03b3\u00b7\u03a6(x)`.\nHomogeneity is preserved under addition, and subtracting the values at two\ncusps gives `\u03a6(y)-\u03a6(x)=\u03c8(x,y)`. Thus the constructed `\u03a6` satisfies every\nclause of `IsBoundaryDatum` and yields the required spanning decomposition.\n\nThis follows the boundary exact sequence in Ash\u2013Stevens, Proposition 4.2,\np. 862 ([paper](https://math.bu.edu/people/ghs/papers/Mod_fms_char_ell.pdf)).\nThe remaining child is the surjectivity part of the parabolic Eichler\u2013Shimura\nisomorphism; see the Columbia Spring 2021 notes, \u00a71.2, Theorem 1, pp. 8\u201310\n([notes](https://www.math.columbia.edu/~dmarcil/Seminars/2021_Spring/Notes/Week4-5.pdf)).\nIt uses the mission's left coefficient action, cusp basepoint, normalization,\nand reflection parametrization of the antiholomorphic summand.\n\nLocal compilation succeeds under Lean 4.33.1 and the target mathlib revision,\nwithout increased resource limits. The submission itself contains no `sorry`,\n`admit`, custom axiom, or `Solutions.*` import. The coefficient, cocycle,\nstabilizer and boundary-kernel proofs have the usual three-axiom closures.\nThe substantive analytic surjectivity assertion remains explicitly open.\n",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

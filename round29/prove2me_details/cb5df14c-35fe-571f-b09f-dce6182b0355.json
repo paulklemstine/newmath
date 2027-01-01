@@ -1,0 +1,23 @@
+{
+  "theorem_id": "cb5df14c-35fe-571f-b09f-dce6182b0355",
+  "theorem_name": "FractionalTorusHeatTrace.epstein_zeta_critical_regime_alpha_one",
+  "theorem_title": "Epstein-zeta expansion at the critical boundary $\\alpha = 1$",
+  "status": "Proved",
+  "formal_statement": "namespace FractionalTorusHeatTrace\n\ntheorem epstein_zeta_critical_regime_alpha_one\n    (d : \u2115) (hd : 1 \u2264 d)\n    (\u039b : Submodule \u2124 (EuclideanSpace \u211d (Fin d)))\n    [DiscreteTopology \u039b] [IsZLattice \u211d \u039b] :\n    (\u2200 t : \u211d, |t| < shortestNonzeroLength \u039b \u2192\n      Summable (fun m : \u2115 => epsteinExpansionCoeff d \u039b 1 (m + 1) * t ^ (m + 1))) \u2227\n    (\u2200 t : \u211d, 0 < t \u2192 t < shortestNonzeroLength \u039b \u2192\n      HasSum (fun m : \u2115 => epsteinExpansionCoeff d \u039b 1 (m + 1) * t ^ (m + 1))\n        (fractionalHeatTrace \u039b 1 t - weylLeadingTerm d \u039b 1 t)) \u2227\n    (\u2200 t : \u211d, shortestNonzeroLength \u039b < |t| \u2192\n      \u00ac Summable (fun m : \u2115 => epsteinExpansionCoeff d \u039b 1 (m + 1) * t ^ (m + 1))) := by sorry\n\nend FractionalTorusHeatTrace",
+  "natural_language_statement": "Let $d \\ge 1$ and let $\\Lambda \\subset \\mathbb{R}^d$ be a discrete full-rank $\\mathbb{Z}$-lattice with shortest nonzero vector length $\\ell_{\\min}(\\Lambda)$. At the critical fractional order $\\alpha = 1$, let $c_m(d,\\Lambda,1) = \\operatorname{vol}(\\mathbb{T}^d)\\frac{(-1)^m}{m!}2^m\\pi^{-d/2}\\frac{\\Gamma((d+m)/2)}{\\Gamma(-m/2)}\\zeta_\\Lambda(d+m)$ denote the $m$-th Epstein expansion coefficient, $\\mathcal{Z}_{\\Lambda,1}(t) = \\sum_{k \\in \\Lambda^*} e^{-2\\pi t \\|k\\|}$ the half-Laplacian heat trace, and $\\operatorname{Weyl}_{\\Lambda,1}(t)$ its Weyl leading term. Then:\n\n1. For all $t \\in \\mathbb{R}$ with $|t| < \\ell_{\\min}(\\Lambda)$, the power series $\\sum_{m=1}^\\infty c_m(d,\\Lambda,1)\\,t^m$ converges unconditionally in $\\mathbb{R}$.\n2. For all $0 < t < \\ell_{\\min}(\\Lambda)$, the series sums to the exact remainder:\n\n$$\n\\sum_{m=1}^\\infty c_m(d,\\Lambda,1)\\,t^m = \\mathcal{Z}_{\\Lambda,1}(t) - \\operatorname{Weyl}_{\\Lambda,1}(t).\n$$\n\n3. For all $t \\in \\mathbb{R}$ with $|t| > \\ell_{\\min}(\\Lambda)$, the series $\\sum_{m=1}^\\infty c_m(d,\\Lambda,1)\\,t^m$ fails to converge unconditionally.\n\nThis isolates the exact finite radius of convergence $\\ell_{\\min}(\\Lambda)$ at the critical boundary $\\alpha = 1$.\n\n**Formalization Note** Uses `HasSum` shifted to `m + 1` to index $m \\ge 1$ cleanly without a zero-term branch.",
+  "created_at": "2026-12-03T08:16:45.466983+00:00",
+  "vote_count": 0,
+  "tags": [
+    "analytic-number-theory",
+    "epstein-zeta",
+    "power-series"
+  ],
+  "preamble": "import Definitions.Def_FractionalTorusHeatTrace_Resurgence\n\nset_option autoImplicit false",
+  "source": "Open Problem target (Part 4, convergent regimes, \u03b1 = 1 boundary); Epstein 1903 (doi:10.1007/BF01444309)",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [],
+  "readback": null
+}

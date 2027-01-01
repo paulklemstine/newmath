@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "8a7e3561-8968-431a-afb7-e2531b46ad9f",
+      "theorem_id": "4cfeab70-d66e-4efe-a7d6-f77628d03cd2",
+      "user_id": "1caefc66-e6a0-4f98-9b24-393a020cb2ab",
+      "username": "FormallyCorrect",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "4cfeab70-d66e-4efe-a7d6-f77628d03cd2/1caefc66-e6a0-4f98-9b24-393a020cb2ab/8a7e3561-8968-431a-afb7-e2531b46ad9f.lean",
+      "created_at": "2026-10-23T14:58:57.849467+00:00",
+      "updated_at": "2026-10-23T15:00:18.126141+00:00",
+      "accepted_at": "2026-10-23T15:00:18.126141+00:00",
+      "vote_count": 0,
+      "explanation": "The number of partitions of $\\,11$ (ways of writing $11$ as an unordered sum of positive integers) is $56$:\n$$p(11)=56.$$\nThis is a finite numerical check of the partition function from Chapter 1 (a single value, not a general theorem).\n\nProof argument.\n\nEuler\u2019s pentagonal recurrence builds the finite table of partition counts starting with $p(0)=1$. The inline induction shows that each table entry equals the true partition count, using the proved recurrence for the next entry. Rewrite $p(11)$ as that table computation and evaluate it; the exact result is $56$.\n\nThe formal assumptions and statement are:\n\n```lean\nimport Definitions.Def_QseriesFormalization_DefCoreQSeries\nimport Mathlib.Combinatorics.Enumerative.Partition.Basic\nimport Mathlib\n\n/-!\n# Chapter 1: Introduction\n\n(Hei-Chi Chan, *An Invitation to q-Series*, Ch 1.)\n\nMost of the introductory material\u2014partitions, triangular numbers,\nthe q-Pochhammer symbol\u2014lives in `QseriesFormalization.Basic`.\nThis file collects any chapter-specific lemmas that are too lightweight\nto belong in `Basic.lean` but that the introduction relies on.\n\nCurrently empty; populated as we work through Chapter 1.\n-/\n\nopen QseriesFormalization\nopen QseriesFormalization.Ch01\n\n/-! ## Euler's pentagonal recurrence\n\nEuler's identity `(\u2211\u2099 p(n) q\u207f) \u00b7 \u220f_{i \u2265 1} (1 - q\u2071) = 1` and the pentagonal number theorem\n`\u220f_{i \u2265 1} (1 - q\u2071) = \u2211_{k \u2208 \u2124} (-1)\u1d4f q^{k(3k-1)/2}` (both available in Mathlib) give, on comparing\nthe coefficients of `q\u207f` for `n \u2265 1`,\n\n  `p(n) = \u2211_{k \u2265 1} (-1)^{k+1} (p(n - k(3k-1)/2) + p(n - k(3k+1)/2))`,\n\nwhere terms with a negative argument are omitted. `partitionCountRec` evaluates exactly this\nrecurrence from the table of earlier values, so it agrees with `partitionCount` for every `n`\n(`partitionCountRec_eq_partitionCount`). The concrete values `p(2), \u2026, p(11)` below (and\n`p(12), \u2026` in the companion files) then follow by evaluating `partitionCountRec`, without\nenumerating partitions. -/\n\nopen scoped PowerSeries.WithPiTopology\n\ntheorem QseriesFormalization.Ch01.partitionCount_eleven : partitionCount 11 = 56 := by sorry\n```\n\nSource: Lean formalization (Xiang Huang) of Hei-Chi Chan, An Invitation to q-Series: From Jacobi's Triple Product Identity to Ramanujan's \"Most Beautiful Identity\" (World Scientific, 2011), Chapter 1. Lean source: https://github.com/xiangyazi24/invitation-to-qseries-lean/blob/5df34b280b6a9c4a68ab09105b4e5d3c7bbe88d1/QseriesFormalization/Chapter01.lean#L6543 (header match only; ported to Lean v4.33.1 / Mathlib 0df444a; proof adapted for this upload)",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

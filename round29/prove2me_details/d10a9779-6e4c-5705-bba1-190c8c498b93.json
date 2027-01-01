@@ -1,0 +1,21 @@
+{
+  "theorem_id": "d10a9779-6e4c-5705-bba1-190c8c498b93",
+  "theorem_name": "totally_odd_depth_graded_mzv_dimensions",
+  "theorem_title": "Dimensions of totally odd depth-graded multiple zeta values",
+  "status": "Open",
+  "formal_statement": "theorem totally_odd_depth_graded_mzv_dimensions\n    : \n    let Z := fun k : List \u2115 =>\n      \u2211' f : Fin k.length \u2192 \u2115, if (\u2200 i j, i < j \u2192 f j < f i) \u2227 (\u2200 i, 0 < f i)\n        then \u220f i, ((f i : \u211d)\u207b\u00b9 ^ k.get i) else (0 : \u211d)\n    let low := fun N r : \u2115 => {z : \u211d | \u2203 k : List \u2115, k.sum = N \u2227 k.length < r \u2227\n      (\u2200 a \u2208 k, 0 < a) \u2227 2 \u2264 k.headD 2 \u2227 z = Z k}\n    let d := fun N r : \u2115 =>\n      (Module.finrank \u211a (Submodule.span \u211a (low N r \u222a {z : \u211d | \u2203 k : List \u2115, k.sum = N \u2227 k.length = r \u2227 (\u2200 a \u2208 k, 3 \u2264 a \u2227 a % 2 = 1) \u2227 z = Z k})) : \u2124) -\n        (Module.finrank \u211a (Submodule.span \u211a (low N r)) : \u2124)\n    let shift := fun N r i j : \u2115 => if i \u2264 N \u2227 j \u2264 r then d (N-i) (r-j) else (0 : \u2124)\n    \u2200 N r : \u2115,\n      d N r - (\u2211 i \u2208 Finset.range (N+1), shift N r (3+2*i) 1) +\n      (\u2211 i \u2208 Finset.range (N+1), \u2211 j \u2208 Finset.range (N+1),\n        (shift N r (12+4*i+6*j) 2 )) =\n      (if N = 0 \u2227 r = 0 then 1 else 0) := by sorry",
+  "natural_language_statement": "Let $V_{N,r}$ be the rational span of the images of weight-$N$, depth-$r$ multiple zeta values whose indices are all odd and at least three, modulo the span of all multiple zeta values of the same weight and smaller depth. Is\n$$1+\\sum_{N,r\\ge1}\\dim_{\\mathbb Q} V_{N,r}\\,x^Ny^r=\\left(1-\\frac{x^3y}{1-x^2}+\\frac{x^{12}y^2}{(1-x^4)(1-x^6)}\\right)^{-1}?$$\nThe formal statement compares coefficients after clearing the denominator.",
+  "created_at": "2026-12-26T10:13:25.527515+00:00",
+  "vote_count": 0,
+  "tags": [
+    "number-theory"
+  ],
+  "preamble": "import Mathlib",
+  "source": "[Depth-graded motivic multiple zeta values (arXiv 2013)](https://arxiv.org/abs/1301.3053) | [On linear relations among totally odd multiple zeta values related to period polynomials (arXiv 2014)](https://arxiv.org/abs/1402.3391) | [Totally odd depth-graded multiple zeta values and period polynomials (arXiv 2017)](https://arxiv.org/abs/1708.07210)",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [],
+  "readback": null
+}

@@ -1,0 +1,63 @@
+==============================================================================
+ROUND 27 AUDIT: numerical / symbolic checks
+==============================================================================
+
+[1] D=23 (K=Q(sqrt(-23))): class number, reduced forms, eta product
+qfbclassno(-23) = 3
+reduced forms disc -23: [(1, 1, 6), (2, -1, 3), (2, 1, 3)]
+qfbclassno(-47) = 5
+eta*eta23 coefficients n=1..16: [1, -1, -1, 0, 0, 1, 0, 1, 0, 0, 0, 0, -1, 0, 0, -1]
+checked r_Q2=r_Q3 and a(n)=(r_Q1-r_Q2)/2 through n=300: mismatches=0,0
+a(1..12) direct = [1, -1, -1, 0, 0, 1, 0, 1, 0, 0, 0, 0]
+residue each Z_Qi all-reps = 2*pi/sqrt(23) = 1.3101347027385728
+signed combination at s=1 pole residue = 0 (exact cancellation)
+
+[2] D=47 (K=Q(sqrt(-47))): class group C5, reduced forms, cusp space
+reduced forms disc -47: [(1, 1, 12), (2, -1, 6), (2, 1, 6), (3, -1, 4), (3, 1, 4)] count 5
+class number: 5
+mfdim S_1(Gamma0(47), chi_-47) (new/cusp) = 2 all cusp = 2
+mfdim S_1(Gamma0(23), chi_-23) = 1
+cos(2pi/5), cos(4pi/5) = 0.30901699437494745 -0.8090169943749473 ; 1/2+c1+c2 = 1.1102230246251565e-16
+D=47 combination coeff n=1..12: [1.0, 0.618034, -1.618034, -0.618034, 0.0, -1.0, 0.618034, -1.0, 1.618034, 0.0, 0.0, 1.0]
+All combination coeffs n<=80 lie in Z[(1+sqrt5)/2]? True
+They are Galois-conjugate weight-1 coefficients in Q(sqrt5), not rational integers.
+Note: forms [2,+-1,6] and [3,+-1,4] have equal Epstein zetas by y->-y; 5 forms -> 3 distinct series.
+
+[3] Harmonic theta on Z^3: P4, coefficients, cusp dimensions
+P4 = x**4 - 3*x**2*y**2 - 3*x**2*z**2 + y**4 - 3*y**2*z**2 + z**4 ; Laplacian = 0
+H4 - 2*P4 = 0
+theta_P4 coefficients n=1..12: [6, -12, -48, 96, 120, -216, 0, -192, -450, 1320, 624, -768]
+expected theta_P4=6*f_11/2 = 6*(1,-2,-8,16,20,-36,0,-32,-75,220,104,-128):
+    [6, -12, -48, 96, 120, -216, 0, -192, -450, 1320, 624, -768]
+  k=0, weight 3/2: dim M=1, dim S=0
+  k=1, weight 5/2: dim M=2, dim S=0
+  k=2, weight 7/2: dim M=2, dim S=0
+  k=3, weight 9/2: dim M=3, dim S=1
+  k=4, weight 11/2: dim M=3, dim S=1
+
+[4] E8 degree-8 W(E8)-invariant harmonic P8 and theta coefficients
+  n=1: shell=240 (240*sigma3=240), c(n)=34560.000000, c(n)/c(1)=1.000000000, tau(n)=1
+  n=2: shell=2160 (240*sigma3=2160), c(n)=-829440.000000, c(n)/c(1)=-24.000000000, tau(n)=-24
+  n=3: shell=6720 (240*sigma3=6720), c(n)=8709120.000000, c(n)/c(1)=252.000000000, tau(n)=252
+  n=4: shell=17520 (240*sigma3=17520), c(n)=-50872320.000000, c(n)/c(1)=-1472.000000000, tau(n)=-1472
+  n=5: shell=30240 (240*sigma3=30240), c(n)=166924800.000000, c(n)/c(1)=4830.000000000, tau(n)=4830
+  P8 = sum_{roots alpha} (alpha.x)^8 - 30 ||x||^8; Delta sum(alpha.x)^8 = 3360||x||^6 = Delta(30||x||^8)
+
+[5] Berggren matrices: maps, group <A,C>=Gamma_theta, orientation-preserving subgroup with B
+T2*S = [[2, -1], [1, 0]] == A? [[2, -1], [1, 0]]
+T2 = [[1, 2], [0, 1]] == C? [[1, 2], [0, 1]]
+N = MB MA MB^{-1} = [[2, -9], [1, -4]] det 1
+S^{-1} N S = [[-4, -1], [9, 2]] ; lower-left = 9 (even would be Gamma0(2) conj; odd => outside Gamma_theta)
+Gamma_theta=<S,T^2> has index 3 in PSL2(Z); N outside => orientation-preserving subgroup = PSL2(Z).
+
+[6] Tunnell ternary forms vs Pythagorean quadruple shells (objects differ)
+  n=1: Tunnell A_n(2,1,32)=2, B_n(2,1,8)=2, 2A-B=2
+  n=2: Tunnell A_n(2,1,32)=2, B_n(2,1,8)=2, 2A-B=2
+  n=3: Tunnell A_n(2,1,32)=4, B_n(2,1,8)=4, 2A-B=4
+  n=4: Tunnell A_n(2,1,32)=2, B_n(2,1,8)=2, 2A-B=2
+  n=5: Tunnell A_n(2,1,32)=0, B_n(2,1,8)=0, 2A-B=0
+  n=6: Tunnell A_n(2,1,32)=4, B_n(2,1,8)=4, 2A-B=4
+  n=7: Tunnell A_n(2,1,32)=0, B_n(2,1,8)=0, 2A-B=0
+  n=8: Tunnell A_n(2,1,32)=2, B_n(2,1,8)=4, 2A-B=0
+  n=9: Tunnell A_n(2,1,32)=6, B_n(2,1,8)=10, 2A-B=2
+  n=10: Tunnell A_n(2,1,32)=0, B_n(2,1,8)=4, 2A-B=-4

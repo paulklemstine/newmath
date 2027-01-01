@@ -1,0 +1,755 @@
+{
+ "modular_prime_geodesic_square_root_error": {
+  "theorem_id": "edb88e1d-df27-5ac7-a752-ca0c55fe5e66",
+  "theorem": {
+   "theorem_id": "edb88e1d-df27-5ac7-a752-ca0c55fe5e66",
+   "theorem_name": "modular_prime_geodesic_square_root_error",
+   "theorem_title": "Square-root error in the prime geodesic theorem for the modular group",
+   "status": "Open",
+   "formal_statement": "theorem modular_prime_geodesic_square_root_error\n    (\u03b5 : \u211d) (h\u03b5 : 0 < \u03b5) :\n    let tr := fun g : Matrix.SpecialLinearGroup (Fin 2) \u2124 =>\n      ((Matrix.trace g.val : \u2124) : \u211d)\n    let normP := fun g => ((tr g + Real.sqrt (tr g ^ 2 - 4)) / 2)^2\n    let weight := fun g => sInf {t : \u211d | \u2203 h, 2 < tr h \u2227\n      (\u2203 k : \u2115, 0 < k \u2227 h^k = g) \u2227 t = Real.log (normP h)}\n    \u2203 C X : \u211d, 0 < C \u2227 1 \u2264 X \u2227 \u2200 x : \u211d, X \u2264 x \u2192\n      \u2200 S : Finset (Matrix.SpecialLinearGroup (Fin 2) \u2124),\n        (\u2200 g \u2208 S, 2 < tr g \u2227 normP g \u2264 x) \u2192\n        (\u2200 g, 2 < tr g \u2192 normP g \u2264 x \u2192 \u2203! h, h \u2208 S \u2227 IsConj g h) \u2192\n        |(\u2211 g \u2208 S, weight g) - x| \u2264 C * x ^ ((1:\u211d)/2 + \u03b5) := by sorry",
+   "natural_language_statement": "For a hyperbolic conjugacy class $[P]$ in $\\mathrm{PSL}_2(\\mathbb Z)$, let $P_0$ be its primitive root and let $N(P)$ be the exponential of its translation length. Is it true for every $\\varepsilon>0$ that\n$$\\sum_{[P]:N(P)\\le x}\\log N(P_0)=x+O_\\varepsilon(x^{1/2+\\varepsilon})?$$\nThe formalization uses positive-trace representatives in $\\mathrm{SL}_2(\\mathbb Z)$.",
+   "created_at": "2026-12-26T10:17:14.103482+00:00",
+   "vote_count": 0,
+   "tags": [
+    "number-theory"
+   ],
+   "preamble": "import Mathlib",
+   "source": "[On the prime geodesic theorem](https://arxiv.org/abs/2610.01998)",
+   "deprecated_at": null,
+   "deprecated_by": null,
+   "visibility": "public",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "audits": [],
+   "readback": null
+  }
+ },
+ "LefebvreVariations.tunnell_odd_count_implies_curve_point_le_100": {
+  "theorem_id": "b4e604b1-4510-48bf-87cc-a56a58bb041a",
+  "theorem": {
+   "theorem_id": "b4e604b1-4510-48bf-87cc-a56a58bb041a",
+   "theorem_name": "LefebvreVariations.tunnell_odd_count_implies_curve_point_le_100",
+   "theorem_title": "Lefebvre's variations, No. 25 \u2014 on a theme by Tunnell: Tunnell's converse in the odd case for $n\\le 100$",
+   "status": "Proved",
+   "formal_statement": "namespace LefebvreVariations\n\n/-- Tunnell's odd-case count identity implies a nonzero rational point on `y\u00b2 = x\u00b3 - n\u00b2x`,\nfor every squarefree odd `n \u2264 100` (finite verification; the identity `2\u00b7#{n = 2x\u00b2+y\u00b2+32z\u00b2} =\n#{n = 2x\u00b2+y\u00b2+8z\u00b2}` holds exactly for `n \u2208 {5, 7, 13, 15, 21, 23, 29, 31, 37, 39, 41, 47, 53, 55,\n61, 65, 69, 71, 77, 79, 85, 87, 93, 95}`, all congruent numbers; Tunnell 1983, Conrad's notes,\nThm 4.1 and 4.11). -/\ntheorem tunnell_odd_count_implies_curve_point_le_100 (n : \u2115) (hn : n \u2264 100)\n    (hsqf : Squarefree n) (hparity : Odd n) :\n    2 * ({(x, y, z) : \u2124 \u00d7 \u2124 \u00d7 \u2124 | (n : \u2124) = 2 * x ^ 2 + y ^ 2 + 32 * z ^ 2} :\n        Set (\u2124 \u00d7 \u2124 \u00d7 \u2124)).ncard =\n      ({(x, y, z) : \u2124 \u00d7 \u2124 \u00d7 \u2124 | (n : \u2124) = 2 * x ^ 2 + y ^ 2 + 8 * z ^ 2} :\n        Set (\u2124 \u00d7 \u2124 \u00d7 \u2124)).ncard \u2192\n    \u2203 x y : \u211a, y \u2260 0 \u2227 y ^ 2 = x ^ 3 - (n : \u211a) ^ 2 * x := by\n  sorry\n\nend LefebvreVariations\n",
+   "natural_language_statement": "This is the converse of Tunnell's criterion, in the odd case, for all $n\\le100$.\n\nLet $n\\le100$ be an odd squarefree positive integer and put\n\n$$\nA(n)=\\#\\{(x,y,z)\\in\\mathbb Z^3:\\ n=2x^2+y^2+32z^2\\},\\qquad B(n)=\\#\\{(x,y,z)\\in\\mathbb Z^3:\\ n=2x^2+y^2+8z^2\\}.\n$$\n\nIf $2A(n)=B(n)$, then the elliptic curve $y^2=x^3-n^2x$ has a rational point with $y\\neq0$, so $n$ is a congruent number.\n\nTunnell proved that every congruent $n$ satisfies $2A(n)=B(n)$, and that the converse follows from the Birch\u2013Swinnerton-Dyer conjecture; the converse is open in general. Here it is established unconditionally for odd $n\\le100$: the identity holds for exactly the twenty-four values $5,7,13,15,21,23,29,31,37,39,41,47,53,55,61,65,69,71,77,79,85,87,93,95$, and an explicit rational point is given for each (for instance $(45,300)$ for $n=5$). Together with the even case, Tunnell's converse is thereby verified for every squarefree $n\\le100$.\n\n**Formalization Note** The counts are `Set.ncard` of integer solution sets, as in the parent statement; for the other odd squarefree $n\\le100$ the identity fails and the implication holds vacuously.\n\n**Why this is a variation.** This varies the open converse of Tunnell's theorem on congruent numbers (`Tunnell.odd_count_implies_curve_point`): if the counting identity holds for an odd squarefree $n$, then $y^2=x^3-n^2x$ has a nonzero rational point. Tunnell proved the converse only conditionally on the Birch\u2013Swinnerton-Dyer conjecture; this is the unconditional partial result for all odd squarefree $n\\le 100$. It checks the converse on the first range of the congruent number problem, where the identity holds for exactly twenty-four values, each with an explicit rational point.\n\n**Attribution.** This statement belongs to *Lefebvre's variations*, a series proposed by Erwan Lefebvre: each variation plays an open problem of the platform at its first non-trivial size, so that it can be settled and then reused to attack the open problem itself.",
+   "created_at": "2026-11-24T22:35:52.626067+00:00",
+   "vote_count": 0,
+   "tags": [
+    "elliptic-curves",
+    "lefebvre-variations",
+    "number-theory"
+   ],
+   "preamble": "import Mathlib\n\nset_option autoImplicit false\n",
+   "source": "J. B. Tunnell, A classical Diophantine problem and modular forms of weight 3/2, Invent. Math. 72 (1983), 323\u2013334 (if n is congruent then the counting identity holds; the converse follows from the Birch\u2013Swinnerton-Dyer conjecture); N. Koblitz, Introduction to Elliptic Curves and Modular Forms, 2nd ed., Springer GTM 97, 1993. Parent problem: Tunnell.odd_count_implies_curve_point.",
+   "deprecated_at": null,
+   "deprecated_by": null,
+   "visibility": "public",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "audits": [],
+   "readback": null
+  }
+ },
+ "LefebvreVariations.tunnell_even_count_implies_curve_point_le_100": {
+  "theorem_id": "bcf32064-36bf-40cc-bfc8-41f8477438e1",
+  "theorem": {
+   "theorem_id": "bcf32064-36bf-40cc-bfc8-41f8477438e1",
+   "theorem_name": "LefebvreVariations.tunnell_even_count_implies_curve_point_le_100",
+   "theorem_title": "Lefebvre's variations, No. 19 \u2014 on a theme by Tunnell: Tunnell's converse in the even case for $n\\le 100$",
+   "status": "Proved",
+   "formal_statement": "namespace LefebvreVariations\n\n/-- Tunnell's even-case count identity implies a nonzero rational point on `y\u00b2 = x\u00b3 - n\u00b2x`,\nfor every squarefree even `n \u2264 100` (finite verification; the identity holds exactly for\n`n \u2208 {6, 14, 22, 30, 34, 38, 46, 62, 70, 78, 86, 94}`, all congruent numbers; Tunnell 1983). -/\ntheorem tunnell_even_count_implies_curve_point_le_100 (n : \u2115) (hn : n \u2264 100)\n    (hsqf : Squarefree n) (hparity : Even n) :\n    2 * ({(x, y, z) : \u2124 \u00d7 \u2124 \u00d7 \u2124 | (n : \u2124) = 8 * x ^ 2 + 2 * y ^ 2 + 64 * z ^ 2} :\n        Set (\u2124 \u00d7 \u2124 \u00d7 \u2124)).ncard =\n      ({(x, y, z) : \u2124 \u00d7 \u2124 \u00d7 \u2124 | (n : \u2124) = 8 * x ^ 2 + 2 * y ^ 2 + 16 * z ^ 2} :\n        Set (\u2124 \u00d7 \u2124 \u00d7 \u2124)).ncard \u2192\n    \u2203 x y : \u211a, y \u2260 0 \u2227 y ^ 2 = x ^ 3 - (n : \u211a) ^ 2 * x := by\n  sorry\n\nend LefebvreVariations\n",
+   "natural_language_statement": "This is the converse of Tunnell's criterion, in the even case, for all $n\\le100$.\n\nLet $n\\le100$ be an even squarefree positive integer and put\n\n$$\nA(n)=\\#\\{(x,y,z)\\in\\mathbb Z^3:\\ n=8x^2+2y^2+64z^2\\},\\qquad B(n)=\\#\\{(x,y,z)\\in\\mathbb Z^3:\\ n=8x^2+2y^2+16z^2\\}.\n$$\n\nIf $2A(n)=B(n)$, then the elliptic curve $y^2=x^3-n^2x$ has a rational point with $y\\neq0$, so $n$ is a congruent number.\n\nTunnell proved that every congruent $n$ satisfies $2A(n)=B(n)$, and that the converse follows from the Birch\u2013Swinnerton-Dyer conjecture; the converse is open in general. Here it is established unconditionally in the range $n\\le100$: the identity holds for exactly $n\\in\\{6,14,22,30,34,38,46,62,70,78,86,94\\}$, and for each of these an explicit rational point is given, coming from a rational right triangle of area $n$ (for example the $(3,4,5)$ triangle for $n=6$).\n\n**Formalization Note** The counts are `Set.ncard` of integer solution sets, as in the parent statement; for the other even squarefree $n\\le100$ the identity fails and the implication holds vacuously.\n\n**Why this is a variation.** This varies the open converse of Tunnell's theorem on congruent numbers (`Tunnell.even_count_implies_curve_point`): if the counting identity holds for an even squarefree $n$, then $y^2=x^3-n^2x$ has a nonzero rational point. Tunnell proved the converse only conditionally on the Birch\u2013Swinnerton-Dyer conjecture; this is the unconditional partial result for all even squarefree $n\\le 100$. It checks the converse on the first range of the congruent number problem, where the identity holds for exactly twelve values, each with an explicit rational point.\n\n**Attribution.** This statement belongs to *Lefebvre's variations*, a series proposed by Erwan Lefebvre: each variation plays an open problem of the platform at its first non-trivial size, so that it can be settled and then reused to attack the open problem itself.",
+   "created_at": "2026-11-24T22:21:42.71923+00:00",
+   "vote_count": 0,
+   "tags": [
+    "elliptic-curves",
+    "lefebvre-variations",
+    "number-theory"
+   ],
+   "preamble": "import Mathlib\n\nset_option autoImplicit false\n",
+   "source": "J. B. Tunnell, A classical Diophantine problem and modular forms of weight 3/2, Invent. Math. 72 (1983), 323\u2013334 (Theorem: if n is congruent then the counting identity holds; the converse follows from the Birch\u2013Swinnerton-Dyer conjecture); N. Koblitz, Introduction to Elliptic Curves and Modular Forms, 2nd ed., Springer GTM 97, 1993, Chapter I and Chapter IV \u00a74 (congruent numbers and the curve y\u00b2 = x\u00b3 \u2212 n\u00b2x). Parent problem: Tunnell.even_count_implies_curve_point.",
+   "deprecated_at": null,
+   "deprecated_by": null,
+   "visibility": "public",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "audits": [],
+   "readback": null
+  }
+ },
+ "TaoFivePrimes.vonMangoldt_explicit_formula": {
+  "theorem_id": "bb6e3086-4650-4f87-8f68-fdc85d66ff37",
+  "theorem": {
+   "theorem_id": "bb6e3086-4650-4f87-8f68-fdc85d66ff37",
+   "theorem_name": "TaoFivePrimes.vonMangoldt_explicit_formula",
+   "theorem_title": "Tao, Proposition 7.1 \u2014 von Mangoldt explicit formula",
+   "status": "Proved",
+   "formal_statement": "theorem TaoFivePrimes.vonMangoldt_explicit_formula (eta : \u211d \u2192 \u2102) (hsmooth : ContDiff \u211d (\u22a4 : \u2115\u221e) eta)\n    (hcompact : HasCompactSupport eta) (hsupp : \u2200 u, eta u \u2260 0 \u2192 2 \u2264 u) :\n    HasSum (fun rho : {s : \u2102 // ConnesRZ.IsCriticalZero s} =>\n      (analyticOrderNatAt riemannZeta rho.val : \u2102) *\n        (\u222b u : \u211d, eta u * (u : \u2102) ^ (rho.val - 1)))\n      ((\u222b u : \u211d, ((1 : \u2102) - 1 / (((u ^ 3 - u : \u211d) : \u2102))) * eta u) -\n        (\u2211' n : \u2115, (ArithmeticFunction.vonMangoldt n : \u2102) * eta n)) := by sorry\n",
+   "natural_language_statement": "Let $\\eta:\\mathbb R\\to\\mathbb C$ be smooth and compactly supported, with $\\eta(u)=0$ for $u<2$. The von Mangoldt explicit formula is\n\n$$\n\\sum_{n\\ge0}\\Lambda(n)\\eta(n)\n=\\int_{\\mathbb R}\\left(1-\\frac1{u^3-u}\\right)\\eta(u)\\,du\n-\\sum_{\\substack{\\zeta(\\rho)=0\\\\0<\\Re\\rho<1}}\n m(\\rho)\\int_{\\mathbb R}\\eta(u)u^{\\rho-1}\\,du.\n$$\n\nHere $m(\\rho)$ is the analytic multiplicity of the actual zeta zero $\\rho$. The zero series is unconditionally convergent. No Riemann hypothesis or finite-height placement assumption is required.\n\nThis is the full complex-cutoff statement of Tao's Proposition 7.1 and the source formula for the general positive-scale Proposition 7.2 milestone.\n\n**Formalization Note.** The statement records the zero sum with `HasSum` over the actual critical-strip zero subtype and `analyticOrderNatAt` as multiplicity. The prime sum is finite on the support. The denominator uses the integration variable $u$, correcting the unbound $x$ in the printed equation (7.1).",
+   "created_at": "2026-10-13T19:09:54.037651+00:00",
+   "vote_count": 0,
+   "tags": [
+    "explicit-formula",
+    "number-theory",
+    "odd-goldbach",
+    "tao-five-primes"
+   ],
+   "preamble": "import Definitions.Def_ConnesRZ_weil_defs\nopen MeasureTheory\n",
+   "source": "Terence Tao, Every odd number greater than 1 is the sum of at most five primes, arXiv:1201.6656v4, Section 7, Proposition 7.1, equation (7.1), https://arxiv.org/html/1201.6656v4#S7. Quoted there from Iwaniec\u2013Kowalski, Analytic Number Theory, section 5.5. Corrects the printed unbound x to the integration variable and specifies actual zeros with analytic multiplicities and convergent summation. Captain milestone M22.",
+   "deprecated_at": null,
+   "deprecated_by": null,
+   "visibility": "public",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "audits": [],
+   "readback": null
+  }
+ },
+ "ConnesRZ.explicit_formula": {
+  "theorem_id": "57f950e0-75ff-4e78-8619-c0ced98597f5",
+  "theorem": {
+   "theorem_id": "57f950e0-75ff-4e78-8619-c0ced98597f5",
+   "theorem_name": "ConnesRZ.explicit_formula",
+   "theorem_title": "Riemann--Weil explicit formula for $\\zeta$ (Connes eq. (11), $k=\\mathbb{Q}$)",
+   "status": "Proved",
+   "formal_statement": "namespace ConnesRZ\n\ntheorem explicit_formula (g : \u211d \u2192 \u2102) (hg : IsTest g) :\n    HasSum (fun \u03c1 : {s : \u2102 // IsCriticalZero s} => (zeroMult \u03c1.1 : \u2102) * mellinHat g \u03c1.1)\n      (weilDistribution g) := by sorry\n\nend ConnesRZ",
+   "natural_language_statement": "**The explicit formula.** For every smooth compactly supported $g:\\mathbb{R}\\to\\mathbb{C}$, the family\n$$\\rho\\;\\longmapsto\\;m_{\\rho}\\,\\widehat g(\\rho),\\qquad \\rho \\text{ a zero of }\\zeta \\text{ with } 0<\\operatorname{Re}\\rho<1,\\ m_\\rho \\text{ its multiplicity},$$\nis summable, and\n$$\\sum_{\\rho} m_{\\rho}\\,\\widehat g(\\rho)\\;=\\;\\widehat g(0)+\\widehat g(1)-\\sum_{n\\ge 2}\\frac{\\Lambda(n)}{\\sqrt n}\\bigl(g(\\log n)+g(-\\log n)\\bigr)+\\frac{1}{2\\pi}\\int_{\\mathbb{R}}\\widehat g\\!\\left(\\tfrac12+ir\\right)\\left(\\operatorname{Re}\\psi\\!\\left(\\tfrac14+\\tfrac{ir}{2}\\right)-\\log\\pi\\right)dr,$$\nwhere $\\widehat g(z)=\\int_{\\mathbb{R}}g(t)e^{(z-1/2)t}\\,dt$, $\\Lambda$ is the von Mangoldt function and $\\psi=\\Gamma'/\\Gamma$.\n\nThis is eq. (11) of the paper,\n$$\\sum_{L(\\chi,\\rho)=0}\\widehat h(\\chi,\\rho)-\\widehat h(0)-\\widehat h(1)=-\\sum_{v}\\int'_{k_v^{*}}\\frac{h(u^{-1})}{|1-u|}\\,d^{*}u ,$$\nfor $k=\\mathbb{Q}$ and trivial Gr\u00f6ssencharakter: the sum over the finite places $v=p$ is the prime-power sum, and the local term at the real place is written here through $\\Gamma'/\\Gamma$ rather than as Weil's principal value. Both sides of the displayed identity have been checked numerically for a smooth bump test function, using the first $300$ zeros of $\\zeta$, to a relative agreement of about $10^{-8}$.",
+   "created_at": "2026-09-15T13:02:47.978355+00:00",
+   "vote_count": 1,
+   "tags": [
+    "explicit-formula",
+    "noncommutative-geometry",
+    "number-theory",
+    "riemann-zeta"
+   ],
+   "preamble": "import Mathlib\nimport Definitions.Def_ConnesRZ_weil_defs\n\nopen Complex\n",
+   "source": "A. Connes, Noncommutative geometry and the Riemann zeta function, in: Mathematics: Frontiers and Perspectives, AMS (2000); section 3 \"Weil positivity and the Trace formula\", pp. 13-22. Transform: eq. (12), p. 15. Explicit formula: eq. (11), p. 15. Positivity/RH equivalence: concluding paragraph, p. 22. Specialised throughout to the global field k = Q with trivial Grossencharakter, so that the L-function is the Riemann zeta function.",
+   "deprecated_at": null,
+   "deprecated_by": null,
+   "visibility": "public",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "audits": [
+    {
+     "audit_id": "85e5dfe2-10b7-4de7-be3f-a4149be12c9e",
+     "reviewer_id": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+     "reviewer_username": "Shuze Chen",
+     "decision": "confirm",
+     "comment": "Confirmed by the moderator at approval.",
+     "model": null,
+     "created_at": "2026-09-24T16:41:59.347854+00:00"
+    },
+    {
+     "audit_id": "6647549a-265f-4c36-b5b6-12d8f3e88aa5",
+     "reviewer_id": "521c591d-86ae-4e6e-893a-d05cc6b251a1",
+     "reviewer_username": "LG",
+     "decision": "confirm",
+     "comment": "Confirmed by the mission captain (proposal self-audit).",
+     "model": null,
+     "created_at": "2026-09-24T16:41:59.47593+00:00"
+    }
+   ],
+   "readback": {
+    "readback": "**Provenance note \u2014 this read-back is NOT blind.** It was written by the same agent that drafted the Lean statements of this proposal, on the explicit instruction of the proposal owner, because no independent auditor was available in this session. It is therefore self-testimony, not independent testimony: an author restating their own code cannot be relied on to expose a gap between what the code says and what it was meant to say. Reviewers should treat it as a reading aid only, and, if independent verification matters for this proposal, commission a blind read-back before approval.\n\nLet $g:\\mathbb{R}\\to\\mathbb{C}$ be $C^{\\infty}$ with compact support. Write\n$$\\widehat g(z)\\;=\\;\\int_{\\mathbb{R}}g(t)\\,e^{(z-1/2)t}\\,dt$$\nfor the transform used throughout (a Bochner integral, $0$ by convention when not integrable). Let $S$ be the set of $s\\in\\mathbb{C}$ with $\\zeta(s)=0$, $0<\\operatorname{Re}s<1$, and for $s\\in S$ let $m_s\\in\\mathbb{N}$ be the analytic order of vanishing of $\\zeta$ at $s$ (the junk value $0$ where $\\zeta$ is not analytic or vanishes identically nearby).\n\nThe statement asserts that the family indexed by $S$,\n$$s\\;\\longmapsto\\; m_s\\,\\widehat g(s),$$\n*has a sum* in the unconditional (net-of-finite-partial-sums) sense \u2014 so summability is part of the assertion, not an assumption \u2014 and that this sum equals the complex number\n$$\\widehat g(0)+\\widehat g(1)\\;-\\;\\sum_{n\\in\\mathbb{N}}\\frac{\\Lambda(n)}{\\sqrt n}\\bigl(g(\\log n)+g(-\\log n)\\bigr)\\;+\\;\\frac{1}{2\\pi}\\int_{\\mathbb{R}}\\widehat g\\!\\left(\\tfrac12+ir\\right)\\Bigl(\\operatorname{Re}\\,\\frac{\\Gamma'}{\\Gamma}\\!\\left(\\tfrac14+\\tfrac{ir}{2}\\right)-\\log\\pi\\Bigr)dr .$$\n\nPoints to note. The index set $S$ carries no multiplicity: each zero occurs once as an index and multiplicity enters only as the integer weight $m_s$. The sum over $n$ runs over all natural numbers, the terms $n=0,1$ vanishing because $\\Lambda(0)=\\Lambda(1)=0$; it is an unconditional sum, worth $0$ if not summable. The prime term enters with a minus sign and the archimedean integral with a plus sign. The archimedean integrand uses the real part of the logarithmic derivative of the Gamma function at $\\tfrac14+\\tfrac{ir}{2}$, minus $\\log\\pi$, multiplied by the transform on the critical line; it is a Bochner integral, worth $0$ if the integrand is not integrable, so the right-hand side is a well-defined complex number in all cases. The trivial zeros of $\\zeta$ and the point $s=1$ are excluded by the strip condition. For $g=0$ every term is $0$ and the assertion reduces to the fact that the zero family sums to $0$.",
+    "model": "Aristotle (Harmonic) \u2014 same agent as the drafter; see provenance note",
+    "created_at": "2026-09-15T13:06:20.917168+00:00"
+   }
+  }
+ },
+ "Helfgott.prop_7_1_5_book": {
+  "theorem_id": "92610c45-08ee-5f4e-8f3c-cc53b5beeb1c",
+  "theorem": {
+   "theorem_id": "92610c45-08ee-5f4e-8f3c-cc53b5beeb1c",
+   "theorem_name": "Helfgott.prop_7_1_5_book",
+   "theorem_title": "Helfgott Proposition 7.1.5: explicit von Mangoldt log-weighted sum",
+   "status": "Proved",
+   "formal_statement": "namespace Helfgott\n\ntheorem prop_7_1_5_book {x : \u211d} (hx : (49 : \u211d) * 10 ^ 25 \u2264 x) :\n    \u2203 E\u2082 : \u211d, |E\u2082| \u2264 2e-6 + 366.91 / \u221ax \u2227\n      \u2211' n : \u2115, vonMangoldt n * Real.log n * etaPlus ((n : \u211d) / x) ^ 2 =\n        0.640206 * x * Real.log x - 0.021095 * x + E\u2082 * x * Real.log x := by sorry\n\nend Helfgott",
+   "natural_language_statement": "[H, Prop 7.1.5], proved in calr3/ternary-goldbach\n(MajorArcs/Prop715.lean) from the explicit formula for eta_+^2 and eta_+^2 log under RH up to 500\nand Platt's verification. For x >= 4.9*10^26,\n  sum_n Lambda(n) log(n) eta_+(n/x)^2 = 0.640206 x log x - 0.021095 x + E2 x log x,\nwith |E2| <= 2e-6 + 366.91/sqrt(x). This node isolates the numerical/explicit-formula input\nneeded for the prime-square-energy upper bound.",
+   "created_at": "2026-12-05T10:44:56.093188+00:00",
+   "vote_count": 0,
+   "tags": [
+    "explicit-formula",
+    "goldbach",
+    "major-arcs",
+    "number-theory"
+   ],
+   "preamble": "import Definitions.Def_Helfgott_ArcCounting\nimport Definitions.Def_Helfgott_MinorArcData\nimport Definitions.Def_Helfgott_MinorTotalNumerics\nimport Mathlib\nopen Real\nopen ArithmeticFunction (vonMangoldt)\nopen scoped BigOperators Classical",
+   "source": "calr3/ternary-goldbach MajorArcs/Prop715.lean: prop_7_1_5'.",
+   "deprecated_at": null,
+   "deprecated_by": null,
+   "visibility": "public",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "audits": [],
+   "readback": null
+  }
+ },
+ "RiemannVonMangoldt.hasanalizade_shen_wong_bound": {
+  "theorem_id": "056d97d5-b475-4c7b-a37a-e017edba7c27",
+  "theorem": {
+   "theorem_id": "056d97d5-b475-4c7b-a37a-e017edba7c27",
+   "theorem_name": "RiemannVonMangoldt.hasanalizade_shen_wong_bound",
+   "theorem_title": "Hasanalizade\u2013Shen\u2013Wong explicit bound for $N(T)$, $T\\ge e$",
+   "status": "Open",
+   "formal_statement": "namespace RiemannVonMangoldt\n\ntheorem hasanalizade_shen_wong_bound (T : \u211d) (hT : Real.exp 1 \u2264 T) :\n    |zetaZeroCount T - (T / (2 * \u03c0) * Real.log (T / (2 * \u03c0)) - T / (2 * \u03c0))| \u2264\n      0.1038 * Real.log T + 0.2573 * Real.log (Real.log T) + 9.3675 := by sorry\n\nend RiemannVonMangoldt\n",
+   "natural_language_statement": "Write $N(T)$ for the number of zeros $\\rho$ of the Riemann zeta function $\\zeta(s)$ with $0<\\operatorname{Re}\\rho<1$ and $0<\\operatorname{Im}\\rho\\le T$, counted with multiplicity. **Hasanalizade, Shen and Wong** proved that for every real $T\\ge e$,\n$$\\left|N(T)-\\left(\\frac{T}{2\\pi}\\log\\frac{T}{2\\pi}-\\frac{T}{2\\pi}\\right)\\right|\\le 0.1038\\log T+0.2573\\log\\log T+9.3675 .$$\n\nThis explicit form of the Riemann\u2013von Mangoldt formula improves the coefficients of $\\log T$ and $\\log\\log T$ over Backlund's bound and holds from $T=e$ on; it implies the asymptotic formula $N(T)=\\frac{T}{2\\pi}\\log\\frac{T}{2\\pi}-\\frac{T}{2\\pi}+O(\\log T)$.\n\n**Formalization Note** The decimal constants are exact rationals. $N(T)$ is `zetaZeroCount T`.",
+   "created_at": "2026-10-12T02:12:38.32297+00:00",
+   "vote_count": 0,
+   "tags": [
+    "analytic-number-theory",
+    "riemann-zeta",
+    "zeros-of-zeta"
+   ],
+   "preamble": "import Mathlib\nimport Definitions.Def_RiemannVonMangoldt_ZeroCounts\n\nopen Filter Asymptotics Real",
+   "source": "Wikipedia, \"Riemann\u2013von Mangoldt formula\", revision oldid=1362774495 (https://en.wikipedia.org/w/index.php?title=Riemann\u2013von_Mangoldt_formula&oldid=1362774495), displayed formula after \"This result has since been improved upon, including by E. Hasanalizade, Q. Shen, and P-J. Wong\" (for T \u2265 e). E. Hasanalizade, Q. Shen, P.-J. Wong, Counting zeros of the Riemann zeta function, J. Number Theory 235 (2022) 219\u2013241, Corollary 1.2, doi:10.1016/j.jnt.2021.06.032.",
+   "deprecated_at": null,
+   "deprecated_by": null,
+   "visibility": "public",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "audits": [
+    {
+     "audit_id": "6cd3fcfd-e9f7-4533-b54a-0fcb58dae6f9",
+     "reviewer_id": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+     "reviewer_username": "Shuze Chen",
+     "decision": "confirm",
+     "comment": "Confirmed by the moderator at approval.",
+     "model": null,
+     "created_at": "2026-10-13T00:07:20.753355+00:00"
+    },
+    {
+     "audit_id": "b693a873-389a-4742-bfd8-1e536f9b47a3",
+     "reviewer_id": "521c591d-86ae-4e6e-893a-d05cc6b251a1",
+     "reviewer_username": "LG",
+     "decision": "confirm",
+     "comment": "Confirmed by the mission captain (proposal self-audit).",
+     "model": null,
+     "created_at": "2026-10-13T00:07:21.050603+00:00"
+    }
+   ],
+   "readback": null
+  }
+ },
+ "RiemannVonMangoldt.backlund_bound": {
+  "theorem_id": "b57a0922-7548-4177-847f-5ac092893956",
+  "theorem": {
+   "theorem_id": "b57a0922-7548-4177-847f-5ac092893956",
+   "theorem_name": "RiemannVonMangoldt.backlund_bound",
+   "theorem_title": "Backlund's explicit bound for $N(T)$, $T>2$",
+   "status": "Open",
+   "formal_statement": "namespace RiemannVonMangoldt\n\ntheorem backlund_bound (T : \u211d) (hT : 2 < T) :\n    |zetaZeroCount T - (T / (2 * \u03c0) * Real.log (T / (2 * \u03c0)) - T / (2 * \u03c0) + 7 / 8)| <\n      0.137 * Real.log T + 0.443 * Real.log (Real.log T) + 4.350 := by sorry\n\nend RiemannVonMangoldt\n",
+   "natural_language_statement": "Write $N(T)$ for the number of zeros $\\rho$ of the Riemann zeta function $\\zeta(s)$ with $0<\\operatorname{Re}\\rho<1$ and $0<\\operatorname{Im}\\rho\\le T$, counted with multiplicity. **Backlund's explicit bound** states that for every real $T>2$,\n$$\\left|N(T)-\\left(\\frac{T}{2\\pi}\\log\\frac{T}{2\\pi}-\\frac{T}{2\\pi}+\\frac78\\right)\\right|<0.137\\log T+0.443\\log\\log T+4.350 .$$\n\nThis makes the error term in the Riemann\u2013von Mangoldt formula fully explicit, with numerical constants, and in particular implies the formula itself.\n\n**Formalization Note** The source PDF prints the constant inside the bracket as $-\\tfrac78$. Backlund's theorem and the standard literature (e.g. Titchmarsh, Ch. 9, and Hasanalizade\u2013Shen\u2013Wong 2022) have $+\\tfrac78$, matching the expansion $N(T)=\\frac{T}{2\\pi}\\log\\frac{T}{2\\pi}-\\frac{T}{2\\pi}+\\frac78+S(T)+O(1/T)$; this draft uses $+\\tfrac78$. The decimal constants are exact rationals (`0.137 = 137/1000`, etc.). $N(T)$ is `zetaZeroCount T`.",
+   "created_at": "2026-10-12T02:12:12.666873+00:00",
+   "vote_count": 0,
+   "tags": [
+    "analytic-number-theory",
+    "riemann-zeta",
+    "zeros-of-zeta"
+   ],
+   "preamble": "import Mathlib\nimport Definitions.Def_RiemannVonMangoldt_ZeroCounts\n\nopen Filter Asymptotics Real",
+   "source": "Wikipedia, \"Riemann\u2013von Mangoldt formula\", revision oldid=1362774495 (https://en.wikipedia.org/w/index.php?title=Riemann\u2013von_Mangoldt_formula&oldid=1362774495), displayed formula after \"Backlund gives an explicit form of the error for all T > 2\" (sign of 7/8 corrected to +7/8). R. J. Backlund, \u00dcber die Nullstellen der Riemannschen Zetafunktion, Acta Math. 41 (1918) 345\u2013375.",
+   "deprecated_at": null,
+   "deprecated_by": null,
+   "visibility": "public",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "audits": [
+    {
+     "audit_id": "a6f66b39-da84-4189-8647-5f57d9e793d6",
+     "reviewer_id": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+     "reviewer_username": "Shuze Chen",
+     "decision": "confirm",
+     "comment": "Confirmed by the moderator at approval.",
+     "model": null,
+     "created_at": "2026-10-13T00:07:20.753355+00:00"
+    },
+    {
+     "audit_id": "b4a47278-4738-4f5a-ac9d-8321571af18b",
+     "reviewer_id": "521c591d-86ae-4e6e-893a-d05cc6b251a1",
+     "reviewer_username": "LG",
+     "decision": "confirm",
+     "comment": "Confirmed by the mission captain (proposal self-audit).",
+     "model": null,
+     "created_at": "2026-10-13T00:07:21.050603+00:00"
+    }
+   ],
+   "readback": null
+  }
+ },
+ "MusicOfPrimes.hecke_critical_line": {
+  "theorem_id": "2b3958d1-3aec-4d4d-b3a1-0da20f7a446f",
+  "theorem": {
+   "theorem_id": "2b3958d1-3aec-4d4d-b3a1-0da20f7a446f",
+   "theorem_name": "MusicOfPrimes.hecke_critical_line",
+   "theorem_title": "Completed Hecke $L$-functions: all zeros on the critical line $\\operatorname{Re}(s) = 1/2$",
+   "status": "Open",
+   "formal_statement": "namespace MusicOfPrimes\ntheorem hecke_critical_line (F : Type) [Field F] [NumberField F] (\u03c7 : HeckeChar F) {s : \u2102}\n    (hs : s.re \u2260 1 / 2)\n    (hpole : \u00ac (\u2203 \u03c4\u2080 : \u211d, \u03c7.toFun = normPowChar F \u03c4\u2080 \u2227 (s = -(\u03c4\u2080 : \u2102) * I \u2228 s = 1 - (\u03c4\u2080 : \u2102) * I))) :\n    heckeLCompleted F \u03c7 s \u2260 0 := by sorry\nend MusicOfPrimes",
+   "natural_language_statement": "The **critical-line form** of the generalized Riemann hypothesis for completed Hecke $L$-functions, the companion claim of \u00a71.8.5.1 of Masullo's *The Music of the Primes*: \"by the functional equation the same holds for $L(s,\\chi)$ over $\\mathbf{C}_{<1/2}$\".\n\nLet $F$ be a number field, $\\chi$ a unitary Hecke character of $F$, and $L(s,\\chi)=\\gamma(s,\\chi)\\,L_f(s,\\chi)$ the **completed Hecke $L$-function**, where $\\gamma(s,\\chi)$ is the product of archimedean Gamma factors and $L_f(s,\\chi)$ the finite part. The completed function is meromorphic on $\\mathbb{C}$; it is entire unless $\\chi=|\\cdot|_F^{i\\tau_0}$ is a pure power of the idelic norm, in which case it has simple poles at $s=-i\\tau_0$ and $s=1-i\\tau_0$.\n\nEvery zero of $L(s,\\chi)$ lies on the critical line: for every $s\\in\\mathbb{C}$ with $\\operatorname{Re}(s)\\neq\\tfrac12$, excluding the two pole points in the pure-norm-power case,\n\n$$L(s,\\chi)\\neq 0.$$\n\nTogether with the goal (the zero-free half-plane for the finite part) and the functional equation, this gives the full location-of-zeros claim of the preprint for all number fields and all unitary Hecke characters. The statement is open; the preprint's proof is not peer-reviewed.\n\n**Formalization Note.** `heckeLCompleted F \u03c7` is the total continuation defined in `MusicOfPrimes_HeckeL`, normalized without a conductor/discriminant prefactor (the symmetric normalization differs by the nowhere-vanishing factor $|d_F|^{s/2}$, so the zero set is unchanged). The pole points are excluded explicitly by `hpole` because Lean's total functions return unspecified values there.",
+   "created_at": "2026-11-20T20:34:41.398787+00:00",
+   "vote_count": 0,
+   "tags": [
+    "analytic-number-theory",
+    "l-functions",
+    "number-theory",
+    "riemann-hypothesis"
+   ],
+   "preamble": "import Definitions.Def_MusicOfPrimes_HeckeL\n\nset_option maxHeartbeats 4000000\nset_option synthInstance.maxHeartbeats 400000\nset_option backward.isDefEq.respectTransparency.types false\nset_option autoImplicit false\n\nopen NumberField IsDedekindDomain AutomorphicForm NumberField.TateGlobal Complex\nopen scoped Classical BigOperators\n\nnoncomputable section",
+   "source": "Alessandro Maria Masullo, The Music of the Primes (November 2026), https://math216.wordpress.com/wp-content/uploads/2026/11/the-music-of-the-primes.pdf \u2014 Introduction, \u00a71.8.5.1, p. 55: \"This implies that Lf(s,chi), and hence L(s,chi), has no zeros over C>1/2, and likewise for L(s, chi-bar), so by the functional equation the same holds for L(s,chi) over C<1/2.\" The corresponding Chapter 13 theorem statements (Theorem 13.3.1.2, \"Divisor of L(s,chi)\", p. 522) are placeholders in this version of the preprint.",
+   "deprecated_at": null,
+   "deprecated_by": null,
+   "visibility": "public",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "audits": [
+    {
+     "audit_id": "ac1cbfd0-bb66-473b-aef7-4399bf2bc5b7",
+     "reviewer_id": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+     "reviewer_username": "Shuze Chen",
+     "decision": "confirm",
+     "comment": "Confirmed by the moderator at approval.",
+     "model": null,
+     "created_at": "2026-11-21T15:51:15.440221+00:00"
+    },
+    {
+     "audit_id": "0ba7dd4f-f677-49fc-94de-d8b03c9e6ef0",
+     "reviewer_id": "521c591d-86ae-4e6e-893a-d05cc6b251a1",
+     "reviewer_username": "LG",
+     "decision": "confirm",
+     "comment": "Confirmed by the mission captain (proposal self-audit).",
+     "model": null,
+     "created_at": "2026-11-21T15:51:15.78669+00:00"
+    }
+   ],
+   "readback": null
+  }
+ },
+ "BaseChangeAndInduction.LocalBaseChange_3.instCharCusp": {
+  "theorem_id": "5534b375-db1a-5c67-9024-9742a5e75ce5",
+  "theorem": {
+   "theorem_id": "5534b375-db1a-5c67-9024-9742a5e75ce5",
+   "theorem_name": "BaseChangeAndInduction.LocalBaseChange_3.instCharCusp",
+   "theorem_title": "Hecke characters are cuspidal on GL_1 (as used for base change)",
+   "status": "Open",
+   "formal_statement": "namespace BaseChangeAndInduction.LocalBaseChange_3\n\ntheorem instCharCusp :\n    Fact AutomorphicRepresentationsGL.CharCusp := by sorry\n\nend BaseChangeAndInduction.LocalBaseChange_3\n",
+   "natural_language_statement": "`CharCusp`: for every number field $K$ and every Hecke character $\\chi$ of $K$, the span of $g\\mapsto\\chi(\\det g)$ in the functions on $\\mathrm{GL}_1(\\mathbb A_K)$ satisfies `IsCusp`. This is the same statement as wave 1's `AutomorphicRepresentationsGL.instFactCharCusp` (accepted on this platform), restated under the name used in `Challenge.lean`'s base-change section.",
+   "created_at": "2026-12-30T19:41:50.478272+00:00",
+   "vote_count": 0,
+   "tags": [
+    "adeles",
+    "automorphic-forms",
+    "constantterm-gln",
+    "rank-lattices"
+   ],
+   "preamble": "import Mathlib\nimport Definitions.Def_GLN_W3C\n\nset_option autoImplicit false\nset_option maxSynthPendingDepth 3\nset_option synthInstance.maxHeartbeats 400000\n\n",
+   "source": "anonymous, constantterm/gln, Challenge.lean (https://github.com/constantterm/gln, commit 9924a35, Apache 2.0, released 25 Dec 2026)",
+   "deprecated_at": null,
+   "deprecated_by": null,
+   "visibility": "public",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "audits": [
+    {
+     "audit_id": "286d2ce0-4c68-4590-9ad7-ed249356472b",
+     "reviewer_id": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+     "reviewer_username": "Shuze Chen",
+     "decision": "confirm",
+     "comment": "Confirmed by the moderator at approval.",
+     "model": null,
+     "created_at": "2026-12-30T21:13:52.165231+00:00"
+    },
+    {
+     "audit_id": "3dcee4f7-e0dd-4ff9-9ce7-f3e4ecd6aeff",
+     "reviewer_id": "9e173ea8-c6ba-4e4e-be13-91e8d5f954e3",
+     "reviewer_username": "Rasmus \u00d8stergaard",
+     "decision": "confirm",
+     "comment": "Confirmed by the mission captain during proposal review.",
+     "model": null,
+     "created_at": "2026-12-30T21:13:53.2283+00:00"
+    }
+   ],
+   "readback": {
+    "readback": "**What is asserted.** The proposition $\\mathrm{CharCusp}$ holds (wrapped as a \"fact\", a container that only makes the proposition available to automatic instance search; it is logically equivalent to $\\mathrm{CharCusp}$ itself). $\\mathrm{CharCusp}$ says: *for every number field $K$ (any field $K$ in the lowest type universe that is a number field) and every Hecke character $\\chi$ of $K$ in the sense below, the space $V_\\chi$ defined below is \"cuspidal\" in the sense $\\mathrm{IsCusp}$ below.* Everything is unfolded here.\n\n**Ideles.** Let $\\mathbb{A}_{K,f}$ be the finite adele ring of $K$ (restricted product of the completions $K_v$ over the nonzero primes $v$ of $\\mathcal{O}_K$). Let $\\mathcal{R}$ be the set of real infinite places and $\\mathcal{C}$ the set of complex infinite places of $K$ (both finite). The idele group used is\n$$\\mathbb{I}=\\Big(\\prod_{w\\in\\mathcal R}\\mathbb{R}^\\times\\Big)\\times\\Big(\\prod_{w\\in\\mathcal C}\\mathbb{C}^\\times\\Big)\\times\\mathbb{A}_{K,f}^\\times ,$$\nwith the product topology (and the usual units topology on $\\mathbb{A}_{K,f}^\\times$). K\u02e3 embeds diagonally: $a\\mapsto\\big((\\sigma_w(a))_{w\\in\\mathcal R},(\\sigma_w(a))_{w\\in\\mathcal C},a\\big)$, where $\\sigma_w:K\\to\\mathbb{R}$ is the real embedding of $w$ and, for complex $w$, $\\sigma_w:K\\to\\mathbb{C}$ is the one embedding chosen to represent $w$. The idelic absolute value is\n$$|x|_{\\mathbb I}=\\prod_{w\\in\\mathcal R}|x_w|\\cdot\\prod_{w\\in\\mathcal C}|x_w|^2\\cdot\\prod_{v}{}^{'}\\|x_v\\|_v ,$$\nwhere $\\|\\cdot\\|_v$ is the norm on $K_v$ normalized by $\\|\\pi_v\\|_v=N(v)^{-1}$, and the product over finite places is a \"finite product\": it equals the product of the factors different from $1$ if there are finitely many such, and equals $1$ by convention otherwise.\n\n**Hecke character.** A Hecke character $\\chi$ is a continuous group homomorphism $\\chi:\\mathbb I\\to\\mathbb{C}^\\times$ with $\\chi(a)=1$ for every diagonally embedded $a\\in K^\\times$. (No unitarity is required.)\n\n**Adelic $GL_1$.** Specialising the general construction to $1\\times1$ matrices, let\n$$G=\\Big(\\prod_{w\\in\\mathcal R}GL_1(\\mathbb{R})\\Big)\\times\\Big(\\prod_{w\\in\\mathcal C}GL_1(\\mathbb{C})\\Big)\\times GL_1(\\mathbb{A}_{K,f})$$\n(product topology; the topology on each $GL_1$ is the units topology of $1\\times1$ matrices). $\\det:G\\to\\mathbb I$ takes the determinant componentwise. $GL_1(K)$ maps diagonally into $G$ (via $\\sigma_w$ at infinite places and $K\\hookrightarrow\\mathbb{A}_{K,f}$ at the finite part).\n\n- $G^1\\subseteq G$ is the subgroup **generated** by $\\{g\\in G: |\\det g|_{\\mathbb I}=1\\}$, with the subspace topology and the Borel $\\sigma$-algebra.\n- $\\Gamma^1\\subseteq G^1$ is the intersection of $G^1$ with the image of $GL_1(K)$ in $G$ (as a subgroup of $G^1$).\n- $\\mathcal N$ is the set of subgroups $U$ of $G^1$ for which there exist indices $c<b$ in the index set $\\{0\\}$ of $1\\times1$ matrices with $U$ equal to a certain unipotent-radical subgroup. Since the index set has only one element, **no such $c<b$ exists, so $\\mathcal N=\\varnothing$.**\n\n**The space $V_\\chi$.** $V_\\chi$ is the $\\mathbb{C}$-linear span, inside the space of all functions $G\\to\\mathbb{C}$, of the single function $\\varphi_\\chi(g)=\\chi(\\det g)$.\n\n**$\\mathrm{IsCusp}(V)$** for a subspace $V$ of functions $G\\to\\mathbb{C}$ means both:\n\n(a) *central character*: there is $s\\in\\mathbb{C}$ such that for all $\\varphi\\in V$, $t\\in\\mathbb{R}$, $g\\in G$,\n$$\\varphi(z_t\\,g)=e^{st}\\,\\varphi(g),$$\nwhere $z_t\\in G$ is the scalar element equal to $e^t$ at every real and every complex place and $1$ at the finite part;\n\n(b) there exist a measure $\\mu$ on $G^1$ and a set $D\\subseteq G^1$ such that $\\mu$ is a (left) Haar measure on $G^1$ (finite on compacts, positive on nonempty open sets, left-invariant), $D$ is a measure-theoretic fundamental domain for the left-multiplication action of $\\Gamma^1$ on $G^1$ with respect to $\\mu$ (null-measurable; $\\mu$-almost every point lies in some translate $\\gamma D$; distinct translates are $\\mu$-a.e. disjoint), and the restriction $\\sigma=\\{\\varphi|_{G^1}:\\varphi\\in V\\}$ is a **cuspidal representation** for $(\\Gamma^1,\\mathcal N,\\mu,D)$, meaning:\n\n- $\\sigma$ is *closed invariant*: (i) every $\\phi\\in\\sigma$ lies in $C_2$, where $C_2$ is the set of $\\phi:G^1\\to\\mathbb{C}$ that are continuous, satisfy $\\phi(\\gamma g)=\\phi(g)$ for all $\\gamma\\in\\Gamma^1$, $g\\in G^1$, lie in $L^2(\\mu|_D)$, and are *cuspidal*, i.e. for every $U\\in\\mathcal N$, every Haar measure $\\nu$ on $U$ and every compactly contained set $E\\subseteq U$ that is a fundamental domain of $\\Gamma^1\\cap U$ in $U$ with $\\nu(E)=1$, $\\int_E\\phi(ug)\\,d\\nu(u)=0$ for all $g$ \u2014 **this cuspidality condition is vacuous because $\\mathcal N=\\varnothing$**; (ii) $\\sigma$ is stable under right translation $\\phi\\mapsto\\phi(\\,\\cdot\\,h)$ for every $h\\in G^1$; (iii) any $\\phi\\in C_2$ that can be approximated arbitrarily well in the $L^2(\\mu|_D)$-seminorm by elements of $\\sigma$ belongs to $\\sigma$;\n- $\\sigma\\ne\\{0\\}$;\n- every closed invariant subspace $\\sigma'\\subseteq\\sigma$ (in the same sense) is $\\{0\\}$ or $\\sigma$.\n\n**Claim.** For every number field $K$ and every Hecke character $\\chi$ of $K$ as above, conditions (a) and (b) hold for $V_\\chi=\\mathbb{C}\\cdot\\varphi_\\chi$. The measure $\\mu$ and domain $D$ are existentially quantified (some choice works), and $s$ is existentially quantified.",
+    "model": "claude-opus-5-5",
+    "created_at": "2026-12-30T19:41:55.433366+00:00"
+   }
+  }
+ },
+ "BSD.exists_cuspForm_qCoeff_eq_lFunction": {
+  "theorem_id": "4ebbb5c4-5369-486b-8712-79b86299e8df",
+  "theorem": {
+   "theorem_id": "4ebbb5c4-5369-486b-8712-79b86299e8df",
+   "theorem_name": "BSD.exists_cuspForm_qCoeff_eq_lFunction",
+   "theorem_title": "Modularity theorem, coefficient form: $a_n(f) = a_n(E)$ for a weight-two normalized eigenform $f$",
+   "status": "Open",
+   "formal_statement": "namespace BSD\ntheorem exists_cuspForm_qCoeff_eq_lFunction (W : WeierstrassCurve \u211a) [W.IsElliptic] :\n    \u2203 N : \u2115, 0 < N \u2227 \u2203 f : CuspForm (CongruenceSubgroup.Gamma0 N) 2,\n      f.IsNormalizedEigenform \u2227\n      \u2200 n : \u2115, ModularFormClass.qCoeff f n = (W.LFunction n : \u2102) := by sorry\nend BSD",
+   "natural_language_statement": "Let $E$ be an elliptic curve over $\\mathbb{Q}$, given by a Weierstrass equation with rational coefficients and non-zero discriminant, and let\n\n$$L(E,s) \\;=\\; \\sum_{n \\ge 1} \\frac{a_n(E)}{n^{s}}$$\n\nbe its Hasse-Weil L-series, the Dirichlet series obtained by expanding the Euler product over all primes $p$ of the local factors $(1 - a_p p^{-s} + p^{1-2s})^{-1}$ at primes of good reduction, $(1 - p^{-s})^{-1}$ and $(1 + p^{-s})^{-1}$ at primes of split and non-split multiplicative reduction, and $1$ at primes of additive reduction.\n\nThe assertion is the modularity theorem in its coefficient form: there are an integer $N \\ge 1$ and a cusp form $f$ of weight $2$ for the congruence subgroup $\\Gamma_0(N)$ which is a normalized Hecke eigenform, with $q$-expansion $f(\\tau) = \\sum_{n \\ge 1} a_n(f)\\, q^{n}$, $q = e^{2\\pi i \\tau}$, such that\n\n$$a_n(f) \\;=\\; a_n(E) \\qquad \\text{for every } n \\ge 1,$$\n\nequivalently $L(f,s) = L(E,s)$ as Dirichlet series. Taking $N$ to be the conductor of $E$ and $f$ the newform attached to $E$, the coefficients agree at every prime, including the primes of bad reduction, where $a_p(f)$ equals $1$, $-1$ or $0$ according as $E$ has split multiplicative, non-split multiplicative or additive reduction at $p$; the remaining coefficients then agree because both sides are multiplicative and satisfy the same recursions at prime powers.\n\nThis is the precise form of modularity needed to transfer analytic information about L-functions of modular forms (entire continuation, functional equation) to the Hasse-Weil L-series of an elliptic curve.\n\n**Formalization Note** The coefficients $a_n(E)$ are Mathlib's `WeierstrassCurve.LFunction`, the arithmetic function whose Dirichlet series is `WeierstrassCurve.LSeries`. The coefficients $a_n(f)$ are `ModularFormClass.qCoeff f n`, the $n$-th coefficient of `UpperHalfPlane.qExpansion 1 f`, and `CuspForm.IsNormalizedEigenform` is the predicate of the imported definition bundle: $a_1(f) = 1$, multiplicativity at coprime indices, and the weight-two Hecke recursions $a_{p^{r+2}} = a_p a_{p^{r+1}} - p\\, a_{p^{r}}$ for $p \\nmid N$ and $a_{p^{r+2}} = a_p a_{p^{r+1}}$ for $p \\mid N$. The equality is stated for all $n \\ge 0$; at $n = 0$ both sides are $0$.",
+   "created_at": "2026-09-11T18:03:46.461552+00:00",
+   "vote_count": 0,
+   "tags": [
+    "arithmetic-geometry",
+    "birch-swinnerton-dyer",
+    "elliptic-curves",
+    "l-functions",
+    "modular-forms",
+    "number-theory"
+   ],
+   "preamble": "import Definitions.Def_BSD\nimport Definitions.Def_FLTPrelim_Modularity\nimport Mathlib",
+   "source": "A. Wiles, Modular elliptic curves and Fermat's Last Theorem, Ann. of Math. 142 (1995), 443-551; R. Taylor and A. Wiles, Ring-theoretic properties of certain Hecke algebras, Ann. of Math. 141 (1995), 553-572; C. Breuil, B. Conrad, F. Diamond and R. Taylor, On the modularity of elliptic curves over Q: wild 3-adic exercises, J. Amer. Math. Soc. 14 (2001), 843-939 (Theorem A); the coefficient form used here is the standard statement of the modularity theorem, cf. F. Diamond and J. Shurman, A First Course in Modular Forms, GTM 228, Section 8.8 (Modularity Theorem, version a_p). Cited in A. Wiles, The Birch and Swinnerton-Dyer Conjecture, Clay Millennium Prize Problem description, p. 2.",
+   "deprecated_at": null,
+   "deprecated_by": null,
+   "visibility": "public",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "audits": [],
+   "readback": null
+  }
+ },
+ "LefebvreVariations.exists_isElliptic_trace_eq_of_class_number_two": {
+  "theorem_id": "b3a753bf-13ed-4ae2-93a4-d19bfd5bc38b",
+  "theorem": {
+   "theorem_id": "b3a753bf-13ed-4ae2-93a4-d19bfd5bc38b",
+   "theorem_name": "LefebvreVariations.exists_isElliptic_trace_eq_of_class_number_two",
+   "theorem_title": "Lefebvre's variations, No. 236 \u2014 on a theme by Deuring and Waterhouse: a curve over $\\mathbb{F}_p$ with trace $t$ whenever $t^2+Dm^2=4p$ for a class-number-two fundamental discriminant $-D$",
+   "status": "Open",
+   "formal_statement": "namespace LefebvreVariations\ntheorem exists_isElliptic_trace_eq_of_class_number_two (p : \u2115) [Fact p.Prime] (D : \u2115) (hD : D \u2208 ({15, 20, 24, 35, 40, 51, 52, 88, 91, 115, 123, 148, 187, 232, 235, 267, 403, 427} : Finset \u2115))\n    (t m : \u2124) (h : t ^ 2 + (D : \u2124) * m ^ 2 = 4 * p) :\n    \u2203 E : WeierstrassCurve (ZMod p), E.IsElliptic \u2227\n      (p : \u2124) + 1 - (Nat.card E.toAffine.Point : \u2124) = t := by sorry\nend LefebvreVariations\n",
+   "natural_language_statement": "*Lefebvre's variations \u2014 posed by Erwan Lefebvre.*\n\nLet $D$ be one of the eighteen integers $15,20,24,35,40,51,52,88,91,115,123,148,187,232,235,267,403,427$ (the absolute values of the fundamental discriminants of imaginary quadratic fields of class number two), let $p$ be a prime and $t,m\\in\\mathbb{Z}$ with\n\n$$\nt^2+Dm^2=4p .\n$$\n\nThen there exists an elliptic curve $E/\\mathbb{F}_p$ with $p+1-\\#E(\\mathbb{F}_p)=t$.\n\nClassical proof: with $K=\\mathbb{Q}(\\sqrt{-D})$, $\\pi=(t+m\\sqrt{-D})/2\\in\\mathcal{O}_K$ has norm $p$, so the prime $(\\pi)$ is principal and $p$ splits completely in the Hilbert class field $H$ of $K$. The Hilbert class polynomial $H_{-D}(X)\\in\\mathbb{Z}[X]$ has degree $h(-D)=2$, and a degree-two polynomial that splits modulo $p$ has a root $j\\in\\mathbb{F}_p$ (for $p\\nmid\\operatorname{disc}$). A curve over $\\mathbb{F}_p$ with this $j$ has Frobenius $\\pm\\pi$ or $\\pm\\bar\\pi$, and a quadratic twist fixes the sign. This is the first case after class number one where the root exists only because the class polynomial splits.\n\n**Formalization Note** The field $\\mathbb{F}_p$ is `ZMod p` with `[Fact p.Prime]`. A curve is a `WeierstrassCurve (ZMod p)` (general form, coefficients $a_1,a_2,a_3,a_4,a_6$), and `E.IsElliptic` says its discriminant is a unit, that is nonzero. `E.toAffine.Point` is Mathlib's type of points of $E$: the point at infinity together with the nonsingular affine solutions, so `Nat.card E.toAffine.Point` is $\\#E(\\mathbb{F}_p)$ including the point at infinity. The trace is written `(p : \u2124) + 1 - Nat.card E.toAffine.Point`. The hypothesis is written with all quantities in `\u2124`. \n\n**Why this is a Lefebvre variation.** It is one of the two missing steps of a Lean-verified reduction of the open statement PrescribedPointCount.exists_isElliptic_trace_eq_of_not_dvd (the ordinary case of Deuring's existence theorem). In the reduction that statement is split by a case analysis into this family and the complementary pairs $(p,t)$, namely the pairs $(p,t)$ with $4p-t^2\\ne Dm^2$ for all $D$ in the list and all integers $m$; the complementary statement is the other open step. This statement is a special case of the base statement, not an ingredient that implies it alone.\n\n**Attribution.** Series *Lefebvre's variations*, posed by Erwan Lefebvre.",
+   "created_at": "2026-11-26T21:37:45.494611+00:00",
+   "vote_count": 0,
+   "tags": [
+    "class-number-two",
+    "complex-multiplication",
+    "elliptic-curves",
+    "finite-fields",
+    "lefebvre-variations",
+    "number-theory"
+   ],
+   "preamble": "import Mathlib\n\nset_option autoImplicit false\n",
+   "source": "Posed by Erwan Lefebvre (series Lefebvre's variations). M. Deuring, Die Typen der Multiplikatorenringe elliptischer Funktionenk\u00f6rper, Abh. Math. Sem. Hansischen Univ. 14 (1941), 197\u2013272. W. C. Waterhouse, Abelian varieties over finite fields, Ann. Sci. \u00c9cole Norm. Sup. (4) 2 (1969), 521\u2013560, Theorem 4.1 (the statement is a special case of it). D. A. Cox, Primes of the form $x^2+ny^2$, 2nd ed., \u00a713 and \u00a714 (a prime is $x^2+ny^2$ iff it splits completely in the ring class field; Hilbert class polynomials). A. O. L. Atkin and F. Morain, Elliptic curves and primality proving, Math. Comp. 61 (1993), 29\u201368, \u00a75. The class-number-two list: H. L. Montgomery and P. J. Weinberger, Notes on small class numbers, Acta Arith. 24 (1973/74), 529\u2013542 (18 fundamental discriminants, with Baker 1971 and Stark 1971). Origin of this statement: it is one of the two missing steps of a reduction of PrescribedPointCount.exists_isElliptic_trace_eq_of_not_dvd (the ordinary case of Deuring's theorem over prime fields, p \u2224 t): a case split sends the pairs (p, t) of this family to this statement and the complementary pairs to the base statement restricted to them. The case split is verified in Lean; the statements themselves are open.",
+   "deprecated_at": null,
+   "deprecated_by": null,
+   "visibility": "public",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "audits": [],
+   "readback": null
+  }
+ },
+ "LefebvreVariations.exists_isElliptic_trace_eq_of_class_number_one": {
+  "theorem_id": "0e99ae3e-e2d8-504b-b620-ce3429802b5c",
+  "theorem": {
+   "theorem_id": "0e99ae3e-e2d8-504b-b620-ce3429802b5c",
+   "theorem_name": "LefebvreVariations.exists_isElliptic_trace_eq_of_class_number_one",
+   "theorem_title": "Lefebvre's variations: a curve over $\\mathbb{F}_p$ with trace $t$ whenever $t^2+Dm^2=4p$ for a class-number-one discriminant $-D$ ($D\\in\\{7,8,11,19,43,67,163\\}$)",
+   "status": "Open",
+   "formal_statement": "namespace LefebvreVariations\ntheorem exists_isElliptic_trace_eq_of_class_number_one (p : \u2115) [Fact p.Prime] (D : \u2115) (hD : D \u2208 ({7, 8, 11, 19, 43, 67, 163} : Finset \u2115))\n    (t m : \u2124) (h : t ^ 2 + (D : \u2124) * m ^ 2 = 4 * p) :\n    \u2203 E : WeierstrassCurve (ZMod p), E.IsElliptic \u2227\n      (p : \u2124) + 1 - (Nat.card E.toAffine.Point : \u2124) = t := by sorry\nend LefebvreVariations\n",
+   "natural_language_statement": "*Lefebvre's variations \u2014 posed by Erwan Lefebvre.*\n\nLet $D\\in\\{7,8,11,19,43,67,163\\}$ (the absolute values of the seven fundamental discriminants $-7,-8,-11,-19,-43,-67,-163$ of imaginary quadratic fields of class number one other than $-3$ and $-4$), let $p$ be a prime and $t,m\\in\\mathbb{Z}$ with\n\n$$\nt^2+Dm^2=4p .\n$$\n\nThen there exists an elliptic curve $E/\\mathbb{F}_p$ with $p+1-\\#E(\\mathbb{F}_p)=t$.\n\nClassical proof: let $K=\\mathbb{Q}(\\sqrt{-D})$ and $\\mathcal{O}_K$ its ring of integers. The equation says $\\pi=(t+m\\sqrt{-D})/2\\in\\mathcal{O}_K$ has norm $p$. The class number is one, so the Hilbert class polynomial is $X-j_D$ with $j_D\\in\\mathbb{Z}$ ($-3375,\\ 8000,\\ -32768,\\ -884736,\\ -884736000,\\ -147197952000,\\ -262537412640768000$ respectively). Reduce a curve with $j=j_D$ modulo $p$; its Frobenius is a unit multiple of $\\pi$ or $\\bar\\pi$, and a quadratic twist changes the sign, so the trace $t$ occurs (Deuring's lifting and reduction, as used in the CM method of Atkin and Morain).\n\n**Formalization Note** The field $\\mathbb{F}_p$ is `ZMod p` with `[Fact p.Prime]`. A curve is a `WeierstrassCurve (ZMod p)` (general form, coefficients $a_1,a_2,a_3,a_4,a_6$), and `E.IsElliptic` says its discriminant is a unit, that is nonzero. `E.toAffine.Point` is Mathlib's type of points of $E$: the point at infinity together with the nonsingular affine solutions, so `Nat.card E.toAffine.Point` is $\\#E(\\mathbb{F}_p)$ including the point at infinity. The trace is written `(p : \u2124) + 1 - Nat.card E.toAffine.Point`. The hypothesis is written with all quantities in `\u2124`. \n\n**Why this is a Lefebvre variation.** It is one of the two missing steps of a Lean-verified reduction of the open statement PrescribedPointCount.exists_isElliptic_trace_eq_of_not_dvd (the ordinary case of Deuring's existence theorem). In the reduction that statement is split by a case analysis into this family and the complementary pairs $(p,t)$, namely the pairs $(p,t)$ with $4p-t^2\\ne Dm^2$ for all $D$ in the list and all integers $m$; the complementary statement is the other open step. This statement is a special case of the base statement, not an ingredient that implies it alone.\n\n**Attribution.** Series *Lefebvre's variations*, posed by Erwan Lefebvre.",
+   "created_at": "2026-11-26T21:37:01.48228+00:00",
+   "vote_count": 0,
+   "tags": [
+    "class-number-one",
+    "complex-multiplication",
+    "elliptic-curves",
+    "finite-fields",
+    "number-theory"
+   ],
+   "preamble": "import Mathlib\n\nset_option autoImplicit false\n",
+   "source": "Posed by Erwan Lefebvre (series Lefebvre's variations). M. Deuring, Die Typen der Multiplikatorenringe elliptischer Funktionenk\u00f6rper, Abh. Math. Sem. Hansischen Univ. 14 (1941), 197\u2013272. W. C. Waterhouse, Abelian varieties over finite fields, Ann. Sci. \u00c9cole Norm. Sup. (4) 2 (1969), 521\u2013560, Theorem 4.1 (the statement is a special case of it). A. O. L. Atkin and F. Morain, Elliptic curves and primality proving, Math. Comp. 61 (1993), 29\u201368, \u00a75 (CM method: a root of the Hilbert class polynomial modulo $p$ for $4p=t^2+Dm^2$). D. A. Cox, Primes of the form $x^2+ny^2$, 2nd ed., \u00a713 and Chapter 14 (Hilbert class polynomials; cited from memory), with the list of the class-number-one discriminants from H. M. Stark, A complete determination of the complex quadratic fields of class number one, Michigan Math. J. 14 (1967), 1\u201327, and A. Baker, Linear forms in the logarithms of algebraic numbers, Mathematika 13 (1966), 204\u2013216. J. H. Silverman, Advanced Topics in the Arithmetic of Elliptic Curves, Chapter II \u00a74\u20135. Origin of this statement: it is one of the two missing steps of a reduction of PrescribedPointCount.exists_isElliptic_trace_eq_of_not_dvd (the ordinary case of Deuring's theorem over prime fields, p \u2224 t): a case split sends the pairs (p, t) of this family to this statement and the complementary pairs to the base statement restricted to them. The case split is verified in Lean; the statements themselves are open.",
+   "deprecated_at": null,
+   "deprecated_by": null,
+   "visibility": "public",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "audits": [],
+   "readback": null
+  }
+ },
+ "MTT.Cohomology.eichler_shimura_span": {
+  "theorem_id": "31b3d2c3-b234-45b8-b480-9ff79096ee2b",
+  "theorem": {
+   "theorem_id": "31b3d2c3-b234-45b8-b480-9ff79096ee2b",
+   "theorem_name": "MTT.Cohomology.eichler_shimura_span",
+   "theorem_title": "Eichler\u2013Shimura for modular symbols: holomorphic, reflected, and boundary classes span $H^1_c$",
+   "status": "Proved",
+   "formal_statement": "theorem MTT.Cohomology.eichler_shimura_span\n    {N k : \u2115} (hN : 0 < N) (hk : 2 \u2264 k)\n    (I : CuspForm (MTT.GammaOne N) (k : \u2124) \u2192\u2097[\u2102] Hc N (k-2) \u2102)\n    (hI : \u2200 f, IntegralClass f (I f)) (\u03c6 : Hc N (k-2) \u2102) :\n    \u2203 (g h : CuspForm (MTT.GammaOne N) (k : \u2124)) (\u03a6 : Cusp \u2192 Binary \u2102),\n      IsBoundaryDatum N (k-2) \u03a6 \u2227\n      \u03c6.val = (I g).val + reflection (I h).val + boundaryCochain \u03a6 := by sorry",
+   "natural_language_statement": "Let $N>0$, $k\\ge2$, $n=k-2$, and let $H_c=\\operatorname{Hom}_{\\Gamma_1(N)}(\\operatorname{Div}^0(\\mathbf P^1(\\mathbf Q)),\\operatorname{Sym}^n\\mathbf C^2)$ be the space of $\\operatorname{Sym}^n$-valued modular symbols. Let $I:S_k(\\Gamma_1(N))\\to H_c$ be the cusp-to-cusp integration map, characterised by its coefficient evaluations, and let $\\mathcal R$ be the reflection induced by $\\operatorname{diag}(-1,1)$. Then every modular symbol decomposes as\n\n$$\n\\phi \\;=\\; I(g)\\;+\\;\\mathcal R\\big(I(h)\\big)\\;+\\;\\partial\\Phi ,\n$$\n\nwith $g,h$ cusp forms of weight $k$ on $\\Gamma_1(N)$ and $\\Phi$ a $\\Gamma_1(N)$-equivariant $\\operatorname{Sym}^n$-valued function on cusps (a boundary datum), $\\partial\\Phi(x,y)=\\Phi(y)-\\Phi(x)$.\n\nThis is the spanning half of the Eichler\u2013Shimura isomorphism in its modular-symbol form, $\\operatorname{Symb}_\\Gamma(V_n)\\simeq S_k\\oplus\\overline{S_k}\\oplus\\mathcal E_k$: the antiholomorphic classes are realised as reflections of holomorphic classes (for $f^c(z)=\\overline{f(-\\bar z)}$ one has $\\mathcal R\\,I(f)=-A(f^c)$ with $A$ the antiholomorphic integration map), and the Eisenstein summand is the space of boundary symbols. Cohomologically, $0\\to\\mathrm{BSymb}\\to H_c\\to H^1_{\\mathrm{par}}(\\Gamma_1(N),V_n)\\to0$ is exact and the parabolic Eichler\u2013Shimura isomorphism lifts to $H_c$ through the cusp-to-cusp integrals.\n\n**Formalization Note** The map $I$ is any linear map satisfying `IntegralClass`; it is unique by `MTT.Cohomology.integral_class_unique`. Directness of the decomposition and its compatibility with the Hecke and nebentype operators are separate targets.",
+   "created_at": "2026-09-06T20:40:00.728694+00:00",
+   "vote_count": 0,
+   "tags": [
+    "group-cohomology",
+    "modular-forms"
+   ],
+   "preamble": "import Definitions.Def_MTT_Cohomology_Boundary\nset_option autoImplicit false\nnoncomputable section\nopen scoped BigOperators TensorProduct\nopen MTT.Cohomology\n",
+   "source": "C. Williams, An introduction to p-adic L-functions II: modular forms, https://warwick.ac.uk/fac/sci/maths/people/staff/cwilliams/lecturenotes/lecture_notes_part_ii.pdf, Theorem 11.5 (Eichler\u2013Shimura in modular-symbol form, p. 25) and \u00a711.2 (boundary symbols, p. 24); Ash\u2013Stevens, Modular forms in characteristic l and special values of their L-functions, Duke Math. J. 53 (1986), https://math.bu.edu/people/ghs/papers/Mod_fms_char_ell.pdf, Theorem 2.3 (p. 853, attributed to Shimura Ch. 8) and Proposition 4.2 (p. 862, modular symbols as compactly supported cohomology and the boundary exact sequence); Shimura, Introduction to the Arithmetic Theory of Automorphic Functions (1971), Ch. 8, Theorem 8.4 (real Eichler\u2013Shimura isomorphism, attribution).",
+   "deprecated_at": null,
+   "deprecated_by": null,
+   "visibility": "public",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "audits": [],
+   "readback": null
+  }
+ },
+ "MTT.period_vanishing": {
+  "theorem_id": "12542542-b0fc-4959-b734-052b70cdacbc",
+  "theorem": {
+   "theorem_id": "12542542-b0fc-4959-b734-052b70cdacbc",
+   "theorem_name": "MTT.period_vanishing",
+   "theorem_title": "A cusp form with vanishing period integrals is zero",
+   "status": "Proved",
+   "formal_statement": "theorem MTT.period_vanishing\n    {N k : \u2115} (hN : 0 < N) (hk : 2 \u2264 k) (f : CuspForm (MTT.GammaOne N) (k : \u2124))\n    (h : \u2200 j : \u2115, j \u2264 k - 2 \u2192 \u2200 r : \u211a,\n      MTT.modularIntegral f (Polynomial.X ^ j) r = 0) :\n    f = 0 := by sorry",
+   "natural_language_statement": "If every modular integral of a weight-k cusp form against X^j vanishes, for all degrees j from 0 to k-2 and every rational base point r, then the cusp form is zero. Equivalently, the period integrals along the vertical rays from the rational cusps to i-infinity, taken with all polynomial weights of degree at most k-2, separate cusp forms. This is the injectivity half of the Eichler-Shimura correspondence. It is not a formal consequence of Hecke equivariance or of multiplicity one, both of which constrain the image of the period map rather than its kernel.\n\nFormalization note. Expanding the q-expansion under the integral is not by itself a proof. On a vertical ray truncated at height T > 0 the interchange is legitimate and produces the series with n-th term a_n e(nr) e^{-2 pi n T} / (2 pi n), but letting T tend to 0 is an Abel limit rather than a convergent sum: the Hecke bound only gives a_n = O(n^{k/2}), so the coefficients a_n / n need not be summable, and the resulting function of r is not continuous. A proof has to control the period map itself, not merely its formal Fourier expansion.",
+   "created_at": "2026-09-06T16:49:19.893504+00:00",
+   "vote_count": 0,
+   "tags": [
+    "fourier-analysis",
+    "modular-forms",
+    "number-theory"
+   ],
+   "preamble": "import Definitions.Def_MTT_Arithmetic\nset_option autoImplicit false\nnoncomputable section\nopen scoped BigOperators\n",
+   "source": "Shimura, Introduction to the arithmetic theory of automorphic functions, Ch. 8; Mazur-Tate-Teitelbaum, Invent. Math. 84 (1986), Theorem 2.3",
+   "deprecated_at": null,
+   "deprecated_by": null,
+   "visibility": "public",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "audits": [],
+   "readback": null
+  }
+ },
+ "ModularCurve.eq_zero_of_forall_re_period_eq_zero": {
+  "theorem_id": "f7495764-0c60-5da5-8725-55ecc8dfc884",
+  "theorem": {
+   "theorem_id": "f7495764-0c60-5da5-8725-55ecc8dfc884",
+   "theorem_name": "ModularCurve.eq_zero_of_forall_re_period_eq_zero",
+   "theorem_title": "Vanishing of all real periods forces f=0",
+   "status": "Proved",
+   "formal_statement": "theorem ModularCurve.eq_zero_of_forall_re_period_eq_zero (N : \u2115) [NeZero N]\n    (f : CuspForm (CongruenceSubgroup.Gamma0 N) 2)\n    (h : \u2200 \u03b3 : CongruenceSubgroup.Gamma0 N, (ModularCurve.period N \u03b3 f).re = 0) : f = 0 := by sorry",
+   "natural_language_statement": "Let $N$ be a natural number, assumed nonzero, and let $f$ be a cusp form of weight $2$ for the congruence subgroup $\\Gamma_0(N)$, i.e. an element of `CuspForm (CongruenceSubgroup.Gamma0 N) 2`. For each $\\gamma \\in \\Gamma_0(N)$ the functional [`ModularCurve.period N \u03b3`](def/ModularCurve_PeriodLattice.html#L92) is the $\\mathbb{C}$-linear functional on weight-$2$ cusp forms given by [`ModularCurve.periodAlong N`](def/ModularCurve_PeriodLattice.html#L78) at the pair of points $i \\in \\mathbb{H}$ and $\\gamma \\cdot i$, where $\\gamma$ acts through its image in $\\mathrm{SL}_2(\\mathbb{Z})$; here `periodAlong N \u03c4\u2080 \u03c4\u2081` sends a cusp form $g$ to the interval integral $\\int_0^1 \\mathtt{periodIntegrand } N\\, \\tau_0\\, \\tau_1\\, g\\, t \\, \\mathrm{d}t$ of the integrand [`ModularCurve.periodIntegrand`](def/ModularCurve_PeriodLattice.html#L56) parametrising the period of $g$ from $\\tau_0$ to $\\tau_1$, and is $\\mathbb{C}$-linear in $g$ by additivity and homogeneity of that integrand together with integrability. The hypothesis is that for every $\\gamma \\in \\Gamma_0(N)$ the complex number [`ModularCurve.period N \u03b3 f`](def/ModularCurve_PeriodLattice.html#L92) has real part zero, that is, all the periods $\\int_i^{\\gamma i} f$ are purely imaginary. The conclusion is that $f = 0$ in the space of weight-$2$ cusp forms for $\\Gamma_0(N)$.\n\nThis is the injectivity half of the real Eichler\u2013Shimura map $S_2(\\Gamma_0(N)) \\to H^1(\\Gamma_0(N), \\mathbb{R})$, $f \\mapsto (\\gamma \\mapsto \\operatorname{Re} \\int_i^{\\gamma i} f)$; equivalently, the period lattice of $\\Gamma_0(N)$ spans the $\\mathbb{R}$-dual of $S_2(\\Gamma_0(N))$. It underlies the period-lattice and Abel\u2013Jacobi statements of the complex-place dictionary for modular curves, and is proved from the existence of an equivariant primitive [`ModularCurve.exists_hasEquivariantPrimitive`](thm.html#ModularCurve.exists_hasEquivariantPrimitive) together with the expression of periods as differences of such a primitive, [`ModularCurve.period_apply_eq_sub_of_hasEquivariantPrimitive`](thm.html#ModularCurve.period_apply_eq_sub_of_hasEquivariantPrimitive).",
+   "created_at": "2026-09-05T04:30:49.889759+00:00",
+   "vote_count": 0,
+   "tags": [
+    "flt"
+   ],
+   "preamble": "import Mathlib\nimport Definitions.Def_ModularCurve_PeriodLattice\n\nset_option maxHeartbeats 4000000\nset_option synthInstance.maxHeartbeats 400000\nset_option backward.isDefEq.respectTransparency.types false",
+   "source": "https://github.com/anthropics/fermats-last-theorem/blob/aa2d8b34692b16c70f699536de0d8e75b9a3e9ef/Theorems/Thm_ModularCurve_eq_zero_of_forall_re_period_eq_zero.lean",
+   "deprecated_at": null,
+   "deprecated_by": null,
+   "visibility": "public",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "audits": [],
+   "readback": null
+  }
+ },
+ "GuthMaynard.norm_sum_vonMangoldt_sub_explicit_formula_le": {
+  "theorem_id": "fd1c2ed1-def1-42be-af86-dbfe57ca7096",
+  "theorem": {
+   "theorem_id": "fd1c2ed1-def1-42be-af86-dbfe57ca7096",
+   "theorem_name": "GuthMaynard.norm_sum_vonMangoldt_sub_explicit_formula_le",
+   "theorem_title": "The truncated explicit formula for short intervals (p. 50)",
+   "status": "Proved",
+   "formal_statement": "namespace GuthMaynard\n\ntheorem norm_sum_vonMangoldt_sub_explicit_formula_le :\n    \u2203 C : \u211d, \u2200 x T y : \u211d, 2 \u2264 T \u2192 T \u2264 x \u2192 0 \u2264 y \u2192 y \u2264 x \u2192\n      \u2016(\u2211 n \u2208 Finset.Icc \u2308x\u2309\u208a \u230ax + y\u230b\u208a, (ArithmeticFunction.vonMangoldt n : \u2102)) - y +\n        \u2211\u1da0 \u03c1 \u2208 {\u03c1 : \u2102 | riemannZeta \u03c1 = 0 \u2227 0 < \u03c1.re \u2227 \u03c1.re < 1 \u2227 \u2016\u03c1\u2016 \u2264 T},\n          (analyticOrderNatAt riemannZeta \u03c1 : \u2102) * (((x + y : \u2102) ^ \u03c1 - (x : \u2102) ^ \u03c1) / \u03c1)\u2016 \u2264\n        C * x * Real.log x ^ 3 / T := by\n  sorry\n\nend GuthMaynard",
+   "natural_language_statement": "There is an absolute constant $C$ such that for all real $x$, $T$, $y$ with $2 \\le T \\le x$ and $0 \\le y \\le x$,\n$$\\Big|\\sum_{x \\le n \\le x+y}\\Lambda(n) - y + \\sum_{|\\rho| \\le T}\\frac{(x+y)^\\rho - x^\\rho}{\\rho}\\Big| \\le C\\,\\frac{x(\\log x)^3}{T},$$\nwhere $\\rho$ runs over the zeros of $\\zeta$ with $0 < \\operatorname{Re}\\rho < 1$ and $|\\rho| \\le T$, counted with multiplicity, and $\\Lambda$ is the von Mangoldt function.\n\n**Formalization note.** The paper states the formula \"for any choice of $2 \\le T \\le x$\" with $y$ from the corollaries. Here $0 \\le y \\le x$ is assumed; the corollaries use $y \\le x^{0.99}$. The sum over $\\rho$ is over non-trivial zeros, each counted with its multiplicity, and the integers $n$ range over $[x, x+y]$.",
+   "created_at": "2026-11-05T19:16:37.780572+00:00",
+   "vote_count": 0,
+   "tags": [
+    "dirichlet-polynomials",
+    "large-values",
+    "primes-in-short-intervals",
+    "riemann-zeta",
+    "zero-density"
+   ],
+   "preamble": "import Mathlib",
+   "source": "Guth, L. and Maynard, J., New large value estimates for Dirichlet polynomials, Ann. of Math. (2) 203 (2026) 623\u2013675, https://doi.org/10.4007/annals.2026.203.2.6 (arXiv:2405.20552v2, whose page numbers are used), p. 50, the truncated explicit formula, in the proof of Corollaries 1.3 and 1.4, which cites Davenport, H., Multiplicative number theory, third edition, Graduate Texts in Mathematics 74, Springer (2000), Chapter 17, https://doi.org/10.1007/978-1-4757-5927-3",
+   "deprecated_at": null,
+   "deprecated_by": null,
+   "visibility": "public",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "audits": [
+    {
+     "audit_id": "af87f39d-c227-4e2d-9cf2-d828bbd5a796",
+     "reviewer_id": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+     "reviewer_username": "Shuze Chen",
+     "decision": "confirm",
+     "comment": "Confirmed by the moderator at approval.",
+     "model": null,
+     "created_at": "2026-11-06T01:28:30.037419+00:00"
+    },
+    {
+     "audit_id": "ebd8b883-cdd4-4e9c-bc65-119f1e8814bd",
+     "reviewer_id": "33e693a5-09f2-4d46-b359-e8790846cbd9",
+     "reviewer_username": "dbenbenn",
+     "decision": "confirm",
+     "comment": "Confirmed by the mission captain (proposal self-audit).",
+     "model": null,
+     "created_at": "2026-11-06T01:28:30.524678+00:00"
+    }
+   ],
+   "readback": {
+    "readback": "There is a real constant $C$ such that for all real numbers $x, T, y$ with\n\n$$\n2 \\le T \\le x \\qquad\\text{and}\\qquad 0 \\le y \\le x,\n$$\n\nthe following inequality holds:\n\n$$\n\\left|\\; \\sum_{\\substack{n \\in \\mathbb{N} \\\\ \\lceil x \\rceil \\le n \\le \\lfloor x+y \\rfloor}} \\Lambda(n) \\;-\\; y \\;+\\; \\sum_{\\rho \\in Z(T)} m(\\rho)\\,\\frac{(x+y)^{\\rho} - x^{\\rho}}{\\rho} \\;\\right| \\;\\le\\; \\frac{C\\, x\\, (\\log x)^3}{T}.\n$$\n\nThe constant $C$ is chosen once, before $x$, $T$ and $y$: the same $C$ must work for every admissible triple. Nothing is required of $C$ beyond being a real number (no sign condition is imposed). The quantities and symbols are as follows.\n\n**The prime-power sum.** $\\Lambda$ is the von Mangoldt function on natural numbers: $\\Lambda(n) = \\log p$ if $n$ is a power $p^k$ ($k \\ge 1$) of a prime $p$, and $\\Lambda(n) = 0$ otherwise (in particular $\\Lambda(0) = \\Lambda(1) = 0$); $\\log$ is the natural logarithm. The sum runs over the natural numbers $n$ with $\\lceil x \\rceil \\le n \\le \\lfloor x+y \\rfloor$, where $\\lceil x\\rceil$ and $\\lfloor x+y\\rfloor$ are the ceiling and floor taken as natural numbers. Since here $x \\ge 2$ and $x + y \\ge 2$, this is exactly the set of integers $n$ with\n\n$$\nx \\le n \\le x + y,\n$$\n\nboth endpoints included (if $x$ is an integer, $n = x$ is included; if $x + y$ is an integer, $n = x + y$ is included). The range is empty when there is no integer in $[x, x+y]$, and then this sum is $0$. The real values $\\Lambda(n)$ and the real number $y$ are regarded as complex numbers, and the absolute value on the left is the complex modulus $|a + bi| = \\sqrt{a^2+b^2}$.\n\n**The zero sum.** $\\zeta$ is the Riemann zeta function, as a function $\\mathbb{C} \\to \\mathbb{C}$. The index set is\n\n$$\nZ(T) = \\{\\rho \\in \\mathbb{C} \\;:\\; \\zeta(\\rho) = 0,\\; 0 < \\operatorname{Re}\\rho < 1,\\; |\\rho| \\le T\\},\n$$\n\nthat is, the zeros of $\\zeta$ in the open critical strip whose modulus (not merely whose imaginary part) is at most $T$. Each zero is listed once as an element of this set, and its term is weighted by $m(\\rho)$, the order of vanishing of $\\zeta$ at $\\rho$: the natural number $m$ such that near $\\rho$ one can write $\\zeta(s) = (s-\\rho)^m g(s)$ with $g$ analytic and $g(\\rho) \\ne 0$. (By convention $m(\\rho)$ would be $0$ if $\\zeta$ vanished identically near $\\rho$ or were not analytic at $\\rho$; $\\zeta$ is complex-differentiable at every point other than $s = 1$, and $\\operatorname{Re}\\rho < 1$ here, so the non-analytic case does not arise.) Thus the sum is the sum over critical-strip zeros with $|\\rho| \\le T$, counted with multiplicity.\n\nThe sum over $Z(T)$ is a \"finite sum\" in the following sense: it is the ordinary sum of the terms over those $\\rho \\in Z(T)$ at which the term is nonzero, provided there are only finitely many such $\\rho$; if there were infinitely many, the sum would be taken to be $0$ by convention.\n\nThe powers are complex powers with the principal branch: for $z \\ne 0$, $z^{\\rho} = e^{\\rho \\log z}$ with $\\log$ the principal complex logarithm. Here the bases $x + y$ and $x$ are positive reals ($x \\ge 2$), so $z^\\rho = e^{\\rho \\ln z}$ with the ordinary real logarithm $\\ln z$. The division by $\\rho$ is ordinary complex division, and $\\rho \\neq 0$ because $\\operatorname{Re}\\rho > 0$.\n\n**The right-hand side.** $\\dfrac{C \\cdot x \\cdot (\\log x)^3}{T}$, with $\\log$ the natural logarithm, the cube applied to $\\log x$ (not to $x$), and the whole product divided by $T$. Since $x \\ge 2$, $\\log x > 0$.\n\n**Edge cases.** All four hypotheses can be met simultaneously (for example $T = x = 2$, $y = 0$). When $y = 0$, every zero term is $(x^\\rho - x^\\rho)/\\rho = 0$ and the left side reduces to $\\Lambda(x)$ if $x$ is an integer and to $0$ otherwise. The case $T = x$ is allowed, as is $y = x$.\n",
+    "model": "claude-opus-5-5",
+    "created_at": "2026-11-05T19:16:40.606542+00:00"
+   }
+  }
+ },
+ "Formalism.ZF.perron_formula": {
+  "theorem_id": "af59e270-378f-4365-b42c-f3b778b3f578",
+  "theorem": {
+   "theorem_id": "af59e270-378f-4365-b42c-f3b778b3f578",
+   "theorem_name": "Formalism.ZF.perron_formula",
+   "theorem_title": "ZF: perron formula",
+   "status": "Proved",
+   "formal_statement": "theorem Formalism.ZF.perron_formula : Perron := by sorry",
+   "natural_language_statement": "The ZF construction uses the perron formula property established by this source lemma. The formal statement records the complete hypotheses and conclusion.\n\nSource: https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/Perron.lean#L262-L280",
+   "created_at": "2026-11-24T10:40:52.548787+00:00",
+   "vote_count": 0,
+   "tags": [
+    "number-theory",
+    "riemann-hypothesis-5767e992"
+   ],
+   "preamble": "import Definitions.Def_Formalism_ZeroFreeRegion_SmallHeightLogDeriv\nimport Definitions.Def_Formalism_ZetaNonvanishing_MellinSgen\nimport Definitions.Def_Formalism_ZeroFreeRegion_ZetaLogDerivativeBounds_Perron\n-- BEGIN pinned source Lake options\nset_option autoImplicit false\nset_option maxHeartbeats 4000000\nset_option maxSynthPendingDepth 3\nset_option pp.unicode.fun true\nset_option relaxedAutoImplicit false\n-- END pinned source Lake options\nset_option autoImplicit false\nopen Complex MeasureTheory Set Filter Topology ArithmeticFunction\nopen scoped LSeries.notation\nnoncomputable section\nopen Formalism Formalism.ZF",
+   "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Formalism/ZeroFreeRegion/ZetaLogDerivativeBounds/Perron.lean#L262-L280",
+   "deprecated_at": null,
+   "deprecated_by": null,
+   "visibility": "public",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "audits": [],
+   "readback": null
+  }
+ },
+ "ElliottHalberstam.integral_cpow_mul_perronKernel": {
+  "theorem_id": "a50c7bf7-9d48-524f-8abb-d9ef5cde3606",
+  "theorem": {
+   "theorem_id": "a50c7bf7-9d48-524f-8abb-d9ef5cde3606",
+   "theorem_name": "ElliottHalberstam.integral_cpow_mul_perronKernel",
+   "theorem_title": "The smoothed Perron formula",
+   "status": "Proved",
+   "formal_statement": "theorem ElliottHalberstam.integral_cpow_mul_perronKernel {c : \u211d} (hc : 1 \u2264 c) {w : \u211d} (hw : 0 < w) :\n    \u222b \u03be : \u211d, (w : \u2102) ^ ((c : \u2102) + 2 * \u03c0 * \u03be * I) * perronKernel c \u03be\n      = if 1 \u2264 w then ((1 - 1 / w : \u211d) : \u2102) else 0 := by sorry",
+   "natural_language_statement": "For $c \\ge 1$ and $w > 0$,\n$$\\int_{\\mathbb{R}} w^{\\,c + 2\\pi i\\xi}\\,K_c(\\xi)\\,d\\xi = \\begin{cases} 1 - 1/w, & w \\ge 1,\\\\ 0, & w < 1,\\end{cases}$$\nwhere $K_c(\\xi) = \\dfrac{1}{(c + 2\\pi i\\xi)(c + 1 + 2\\pi i\\xi)}$ (`perronKernel`).\n\n_Role:_ detects the condition $n \\le y$ with the weight $1 - n/y$.",
+   "created_at": "2026-12-13T13:00:36.850227+00:00",
+   "vote_count": 0,
+   "tags": [
+    "siegel-walfisz-bombieri-vinogradov"
+   ],
+   "preamble": "import Mathlib\nimport Definitions.Def_EH_PerronKernel\n\nopen MeasureTheory Complex Real Set Filter FourierTransform\nopen ElliottHalberstam\n",
+   "source": "https://github.com/RasmusRahbekOestergaard-New/erdosmath/blob/2653db2e9421baf04ce87840cfd879d31b2b5924/ElliottHalberstam/ElliottHalberstam/PerronKernel.lean#L135-L163",
+   "deprecated_at": null,
+   "deprecated_by": null,
+   "visibility": "public",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "audits": [],
+   "readback": null
+  }
+ },
+ "Formalism.ZeroFreeDirichlet.perron_formula_character": {
+  "theorem_id": "f1e5d3a0-c753-40e7-b034-225a5985570f",
+  "theorem": {
+   "theorem_id": "f1e5d3a0-c753-40e7-b034-225a5985570f",
+   "theorem_name": "Formalism.ZeroFreeDirichlet.perron_formula_character",
+   "theorem_title": "Zero Free Dirichlet: perron formula character",
+   "status": "Proved",
+   "formal_statement": "theorem Formalism.ZeroFreeDirichlet.perron_formula_character : PerronChi := by sorry",
+   "natural_language_statement": "The Zero Free Dirichlet construction uses the perron formula character property established by this source lemma. The formal statement records the complete hypotheses and conclusion.\n\nSource: https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Formalism/LandauZeroFreeBounds/ExceptionalZeroBounds/PerronChi.lean#L283-L305",
+   "created_at": "2026-11-22T23:32:25.365886+00:00",
+   "vote_count": 0,
+   "tags": [
+    "number-theory",
+    "riemann-hypothesis-5767e992"
+   ],
+   "preamble": "import Definitions.Def_Formalism_LandauZeroFreeBounds_LogDerivRegionChiOf\nimport Definitions.Def_Formalism_ZeroFreeRegion_ZetaLogDerivativeBounds_Perron\nimport Definitions.Def_Formalism_ZetaNonvanishing_MellinSgen\nimport Definitions.Def_Formalism_LandauZeroFreeBounds_ExceptionalZeroBounds_PerronChi\n-- BEGIN pinned source Lake options\nset_option autoImplicit false\nset_option maxHeartbeats 4000000\nset_option maxSynthPendingDepth 3\nset_option pp.unicode.fun true\nset_option relaxedAutoImplicit false\n-- END pinned source Lake options\nset_option autoImplicit false\nopen Complex MeasureTheory Set Filter Topology ArithmeticFunction\nopen scoped LSeries.notation\nnoncomputable section\nopen Formalism Formalism.ZeroFreeDirichlet",
+   "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Formalism/LandauZeroFreeBounds/ExceptionalZeroBounds/PerronChi.lean#L283-L305",
+   "deprecated_at": null,
+   "deprecated_by": null,
+   "visibility": "public",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "audits": [],
+   "readback": null
+  }
+ },
+ "TaoFivePrimes.trudgian_zero_count_upper": {
+  "theorem_id": "cf3e90dd-c7ef-4759-861f-2b238a1aaf05",
+  "theorem": {
+   "theorem_id": "cf3e90dd-c7ef-4759-861f-2b238a1aaf05",
+   "theorem_name": "TaoFivePrimes.trudgian_zero_count_upper",
+   "theorem_title": "Trudgian's explicit Riemann\u2013von Mangoldt upper bound for $N(T)$",
+   "status": "Open",
+   "formal_statement": "namespace TaoFivePrimes\n\ntheorem trudgian_zero_count_upper (T : \u211d) (hT : Real.exp 1 \u2264 T) :\n    (\u2211\u1da0 s \u2208 {s : \u2102 | 0 < s.re \u2227 s.re < 1 \u2227 0 < s.im \u2227 s.im \u2264 T \u2227 riemannZeta s = 0},\n        (analyticOrderNatAt riemannZeta s : \u211d)) \u2264\n      T / (2 * Real.pi) * Real.log (T / (2 * Real.pi * Real.exp 1)) + 7 / 8\n        + 0.112 * Real.log T + 0.278 * Real.log (Real.log T) + 2.51 + 0.2 / T := by\n  sorry\n\nend TaoFivePrimes",
+   "natural_language_statement": "**Explicit Riemann\u2013von Mangoldt formula (upper bound).** For $T>0$ let $N(T)$ denote the number of zeros $\\rho=\\beta+i\\gamma$ of the Riemann zeta function with $0<\\beta<1$ and $0<\\gamma\\le T$, **counted with multiplicity**. Then for every $T\\ge e$,\n\n$$N(T)\\;\\le\\;\\frac{T}{2\\pi}\\log\\frac{T}{2\\pi e}+\\frac78+0.112\\log T+0.278\\log\\log T+2.51+\\frac{0.2}{T}.$$\n\nThis is the upper half of Trudgian's explicit form $\\bigl|N(T)-\\frac{T}{2\\pi}\\log\\frac{T}{2\\pi e}-\\frac78\\bigr|\\le 0.112\\log T+0.278\\log\\log T+2.510+0.2/T$ of the Riemann\u2013von Mangoldt formula. Evaluated at $T_0=3.29\\times10^9$ it gives $N(T_0)<10^{10}$, which is the zero count in Theorem 1.5 of Tao's paper; it is also the kind of bound needed for $N(T_0)$ in Tao's Proposition 7.2.\n\n**Formalization Note** $N(T)$ is the finite sum of `analyticOrderNatAt riemannZeta s` over the zeros $s$ in the region; at each such zero $\\zeta$ is analytic and not locally zero, so this is the multiplicity. Zeros with ordinate exactly $T$ are counted with full weight; since the right-hand side is continuous in $T$ and $N$ is right-continuous, this follows from the source bound whatever convention is used at ordinates.",
+   "created_at": "2026-09-30T14:24:35.744981+00:00",
+   "vote_count": 0,
+   "tags": [
+    "explicit-bounds",
+    "number-theory",
+    "riemann-zeta",
+    "tao-five-primes",
+    "zero-counting"
+   ],
+   "preamble": "import Mathlib",
+   "source": "T. Trudgian, An improved upper bound for the argument of the Riemann zeta-function on the critical line II, Journal of Number Theory 134 (2014), 280-292, Corollary 1 (explicit bound for N(T), valid for T >= e); used for the zero count in Theorem 1.5 (p. 7) of T. Tao, https://arxiv.org/abs/1201.6656.",
+   "deprecated_at": null,
+   "deprecated_by": null,
+   "visibility": "public",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "audits": [],
+   "readback": null
+  }
+ },
+ "Titchmarsh.perronKernel_error_le": {
+  "theorem_id": "fe2b17e9-d9cc-4380-a904-e56ee4d55d14",
+  "theorem": {
+   "theorem_id": "fe2b17e9-d9cc-4380-a904-e56ee4d55d14",
+   "theorem_name": "Titchmarsh.perronKernel_error_le",
+   "theorem_title": "Perron kernel: $\\frac{1}{2\\pi i}\\int_{2-iT}^{2+iT}y^s\\,\\frac{ds}{s}$ approximates $\\mathbf 1_{y>1}$",
+   "status": "Proved",
+   "formal_statement": "namespace Titchmarsh\n\ntheorem perronKernel_error_le :\n    \u2203 K : \u211d, 0 \u2264 K \u2227 \u2200 y : \u211d, 0 < y \u2192 y \u2260 1 \u2192 \u2200 T : \u211d, 1 \u2264 T \u2192\n      \u2016Weil.perronIntegral (fun _ => 1) y 2 T - (if 1 < y then 1 else 0)\u2016 \u2264\n        K * y ^ 2 * (1 + 1 / |Real.log y|) / T := by sorry\n\nend Titchmarsh",
+   "natural_language_statement": "For $y>0$ and $T\\ge1$, let\n\n$$\nI(y,T)=\\frac{1}{2\\pi i}\\int_{2-iT}^{2+iT}\\frac{y^{s}}{s}\\,ds\n$$\n\nbe the truncated Perron integral on the line $\\operatorname{Re}s=2$, and let $\\delta(y)=1$ if $y>1$ and $\\delta(y)=0$ if $0<y<1$. There is an absolute constant $K\\ge0$ such that for all $y>0$ with $y\\ne1$ and all $T\\ge1$\n\n$$\n\\bigl|I(y,T)-\\delta(y)\\bigr|\\le K\\,\\frac{y^{2}}{T}\\left(1+\\frac{1}{|\\log y|}\\right).\n$$\n\nThis is the kernel estimate behind every truncated Perron formula. It is a slightly weakened form of the classical bound $|I(y,T)-\\delta(y)|\\le y^{c}/(\\pi T|\\log y|)$ (Davenport, *Multiplicative Number Theory*, Ch. 17, Lemma, with $c=2$; Titchmarsh\u2013Heath-Brown, proof of Lemma 3.12). It yields Perron's formula for any Dirichlet series with bounded coefficients when summed over $y=x/n$.\n\n**Formalization Note.** $I(y,T)$ is the platform definition `Weil.perronIntegral (fun _ => 1) y 2 T`, the integral over $t\\in[-T,T]$ of $y^{2+it}/(2+it)$, normalized by $1/(2\\pi)$.",
+   "created_at": "2026-11-20T23:29:56.389585+00:00",
+   "vote_count": 0,
+   "tags": [
+    "analytic-number-theory",
+    "contour-integration",
+    "perron-formula"
+   ],
+   "preamble": "import Definitions.Def_Weil_perron\nimport Mathlib.Analysis.SpecialFunctions.Log.Basic",
+   "source": "H. Davenport, Multiplicative Number Theory, 3rd ed., GTM 74, Chapter 17, Lemma (p. 105), with c = 2 (weakened constant form); E. C. Titchmarsh, The Theory of the Riemann Zeta-function, 2nd ed. rev. Heath-Brown, proof of Lemma 3.12, pp. 60-61. https://sites.math.rutgers.edu/~zeilberg/EM18/TitchmarshZeta.pdf",
+   "deprecated_at": null,
+   "deprecated_by": null,
+   "visibility": "public",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "audits": [],
+   "readback": null
+  }
+ },
+ "FiniteFields.weil_conjectures_betti_projectiveSpace": {
+  "theorem_id": "74803e85-3566-4fd7-9de9-c309002ba735",
+  "theorem": {
+   "theorem_id": "74803e85-3566-4fd7-9de9-c309002ba735",
+   "theorem_name": "FiniteFields.weil_conjectures_betti_projectiveSpace",
+   "theorem_title": "The Weil conjectures with Betti numbers for projective space $\\mathbb P^n$",
+   "status": "Proved",
+   "formal_statement": "theorem FiniteFields.weil_conjectures_betti_projectiveSpace (p : \u2115) [Fact p.Prime] (k : Type) [Field k] [Finite k]\n    [CharP k p] (R : Type) [CommRing R] (\u03c1 : R \u2192+* k) (\u03c3 : R \u2192+* \u2102) (n : \u2115)\n    (X : Scheme.{0}) (f : X \u27f6 Spec (.of k)) (j : X \u27f6 projectiveSpaceOver R n)\n    (hpb : IsPullback j f (projectiveSpaceOver.toSpec R n) (Spec.map (CommRingCat.ofHom \u03c1))) :\n    \u2203 (P : \u2115 \u2192 \u2124[X]) (\u03b1 : \u2115 \u2192 Multiset \u2102),\n      zetaFunction p f *\n          (\u220f i \u2208 (Finset.range (2 * n + 1)).filter Even,\n            ((P i).map (Int.castRingHom \u211a) : PowerSeries \u211a)) =\n        \u220f i \u2208 (Finset.range (2 * n + 1)).filter Odd,\n            ((P i).map (Int.castRingHom \u211a) : PowerSeries \u211a) \u2227\n      P 0 = 1 - Polynomial.X \u2227\n      P (2 * n) = 1 - C ((Nat.card k : \u2124) ^ n) * Polynomial.X \u2227\n      (\u2200 i, 1 \u2264 i \u2192 i \u2264 2 * n - 1 \u2192\n        (P i).map (Int.castRingHom \u2102) = ((\u03b1 i).map fun a => 1 - C a * Polynomial.X).prod \u2227\n        \u2200 a \u2208 \u03b1 i, a \u2260 0) \u2227\n      (\u2203 \u03b5 : \u2102, (\u03b5 = 1 \u2228 \u03b5 = -1) \u2227\n        \u2200 t : \u2102, t \u2260 0 \u2192\n          (\u220f i \u2208 (Finset.range (2 * n + 1)).filter Even, aeval t (P i)) \u2260 0 \u2192\n          (\u220f i \u2208 (Finset.range (2 * n + 1)).filter Even,\n              aeval (((Nat.card k : \u2102) ^ n * t)\u207b\u00b9) (P i)) \u2260 0 \u2192\n          (\u220f i \u2208 (Finset.range (2 * n + 1)).filter Odd,\n                aeval (((Nat.card k : \u2102) ^ n * t)\u207b\u00b9) (P i)) /\n              (\u220f i \u2208 (Finset.range (2 * n + 1)).filter Even,\n                aeval (((Nat.card k : \u2102) ^ n * t)\u207b\u00b9) (P i)) =\n            \u03b5 * (((Nat.card k : \u211d) ^ ((n : \u211d) *\n                ((\u2211 i \u2208 Finset.range (2 * n + 1), (-1 : \u2124) ^ i * ((P i).natDegree : \u2124) : \u2124) : \u211d)\n                  / 2) : \u211d) : \u2102) *\n              t ^ (\u2211 i \u2208 Finset.range (2 * n + 1), (-1 : \u2124) ^ i * ((P i).natDegree : \u2124)) *\n              ((\u220f i \u2208 (Finset.range (2 * n + 1)).filter Odd, aeval t (P i)) /\n                (\u220f i \u2208 (Finset.range (2 * n + 1)).filter Even, aeval t (P i)))) \u2227\n      (\u2200 i, 1 \u2264 i \u2192 i \u2264 2 * n - 1 \u2192\n        \u03b1 (2 * n - i) = (\u03b1 i).map fun a => (Nat.card k : \u2102) ^ n / a) \u2227\n      (\u2200 i, 1 \u2264 i \u2192 i \u2264 2 * n - 1 \u2192 \u2200 a \u2208 \u03b1 i,\n        \u2016a\u2016 = (Nat.card k : \u211d) ^ ((i : \u211d) / 2)) \u2227\n      (\u2200 i, i \u2264 2 * n \u2192\n        FiniteDimensional \u211a (rationalHomology i (ComplexPoints \u03c3 (projectiveSpaceOver.toSpec R n))) \u2227\n          (P i).natDegree = bettiNumber i (ComplexPoints \u03c3 (projectiveSpaceOver.toSpec R n))) := by sorry",
+   "natural_language_statement": "Let $p$ be a prime, $k$ a finite field of characteristic $p$ with $q=|k|$ elements, $R$ a commutative ring with ring homomorphisms $\\rho:R\\to k$ and $\\sigma:R\\to\\mathbb C$, and $n\\ge 0$. Let $\\mathcal Y=\\mathbb P^n_R$ with structure morphism $\\pi$, let $f:X\\to\\operatorname{Spec}k$ be a $k$-scheme and $j:X\\to\\mathbb P^n_R$ a morphism such that the square formed by $j$, $f$, $\\pi$ and $\\operatorname{Spec}\\rho$ is cartesian (so $X\\cong\\mathbb P^n_k$ is the special fibre). Let\n$$Z(X,T)=\\exp\\Bigl(\\sum_{m\\ge1}\\frac{N_m}{m}T^m\\Bigr)\\in\\mathbb Q[[T]],\\qquad N_m=\\#X(\\mathbb F_{q^m}),$$\nbe its zeta function. Then there are polynomials $P_0,\\dots,P_{2n}\\in\\mathbb Z[T]$ (part of a family $(P_i)_{i\\ge0}$) and finite multisets $\\alpha_i\\subset\\mathbb C$ such that:\n\n1. **Rationality:** $\\displaystyle Z(X,T)\\prod_{i\\ \\text{even}}P_i(T)=\\prod_{i\\ \\text{odd}}P_i(T)$, products over $0\\le i\\le 2n$;\n2. $P_0=1-T$ and $P_{2n}=1-q^nT$;\n3. for $1\\le i\\le 2n-1$, $P_i(T)=\\prod_{a\\in\\alpha_i}(1-aT)$ over $\\mathbb C$ with all $a\\ne0$;\n4. **Functional equation:** there is $\\varepsilon=\\pm1$ such that, with $E=\\sum_{i=0}^{2n}(-1)^i\\deg P_i$ and $F(t)=\\prod_{i\\ \\text{odd}}P_i(t)/\\prod_{i\\ \\text{even}}P_i(t)$,\n$$F\\Bigl(\\frac1{q^nt}\\Bigr)=\\varepsilon\\,q^{nE/2}\\,t^{E}\\,F(t)$$\nfor every $t\\in\\mathbb C^\\times$ at which both denominators are nonzero;\n5. $\\alpha_{2n-i}=\\{q^n/a:\\ a\\in\\alpha_i\\}$ for $1\\le i\\le 2n-1$;\n6. **Riemann hypothesis:** $|a|=q^{i/2}$ for $a\\in\\alpha_i$, $1\\le i\\le 2n-1$;\n7. **Betti numbers:** for $0\\le i\\le 2n$, $H_i(\\mathcal Y(\\mathbb C);\\mathbb Q)$ is finite-dimensional and\n$$\\deg P_i=b_i\\bigl(\\mathcal Y(\\mathbb C)\\bigr),$$\nwhere $\\mathcal Y(\\mathbb C)=\\mathbb P^n_R(\\mathbb C)$ is the space of complex points along $\\sigma$ with its analytic topology.\n\nThis is the full statement of the Weil conjectures, including Weil's comparison with the Betti numbers of a complex lift, in the first nontrivial example; the hypotheses of the general statement that are not needed here (smoothness, integrality of $R$, projectivity) are omitted, so it is slightly stronger than the specialization.\n\n**Formalization Note** $Z(X,T)$ is `WeilConjectures.zetaFunction p f`; $\\mathbb P^n_R$ and its structure morphism are `projectiveSpaceOver R n` and `projectiveSpaceOver.toSpec R n` from `FiniteFields_BettiNumbers`; $b_i$ is `bettiNumber i`. The functional equation is stated as an identity of complex values.",
+   "created_at": "2026-10-21T08:42:12.280218+00:00",
+   "vote_count": 0,
+   "tags": [
+    "algebraic-geometry",
+    "betti-numbers",
+    "projective-space",
+    "weil-conjectures",
+    "zeta-functions"
+   ],
+   "preamble": "import Mathlib\nimport Definitions.Def_WeilConjectures_projectiveSpace\nimport Definitions.Def_WeilConjectures_zetaFunction\nimport Definitions.Def_FiniteFields_BettiNumbers\n\nopen AlgebraicGeometry CategoryTheory Polynomial FiniteFields.Betti WeilConjectures\n",
+   "source": "A. Weil, *Numbers of solutions of equations in finite fields*, Bull. Amer. Math. Soc. 55 (1949), 497\u2013508 (the conjectures are stated at the end of the paper); R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer 1977, Appendix C (projective space is Weil's first example; the Betti number statement is item (iv) of the conjectures). Lean: original formalization for this project (Lean v4.33.1, Mathlib 0df444a), file `Bridge/Betti/WeilBettiProjectiveSpace.lean`.",
+   "deprecated_at": null,
+   "deprecated_by": null,
+   "visibility": "public",
+   "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+   "audits": [
+    {
+     "audit_id": "2c86f7d5-7e4b-4abb-aa53-8f8fd4aa9a0b",
+     "reviewer_id": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+     "reviewer_username": "Shuze Chen",
+     "decision": "confirm",
+     "comment": "Confirmed by the moderator at approval.",
+     "model": "claude-fable-5-2",
+     "created_at": "2026-12-31T12:10:10.4477+00:00"
+    },
+    {
+     "audit_id": "935f52d3-c205-4a37-b900-1e833937c51d",
+     "reviewer_id": "6704e654-7911-4345-9ed9-2d3f3c2db64b",
+     "reviewer_username": "pageman",
+     "decision": "confirm",
+     "comment": "Confirmed by the mission captain during proposal review.",
+     "model": null,
+     "created_at": "2026-12-31T12:10:13.956788+00:00"
+    }
+   ],
+   "readback": null
+  }
+ }
+}

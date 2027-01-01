@@ -1,0 +1,157 @@
+==============================================================================
+ROUND 27 / INVESTIGATION 2 -- CONGRUENCE TWISTS & PHASE DIAGRAM
+==============================================================================
+Theory audit (details in round27/investigation2-bgs.md):
+  * <A,C> = Gamma_theta = <S,T^2> is an index-3 NON-UNIFORM LATTICE in PSL2(Z),
+    NOT a thin subgroup; it contains Gamma(2).  Its mod-p reductions generate
+    all of SL2(F_p) for every odd p (checked below).  BGS super-approximation
+    is a theorem for Zariski-dense THIN subgroups (uniform spectral gap of
+    unweighted congruence Cayley graphs); it is not the right citation here.
+    Uniform unweighted expansion follows from Selberg 3/16 / property (tau).
+  * There is no reduction of the real analytic variable u in [0,1] mod p.
+    A congruence cocycle transfer operator IS defined on [0,1] x SL2(F_p) by
+    (L_{s,p}Phi)(u,g)=sum_{a=A,C}|F_a'(u)|^s Phi(F_a(u), a-bar*g),
+    or, Fourier-decomposed on the finite group, by twisted scalar-valued
+    operators L_{s,rho} on [0,1] -> V_rho.  This is a dynamical cocycle, not
+    a reduction of L_s itself; parabolic run-regularized block operators are
+    used below to avoid cusp spectral pollution.
+  * BGS controls the unweighted random walk, not the u-dependent weighted
+    transfer cocycle at s=delta_AC.  A uniform twisted resonance gap would
+    require an additional weighted/noncommutative Dolgopyat-type estimate;
+    Hypothesis 2A is therefore unproved by BGS as stated and is tested below.
+
+==============================================================================
+ROUND 27 / 1.  MOD-p GROUP REDUCTIONS (SL2(F_p))
+==============================================================================
+  p    order(A mod p) order(C mod p)  |<A,C> mod p|      |SL2(F_p)|   full?
+   3        3              3                24                 24      YES
+   5        5              5               120                120      YES
+   7        7              7               336                336      YES
+  11       11             11              1320               1320      YES
+  13       13             13              2184               2184      YES
+  17       17             17              4896               4896      YES
+  19       19             19              6840               6840      YES
+  All p>=3: A,C are unipotent of order p and generate SL2(F_p).
+  Since Gamma(2) subset Gamma_theta and Gamma(2) surjects mod p for odd p,
+  this is a property of the lattice, not of a thin subgroup.
+
+==============================================================================
+ROUND 27 / 2.  FORBIDDEN-WORD PHASE DIAGRAM (HIGH-PRECISION delta)
+==============================================================================
+  Binary / single-run block operators (Chebyshev N=10, exact Hurwitz sums):
+  {A,B}*                         0.7194980248
+  {B,C}*                         0.7194980248   (AB=BC to 6.7e-12)
+  {A,C}* no CC (= no AA)         0.6717113045
+  {A,B}* no BB (Fibonacci B)     0.6695182303
+  {A,C}* no A^2 (max A-run 1)    0.6717113045
+
+  {A,C}* max A-run R (no A^(R+1)); monotone increasing toward delta_AC:
+    R= 1 (no A^2): delta=0.6717113047   deficit delta_AC-delta=0.15723962
+    R= 2 (no A^3): delta=0.7207287200   deficit delta_AC-delta=0.10822221
+    R= 3 (no A^4): delta=0.7447904942   deficit delta_AC-delta=0.08416043
+    R= 4 (no A^5): delta=0.7592867675   deficit delta_AC-delta=0.06966416
+    R= 5 (no A^6): delta=0.7690577349   deficit delta_AC-delta=0.05989319
+    R= 6 (no A^7): delta=0.7761313869   deficit delta_AC-delta=0.05281954
+    R= 7 (no A^8): delta=0.7815125998   deficit delta_AC-delta=0.04743833
+    R= 8 (no A^9): delta=0.7857582585   deficit delta_AC-delta=0.04319267
+  Limit R->infinity is delta_AC=0.8289509287 (no closed form).
+
+  Full ternary {A,B,C}* with no B^2 (two-interval run-block operator):
+    N= 8: delta_noB2 = 0.9784356633
+    N=10: delta_noB2 = 0.9784356644
+    N=12: delta_noB2 = 0.9784356645
+  Adopted delta_noB2 = 0.9784356645 (N=8,10,12 agree to ~1e-9).
+
+  Directed forbidden AC in {A,C}*: allowed words A^a C^c (a,c>=0);
+  c(A^a C^c)=m'^2+n'^2 with m'=a+2+2c(a+1), n'=a+1; height ~ a^2(4c^2+1).
+  Double sum converges iff 2s>1; exact abscissa delta_noAC = 1/2 = 0.500000.
+  (Forbidding both AC and CA leaves pure runs A^n,C^m; same abscissa 1/2.)
+
+  Full {A,B,C}*: delta = 1 exactly (branches tile [0,1]).
+
+  Phase-diagram summary (ordered by dimension):
+    {A,C}* no AC (directed)          0.5000000000
+    {A,B}* no B^2                    0.6695182303
+    {A,C}* no CC/no AA; max A-run1   0.6717113045
+    {A,B}*={B,C}*                    0.7194980248
+    {A,C}* max A-run2 (no A^3)       0.7207287200
+    {A,C}* max A-run3 (no A^4)       0.7447904942
+    {A,C}* max A-run8                0.7857582585
+    {A,C}* (no B)                    0.8289509287
+    {A,B,C}* no B^2                  0.9784356645
+    {A,B,C}* full                    1.0000000000
+  Every proper constrained submonoid has delta<1 -> no pole at s=1;
+  full {A,B,C}* is the unique height pole at s=1 (residue 1/(2*pi)).
+  Hypothesis 2B: monotonicity of delta under relaxing forbidden words is
+  verified numerically.  Resonance-gap comparison only from Round26:
+    AC gap=0.45666, gap/delta=0.551;  AB/BC gap=0.28093, gap/delta=0.390.
+    So AC leads among AC/AB/BC, but secondary resonances of other constrained
+    operators were not mapped; operator-eigenvalue proxy 1-|lambda2| does NOT
+    order AC first (AC 0.036, AB 0.103, constrained 0.022-0.032).  Hence 2B
+    is scheme-dependent and unproved, not an established theorem.
+
+==============================================================================
+ROUND 27 / 3.  CONGRUENCE / TWISTED TRANSFER OPERATOR EXPERIMENT
+==============================================================================
+Block operator: words C^m A^n (m,n>=1), uniformly contracting blocks,
+  (L_{s,rho} f)(u)=sum_{m,n>=1} D_{n,m}(u)^{-2s} rho(M_{A^n C^m}) f(F_{A^n C^m}(u)),
+with A,C represented in a finite-dimensional representation of SL2(F_p);
+collocation in y=1-u on [0,1/2], n-summed exactly by Hurwitz zeta (A has
+order p mod p), m-tail expanded and summed by period-p Hurwitz zeta.
+Transpose convention ensures cocycle products match matrix word products.
+
+  Validation: scalar/trivial block operator root delta_AC = 0.8289514116
+  (matches Round26 adopted 0.8289509287 to <1e-6; N=5,M=10,J=4 adequate)
+
+  Representations tested per p: Steinberg (dim p, projected from permutation
+  rep on P^1), plus ALL principal series Ind_B chi_k for k=1..(p-1)/2
+  (dim p+1; quadratic k splits into two irreps, still no trivial component).
+  Missing: cuspidal/discrete-series irreps dim p-1 and Weil reps dim (p+-1)/2;
+  see report for scope caveat.  For each p we report the candidate with
+  largest rho(delta), its spectral-radius threshold sigma_p (rho=1), and the
+  complex zero det(I-L_{s,rho})=0 nearest to that real crossing (Newton on
+  eigenvalue branch), when found with Re s>1/2.
+
+   p  candidate  d    rho(delta)    sigma_thr  Re(s_res)  Im(s_res)   delta-Re(s_res)
+  --------------------------------------------------------------------------------
+   5     Pr1      6     0.22025183      0.657666    0.626843   +0.071498     0.202108
+   7     Pr2      8     0.25294935      0.610322    0.610322   +0.000000     0.218629
+  11     Pr4     12     0.26548012      0.605516    0.605516   +0.000000     0.223435
+  13     Pr1     14     0.21734001      0.617942    0.617942   +0.000000     0.211009
+  17     Pr1     18     0.23306942      0.606666    0.606666   +0.000000     0.222285
+  19     Pr8     20     0.24650513      0.595797    0.595797   +0.000000     0.233154
+
+  Convergence check p=19 worst rep, delta and threshold s:
+    N=4 M=8 J=4: rho_rho(delta)=0.24650256
+    N=5 M=10 J=4: rho_rho(delta)=0.24650513
+    N=6 M=10 J=4: rho_rho(delta)=0.24650450
+    N=6 M=15 J=6: rho_rho(delta)=0.24650450
+
+  Honest verdict on Hypothesis 2A:
+    rho_rho(delta) stays in ~[0.22,0.27] for p=5..19, bounded well below 1;
+    no trend toward 1.  Twisted thresholds sigma_p are ~0.60-0.66 and complex
+    resonances have Re ~0.60-0.65, so delta-Re(s_res) ~0.17-0.23, again no
+    drift to 0.  Thus numerics are consistent with a uniform twisted gap,
+    but do NOT prove it; BGS does not supply the needed weighted estimate,
+    and cuspidal irreps were not tested.  Below Re s=1/2 the Hurwitz tail is
+    an analytic continuation, not an absolutely convergent operator sum; all
+    quoted threshold/resonance real parts here are >1/2 (safe region).
+
+==============================================================================
+ROUND 27 / 4.  LEAN BRACKET CORRECTION (NO FALSE PROOF)
+==============================================================================
+  Plan line 15 asks Lean for 0.68 < delta_AC < 0.72 using ParabolicSubmonoid.
+  This bracket is FALSE: true delta_AC = 0.8289509287 +/- 2e-9 (Round26);
+  even Round25 finite-sub-IFS gives delta_AC > 0.80, excluding 0.72 by >0.08.
+  Existing Lean (ParabolicSubmonoid.lean) proves summability at sigma0=49/50,
+  hence only the rigorous UPPER bound delta_AC <= 49/50 = 0.98 (weak, true).
+  It does NOT prove a lower bound and does NOT prove 0.703 or 0.68..0.72.
+  Correct target: lower bound 0.80 (finite sub-IFS M=80 positivity / finite
+  depth majorant), upper bound 0.86 (Collatz/tail certificate from Round25),
+  i.e. target bracket [0.80,0.86] (or weaker safe [0.80,49/50]).
+  No false proof of 0.68<delta<0.72 should be attempted; formalizing the
+  [0.80,0.86] bracket requires new rational certificates, not present yet.
+
+==============================================================================
+  Runtime: 148.8 s.  ~/lean untouched (read-only).
+==============================================================================

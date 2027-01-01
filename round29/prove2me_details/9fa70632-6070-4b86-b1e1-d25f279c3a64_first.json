@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "fb9f0145-50b8-4277-9e82-1e93c3e4031e",
+      "theorem_id": "9fa70632-6070-4b86-b1e1-d25f279c3a64",
+      "user_id": "0b3e45cf-260e-4cc3-a72e-1086b677e5d0",
+      "username": "fizzyinc3",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "9fa70632-6070-4b86-b1e1-d25f279c3a64/0b3e45cf-260e-4cc3-a72e-1086b677e5d0/fb9f0145-50b8-4277-9e82-1e93c3e4031e.lean",
+      "created_at": "2026-10-17T14:04:32.166818+00:00",
+      "updated_at": "2026-10-17T14:05:53.818211+00:00",
+      "accepted_at": "2026-10-17T14:05:53.818211+00:00",
+      "vote_count": 0,
+      "explanation": "K = \u211a(i) is the 4th cyclotomic field, so \ud835\udcdeK has the integral power basis {1, \u03b6} with \u03b6 = i (IsPrimitiveRoot.integralPowerBasis). Every x \u2208 \ud835\udcdeK is uniquely a + b\u03b6, and Algebra.norm \u2124 (a + b\u03b6) = a\u00b2 + b\u00b2 (determinant of the 2\u00d72 left-multiplication matrix), so absNorm(span{a+b\u03b6}) = a\u00b2+b\u00b2. \ud835\udcdeK is a PID (Minkowski bound, |disc| = 4), and its units are exactly \u00b11, \u00b1\u03b6 (norm 1 \u21d2 a\u00b2+b\u00b2=1). The map (a,b) \u21a6 span{a+b\u03b6} from {a>0, b\u22650, a\u00b2+b\u00b2=n} to ideals of norm n is injective (associates differ by one of the 4 units, only the identity preserves the quadrant) and surjective (rotate a generator by a unit into the quadrant).\n",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

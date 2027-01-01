@@ -1,0 +1,186 @@
+------------------------------------------------------------------------------
+ROUND 22: INDEPENDENT NUMERICAL/EXACT CHECK OF PGL HEIGHT-ZETA CLAIMS
+------------------------------------------------------------------------------
+Catalog conventions implemented literally from VertexModel.lean.
+NOTE: finite-group |PGL_d(F_q)| is not enumerated; the height model is the
+      Bruhat--Tits vertex quotient, GL-normalised mass 1/|Aut|.
+
+[1] EXACT COEFFICIENTS FROM VERTEX ENUMERATION vs RATIONAL FORMULA [EXACT]
+  d=2 q=2 Ncut=40: enum==Taylor mismatches=0; A0=1/6 A1=1/4 A2=1/8
+       F_d(1)=2/3  finite_enum+exact_tail matches F_d(1): True
+  d=2 q=3 Ncut=40: enum==Taylor mismatches=0; A0=1/48 A1=1/36 A2=1/108
+       F_d(1)=1/16  finite_enum+exact_tail matches F_d(1): True
+  d=2 q=5 Ncut=40: enum==Taylor mismatches=0; A0=1/480 A1=1/400 A2=1/2000
+       F_d(1)=1/192  finite_enum+exact_tail matches F_d(1): True
+  d=3 q=2 Ncut=28: enum==Taylor mismatches=0; A0=1/168 A1=1/96 A2=5/384
+       F_d(1)=1/21  finite_enum+exact_tail matches F_d(1): True
+  d=3 q=3 Ncut=28: enum==Taylor mismatches=0; A0=1/11232 A1=1/7776 A2=5/34992
+       F_d(1)=3/6656  finite_enum+exact_tail matches F_d(1): True
+  d=3 q=5 Ncut=28: enum==Taylor mismatches=0; A0=1/1488000 A1=1/1200000 A2=13/15000000
+       F_d(1)=1/380928  finite_enum+exact_tail matches F_d(1): True
+  d=4 q=2 Ncut=20: enum==Taylor mismatches=0; A0=1/20160 A1=1/10752 A2=31/258048
+       F_d(1)=4/6615  finite_enum+exact_tail matches F_d(1): True
+  d=4 q=3 Ncut=20: enum==Taylor mismatches=0; A0=1/24261120 A1=1/16376256 A2=121/1768635648
+       F_d(1)=1/3461120  finite_enum+exact_tail matches F_d(1): True
+  d=4 q=5 Ncut=20: enum==Taylor mismatches=0; A0=1/116064000000 A1=1/93000000000 A2=781/69750000000000
+       F_d(1)=1/22106013696  finite_enum+exact_tail matches F_d(1): True
+  total coefficient mismatches across all 9 cases = 0
+
+[1b] PARTIAL FRACTIONS, RESIDUE FORMULA, POLES [ALGEBRAIC + NUMERICAL]
+  d=2: Res_k formula == -d c_k/(log q q^k) symbolically: True; partial-fraction decomposition q=2,3,5: True
+  d=3: Res_k formula == -d c_k/(log q q^k) symbolically: True; partial-fraction decomposition q=2,3,5: True
+  d=4: Res_k formula == -d c_k/(log q q^k) symbolically: True; partial-fraction decomposition q=2,3,5: True
+  d=5: Res_k formula == -d c_k/(log q q^k) symbolically: True; partial-fraction decomposition q=2,3,5: True
+  d=6: Res_k formula == -d c_k/(log q q^k) symbolically: True; partial-fraction decomposition q=2,3,5: True
+  numeric residues Res_{s=dk} (m-independent) at q=2,3:
+    q=2 d=2: k=1:-1.4426950409
+    q=2 d=3: k=1:-0.3606737602, k=2:0.5410106403
+    q=2 d=4: k=1:-0.0114499606, k=2:0.0486623327, k=3:-0.0558185581
+    q=3 d=2: k=1:-0.1517065378
+    q=3 d=3: k=1:-0.0047408293, k=2:0.0110619350
+    q=3 d=4: k=1:-0.0000101300, k=2:0.0000922953, k=3:-0.0001917192
+  direct pole check at s=s_{k,m}, m=0,1,2 (q=2,d=3):
+    periodicity |Z(s+i*2pi*3/log2)-Z(s)| = 1.181e-52
+    |w(s_{k,m})-q^k| max over k=1,2 m=0,1,2: 1.957e-50
+
+[2] EXACT LOG-PERIODIC CUSP TAIL [EXACT + NUMERICAL]
+  M_d(T)=sum_k c_k/[q^k(q^k-1)] q^{-k floor(d log_q T)},
+  equivalent to report form with T^{-kd}q^{k{d log_q T}}.
+  d=2 q=2: exact enum+tail == periodic closed form at 5 T values (including T=1,q,q^2,1.3,5): mismatches=0
+  d=2 q=3: exact enum+tail == periodic closed form at 5 T values (including T=1,q,q^2,1.3,5): mismatches=0
+  d=2 q=5: exact enum+tail == periodic closed form at 5 T values (including T=1,q,q^2,1.3,5): mismatches=0
+  d=3 q=2: exact enum+tail == periodic closed form at 5 T values (including T=1,q,q^2,1.3,5): mismatches=0
+  d=3 q=3: exact enum+tail == periodic closed form at 5 T values (including T=1,q,q^2,1.3,5): mismatches=0
+  d=3 q=5: exact enum+tail == periodic closed form at 5 T values (including T=1,q,q^2,1.3,5): mismatches=0
+  d=4 q=2: exact enum+tail == periodic closed form at 5 T values (including T=1,q,q^2,1.3,5): mismatches=0
+  d=4 q=3: exact enum+tail == periodic closed form at 5 T values (including T=1,q,q^2,1.3,5): mismatches=0
+  d=4 q=5: exact enum+tail == periodic closed form at 5 T values (including T=1,q,q^2,1.3,5): mismatches=0
+  example q=2,d=2: c_1=1; M_2(1)=1/2, M_2(2)=1/4, M_2(1.3) floor=0 value=1/2
+
+[2b] LIMINF / LIMSUP, LOG-AVERAGE, FOURIER=POLE COEFFICIENTS [NUMERICAL]
+  q=2 d=2: A=0.5 liminf-seq=0.5 limsup-seq=0.999807478 qA=1.0
+       -Res1/d=0.72134752044448 closed=0.72134752044448 quad=0.72134752044448
+  q=2 d=3: A=0.0833333333 liminf-seq=0.0833333333 limsup-seq=0.16663458 qA=0.166666667
+       -Res1/d=0.12022458674075 closed=0.12022458674075 quad=0.12022458674075
+  q=2 d=4: A=0.00198412698 liminf-seq=0.00198412698 limsup-seq=0.00396748999 qA=0.00396825397
+       -Res1/d=0.002862490160494 closed=0.002862490160494 quad=0.002862490160494
+  q=3 d=2: A=0.0416666667 liminf-seq=0.0416666667 limsup-seq=0.12496186 qA=0.125
+       -Res1/d=0.07585326888557 closed=0.07585326888557 quad=0.07585326888557
+  q=3 d=3: A=0.000868055556 liminf-seq=0.000868055556 limsup-seq=0.00260337207 qA=0.00260416667
+       -Res1/d=0.001580276435116 closed=0.001580276435116 quad=0.001580276435116
+  q=3 d=4: A=1.39111467e-6 liminf-seq=1.39111467e-6 limsup-seq=4.17207063e-6 qA=4.17334402e-6
+       -Res1/d=2.5324942870449e-6 closed=2.5324942870449e-6 quad=2.5324942870449e-6
+
+[2c] FOURIER COEFFICIENTS AND SYMMETRIC POLE-LATTICE SUM [NUMERICAL]
+  max |c_k/[q^k(k logq-2pi i m)] + Res_k/s_{k,-m}| over k,m<=3, 9 cases = 1.67e-52
+  d=2 q=2 T=1.7 M=400: exact=0.25 pole_sum=0.249975909623 |diff|=2.409e-5
+  d=3 q=2 T=1.7 M=400: exact=0.0182291666667 pole_sum=0.0182306111891 |diff|=1.445e-6
+  d=4 q=2 T=2.3 M=400: exact=0.00011336542131 pole_sum=0.00011340731468 |diff|=4.189e-8
+  d=2 q=3 T=1.7 M=400: exact=0.0416666666667 pole_sum=0.0417466846285 |diff|=8.002e-5
+  d=3 q=3 T=2.0 M=400: exact=0.00023308899177 pole_sum=0.000232918280559 |diff|=1.707e-7
+
+[3] PRIMITIVE ZETA Z_d^{prim}(s)=Z_d(s)/zeta(ds) [EXACT + NUMERICAL]
+  Exact nonvanishing proof for nontrivial zero rho: w=q^{rho/d^2},
+  1<|w|<q^{1/d^2}<q => N_d(w)!=0 and |q^k-w|>0; check with actual zeros.
+  first 25 ordinates loaded; first=14.134725 last=88.809111
+    q=2 d=2: R=q^(1/(2d^2))=1.0905077 analytic_lb=0.009761905 grid_min=0.009761905 ok=True
+    q=2 d=3: R=q^(1/(2d^2))=1.0392592 analytic_lb=0.0001867133 grid_min=0.0002677882 ok=True
+    q=2 d=4: R=q^(1/(2d^2))=1.0218971 analytic_lb=1.037936e-6 grid_min=1.037936e-6 ok=True
+  circle lower-bound failures q=2,3 d=2,3,4: 0.0
+  q=2 d=2, first three scaled zeros rho/d:
+    j=1 gamma=14.134725 |w|=1.090508 Z_d=(-0.0011195016 + 0.081432935j) Res=(0.007373804 + 0.050807012j)
+    j=2 gamma=21.02204 |w|=1.090508 Z_d=(-0.0053825008 - 0.058129079j) Res=(0.0032836694 - 0.025464623j)
+    j=3 gamma=25.010858 |w|=1.090508 Z_d=(0.019997994 - 0.14901791j) Res=(-0.010934789 - 0.053702837j)
+  q=2 d=3, first three scaled zeros rho/d:
+    j=1 gamma=14.134725 |w|=1.039259 Z_d=(-0.0051315648 + 0.013868898j) Res=(-0.0012134133 + 0.0060951102j)
+    j=2 gamma=21.02204 |w|=1.039259 Z_d=(-0.0035175457 + 0.0030726171j) Res=(-0.0012035071 + 0.00065343957j)
+    j=3 gamma=25.010858 |w|=1.039259 Z_d=(-0.0012602386 + 0.00048976392j) Res=(-0.00025024544 + 0.00021289953j)
+  q=2 d=4, first three scaled zeros rho/d:
+    j=1 gamma=14.134725 |w|=1.021897 Z_d=(-3.3609874e-5 + 0.00033793272j) Res=(6.2842029e-6 + 0.0001068555j)
+    j=2 gamma=21.02204 |w|=1.021897 Z_d=(-0.00011413171 + 0.00013447015j) Res=(-3.0960256e-5 + 2.3363295e-5j)
+    j=3 gamma=25.010858 |w|=1.021897 Z_d=(-9.1444577e-5 + 5.7698937e-5j) Res=(-1.2293513e-5 + 1.5401554e-5j)
+  summary over 9 (q,d) cases, first 25 zeros + trivial n=1..5:
+    q=2 d=2: min|Z(rho/d)|=0.029485 min|Res_rho|=0.0060753 min|Z(-2n/d)|=0.21515 min|Res_triv|=5.6827
+    q=2 d=3: min|Z(rho/d)|=0.00074524 min|Res_rho|=0.00010237 min|Z(-2n/d)|=0.014691 min|Res_triv|=0.25869
+    q=2 d=4: min|Z(rho/d)|=1.3971e-6 min|Res_rho|=1.1782e-7 min|Z(-2n/d)|=0.00022321 min|Res_triv|=0.0029478
+    q=3 d=2: min|Z(rho/d)|=0.0039404 min|Res_rho|=0.00074688 min|Z(-2n/d)|=0.022654 min|Res_triv|=0.59837
+    q=3 d=3: min|Z(rho/d)|=1.5107e-5 min|Res_rho|=2.3032e-6 min|Z(-2n/d)|=0.00014109 min|Res_triv|=0.0024845
+    q=3 d=4: min|Z(rho/d)|=8.7521e-9 min|Res_rho|=1.0018e-9 min|Z(-2n/d)|=1.0071e-7 min|Res_triv|=1.3301e-6
+    q=5 d=2: min|Z(rho/d)|=0.00065909 min|Res_rho|=0.00015073 min|Z(-2n/d)|=0.0021282 min|Res_triv|=0.054374
+    q=5 d=3: min|Z(rho/d)|=1.9223e-7 min|Res_rho|=2.4393e-8 min|Z(-2n/d)|=8.3664e-7 min|Res_triv|=1.4732e-5
+    q=5 d=4: min|Z(rho/d)|=1.3928e-12 min|Res_rho|=2.6704e-13 min|Z(-2n/d)|=1.465e-11 min|Res_triv|=1.9348e-10
+
+[3b] ZEROS AND PRINCIPAL PARTS [NUMERICAL CHECK OF EXACT STATEMENTS]
+    s=1/d zero of Z_prim: q=2 d=2 d*Z_d(1/d)=1.80005454 positive=True
+    s=1/d zero of Z_prim: q=3 d=2 d*Z_d(1/d)=0.171925164 positive=True
+    s=1/d zero of Z_prim: q=2 d=3 d*Z_d(1/d)=0.172661556 positive=True
+    s=1/d zero of Z_prim: q=3 d=3 d*Z_d(1/d)=0.00166898387 positive=True
+    s=1/d zero of Z_prim: q=2 d=4 d*Z_d(1/d)=0.00276185002 positive=True
+    s=1/d zero of Z_prim: q=3 d=4 d*Z_d(1/d)=1.34781915e-6 positive=True
+    Laurent check q=2 d=2: |eps*Z_prim(s0+eps)/Res -1| = 1.162e-18
+    Laurent check q=2 d=3: |eps*Z_prim(s0+eps)/Res -1| = 1.606e-18
+    Laurent check q=2 d=4: |eps*Z_prim(s0+eps)/Res -1| = 2.112e-18
+    Laurent check q=3 d=2: |eps*Z_prim(s0+eps)/Res -1| = 1.242e-18
+    numerator zero q=2 d=2 n=1: |Z_d(s0)|=4.632e-52 |zeta(ds0)|=3.1212 |Z_prim(s0)|=1.484e-52
+    numerator zero q=2 d=3 n=1: |Z_d(s0)|=1.76e-53 |zeta(ds0)|=4.0817 |Z_prim(s0)|=4.313e-54
+    numerator zero q=3 d=2 n=1: |Z_d(s0)|=1.838e-53 |zeta(ds0)|=1.688 |Z_prim(s0)|=1.089e-53
+
+[3c] ORIGINAL POLES UNDER PRIMITIVISATION: m=0 vs m!=0 [DISCREPANCY CHECK]
+    q=2 d=2 k=1 m=0: s0=2.0+0.0i  Res/zeta(d*s0)=(-1.3329614 + 0.0j)  Res/zeta(d^2)=-1.3329614  rel_diff=0.0
+    q=2 d=2 k=1 m=1: s0=2.0+18.129i  Res/zeta(d*s0)=(-1.3618038 - 0.016680147j)  Res/zeta(d^2)=-1.3329614  rel_diff=0.025
+    q=2 d=3 k=1 m=0: s0=3.0+0.0i  Res/zeta(d*s0)=(-0.35995084 + 0.0j)  Res/zeta(d^2)=-0.35995084  rel_diff=0.0
+    q=2 d=3 k=1 m=1: s0=3.0+27.194i  Res/zeta(d*s0)=(-0.35997086 - 1.8108995e-5j)  Res/zeta(d^2)=-0.35995084  rel_diff=7.499e-5
+    q=3 d=2 k=1 m=0: s0=2.0+0.0i  Res/zeta(d*s0)=(-0.1401675 + 0.0j)  Res/zeta(d^2)=-0.1401675  rel_diff=0.0
+    q=3 d=2 k=1 m=1: s0=2.0+11.438i  Res/zeta(d*s0)=(-0.1588798 + 0.001556073j)  Res/zeta(d^2)=-0.1401675  rel_diff=0.134
+
+[3d] MÖBIUS INVERSION OF 1/zeta(ds) [EXACT ARITHMETIC + NUMERICAL]
+  exact divisor convolution sum_{d|n} mu(d)=delta_{n1} for n<=200: failures=0
+  q=2 d=2 s=1.25 (ds>1): relative errors vs quotient M=10:0.0034, M=100:4.35e-5, M=1000:2.12e-7, M=5000:2.72e-9
+  q=2 d=3 s=0.85 (ds>1): relative errors vs quotient M=10:0.00297, M=100:3.41e-5, M=1000:1.49e-7, M=5000:1.75e-9
+  q=2 d=4 s=0.65 (ds>1): relative errors vs quotient M=10:0.00261, M=100:2.68e-5, M=1000:1.04e-7, M=5000:1.12e-9
+  q=3 d=2 s=1.3 (ds>1): relative errors vs quotient M=10:0.00261, M=100:2.68e-5, M=1000:1.04e-7, M=5000:1.12e-9
+
+[3e] SMOOTHED PRIMITIVE SHELL: SCALED-ZERO OSCILLATION [NUMERICAL]
+  Gaussian test phi(u)=exp(-u^2/(2H^2)); direct double sum (Möbius pushforward)
+  vs nontrivial scaled zero pairs + trivial-zero poles for X<1 (small-height shell).
+  q=2 d=2 X=1.0e-6 nmax=400000: direct=2.300493009391e-02 predicted=0.0230049314825 rel_resid=6.036e-8
+     nontrivial-zero part=0.0230127815498, trivial-zero part=-7.85006727698e-6
+  q=3 d=2 X=1.0e-6 nmax=400000: direct=-3.198648690884e-03 predicted=-0.00319864854486 rel_resid=4.565e-8
+  q=2 d=3 X=1.0e-6 nmax=15000: direct=-1.090482528296e-02 predicted=-0.010904825283 rel_resid=3.44e-16
+  q=2 d=4 X=1.0e-6 nmax=5000: direct=4.904863250045e-04 predicted=0.000490486325005 rel_resid=1.871e-16
+
+[4] RECIPROCAL-ZERO-HARMONICS: SCALED PAIRS, WINDOWS, VIETA, COTH [EXACT+NUM]
+  exact pair identity equals d/(1/4+t^2): True
+  first 25 zeros, d=1: sum d/(1/4+gamma^2)=0.0166605861901 ratio to d=1=1.0
+  first 25 zeros, d=2: sum d/(1/4+gamma^2)=0.0333211723803 ratio to d=1=2.0
+  first 25 zeros, d=3: sum d/(1/4+gamma^2)=0.0499817585704 ratio to d=1=3.0
+  first 25 zeros, d=4: sum d/(1/4+gamma^2)=0.0666423447605 ratio to d=1=4.0
+  first 25 zeros, d=6: sum d/(1/4+gamma^2)=0.0999635171408 ratio to d=1=6.0
+  d=2 window below g1/d T=7.0602952: #zeros=0 Re_sum=0.0 paired=0.0 lower=0.0 positive=False
+  d=2 window just above g1/d T=7.0744299: #zeros=1 Re_sum=0.009997977667 paired=0.009997977667 lower=0.0099780366 positive=True
+  d=2 window between g1,g2 T=8.7891912: #zeros=1 Re_sum=0.009997977667 paired=0.009997977667 lower=0.0064672694 positive=True
+  d=2 window above g2/d T=10.521531: #zeros=2 Re_sum=0.01452106196 paired=0.01452106196 lower=0.0045140568 positive=True
+  d=3 window below g1/d T=4.7068635: #zeros=0 Re_sum=0.0 paired=0.0 lower=0.0 positive=False
+  d=3 window just above g1/d T=4.7162866: #zeros=1 Re_sum=0.0149969665 paired=0.0149969665 lower=0.014967055 positive=True
+  d=3 window between g1,g2 T=5.8594608: #zeros=1 Re_sum=0.0149969665 paired=0.0149969665 lower=0.0097009041 positive=True
+  d=3 window above g2/d T=7.0143539: #zeros=2 Re_sum=0.02178159294 paired=0.02178159294 lower=0.0067710852 positive=True
+  Vieta chords (exact rationals):
+    q=2 d=2: -Q'(0)/Q(0)=1/2 sum q^-k=1/2 -N'(0)/N(0)=-1 ok=True
+    q=2 d=3: -Q'(0)/Q(0)=3/4 sum q^-k=3/4 -N'(0)/N(0)=-1 ok=True
+    q=2 d=4: -Q'(0)/Q(0)=7/8 sum q^-k=7/8 -N'(0)/N(0)=-1 ok=True
+    q=3 d=4: -Q'(0)/Q(0)=13/27 sum q^-k=13/27 -N'(0)/N(0)=-1 ok=True
+    q=5 d=3: -Q'(0)/Q(0)=6/25 sum q^-k=6/25 -N'(0)/N(0)=-1 ok=True
+    q=2 d=3 N=4: A(0..2)=[Fraction(1, 168), Fraction(1, 96), Fraction(5, 384)] -A1/A0=-7/4 exact_poly_chord=-7/4 match=True
+    q=3 d=2 N=5: A(0..2)=[Fraction(1, 48), Fraction(1, 36), Fraction(1, 108)] -A1/A0=-4/3 exact_poly_chord=-4/3 match=True
+    q=2 d=4 N=6: A(0..2)=[Fraction(1, 20160), Fraction(1, 10752), Fraction(31, 258048)] -A1/A0=-15/8 exact_poly_chord=-15/8 match=True
+  vertical lattice coth identity:
+    d=2 q=2 k=1: exact=0.51986038542 err(M=100)=0.0001211 err(M=400)=3.039e-5 imag_max=0.0
+    d=3 q=2 k=1: exact=0.34657359028 err(M=100)=8.073e-5 err(M=400)=2.026e-5 imag_max=0.0
+    d=3 q=2 k=2: exact=0.192540883489 err(M=100)=0.0001615 err(M=400)=4.052e-5 imag_max=0.0
+    d=4 q=3 k=2: exact=0.171658170104 err(M=100)=0.0003042 err(M=400)=7.634e-5 imag_max=0.0
+    d=2 q=3 k=1: exact=0.549306144334 err(M=100)=0.0003042 err(M=400)=7.634e-5 imag_max=0.0
+    d=3 q=5 k=1: exact=0.402359478109 err(M=100)=0.0004352 err(M=400)=0.0001092 imag_max=0.0
+
+------------------------------------------------------------------------------
+DONE.  All computations read-only w.r.t. ~/lean.
+------------------------------------------------------------------------------

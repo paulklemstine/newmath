@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "95caf5da-737c-44bc-9185-9c39761f354f",
+      "theorem_id": "cb5df14c-35fe-571f-b09f-dce6182b0355",
+      "user_id": "15b9def8-241f-439d-befa-2a452aa2171d",
+      "username": "Shiv__0",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "cb5df14c-35fe-571f-b09f-dce6182b0355/15b9def8-241f-439d-befa-2a452aa2171d/95caf5da-737c-44bc-9185-9c39761f354f.lean",
+      "created_at": "2026-12-03T11:27:44.21522+00:00",
+      "updated_at": "2026-12-03T11:29:45.37262+00:00",
+      "accepted_at": "2026-12-03T11:29:45.37262+00:00",
+      "vote_count": 0,
+      "explanation": "Complete verified proof of epstein_zeta_critical_regime_alpha_one via explicit Levy-Smirnov subordination, Cauchy-Schlomilch identity, Gamma dominated convergence binomial series, Fubini-Tonelli sum exchange, and divergence radius l_min.",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

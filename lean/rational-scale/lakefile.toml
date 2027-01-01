@@ -1,0 +1,10 @@
+name = "rational-scale"
+defaultTargets = ["RationalScale"]
+
+[[require]]
+name = "mathlib"
+path = "/home/raver1975/lean/Catalog/.lake/packages/mathlib"
+
+[[lean_lib]]
+name = "RationalScale"
+globs = ["RationalScale", "RationalScale.+"]

@@ -1,0 +1,193 @@
+PARI stack size set to 268435456 bytes, maximum size set to 268435456
+==============================================================================
+ROUND 27 INVESTIGATION 3: TUNNELL / CONGRUENT NUMBERS / QUADRUPLE SHELLS
+==============================================================================
+
+[1] Tunnell ternary counts and congruent-number curves for n <= 2000
+    enumeration time: 0.00s
+    squarefree n <= 2000: 1215
+    analytic-rank check time: 7.73s
+    Tunnell equality 2A=B (odd) / 2C=D (even) vs analytic rank>=1:
+    mismatches = 0
+    analytic rank distribution: {0: 496, 1: 612, 2: 106, 3: 1}
+    root number distribution: {-1: 613, 1: 602}
+    (rootno, analytic rank) counts: [((-1, 1), 612), ((-1, 3), 1), ((1, 0), 496), ((1, 2), 106)]
+    n with analytic rank>=2: 107; first 20: [34, 41, 65, 137, 138, 145, 154, 161, 194, 210, 219, 226, 257, 265, 291, 299, 313, 323, 330, 353]
+    rank>=3 cases: [(1254, 3)]
+
+    Edge-case structure (automatic vanishing of Tunnell counts):
+    odd squarefree n == 5,7 mod 8: 409 values; all A_n=B_n=0? True
+    even squarefree n == 6 mod 8: 204 values; all C_n=D_n=0? True
+    For n == 5,6,7 mod 8 the root number is -1, so analytic rank is odd >=1;
+    the Tunnell equality is then 0=0, not a nontrivial Diophantine test.
+    Nontrivial cases are n == 1,2,3 mod 8 (root number +1), where equality
+    detects even analytic rank >=2 (e.g. 34, 41, 65, 137, ...).
+
+    Omega_E = L(E_1,1) = Gamma(1/4)^2/(8 sqrt(2 pi)) = 0.655514388573030
+    Exact Tunnell-Waldspurger formula verified on rootno=+1, combo!=0:
+      odd  n: L(E_n,1) = (Omega_E/4) * (B_n-2A_n)^2 / sqrt(n)
+      even n: L(E_n,1) = (Omega_E/2) * (D_n-2C_n)^2 / sqrt(n)
+      odd  count 330, max relative error 4.441e-16
+      even count 166, max relative error 4.441e-16
+
+    Small squarefree table (first 35 squarefree n):
+      n  n%8 rootno ar  Tunnell_eq  combo   A   B   C   D
+       1    1     1  0      False     -2   2   2   0   0
+       2    2     1  0      False     -2   2   2   2   2
+       3    3     1  0      False     -4   4   4   0   0
+       5    5    -1  1       True      0   0   0   0   0
+       6    6    -1  1       True      0   4   4   0   0
+       7    7    -1  1       True      0   0   0   0   0
+      10    2     1  0      False     -4   0   4   4   4
+      11    3     1  0      False      4   4  12   0   0
+      13    5    -1  1       True      0   0   0   0   0
+      14    6    -1  1       True      0   0   8   0   0
+      15    7    -1  1       True      0   0   0   0   0
+      17    1     1  0      False      8   4  16   0   0
+      19    3     1  0      False      4   4  12   0   0
+      21    5    -1  1       True      0   0   0   0   0
+      22    6    -1  1       True      0   4   4   0   0
+      23    7    -1  1       True      0   0   0   0   0
+      26    2     1  0      False      4   0  12   4  12
+      29    5    -1  1       True      0   0   0   0   0
+      30    6    -1  1       True      0   0   8   0   0
+      31    7    -1  1       True      0   0   0   0   0
+      33    1     1  0      False     -8  12  16   0   0
+      34    2     1  2       True      0   8   8   4   8
+      35    3     1  0      False      8   8  24   0   0
+      37    5    -1  1       True      0   0   0   0   0
+      38    6    -1  1       True      0  12  12   0   0
+      39    7    -1  1       True      0   0   0   0   0
+      41    1     1  2       True      0  16  32   0   0
+      42    2     1  0      False      8   0   8   0   8
+      43    3     1  0      False    -12  12  12   0   0
+      46    6    -1  1       True      0   0   8   0   0
+      47    7    -1  1       True      0   0   0   0   0
+      51    3     1  0      False     -8  16  24   0   0
+      53    5    -1  1       True      0   0   0   0   0
+      55    7    -1  1       True      0   0   0   0   0
+      57    1     1  0      False     -8  12  16   0   0
+
+    Algebraic rank check by PARI ellrank (2-descent) for squarefree n <= 600:
+    checked 366 squarefree curves in 4.42s
+    analytic rank>=1 vs ellrank lower bound r1>=1 mismatches: 0
+    r1 < r2 2-descent gaps: 8
+    gaps (n, analytic_rank, r1, r2): [(113, 0, 0, 2), (337, 0, 0, 2), (409, 0, 0, 2), (482, 0, 0, 2), (521, 0, 0, 2), (569, 0, 0, 2), (577, 0, 0, 2), (593, 0, 0, 2)]
+    (These gaps have analytic rank 0 and r1=0<r2=2; they are 2-Selmer/Sha
+     ambiguities, not conflicts with Tunnell, and no rank>=1 curve has r1=0.)
+
+[2] Half-integral weight forms and Shimura lifts
+    The four Tunnell counts are coefficients of ternary theta series:
+      A_n: theta of diag(2,1,32); B_n: diag(2,1,8);
+      C_n: theta of diag(8,2,64); D_n: diag(8,2,16).
+    They are weight-3/2 theta series of ternary quadratic lattices, NOT
+    four-variable lattice theta series of the Z^3 norm.
+    dim S_{3/2}(Gamma_0(128)) = 3
+    B_n-2A_n (odd n, zero even) lies in S_{3/2}(128,1)? True
+      coefficients in PARI cusp basis: ['-2', '-4', '-2']
+    dim S_{3/2}(128, chi_2) = 3
+    D_(2m)-2C_(2m) for odd m in S_{3/2}(128, chi_2)? True
+      coefficients in PARI cusp basis: ['-2', '0', '-4']
+    (Only odd m matters for squarefree even n=2m; at even m the naive
+     theta-count sequence also has an Eisenstein/old component.)
+    Shimura lift of g_odd (t=1) equals -2 times the level-32 newform:
+      max |Shimura(g_odd)(n) - (-2)a_E1(n)| for n<=30 = 0
+      Shimura values n=1..15: [-2, 0, 0, 0, 4, 0, 0, 0, 6, 0, 0, 0, -12, 0, 0]
+      -2*a_E1(n)      n=1..15: [-2, 0, 0, 0, 4, 0, 0, 0, 6, 0, 0, 0, -12, 0, 0]
+    Thus the Tunnell odd form is a genuine weight-3/2 CUSP form whose
+    Shimura lift is the weight-2 elliptic newform of E_1: y^2=x^3-x.
+
+[3] Character-twisted / harmonic quadruple shells a^2+b^2+c^2=d^2, d <= 200
+    shell enumeration time: 3.20s
+    squarefree d <= 200: 122
+    test functions: 55; identically zero: 37; nonzero: 18
+    Comparison: vanish(S_d == 0) iff analytic rank(E_d) >= 1.
+    For all nonzero candidates, mismatch counts out of 122:
+      full_chi4x_P1_x          false-vanish(rank0)= 16 false-nonzero(rank1)= 48 first mism=[2, 5, 7, 10, 13, 15]
+      full_chi8x               false-vanish(rank0)= 16 false-nonzero(rank1)= 48 first mism=[2, 5, 7, 10, 13, 15]
+      full_chi8x_P2_diff       false-vanish(rank0)= 16 false-nonzero(rank1)= 48 first mism=[2, 5, 7, 10, 13, 15]
+      full_chi8y_P2_diff       false-vanish(rank0)= 16 false-nonzero(rank1)= 48 first mism=[2, 5, 7, 10, 13, 15]
+      oct_chi4x                false-vanish(rank0)= 19 false-nonzero(rank1)= 45 first mism=[1, 2, 7, 10, 13, 15]
+      oct_chi4x_P1_x           false-vanish(rank0)= 18 false-nonzero(rank1)= 46 first mism=[1, 2, 7, 10, 13, 15]
+      oct_chi4x_P2_diff        false-vanish(rank0)= 17 false-nonzero(rank1)= 47 first mism=[1, 2, 7, 10, 13, 15]
+      oct_chi4x_P2_xy          false-vanish(rank0)= 17 false-nonzero(rank1)= 47 first mism=[1, 2, 7, 10, 13, 15]
+      oct_chi8x                false-vanish(rank0)= 17 false-nonzero(rank1)= 47 first mism=[1, 2, 7, 10, 13, 15]
+      oct_chi8x_P1_x           false-vanish(rank0)= 17 false-nonzero(rank1)= 47 first mism=[1, 2, 7, 10, 13, 15]
+      oct_chi8x_P2_diff        false-vanish(rank0)= 17 false-nonzero(rank1)= 47 first mism=[1, 2, 7, 10, 13, 15]
+      oct_chi8x_P2_xy          false-vanish(rank0)= 17 false-nonzero(rank1)= 47 first mism=[1, 2, 7, 10, 13, 15]
+      prim_chi8x               false-vanish(rank0)= 16 false-nonzero(rank1)= 48 first mism=[2, 5, 7, 10, 13, 15]
+      prim_count               false-vanish(rank0)= 16 false-nonzero(rank1)= 48 first mism=[2, 5, 7, 10, 13, 15]
+      full_count               false-vanish(rank0)=  0 false-nonzero(rank1)= 73 first mism=[5, 6, 7, 13, 14, 15]
+      oct_P1_x                 false-vanish(rank0)=  3 false-nonzero(rank1)= 72 first mism=[1, 2, 6, 7, 10, 13]
+      oct_P2_xy                false-vanish(rank0)=  3 false-nonzero(rank1)= 72 first mism=[1, 2, 6, 7, 10, 13]
+      oct_count                false-vanish(rank0)=  3 false-nonzero(rank1)= 72 first mism=[1, 2, 6, 7, 10, 13]
+
+    Structural facts explaining the collapse:
+    * Full shells are invariant under sign changes and coordinate permutations.
+      Untwisted harmonic k=1,2 sums vanish identically for every d (O_h symmetry).
+    * chi_{-4} is odd under m -> -m, so any full-shell sum twisted by an odd
+      number of chi_{-4} factors vanishes identically.
+    * For even d, all shell coordinates a,b,c are even; hence every twist by
+      chi_{-4} or chi_8 (which vanish on even arguments) is zero for all even d.
+    * For odd d, exactly one of a,b,c is odd, so chi_{-4}(abc)=chi_8(abc)=0
+      on every tuple.
+
+    Representative shell sums (rank1 = analytic rank>=1):
+      d r1        full_count        full_chi8x full_chi8x_P2_diff   full_chi4x_P1_x         full_P1_x      full_P2_diff         oct_count          oct_P1_x         oct_P2_xy         oct_chi4x         oct_chi8x oct_chi8x_P2_diff
+      1  False                 6                 2                 2                 2                 0                 0                 0                 0                 0                 0                 0                 0
+      2  False                 6                 0                 0                 0                 0                 0                 0                 0                 0                 0                 0                 0
+      3  False                30                 6               -42                 2                 0                 0                 3                 5                 8                 1                 1                -3
+      5   True                30               -10               -58               -14                 0                 0                 0                 0                 0                 0                 0                 0
+      6   True                30                 0                 0                 0                 0                 0                 3                10                32                 0                 0                 0
+      7   True                54               -14               274               -62                 0                 0                 6                22                72                -2                -2                22
+     10  False                30                 0                 0                 0                 0                 0                 0                 0                 0                 0                 0                 0
+     11  False                78                22               838                66                 0                 0                 9                53               288                 1                 3               135
+     13   True                78               -26              1174                18                 0                 0                 6                38               192                -2                -2               142
+     14   True                54                 0                 0                 0                 0                 0                 6                44               288                 0                 0                 0
+     17  False               102                34               610                66                 0                 0                 9                83               720                 3                 3              -189
+     21   True               270               -42             -5754               -62                 0                 0                33               357              3392                 1                -5              -609
+     22   True                78                 0                 0                 0                 0                 0                 9               106              1152                 0                 0                 0
+     26  False                78                 0                 0                 0                 0                 0                 6                76               768                 0                 0                 0
+     29   True               174               -58              2870               338                 0                 0                18               278              3936                -2                -6               810
+     30   True               150                 0                 0                 0                 0                 0                15               226              2880                 0                 0                 0
+     34   True               102                 0                 0                 0                 0                 0                 9               166              2880                 0                 0                 0
+     41   True               246                82             31090              -478                 0                 0                27               567             10416                -1                 9              4185
+     42  False               270                 0                 0                 0                 0                 0                33               714             13568                 0                 0                 0
+
+    Explicit counterexamples to 'vanish iff analytic rank>=1':
+    * full chi_8(x) (degree 0): n=2 rank0 value 0 (vanishes at rank0);
+      n=5 rank1 value -10 (nonzero at rank1);
+      n=41 rank2 value 82 (nonzero at rank2).
+    * full degree-1 harmonic x: identically 0, e.g. n=1 rank0 -> 0 (false vanish).
+    * full degree-2 harmonic x^2-y^2: identically 0, e.g. n=1 rank0 -> 0.
+    * octant count: n=1 rank0 -> 0 (false vanish); n=6 rank1 -> 3 (false nonzero).
+    * octant degree-1 x: n=6 rank1 -> 10 (false nonzero).
+    * octant chi_4(x): n=1 rank0 -> 0; n=3 rank0 -> 1; n=6 rank1 -> 0.
+    * primitive count P(d): n=2 rank0 -> 0; n=6 rank1 -> 0 (both vanish); n=1 rank0 -> 6 (nonzero).
+    No nonzero candidate has fewer than 64 mismatches among 122 squarefree d.
+
+[4] Salvage: exact relations between Tunnell forms and Z^3 quadruple theta
+    Constant-coefficient relation search over n=1..300 among
+    [A_n, B_n, C_n, D_n, r_3(n), r_3(n/2), r_3(n/4)]:
+      matrix rank = 7 (out of 7 columns); nullspace dim = 0
+      => no exact linear identity; these are theta series of different lattices/spaces.
+
+    Theta series comparison:
+      theta_{Z^3}(q) = 1 + 6q + 12q^2 + 8q^3 + 6q^4 + 24q^5 + ...
+      Tunnell A/B/C/D are theta series of diag(2,1,32), diag(2,1,8),
+      diag(8,2,64), diag(8,2,16); their cusp combination has weight 3/2
+      and Shimura lift to the weight-2 level-32 elliptic newform (shown above).
+      theta_{Z^3} is weight-3/2 EISENSTEIN on Gamma_0(4); its Shimura lift
+      is weight-2 Eisenstein (theta_H/4), not an elliptic curve L-function.
+    Quadruple height series instead samples theta_{Z^3} at n=d^2:
+      r_3(d^2) = 6 f(d) for odd d (round 24);
+      zeta_quad(s) = 6 zeta(s-1)(1-2^{1-s}) / L(s,chi_{-4}).
+    Sampling at squares d^2 is a nonfundamental-discriminant specialization;
+    it cannot realize the squarefree-n Tunnell/Waldspurger criterion for E_n.
+
+    CONCLUSION: Tunnell/BSD is rigorously verified as a rank criterion for
+    the specific weight-3/2 cusp forms above, but the character-twisted
+    harmonic shell sums on a^2+b^2+c^2=d^2 do NOT predict congruent-number
+    ranks; the Investigation 3 quadruple-shell claim is falsified.
+
+Total runtime: 20.26s

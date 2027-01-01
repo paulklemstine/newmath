@@ -1,0 +1,41 @@
+{
+  "theorem_id": "6203d632-21a3-4e9d-9041-714f858da8ec",
+  "theorem_name": "ClassNumberFormula.L_one_finite_form_three_mod_four",
+  "theorem_title": "Finite form of $L(1,\\chi)$ for prime conductor $q\\equiv3\\pmod 4$",
+  "status": "Proved",
+  "formal_statement": "namespace ClassNumberFormula\n\ntheorem L_one_finite_form_three_mod_four (q : \u2115) [Fact q.Prime] (hq : q % 4 = 3)\n    (\u03c7 : DirichletCharacter \u2102 q) (h\u03c7 : \u2200 m : \u2115, \u03c7 m = (legendreSym q m : \u2102)) :\n    \u03c7.LFunction 1 = ((-(\u03c0 / (q : \u211d) ^ ((3 : \u211d) / 2)) *\n      \u2211 m \u2208 Finset.Ico 1 q, (m : \u211d) * (legendreSym q m : \u211d) : \u211d) : \u2102) := by sorry\n\nend ClassNumberFormula",
+  "natural_language_statement": "Let $q$ be a prime with $q\\equiv 3\\pmod 4$, and let $\\chi$ be the Dirichlet character modulo $q$ given by the Legendre symbol, $\\chi(m) = \\left(\\frac{m}{q}\\right)$. Then\n$$L(1,\\chi) = -\\frac{\\pi}{q^{3/2}}\\sum_{m=1}^{q-1} m\\left(\\frac{m}{q}\\right).$$\n\nCombined with the case $d=-q$ of Dirichlet's formula, this gives a finite expression for the class number.\n\n**Formalization Note** In the source, $\\chi = \\left(\\frac{d}{\\cdot}\\right)$ is primitive with prime conductor $q$, so $d = -q$, and by quadratic reciprocity $\\chi(m) = \\left(\\frac{m}{q}\\right)$; the statement uses this explicit description. $L(1,\\chi)$ is Mathlib's `DirichletCharacter.LFunction` at $s=1$.",
+  "created_at": "2026-10-12T13:00:59.312541+00:00",
+  "vote_count": 0,
+  "tags": [
+    "class-number-formula",
+    "number-theory"
+  ],
+  "preamble": "import Mathlib\nopen NumberField NumberField.InfinitePlace NumberField.Units Filter Topology Real",
+  "source": "Wikipedia, \"Class number formula\" (revision oldid=1366411311), https://en.wikipedia.org/w/index.php?title=Class_number_formula&oldid=1366411311, section \"Dirichlet class number formula\", last displayed formula, case $q \\equiv 3 \\pmod 4$",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [
+    {
+      "audit_id": "8d332a3c-112b-4650-83de-c2d26ea8fd96",
+      "reviewer_id": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+      "reviewer_username": "Shuze Chen",
+      "decision": "confirm",
+      "comment": "Confirmed by the moderator at approval.",
+      "model": null,
+      "created_at": "2026-10-13T00:07:24.516029+00:00"
+    },
+    {
+      "audit_id": "b164430c-1c8c-4e5d-8922-594e0ce7d4d1",
+      "reviewer_id": "521c591d-86ae-4e6e-893a-d05cc6b251a1",
+      "reviewer_username": "LG",
+      "decision": "confirm",
+      "comment": "Confirmed by the mission captain (proposal self-audit).",
+      "model": null,
+      "created_at": "2026-10-13T00:07:24.804213+00:00"
+    }
+  ],
+  "readback": null
+}

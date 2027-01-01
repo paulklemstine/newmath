@@ -1,0 +1,23 @@
+{
+  "theorem_id": "dd18c626-299d-46c5-8fc3-5732b6e93438",
+  "theorem_name": "RamanujanPetersson.deligne_hecke_root_bound_weight_two",
+  "theorem_title": "Ramanujan\u2013Petersson in weight $2$ for every level and character: roots of the Hecke polynomial of a normalized eigenform at $p\\nmid L$ have absolute value at most $\\sqrt p$",
+  "status": "Proved",
+  "formal_statement": "namespace RamanujanPetersson\n\ntheorem deligne_hecke_root_bound_weight_two (L : \u2115) (hL : 0 < L)\n    (\u03c7 : DirichletCharacter \u2102 L)\n    (F : CuspForm ((CongruenceSubgroup.Gamma1 L : Subgroup SL(2, \u2124)) :\n      Subgroup (GL (Fin 2) \u211d)) 2)\n    (h\u03c7 : \u2200 \u03b3 \u2208 CongruenceSubgroup.Gamma0 L, (\u21d1F \u2223[(2 : \u2124)] \u03b3) = \u03c7 ((\u03b3 1 1 : \u2124) : ZMod L) \u2022 \u21d1F)\n    (h1 : (qExpansion 1 F).coeff 1 = 1)\n    (hrec : \u2200 q n : \u2115, q.Prime \u2192 \u00ac q \u2223 L \u2192\n      (qExpansion 1 F).coeff (q * n) =\n        (qExpansion 1 F).coeff q * (qExpansion 1 F).coeff n -\n          \u03c7 (q : ZMod L) * (q : \u2102) *\n            (if q \u2223 n then (qExpansion 1 F).coeff (n / q) else 0))\n    (p : \u2115) (hp : p.Prime) (hpL : \u00ac p \u2223 L) (\u03b1 : \u2102)\n    (h\u03b1 : \u03b1 ^ 2 - (qExpansion 1 F).coeff p * \u03b1 + \u03c7 (p : ZMod L) * (p : \u2102) = 0) :\n    \u2016\u03b1\u2016 \u2264 Real.sqrt p := by sorry\n\nend RamanujanPetersson\n",
+  "natural_language_statement": "Let $L\\ge1$, $\\chi$ a Dirichlet character mod $L$ and $F=\\sum_n b(n)q^n\\in S_2(\\Gamma_1(L))$ a cusp form of weight $2$ with $F|_2\\gamma=\\chi(d)F$ for every $\\gamma=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}\\in\\Gamma_0(L)$, $b(1)=1$, and for every prime $q\\nmid L$ and $n\\ge0$\n\n$$b(qn)=b(q)b(n)-\\chi(q)\\,q\\,b(n/q)\\quad(b(n/q)=0\\text{ if }q\\nmid n).$$\n\nThen for every prime $p\\nmid L$, every complex root $\\alpha$ of $X^2-b(p)X+\\chi(p)\\,p$ satisfies\n\n$$|\\alpha|\\le\\sqrt p.$$\n\nIn particular $|b(p)|\\le2\\sqrt p$.\n\nRole: the Ramanujan\u2013Petersson bound at good primes in weight $2$, that is, the case $k=2$ of Deligne's bound `RamanujanPetersson.deligne_hecke_root_bound`, in the root form that bounds $b(p^r)$ for all $r$. In weight $2$ it goes back to Eichler (1954), Shimura, Igusa and Ihara (1967), before Deligne's proof of the Weil conjectures. The formal proof follows Ihara's route: the Eichler\u2013Selberg trace formula for $T_n\\langle\\delta\\rangle$ on $S_2(\\Gamma_1(M))$ (`RamanujanPetersson.trace_heckeT_mul_diamond_gamma1_weight_two`), the Deuring\u2013Waterhouse\u2013Schoof count of elliptic curves over $\\mathbb F_{p^m}$ with a point of order $M$ by Hurwitz class numbers, the Kronecker\u2013Hurwitz class number relation (`BinaryQuadraticForm.kronecker_hurwitz_class_number_relation`) and the Hasse\u2013Weil bound for the components of $Y_1(M)$ combine into an identity of power sums which forces every eigenvalue of $\\begin{pmatrix}T_p&-p\\langle p\\rangle\\\\1&0\\end{pmatrix}$ on $S_2(\\Gamma_1(M))^2$ to have modulus at most $\\sqrt p$. Tate's isogeny theorem over finite fields in prime-to-$p$ form (`WeierstrassCurve.tate_isogeny_theorem_prime_to_char`) enters the curve count.\n\n**Formalization Note**: this is the statement of `RamanujanPetersson.deligne_hecke_root_bound` with $k=2$, written with $q^{k-1}=q$ and $p^{(k-1)/2}=\\sqrt p$. The root form is used because with a nontrivial character $|b(p)|\\le2\\sqrt p$ alone does not bound the roots. $q$-expansions are taken at width $1$ (`qExpansion 1 F`), since $\\Gamma_1(L)$ contains $\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$.",
+  "created_at": "2026-11-14T16:15:09.635215+00:00",
+  "vote_count": 0,
+  "tags": [
+    "modular-forms",
+    "number-theory",
+    "ramanujan-petersson"
+  ],
+  "preamble": "import Mathlib\nopen UpperHalfPlane Filter Asymptotics MatrixGroups ModularForm\n\nset_option autoImplicit false",
+  "source": "M. Eichler, Quatern\u00e4re quadratische Formen und die Riemannsche Vermutung f\u00fcr die Kongruenzzetafunktion, Arch. Math. 5 (1954), 355\u2013366; Y. Ihara, Hecke polynomials as congruence zeta functions in elliptic modular case, Ann. of Math. 85 (1967), 267\u2013295; G. Shimura, Introduction to the Arithmetic Theory of Automorphic Functions, Princeton University Press 1971, Chapter 7; P. Deligne, La conjecture de Weil. I, Publ. Math. IH\u00c9S 43 (1974), 273\u2013307, Th\u00e9or\u00e8me 8.2 (case k = 2)",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [],
+  "readback": null
+}

@@ -1,0 +1,192 @@
+==============================================================================
+ROUND 28 TRACK 5 -- EXACT 1D TRANSFER MATRIX BENCHMARK
+==============================================================================
+Model: 1D normal-incidence dielectric multilayer, n_H=3.48, n_L=1.45, air n0=n_sub=1
+Acoustic: c0=343.0 m/s, area ratio A_L/A_H=4.0 (Z_L/Z_H=1/4), L=0.30 m
+Dimensionless frequency w = omega*L_tot/c = 2*pi*f*L_tot/c.
+Main band w in [0.0500, 100.00], uniform 200001 points (dw=4.997e-04).
+Layer convention: Lambda_AC depth-N {A,C} cylinders (material H) + complement B-gaps (material L);
+Control A: symmetric middle-third Cantor depth-N cylinders + gaps; Control B: matched L_N,L_tot quarter-wave Bragg.
+
+------------------------------------------------------------------------------
+SECTION 1. EXACT LAYER GEOMETRY AND FRACTION AUDIT
+------------------------------------------------------------------------------
+N=2 Lambda_AC fractions (exact): 1/5 1/20 1/12 1/6 1/10 1/15 1/3
+N=2 directive fractions      : 1/5 1/20 1/12 1/6 1/10 1/15 1/3
+N=2 exact match to directive : True | sum = 1
+N=2 (start,end,type,width):
+   [0, 1/5] cyl width=1/5 (0.200000)
+   [1/5, 1/4] gap width=1/20 (0.050000)
+   [1/4, 1/3] cyl width=1/12 (0.083333)
+   [1/3, 1/2] gap width=1/6 (0.166667)
+   [1/2, 3/5] cyl width=1/10 (0.100000)
+   [3/5, 2/3] gap width=1/15 (0.066667)
+   [2/3, 1] cyl width=1/3 (0.333333)
+N=2: Lambda_AC layers= 7 (cyl= 4,gap= 3) sum=1; min/max width=0.05000/0.3333; Cantor layers= 7 sum=1; Bragg layers= 7 w0=5.05544 L=1.000000000000
+N=3: Lambda_AC layers=15 (cyl= 8,gap= 7) sum=1; min/max width=0.01299/0.2500; Cantor layers=15 sum=1; Bragg layers=15 w0=11.19418 L=1.000000000000
+N=4: Lambda_AC layers=31 (cyl=16,gap=15) sum=1; min/max width=0.00351/0.2000; Cantor layers=31 sum=1; Bragg layers=31 w0=23.47167 L=1.000000000000
+N=5: Lambda_AC layers=63 (cyl=32,gap=31) sum=1; min/max width=0.00094/0.1667; Cantor layers=63 sum=1; Bragg layers=63 w0=48.02665 L=1.000000000000
+
+Exact N=2 fraction match to directive: True
+Layer counts N=2,3,4,5 = 7,15,31,63 = 2^(N+1)-1 (matched for all three structures).
+
+------------------------------------------------------------------------------
+SECTION 2. OPTICAL BENCHMARK ON MAIN GRID w in [0.05,100], N=2..5
+------------------------------------------------------------------------------
+Stop band: T(w) < 0.01. Passband: T(w) >= 0.5.
+Passband ripple variance: Var(T) over all passband grid points.
+Energy audit: max |R+T-1| over all grid points (must be <1e-12).
+
+N    struct  layers   stopfrac   passfrac    Var(T)_pb Var(logT)_pb      meanT max|R+T-1|
+2    Lambda_AC      7    0.01290    0.21297      0.02164      0.00797    0.28666   1.78e-15
+2    CantorA      7    0.11057    0.41684      0.02271      0.00747    0.42303   2.44e-15
+2    BraggB       7    0.21406    0.58603      0.02753      0.00966    0.47704   2.22e-15
+3    Lambda_AC     15    0.26507    0.08865      0.02221      0.00789    0.14402   5.55e-15
+3    CantorA     15    0.32393    0.39644      0.01992      0.00639    0.39126   6.66e-15
+3    BraggB      15    0.26362    0.58281      0.02687      0.00933    0.48299   6.22e-15
+4    Lambda_AC     31    0.62129    0.05283      0.02267      0.00834    0.08039   6.71e-14
+4    CantorA     31    0.43144    0.37795      0.01859      0.00602    0.36795   1.71e-13
+4    BraggB      31    0.25575    0.60683      0.02684      0.00932    0.49510   2.95e-14
+5    Lambda_AC     63    0.60609    0.05749      0.02278      0.00846    0.08264   1.36e-13
+5    CantorA     63    0.26901    0.46907      0.01759      0.00559    0.45436   3.65e-13
+5    BraggB      63    0.26058    0.59738      0.02675      0.00929    0.48940   1.42e-13
+
+------------------------------------------------------------------------------
+SECTION 3. BRANCH-B SWITCH, DEFECT MODES AND Q-FACTORS
+------------------------------------------------------------------------------
+Baseline: cylinders n_H, gaps n_L.  B-gap switch toggles the gap index
+between n_L and n_H. Two switches reported:
+ (S1) CENTRAL B-GAP DEFECT SWITCH: only the root/widest B-gap layer changes L->H.
+      Defect modes = narrow peaks (T_switch>0.2) with baseline T_base(w_peak)<0.01.
+      Q = w_peak / FWHM (half-power); contrast = T_switch/T_base at the peak.
+ (S2) GLOBAL BRANCH-B SWITCH: all gap (B-type) layers toggle L->H (stack becomes all H).
+      Contrast averaged over baseline stop-band grid points.
+
+S1: central B-gap defect switch
+N    struct   gap_idx   n_def        max_Q     w_peak   T_switch     T_base     contrast  contrast_dB
+2    Lambda_AC       3       1       346.40    69.8002     0.8167   6.26e-03     1.30e+02        21.15
+2    CantorA        3       6       857.13    86.1744     1.0000   3.18e-03     3.14e+02        24.97
+2    BraggB         3      10       806.77    96.4176     1.0000   2.07e-03     4.83e+02        26.84
+3    Lambda_AC       7      14      1396.60    99.7169     0.5127   4.35e-04     1.18e+03        30.71
+3    CantorA        7      15     20907.01    86.4397     1.0000   2.42e-06     4.13e+05        56.16
+3    BraggB         7       8      7599.21    55.9709     1.0000   1.57e-06     6.37e+05        58.04
+4    Lambda_AC      15      19     20715.11    86.2819     0.9932   2.26e-05     4.39e+04        46.43
+4    CantorA       15      19   1604638.12    95.8731     0.9999   5.33e-10     1.88e+09        92.73
+4    BraggB        15       2    185768.23    65.7900     1.0000   4.37e-09     2.29e+08        83.60
+5    Lambda_AC      31      20     22018.45    95.2413     0.9976   1.23e-05     8.11e+04        49.09
+5    CantorA       31      10     12861.10    46.2500     1.0000   1.79e-05     5.60e+04        47.48
+5    BraggB        31       0         none          -          -          -            -            -
+
+Baseline defect-like peaks (immediate local valleys T<0.01 on both sides):
+   N=2 Lambda_AC n= 0 maxQ=        none
+   N=2 CantorA  n= 2 maxQ=      469.67 at w=52.1264 T=1.0000
+   N=2 BraggB   n= 0 maxQ=        none
+   N=3 Lambda_AC n= 3 maxQ=      375.96 at w=47.3692 T=0.3032
+   N=3 CantorA  n= 6 maxQ=    14117.59 at w=84.8205 T=1.0000
+   N=3 BraggB   n= 0 maxQ=        none
+   N=4 Lambda_AC n=13 maxQ=    10291.85 at w=86.9289 T=0.9623
+   N=4 CantorA  n= 7 maxQ=   408001.35 at w=98.3310 T=1.0000
+   N=4 BraggB   n= 0 maxQ=        none
+   N=5 Lambda_AC n=11 maxQ=    10545.38 at w=66.4426 T=0.6854
+   N=5 CantorA  n= 3 maxQ=    12137.61 at w=45.8149 T=1.0000
+   N=5 BraggB   n= 0 maxQ=        none
+
+S2: global Branch-B switch (all B-type gap layers toggle n_L -> n_H; stack becomes all H)
+N    structure    stopfrac     mean|dT| med(Tsw/Tbase)   frac Tsw>0.5   min Tsw@stop
+2    Lambda_AC     0.01290      0.58556      6.694e+01        0.56357        0.28183
+3    Lambda_AC     0.26507      0.53044      1.606e+02        0.43748        0.28183
+4    Lambda_AC     0.62129      0.52628      4.983e+02        0.42728        0.28183
+5    Lambda_AC     0.60609      0.52643      1.427e+03        0.42311        0.28183
+
+------------------------------------------------------------------------------
+SECTION 4. GRID AND BANDWIDTH SENSITIVITY AUDIT
+------------------------------------------------------------------------------
+Stop-band fraction T<0.01: main grid vs finer/wider scans.
+N    struct          wmax=50       wmax=100       wmax=200      100k @100      400k @100
+2    Lambda_AC        0.00568        0.01290        0.01314        0.01290        0.01290
+2    CantorA         0.11064        0.11057        0.11485        0.11056        0.11057
+3    Lambda_AC        0.23508        0.26507        0.23330        0.26509        0.26509
+3    CantorA         0.33959        0.32393        0.30291        0.32394        0.32392
+4    Lambda_AC        0.40133        0.62129        0.71216        0.62130        0.62130
+4    CantorA         0.43861        0.43144        0.43972        0.43144        0.43144
+5    Lambda_AC        0.40739        0.60609        0.78808        0.60611        0.60610
+5    CantorA         0.28377        0.26901        0.56249        0.26904        0.26902
+Grid convergence of audit and max-Q for Lambda_AC central B-gap switch:
+   nf=100001 N=2 audit=1.55e-15 stopfrac=0.01290 varT_pb=0.02164 maxQ=346.4
+   nf=100001 N=3 audit=4.22e-15 stopfrac=0.26509 varT_pb=0.02221 maxQ=1396.6
+   nf=100001 N=4 audit=6.71e-14 stopfrac=0.62130 varT_pb=0.02267 maxQ=20715.1
+   nf=100001 N=5 audit=8.84e-14 stopfrac=0.60611 varT_pb=0.02278 maxQ=22018.4
+   nf=200001 N=2 audit=1.78e-15 stopfrac=0.01290 varT_pb=0.02164 maxQ=346.4
+   nf=200001 N=3 audit=5.55e-15 stopfrac=0.26507 varT_pb=0.02221 maxQ=1396.6
+   nf=200001 N=4 audit=6.71e-14 stopfrac=0.62129 varT_pb=0.02267 maxQ=20715.1
+   nf=200001 N=5 audit=1.36e-13 stopfrac=0.60609 varT_pb=0.02278 maxQ=22018.4
+   nf=400001 N=2 audit=1.78e-15 stopfrac=0.01290 varT_pb=0.02164 maxQ=346.4
+   nf=400001 N=3 audit=5.55e-15 stopfrac=0.26509 varT_pb=0.02222 maxQ=1396.6
+   nf=400001 N=4 audit=1.20e-13 stopfrac=0.62130 varT_pb=0.02267 maxQ=20715.1
+   nf=400001 N=5 audit=1.36e-13 stopfrac=0.60610 varT_pb=0.02276 maxQ=22018.4
+
+Maximum |R+T-1| over all optical TMM runs above: 4.796e-13
+Energy conservation threshold <1e-12: True
+
+------------------------------------------------------------------------------
+SECTION 5. 30 cm N=2 ACOUSTIC TUBE EXPORT (c0=343 m/s, A_L/A_H=4.0)
+------------------------------------------------------------------------------
+Exact layer fractions for N=2: 1/5, 1/20, 1/12, 1/6, 1/10, 1/15, 1/3
+Layer table (30 cm = 300 mm total):
+  # type  fraction       len_mm      x0_mm      x1_mm     area    Z/Z_H      f_qw_Hz      f_hw_Hz
+  1 cyl   1/5            60.000      0.000     60.000    1.000    1.000      1429.17      2858.33
+  2 gap   1/20           15.000     60.000     75.000    4.000    0.250      5716.67     11433.33
+  3 cyl   1/12           25.000     75.000    100.000    1.000    1.000      3430.00      6860.00
+  4 gap   1/6            50.000    100.000    150.000    4.000    0.250      1715.00      3430.00
+  5 cyl   1/10           30.000    150.000    180.000    1.000    1.000      2858.33      5716.67
+  6 gap   1/15           20.000    180.000    200.000    4.000    0.250      4287.50      8575.00
+  7 cyl   1/3           100.000    200.000    300.000    1.000    1.000       857.50      1715.00
+Sum of layer lengths = 300.000 mm
+Material map: type 'cyl' (A/C) -> area A_H=1.0 (relative), Z_H=1.0;
+              type 'gap' (B)  -> area A_L=4.0 (relative), Z_L=0.25.
+Reference duct impedance Z0=Z_H at both ends (energy-conserving 2-port).
+
+Acoustic TMM frequency scan 10-5000 Hz, 100001 points (df=0.0499 Hz):
+  max |R+T-1| = 1.332e-15 (threshold <1e-12: True)
+  stop-band coverage fraction T<0.01 = 0.37848
+  stop bands (T<0.01) [Hz]:
+    2276.8 -- 3004.7 Hz (width 728.0 Hz)
+    3746.4 -- 4906.9 Hz (width 1160.5 Hz)
+  transmission resonance peaks T>=0.5 (first 20):
+    f= 1027.61 Hz  T=0.9557  w=5.6472
+    f= 3414.38 Hz  T=0.9836  w=18.7637
+  T at sample frequencies:
+       100.0 Hz : T=0.92391
+       500.0 Hz : T=0.54409
+       857.5 Hz : T=0.83597
+      1027.6 Hz : T=0.95572
+      1429.2 Hz : T=0.67106
+      2000.0 Hz : T=0.02590
+      2276.8 Hz : T=0.01000
+      2500.0 Hz : T=0.00672
+      3004.7 Hz : T=0.01000
+      3414.4 Hz : T=0.98362
+      3746.4 Hz : T=0.01000
+      4500.0 Hz : T=0.00320
+      4906.9 Hz : T=0.01000
+
+------------------------------------------------------------------------------
+SECTION 6. FALSIFICATION / HONEST COMPARISON SUMMARY
+------------------------------------------------------------------------------
+Per generation N, Lambda_AC vs symmetric Cantor control (matched L_tot=1, L_N):
+N     stop(Lambda)   stop(Cantor)     d_stop   varT(Lambda)   varT(Cantor)     d_varT
+2          0.01290        0.11057   -0.09767        0.02164        0.02271   -0.00108
+3          0.26507        0.32393   -0.05885        0.02221        0.01992   +0.00229
+4          0.62129        0.43144   +0.18984        0.02267        0.01859   +0.00408
+5          0.60609        0.26901   +0.33707        0.02278        0.01759   +0.00518
+
+Interpretation flags (honest, no cherry-picking):
+  N=2: stopband coverage Lambda_AC NARROWER than Cantor (0.01290 vs 0.11057); passband ripple Var(T) Lambda_AC LOWER than Cantor (0.02164 vs 0.02271); Bragg stopfrac=0.21406.
+  N=3: stopband coverage Lambda_AC NARROWER than Cantor (0.26507 vs 0.32393); passband ripple Var(T) Lambda_AC HIGHER than Cantor (0.02221 vs 0.01992); Bragg stopfrac=0.26362.
+  N=4: stopband coverage Lambda_AC WIDER than Cantor (0.62129 vs 0.43144); passband ripple Var(T) Lambda_AC HIGHER than Cantor (0.02267 vs 0.01859); Bragg stopfrac=0.25575.
+  N=5: stopband coverage Lambda_AC WIDER than Cantor (0.60609 vs 0.26901); passband ripple Var(T) Lambda_AC HIGHER than Cantor (0.02278 vs 0.01759); Bragg stopfrac=0.26058.
+  Note: conclusions are frequency-band dependent; see Section 4 sensitivity.
+  Note: maxima Q in S1 for CantorA at N=4 is grid-limited (very narrow peak);
+        high-Q values are grid-resolved lower bounds, not exact continuum extrema.
+
+END ROUND 28 TRACK 5

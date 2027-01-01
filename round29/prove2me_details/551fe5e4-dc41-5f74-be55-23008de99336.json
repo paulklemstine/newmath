@@ -1,0 +1,48 @@
+{
+  "theorem_id": "551fe5e4-dc41-5f74-be55-23008de99336",
+  "theorem_name": "OAI.NumberTheory.Transcendence.MixedTate.ZagierMZV.zagier_conjecture",
+  "theorem_title": "Equation (1.1) \u2014 Zagier's dimension formula for multiple zeta values over \u211a",
+  "status": "Proved",
+  "formal_statement": "namespace OAI.NumberTheory.Transcendence.MixedTate.ZagierMZV\n\ntheorem zagier_conjecture :\n    \u2200 n : \u2115, Module.finrank \u211a (mzvSpanOfWeight n) = zagierDim n := by\n  sorry\n\nend OAI.NumberTheory.Transcendence.MixedTate.ZagierMZV",
+  "natural_language_statement": "OpenAI, pp. 1\u20132: \u201cThis gives $d_w = d_{w-2} + d_{w-3}$ for $w \\ge 1$, with $d_0 = 1$ and $d_j = 0$ for $j < 0$. Equivalently, $\\sum_{w \\ge 0} d_w t^w = \\frac{1}{1 - t^2 - t^3}$. Zagier conjectured this formula over $\\mathbb{Q}$.\u201d Here $d_w$ is \u201cthe dimension $d_w$ in weight $w$\u201d of the algebra of multiple zeta values (p. 1).\n\nThe statement, in the bundle `Def_ZagierMZV`: for every natural number $n$, the $\\mathbb Q$-linear span in $\\mathbb R$ of the multiple zeta values of admissible indices of weight $n$ has $\\mathbb Q$-dimension `zagierDim n`, where `zagierDim` is the sequence $1, 0, 1$ followed by $d_{n+3} = d_{n+1} + d_n$.\n\n**Formalization note.** This statement uses its own definition of multiple zeta values (`multiZeta`), whose first list entry belongs to the largest summation index, the reverse of the paper's order on p. 1; the set of values of a given weight is the same set. Values are real numbers and the span is taken in $\\mathbb R$, where the paper works in $\\mathbb C$; the values are real. The dimension is `Module.finrank`, which is $0$ for an infinite-dimensional space; each weight space is spanned by finitely many values, so it is finite-dimensional.\n\nThe Lean states the dimension formula over $\\mathbb Q$ only, as Zagier conjectured it; the same formula over $\\overline{\\mathbb Q}$, and the statement that the weight gives a grading on the algebra, are not part of this statement (the dimension formula over $\\overline{\\mathbb Q}$ is the third conjunct of `hoffman_basis_alg`).",
+  "created_at": "2026-12-14T15:16:58.691112+00:00",
+  "vote_count": 0,
+  "tags": [
+    "multiple-zeta-values",
+    "number-theory",
+    "openai-math",
+    "transcendence",
+    "zeta-values"
+  ],
+  "preamble": "import Mathlib.LinearAlgebra.Dimension.Finrank\nimport Definitions.Def_ZagierMZV",
+  "source": "OpenAI, Algebraic independence of odd zeta values, OpenAI Math Release preprint, December 11, 2026, https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf, p. 2, equation (1.1), Zagier's dimension formula over Q; Lean statement: OpenAI comparator challenge https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/ZagierMZV.lean (result family 382), Apache License 2.0",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [
+    {
+      "audit_id": "f102e2dc-fff4-41c6-b24a-52ad7df5817a",
+      "reviewer_id": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+      "reviewer_username": "Shuze Chen",
+      "decision": "confirm",
+      "comment": "Confirmed by the moderator at approval.",
+      "model": null,
+      "created_at": "2026-12-14T16:10:33.239121+00:00"
+    },
+    {
+      "audit_id": "a0f5078a-f66a-44fc-adfe-48b0bece2611",
+      "reviewer_id": "33e693a5-09f2-4d46-b359-e8790846cbd9",
+      "reviewer_username": "dbenbenn",
+      "decision": "confirm",
+      "comment": "Confirmed by the mission captain during proposal review.",
+      "model": null,
+      "created_at": "2026-12-14T16:10:33.512927+00:00"
+    }
+  ],
+  "readback": {
+    "readback": "# Read-back\n\nThe statement is a single universally quantified claim over a natural number $n$ (here $\\mathbb N=\\{0,1,2,\\dots\\}$, so $n=0$ is included).\n\n**Multiple zeta values.** For a finite list $s=(s_1,\\dots,s_k)$ of natural numbers define a real number $\\zeta(s)$ as follows. For the empty list, $\\zeta(\\,)=1$. For $k\\ge 1$,\n\n$$\\zeta(s_1,\\dots,s_k)=\\sum_{n=0}^{\\infty}\\frac{1}{(n+1)^{s_1}}\\;A_{(s_2,\\dots,s_k)}(n),$$\n\nwhere the infinite sum is the real-number unconditional sum (if the series is not summable, its value is taken to be $0$). The auxiliary quantity $A_t(b)$ for a list $t$ and a bound $b\\in\\mathbb N$ is: $A_{(\\,)}(b)=1$, and\n$$A_{(t_1,t_2,\\dots,t_j)}(b)=\\sum_{m=0}^{b-1}\\frac{1}{(m+1)^{t_1}}A_{(t_2,\\dots,t_j)}(m),$$\nwith the empty sum equal to $0$ when $b=0$. Unwinding, with $N_1=n+1$ and so on, this is the sum over all integers $N_1>N_2>\\dots>N_k\\ge 1$ of $\\prod_i N_i^{-s_i}$: the first entry of the list goes with the largest summation index, and all inequalities between indices are strict. Exponents are natural-number powers of the positive real numbers $n+1$, $m+1$. Entries equal to $0$ are allowed by this definition (they contribute a factor $1$).\n\n**Weight and admissibility.** The weight of a list is the sum of its entries (the empty list has weight $0$). A list is called admissible if it is empty, or if its first entry satisfies $s_1>1$ and every later entry satisfies $s_i>0$. (So the empty list is admissible; a nonempty list has first entry at least $2$ and all other entries at least $1$.)\n\n**The subspace.** For each $n$, let $S_n$ be the set of real numbers $\\zeta(s)$ as $s$ ranges over admissible lists of weight exactly $n$. Let $V_n$ be the $\\mathbb Q$-linear span inside $\\mathbb R$ (viewed as a vector space over $\\mathbb Q$ by the usual action of rationals on reals) of $S_n$, i.e. the set of all finite $\\mathbb Q$-linear combinations of elements of $S_n$. For $n=0$ the only admissible list of weight $0$ is the empty list, so $S_0=\\{1\\}$; for $n=1$ no admissible list has weight $1$, so $S_1=\\emptyset$ and $V_1=\\{0\\}$.\n\n**The numerical sequence.** Define $d_n$ by $d_0=1$, $d_1=0$, $d_2=1$, and $d_{n+3}=d_{n+1}+d_n$ for all $n\\ge 0$ (so $d_3=1,d_4=1,d_5=2,d_6=2,d_7=3,\\dots$).\n\n**Assertion.** For every natural number $n$, the dimension of $V_n$ as a vector space over $\\mathbb Q$ equals $d_n$. Here the dimension is Mathlib's finite rank: it is a natural number, and by convention it is $0$ if $V_n$ is infinite-dimensional over $\\mathbb Q$. Thus the assertion for a given $n$ means that $V_n$ is finite-dimensional with dimension exactly $d_n$, except that when $d_n=0$ (as for $n=1$) it also would be satisfied by an infinite-dimensional $V_n$. There are no other hypotheses or parameters.\n",
+    "model": "claude-opus-5-5",
+    "created_at": "2026-12-14T15:17:21.578456+00:00"
+  }
+}

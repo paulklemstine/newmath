@@ -1,0 +1,149 @@
+==============================================================================
+ROUND 28 TRACK 4: SYNTHETIC LLM-WEIGHT LATTICE QUANTIZATION BENCHMARK
+==============================================================================
+N_BLOCKS = 100000; seeds data=20261231, balance=2804, axes=424242
+
+[A] BASELINE LATTICE AUDIT
+  Golay [24,12,8] weight enumerator: {0: 1, 8: 759, 12: 2576, 16: 759, 24: 1}
+  Leech shell-3 generated: 16773120 vectors; all |a|^2=48: True
+    type breakdown: E1(dodecad +/-2)= 5275648  E2(octad +/-2 + outside +/-4)= 3108864  O1(three |3|)= 8290304  O2(one |5|)= 98304
+  E4^3 q^3 coeff = 16954560; -720*tau(3) = -181440 -> theta_Leech(3) = 16773120
+  fill of 24-bit index: 16773120/16777216 = 0.9997558594 (99.975586%); unused = 4096 (1/4096 = 0.000244)
+  E8 shells n=0..6: [1, 240, 2160, 6720, 17520, 30240, 60480] expected 240*sigma3(n): True
+  E8 shell n=3 = 6720 = 240*sigma3(3) = 240*(1+27) = 6720; log2(6720)=12.7142 bits -> 1.5893 bpw (not 2.0)
+  D4* (Hurwitz) shells n=0..5: [1, 24, 24, 96, 24, 144] expected 24*sigma1_odd(n): True
+
+  Spherical design checks (mean Gegenbauer C_l^(d/2-1) over shell):
+    E8 shell n=1: mean C_l(e1) for l=2,4,6,8 = ['-4.145e-16', '-1.421e-15', '-3.790e-15', '-4.500e+00']
+    E8 shell n=2: mean C_l(e1) for l=2,4,6,8 = ['0.000e+00', '0.000e+00', '0.000e+00', '7.500e-01']
+    E8 shell n=3: mean C_l(e1) for l=2,4,6,8 = ['4.737e-16', '-5.075e-16', '-1.759e-15', '-5.000e-01']
+    E8 shell n=6: mean C_l(e1) for l=2,4,6,8 = ['9.023e-17', '9.023e-17', '2.406e-16', '8.333e-02']
+    D4* shell n=1: mean C_l(e1) for l=2,4,6 = ['0.000e+00', '0.000e+00', '1.000e+00']
+    D4* shell n=2: mean C_l(e1) for l=2,4,6 = ['-2.220e-16', '-2.220e-16', '-1.000e+00']
+    D4* shell n=5: mean C_l(e1) for l=2,4,6 = ['-4.934e-17', '-1.234e-16', '-2.800e-01']
+  Leech shell-3 full-shell Gegenbauer means along 3 axes (design strength 11):
+    l= 2: max|mean C_l| = 5.931e-15 (means ['3.42e-16', '3.27e-16', '5.93e-15'])
+    l= 4: max|mean C_l| = 1.387e-11 (means ['-1.37e-11', '-1.39e-11', '2.89e-15'])
+    l= 6: max|mean C_l| = 9.063e-12 (means ['8.46e-12', '9.06e-12', '1.52e-13'])
+    l= 8: max|mean C_l| = 5.195e-10 (means ['-5.20e-10', '-5.18e-10', '-3.05e-15'])
+    l=10: max|mean C_l| = 7.183e-10 (means ['7.18e-10', '7.08e-10', '-1.10e-13'])
+    l=12: max|mean C_l| = 3.709e+00 (means ['-3.71e+00', '-3.71e+00', '1.90e+00'])
+
+  E8 Round-27 P8(v)=sum_roots(r.v)^8 - 30||v||^8 on unit shells:
+    shell n=1: P8 values min=9.000000, max=9.000000, mean=9.000000, #distinct(8dp)=1
+    shell n=2: P8 values min=-1.500000, max=-1.500000, mean=-1.500000, #distinct(8dp)=1
+    shell n=3: P8 values min=1.000000, max=1.000000, mean=1.000000, #distinct(8dp)=1
+    shell n=4: P8 values min=-0.843750, max=9.000000, mean=-0.708904, #distinct(8dp)=2
+    shell n=5: P8 values min=0.552000, max=0.552000, mean=0.552000, #distinct(8dp)=1
+    shell n=6: P8 values min=-0.166667, max=-0.166667, mean=-0.166667, #distinct(8dp)=1
+  W(E8) orbit sizes on shells n=1..6: {1: [240], 2: [2160], 3: [6720], 4: [17280, 240], 5: [30240], 6: [60480]}
+  NOTE: shell n=6 is a SINGLE W(E8) orbit (60480), so no proper
+        W(E8)-invariant 8655-vector shell-6 truncation exists.
+
+  Audit of directive C8^(3) polynomial: 1/2(3003 t^8-5460 t^6+3150 t^4-588 t^2+21)
+    integral against d=8 weight (1-t^2)^(5/2): 1.667762e+03 (nonzero -> not harmonic)
+    Standard Gegenbauer C_8^(3) coeffs (ascending): [15.0, 0.0, -840.0, 0.0, 6720.0, 0.0, -16128.0, 0.0, 11520.0]
+    We use Round-27 exact P8 and standard Gegenbauer zonal harmonics.
+
+[B] RHT SETUP AND CODEBOOK BIT ACCOUNTING
+  d= 4: RHT inverse roundtrip max err 8.88e-16; mean||w||^2=3.9995, mean||x||^2=3.9995
+  d= 8: RHT inverse roundtrip max err 1.78e-15; mean||w||^2=8.0022, mean||x||^2=8.0022
+  d=24: RHT inverse roundtrip max err 3.11e-15; mean||w||^2=23.9745, mean||x||^2=23.9745
+  Bit budgets (per block):
+    1.0 bpw: scalar sign = 24 bits/24D; Leech shell3 = 24-bit index
+             (16,773,120 used / 16,777,216 possible), 1.000 bpw shape.
+             Gain-shape variants allow continuous optimal block gain for BOTH
+             scalar and Leech (not bit-counted); strict fixed scalar sign also shown.
+    2.0 bpw: scalar Lloyd-Max = 2 bits/dim; D4 = 8 bits/4D (256 points);
+             E8 = 16 bits/8D (65536 slots; 56881/64497 used codewords padded).
+
+[C] 1.0 bpw BENCHMARK (d=24, N=100000)
+  Scalar1_fixed              SQNR=  4.397 dB  cos=0.80627  latency=   0.181 us/blk (   18.12 ms/100k)
+      zonal d=24 trans: C4 max|mean|/RMS=6.822e-01, C8 max|mean|/RMS=8.988e-01; orig: C4=4.213e-02, C8=1.851e-02
+  Scalar1_blk_gain_opt       SQNR=  4.582 dB  cos=0.80627  latency=   0.568 us/blk (   56.77 ms/100k)
+      zonal d=24 trans: C4 max|mean|/RMS=6.822e-01, C8 max|mean|/RMS=8.988e-01; orig: C4=4.213e-02, C8=1.851e-02
+  Scalar1_blk_gain_norm      SQNR=  4.118 dB  cos=0.80627  latency=   0.607 us/blk (   60.72 ms/100k)
+      zonal d=24 trans: C4 max|mean|/RMS=6.822e-01, C8 max|mean|/RMS=8.988e-01; orig: C4=4.213e-02, C8=1.851e-02
+  Leech_shell3_gain_opt      SQNR=  5.664 dB  cos=0.85342  latency=  83.901 us/blk ( 8390.07 ms/100k)
+      zonal d=24 trans: C4 max|mean|/RMS=8.060e-03, C8 max|mean|/RMS=8.219e-03; orig: C4=8.073e-03, C8=9.721e-03
+  Leech_shell3_gain_norm     SQNR=  5.330 dB  cos=0.85342  latency=  84.124 us/blk ( 8412.37 ms/100k)
+      zonal d=24 trans: C4 max|mean|/RMS=8.060e-03, C8 max|mean|/RMS=8.219e-03; orig: C4=8.073e-03, C8=9.721e-03
+  Leech decoder checks: all |a|^2=48: True; mean max dot (unit sphere)=4.13544; mean cosine(shape)=0.85342
+  Exhaustive-NN check on 20 random blocks: max |dot_analytic - dot_bruteforce| = 2.38e-07; identical maximizing vector in 20/20 cases
+
+[D] 2.0 bpw CODEBOOKS AND BENCHMARK
+  Scalar 2-bit Lloyd-Max levels: [-1.5104176082, -0.4527800399, 0.4527800399, 1.5104176082]
+  D4* shell5 pattern groups [48, 96]; naive counts [36, 51]; balanced counts [29, 58]
+  E8 shell6 pattern counts [448, 4480, 26880, 21504, 7168]; naive counts [84, 280, 3360, 3491, 1440]; balanced counts [64, 641, 3847, 3077, 1026]; W(D8)-orbit subset size 7616
+    codebook D4_naive_lex        : 256 points
+    codebook D4_balanced_strat   : 256 points
+    codebook D4_full04           : 169 points
+    codebook E8_naive_lex        : 65536 points
+    codebook E8_balanced_strat   : 65536 points
+    codebook E8_wd8_orbit        : 64497 points
+    codebook E8_full05           : 56881 points
+  Global scale optimization (validation Gaussian, grid 0.70..1.30):
+    D4_naive_lex        : s_opt=1.1750
+    D4_balanced_strat   : s_opt=1.1500
+    D4_full04           : s_opt=1.2750
+    E8_naive_lex        : s_opt=0.9750
+    E8_balanced_strat   : s_opt=0.9750
+    E8_wd8_orbit        : s_opt=0.9750
+    E8_full05           : s_opt=1.0000
+  Scalar2_d4             SQNR=  9.298 dB cos=0.94490 lat=  0.370 us/blk bias_zonal trans max|mean|/RMS=1.644e-01 orig=7.786e-02
+  Scalar2_d8             SQNR=  9.305 dB cos=0.94581 lat=  0.336 us/blk bias_zonal trans max|mean|/RMS=4.645e-02 orig=2.737e-02
+  D4_naive_lex         SQNR=  9.775 dB cos=0.93473 lat=  0.600 us/blk zonal C4 trans=3.578e-02 orig=2.488e-02 (n=256, s=1.175)
+  D4_balanced_strat    SQNR=  9.869 dB cos=0.93679 lat=  0.420 us/blk zonal C4 trans=2.536e-02 orig=2.037e-02 (n=256, s=1.150)
+  D4_full04            SQNR=  9.079 dB cos=0.92215 lat=  0.252 us/blk zonal C4 trans=2.920e-02 orig=3.066e-02 (n=169, s=1.275)
+  E8_naive_lex         SQNR= 10.389 dB cos=0.95705 lat= 69.990 us/blk (n=65536, s=0.975, zero_out=43)
+      P8_E8 trans mean=+0.29786 |mean|/RMS=0.1384; orig mean=-0.06808 |mean|/RMS=0.0432
+      zonal C8 trans max|mean|/RMS=3.374e-02 orig=5.241e-02; C4 trans=1.204e-02 orig=6.883e-03
+  E8_balanced_strat    SQNR= 10.446 dB cos=0.95698 lat= 85.050 us/blk (n=65536, s=0.975, zero_out=43)
+      P8_E8 trans mean=+0.28235 |mean|/RMS=0.1313; orig mean=-0.06759 |mean|/RMS=0.0433
+      zonal C8 trans max|mean|/RMS=3.008e-02 orig=4.926e-02; C4 trans=6.452e-03 orig=7.022e-03
+  E8_wd8_orbit         SQNR= 10.406 dB cos=0.95697 lat= 88.870 us/blk (n=64497, s=0.975, zero_out=43)
+      P8_E8 trans mean=+0.29260 |mean|/RMS=0.1360; orig mean=-0.06945 |mean|/RMS=0.0443
+      zonal C8 trans max|mean|/RMS=3.877e-02 orig=4.238e-02; C4 trans=1.219e-02 orig=9.373e-03
+  E8_full05            SQNR= 10.298 dB cos=0.95537 lat= 54.250 us/blk (n=56881, s=1.000, zero_out=56)
+      P8_E8 trans mean=+0.33791 |mean|/RMS=0.1467; orig mean=-0.08287 |mean|/RMS=0.0501
+      zonal C8 trans max|mean|/RMS=3.542e-02 orig=5.641e-02; C4 trans=8.953e-03 orig=6.850e-03
+
+[E] FALSIFICATION CRITERIA
+  1) Leech shell3 vs scalar 1-bit SQNR gain:
+     gain-shape opt projection: +1.082 dB (FAIL < +1.5)
+     gain-shape norm-preserving: +1.211 dB (FAIL < +1.5)
+     vs strict fixed scalar:     +1.267 dB
+  2) E8 Weyl-balanced vs naive lexicographic shell-6 truncation:
+     |E[P8_E8]| trans: naive=0.297856, balanced=0.282355, reduction=+5.20%
+     |E[P8_E8]| orig : naive=0.068078, balanced=0.067588, reduction=+0.72%
+     paired trans diff (naive-balanced) = +0.015502 +/- 0.000668 (z=+23.22)
+     paired orig  diff (naive-balanced) = -0.000489 +/- 0.001057 (z=-0.46)
+     statistical noise floor (N=1e5): normalized zonal max over ~24 axes ~ 0.0085; P8_E8 normalized SE ~ 0.0032
+     W(D8)-orbit variant |E[P8_E8]| trans=0.292597; full05=0.337909
+     zonal C8 (generic, trans) max|mean|/RMS: naive=0.0337, balanced=0.0301, wd8=0.0388, full05=0.0354
+     D4 zonal C4 (generic, trans) naive=0.0358, balanced=0.0254, full04=0.0292
+     Structural note: P8_E8 is W(E8)-invariant and constant on each E8 shell
+     (shell6 value -1/6), and W(E8) is transitive on shell6; therefore any
+     subset of shell6 has identical P8 per vector. Balancing can only alter
+     shell-selection probabilities, not per-vector P8. Generic zonal harmonics
+     (e.g. C4/C8 about axes) do see the lexicographic anisotropy.
+
+[F] SUMMARY TABLE (all figures rounded)
+  1.0 bpw d=24:
+    Scalar1_fixed            SQNR=  4.40 cos=0.8063 lat=   0.181us
+    Scalar1_blk_gain_opt     SQNR=  4.58 cos=0.8063 lat=   0.568us
+    Scalar1_blk_gain_norm    SQNR=  4.12 cos=0.8063 lat=   0.607us
+    Leech_shell3_gain_opt    SQNR=  5.66 cos=0.8534 lat=  83.901us
+    Leech_shell3_gain_norm   SQNR=  5.33 cos=0.8534 lat=  84.124us
+  2.0 bpw:
+    Scalar2_d4               SQNR=  9.30 cos=0.9449 lat=   0.370us
+    D4_naive_lex             SQNR=  9.77 cos=0.9347 lat=   0.600us
+    D4_balanced_strat        SQNR=  9.87 cos=0.9368 lat=   0.420us
+    D4_full04                SQNR=  9.08 cos=0.9222 lat=   0.252us
+    Scalar2_d8               SQNR=  9.31 cos=0.9458 lat=   0.336us
+    E8_naive_lex             SQNR= 10.39 cos=0.9571 lat=  69.990us
+    E8_balanced_strat        SQNR= 10.45 cos=0.9570 lat=  85.050us
+    E8_wd8_orbit             SQNR= 10.41 cos=0.9570 lat=  88.870us
+    E8_full05                SQNR= 10.30 cos=0.9554 lat=  54.250us
+
+Total runtime: 112.7 s

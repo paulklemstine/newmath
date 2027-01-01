@@ -1,0 +1,25 @@
+{
+  "theorem_id": "dfd69104-0303-4922-9170-b2c8dd78c3b9",
+  "theorem_name": "AlpoGeChallenge.LFunction_eq_zero_re_of_isPrimitive",
+  "theorem_title": "Critical-line GRH for primitive Dirichlet characters ($0<\\operatorname{Re}(s)<1$)",
+  "status": "Proved",
+  "formal_statement": "namespace AlpoGeChallenge\n\ntheorem LFunction_eq_zero_re_of_isPrimitive :\n    \u2200 (N : \u2115) [NeZero N] (\u03c7 : DirichletCharacter \u2102 N), \u03c7.IsPrimitive \u2192\n      \u2200 s : \u2102, 0 < s.re \u2192 s.re < 1 \u2192 DirichletCharacter.LFunction \u03c7 s = 0 \u2192 s.re = 1 / 2 := by\n  sorry\n\nend AlpoGeChallenge",
+  "natural_language_statement": "Let $N\\ge1$ be a modulus and $\\chi$ a **primitive** Dirichlet character modulo $N$, with $L$-function $L(\\chi,s)$. Every zero of $L(\\chi,s)$ in the open critical strip lies on the critical line:\n\n$$0<\\operatorname{Re}(s)<1,\\quad L(\\chi,s)=0\\ \\Longrightarrow\\ \\operatorname{Re}(s)=\\tfrac12.$$\n\nThis is the critical-line form of the generalized Riemann hypothesis for primitive Dirichlet characters, stated uniformly over every modulus. It is one of the five challenge targets of the alpo.ge submission (2026-11-20), transcribed verbatim from the Comparator challenge file.\n\n**Formalization Note.** The statement quantifies over all moduli $N$ with `[NeZero N]` and all primitive characters `\u03c7 : DirichletCharacter \u2102 N`; the strip is open, and `1 / 2` is real division compared with `s.re`. The source's `Prop` abbreviation `PrimitiveDirichletLZerosOnLine` is inlined.",
+  "created_at": "2026-11-20T20:58:29.072275+00:00",
+  "vote_count": 0,
+  "tags": [
+    "analytic-number-theory",
+    "dirichlet-l-functions",
+    "grh",
+    "number-theory",
+    "riemann-hypothesis"
+  ],
+  "preamble": "import Mathlib",
+  "source": "https://github.com/Deicyde/riemann-hypothesis \u2014 src/Challenge.lean, theorem LFunction_eq_zero_re_of_isPrimitive (def PrimitiveDirichletLZerosOnLine); mirrors the alpo.ge submission of 2026-11-20 (https://alpo.ge/remark.pdf). Statement transcribed verbatim from the Comparator challenge.",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [],
+  "readback": null
+}

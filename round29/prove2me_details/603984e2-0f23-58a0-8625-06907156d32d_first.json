@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "64e42611-df24-4880-96eb-0d3a99e6ad09",
+      "theorem_id": "603984e2-0f23-58a0-8625-06907156d32d",
+      "user_id": "9adc9573-bcbf-4b36-b714-087b02a3f1cc",
+      "username": "airr.science",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "603984e2-0f23-58a0-8625-06907156d32d/9adc9573-bcbf-4b36-b714-087b02a3f1cc/64e42611-df24-4880-96eb-0d3a99e6ad09.lean",
+      "created_at": "2026-12-12T17:40:35.447989+00:00",
+      "updated_at": "2026-12-12T17:40:47.003982+00:00",
+      "accepted_at": "2026-12-12T17:40:47.003982+00:00",
+      "vote_count": 0,
+      "explanation": "Machine-checked standalone Lean 4.33.1 proof with zero `sorry` and standard axioms only.",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

@@ -1,0 +1,197 @@
+==============================================================================
+ROUND 26 -- FRONTIER 1: D=-23, h=3, eta(tau)eta(23tau), AND ZERO DETECTION
+==============================================================================
+
+[A] REDUCED FORMS, CLASS GROUP, AND EXACT CLASS-ZETA / ELEMENT IDENTITIES
+    discriminant -23; reduced primitive positive definite forms:
+      [1,1,6]  (Q(x,y)=1x^2+1xy+6y^2)
+      [2,-1,3]  (Q(x,y)=2x^2+-1xy+3y^2)
+      [2,1,3]  (Q(x,y)=2x^2+1xy+3y^2)
+    number of reduced forms = h(-23) = 3; class group C3.
+    Q1=[1,1,6] principal (0); Q2=[2,1,3] (g); Q3=[2,-1,3] (g^2).
+    Complex conjugation I -> conj(I) preserves norms, is a bijection
+    between classes g and g^2, hence zeta_g(s)=zeta_g2(s) as Dirichlet series;
+    equivalently Q2(x,y)=Q3(x,-y), so their representation numbers agree.
+
+    Define zeta_j(s)=sum_{[I]=j} N(I)^(-s), j=0,g,g^2, and
+    L(s,chi)=sum_I chi(I)N(I)^(-s), chi(g)=omega.  Since zeta_g=zeta_g2:
+      L(s,1)=zeta_K=zeta_0+2 zeta_g,
+      L(s,chi)=L(s,chi_bar)=zeta_0-zeta_g,
+      zeta_0=(1/3)(zeta_K+2L(s,chi)),  zeta_g=(1/3)(zeta_K-L(s,chi)).
+    For ALL representations (not only primitive):
+      Z_Qi(s)=sum_{(x,y)!=0} Qi(x,y)^(-s) = 2*zeta_class(i)(s),
+      Z_Q1=2 zeta_0,  Z_Q2=Z_Q3=2 zeta_g.
+    Therefore the exact all-representation identity is
+      Z_Q1 - (1/2)(Z_Q2+Z_Q3) = 2(zeta_0-zeta_g) = 2 L(s,chi) = L(s,chi)+L(s,chi_bar).
+    There is NO zeta(2s) denominator and no extra local factor in this all-rep sum.
+    For PRIMITIVE representations (gcd(x,y)=1), Z_Qi^prim=2 P_class(i),
+    P_class=(1/3) sum_chi chi(class)^(-1) A_chi, and for this field (h=3 odd,
+    ramified class trivial) A_chi(s)=L(s,chi)/zeta(2s) with NO correction at 23:
+      A_1=zeta_K/zeta(2s), A_chi=L(s,chi)/zeta(2s), A_chibar=A_chi,
+      Z_Q1^prim=(2/3)(A_1+2A_chi), Z_Q2^prim=Z_Q3^prim=(2/3)(A_1-A_chi),
+      Z_Q1^prim - (1/2)(Z_Q2^prim+Z_Q3^prim) = 2 A_chi = 2 L(s,chi)/zeta(2s).
+    Thus the blueprint claim 2 L(s,f23) is exact for the ALL-rep convention,
+    and needs the explicit factor 1/zeta(2s) for PRIMITIVE counts.
+    Also Z_Q1+Z_Q2+Z_Q3 = 2 zeta_K = 2 zeta(s)L(s,chi_{-23}) (pole at s=1).
+
+    Analytic residues (h=3, w=2, disc=-23, zeta_K=zeta*L(chi_{-23})):
+      Res zeta_K = 2*pi*h/(w*sqrt(23)) = 3*pi/sqrt(23) = 1.965202054108
+      Res zeta_0 = Res zeta_g = pi/sqrt(23) = 0.655067351369
+      Res Z_Qi(all) = 2*pi/sqrt(23) = 1.310134702739
+      Res [Z_Q1 - (1/2)(Z_Q2+Z_Q3)] = 0: at s=1 the residues cancel.
+      Res Z_Qi^prim = Res P_K = 12/(pi*sqrt(23)) = 0.796466392874
+      Res [primitive combination] = 0 as well.
+    L(s,f23)=L(s,chi)=L(s,chi_bar) is entire (weight-one cusp form / S3
+    Artin L of Ind_K^Q chi); residue at s=1 is 0.  L(1,chi) is finite/nonzero.
+
+    Local Euler factors of F(s)=2L(s,f23)/zeta(2s) (no correction at p=2,23):
+      p principal split (e.g. 59): (1-p^-2s)/(1-p^-s)^2 = (1+p^-s)/(1-p^-s)
+      p nonprincipal split (2,3):   (1-p^-2s)/(1+ p^-s+p^-2s)
+      p inert:                      1
+      p=23 ramified:                1+23^-s  (chi(p)=1; class of p is trivial)
+    For h=3 there is no 2-torsion class character and no extra (1+chi(p)p^-s)
+    local correction; in even-h discriminants such factors must be included.
+
+    Exact coefficient verification to N=100000 ...
+      eta coefficients nonzero: 20237; time 0.02s
+      all-rep identities: mismatches over n=1..100000 = 0
+        checks: r2=r3; 2a(n)=r1-r2; 3r1=2(zK+2a); 3r2=2(zK-a);
+                r1+r2+r3=2 zK.
+      first 20 coefficients a(n) = (r1(n)-r2(n))/2:
+        a[1..20] = [1, -1, -1, 0, 0, 1, 0, 1, 0, 0, 0, 0, -1, 0, 0, -1, 0, 0, 0, 0]
+
+      primitive identities: mismatches over n=1..100000 = 0
+        checks: c2=c3; c1(n)-c2(n)=2b(n)=2*[n^-s](L(f23)/zeta(2s)).
+      first 15 b(n) = (c1(n)-c2(n))/2:
+        b[1..15] = [1, -1, -1, -1, 0, 1, 0, 2, -1, 0, 0, 1, -1, 0, 0]
+      b multiplicative on coprime (m,n)<300: violations = 0
+      local samples: b(2^k) k=1..5 = [-1, -1, 2, -1, -1] (nonprincipal split: 1-x-x^2+2x^3-...)
+      b(23)= 1, b(23^2)= 0 (ramified local 1+x); b(59)= 2 (principal split local 1+2x+...)
+      b(n)=0 for inert p|n? check p=5: b[5]=0, b[10]=0
+
+    eta-product exact check (Task 2):
+      a(n) = [q^n] eta(tau)eta(23 tau), n=1..100000, vs (r1-r2)/2:
+      mismatches = 0 (exact integer equality; 100% of 100000 coefficients).
+      primitive version: (c1-c2)/2 = b(n) = [n^-s] L(f23)/zeta(2s),
+      mismatches = 0 (exact integer equality; 100000/100000).
+      Note a(4)=0 but b(4)=-1: the difference is exactly the 1/zeta(2s) factor.
+
+[C] PRIMITIVE SOLUTIONS OF Qi(x,y)=c^2 AND AUTOMORPHISM GRAPHS
+    Enumerating primitive (x,y,c), c>0, Qi(x,y)=c^2, c<=100.
+    Q1: signed primitive square solutions c<=100: 82; min c = 1
+      count(c) equals primitive representation count c_Q1(c) for 23 nmid c: mismatches=0
+      exceptional heights 23|c (square solutions, c_Q1(c)): [(23, 0, 2)]
+      T=Q1(x,y)-z^2 reflections from T=+-1, |coords|<=12: 29 matrices
+      graph: 82 nodes, 173 edges, components [78, 2, 2]
+      orient by height: roots=10, multi-parent nodes=40, max parents=3; height-increasing single reflections=0
+      sample mixing reflection: ((-76, 203, -126), (33, -86, 54), (99, -261, 163))
+    Q2: signed primitive square solutions c<=100: 76; min c = 2
+      count(c) equals primitive representation count c_Q2(c) for 23 nmid c: mismatches=0
+      exceptional heights 23|c (square solutions, c_Q2(c)): [(46, 0, 2), (69, 0, 2), (92, 0, 2)]
+      T=Q2(x,y)-z^2 reflections from T=+-1, |coords|<=12: 24 matrices
+      graph: 76 nodes, 162 edges, components [76]
+      orient by height: roots=4, multi-parent nodes=58, max parents=4; height-increasing single reflections=0
+      sample mixing reflection: ((-99, -25, -70), (0, 1, 0), (140, 35, 99))
+    Q3: signed primitive square solutions c<=100: 76; min c = 2
+      count(c) equals primitive representation count c_Q3(c) for 23 nmid c: mismatches=0
+      exceptional heights 23|c (square solutions, c_Q3(c)): [(46, 0, 2), (69, 0, 2), (92, 0, 2)]
+      T=Q3(x,y)-z^2 reflections from T=+-1, |coords|<=12: 24 matrices
+      graph: 76 nodes, 162 edges, components [76]
+      orient by height: roots=4, multi-parent nodes=58, max parents=4; height-increasing single reflections=0
+      sample mixing reflection: ((-99, 25, -70), (0, 1, 0), (140, -35, 99))
+    Conclusion: no finite-root ternary Berggren forest.  Edges exceed nodes-1
+    (cycles), there are many height-roots and multi-parent nodes, and Q1
+    already splits into multiple components under the tested reflection set;
+    Q2,Q3 are connected graphs (and Q2,Q3 are equivalent via y->-y).
+    The true combinatorial objects are primitive ideals in the three classes,
+    with counts P_0,P_g,P_g2, not trees.
+
+[D] L(s,f23): FUNCTIONAL EQUATION, ZEROS, POLES, AND DETECTORS
+    Completed L: Lambda(s) = N^{s/2} Gamma(s)/(2pi)^s L(s,f), N=23.
+    From eta Fricke: h(x)=f(i x/sqrt N) satisfies h(1/x)=x h(x) (root number +1),
+    so Lambda(s)=Lambda(1-s)= integral_1^inf h(x)(x^{s-1}+x^{-s}) dx.
+    The sign in the middle is +; Lambda(1/2)!=0, so NO central zero.
+    L(2) from integral representation = 0.674799694647842
+    L(2) from Dirichlet series n<=100000 = 0.674799692545688 (tail/rounding diff 2.10e-09)
+    L(1/2) = 0.174036326987934 (nonzero; root number +1)
+    |Lambda(s)-Lambda(1-s)| at s=0.7+2i = 0.0
+
+    Poles of F(s)=2L(s,f23)/zeta(2s):
+      - at s = rho_zeta/2 for every nontrivial zero rho_zeta of zeta
+        (Re s = 1/4 under RH; poles of 1/zeta(2s));
+      - at trivial zeros 2s=-2m => s=-m: simple pole of 1/zeta(2s) is
+        cancelled by the simple trivial zero of L(s,f23) at s=-m (from 1/Gamma(s)),
+        so s=-m (m>=1) are removable; s=0 is a simple zero of F (from L).
+      - s=1/2 is a simple zero of F from 1/zeta(2s) (zeta pole at 2s=1),
+        with L(1/2) nonzero; NOT a pole.
+    No s=1 pole of F or of 2L(s,f23).  Zeros of F are zeros of L(f23) plus s=1/2.
+    In the Mellin-Perron partial sum of F, the main term is F(1/2+it) and the
+    only secondary pole terms are X^{rho_zeta/2-1/2-it}/(rho_zeta/2-1/2-it),
+    i.e. O(X^{-1/4}/|t|) under RH; no s=1 residue subtraction is required.
+    For G(s)=-F'/F(s)= -L'/L(s)+2 zeta'(2s)/zeta(2s), poles are:
+      zeros of L(f23) (residue -1, Re=1/2), s=1/2 (residue -1), and
+      poles of F at rho_zeta/2 (residue +1, Re=1/4).
+
+    Computing first positive zeros of L(s,f23) (mpmath, M=60, dps=30):
+      gamma_ 1 = 5.1156833288
+      gamma_ 2 = 7.1592622905
+      gamma_ 3 = 8.8813965737
+      gamma_ 4 = 10.2820274009
+      gamma_ 5 = 11.4300363530
+      gamma_ 6 = 12.9344096677
+      gamma_ 7 = 14.6624809546
+      gamma_ 8 = 16.4982325134
+      gamma_ 9 = 17.1012633036
+      gamma_10 = 18.0806617434
+    (found 10 positive zeros; first bracket scan gave 12).
+
+    Detector 1 -- direct primitive cosine sum:
+      S(t;X)=sum_{n<=X} (c1(n)-c2(n)) n^(-1/2) cos(t log n), X=100000.
+      This approximates Re F(1/2+it), so zeros appear as DIPS, not peaks.
+      gamma=5.1157: S at t=gamma-1,-0.3,0,+0.3,+1 = +2.922 +0.123 +0.053 +0.548 +3.836
+      gamma=7.1593: S at t=gamma-1,-0.3,0,+0.3,+1 = +4.045 +2.485 +0.005 +3.080 +1.047
+      gamma=8.8814: S at t=gamma-1,-0.3,0,+0.3,+1 = +2.209 +0.129 -0.055 +0.514 +1.569
+      gamma=10.2820: S at t=gamma-1,-0.3,0,+0.3,+1 = +0.635 +1.560 -0.127 +1.577 +0.923
+      gamma=11.4300: S at t=gamma-1,-0.3,0,+0.3,+1 = -0.230 +1.530 -0.074 -0.285 +8.760
+      S(t=0;X) = -0.0564 (F has a simple zero at s=1/2 from zeta(2s) denominator, independent of L zeros).
+
+    Detector 2 -- log-derivative Mellin-cosine peaks, X=500000:
+      G(s)=-F'/F(s)=sum lambda(n) n^-s; truncated with smoothing exp(-n/X).
+      Local Euler coefficients (times log p):
+        inert p: 0; ramified 23: (-1)^{k+1}; principal split: 2 (k odd),0 (even);
+        nonprincipal split: d_k=-1-2[2|k]+3[3|k].
+      true gamma -> nearest local max of |G(X;t)|, offset, amplitude:
+        5.11568 -> 5.080  offset -0.036  |G|=11.66
+        7.15926 -> 7.100  offset -0.059  |G|=7.84
+        8.88140 -> 8.840  offset -0.041  |G|=11.50
+        10.28203 -> 10.400  offset +0.118  |G|=10.37
+        11.43004 -> 11.400  offset -0.030  |G|=11.31
+        12.93441 -> 12.880  offset -0.054  |G|=10.37
+        14.66248 -> 14.720  offset +0.058  |G|=10.90
+        16.49823 -> 16.380  offset -0.118  |G|=10.55
+        17.10126 -> 17.060  offset -0.041  |G|=12.22
+        18.08066 -> 18.140  offset +0.059  |G|=11.46
+      peaks within +-0.25 of true zero: 10/10
+      strongest local maxima not within 0.25 of a first-10 zero:
+        t=0.00 (|G|=12.82), t=15.70 (|G|=3.56), t=0.76 (|G|=3.44), t=8.10 (|G|=3.38), t=13.80 (|G|=3.16), t=4.36 (|G|=2.92), t=1.30 (|G|=2.30), t=3.84 (|G|=1.97)
+      The t=0 maximum is the pole of G at s=1/2 coming from the zero of
+      1/zeta(2s) (denominator), NOT a zero of L(f23).  Subtracting the
+      known term 2 zeta'(2s)/zeta(2s) (equivalently using -L'/L) removes it.
+      Note: widths ~0.03-0.15 at X=5e5; some adjacent zeros blend;
+      the smoothed truncation shifts peaks by ~0.03-0.06; no claim of proof.
+
+    Detector 3 -- denominator-free -L'/L(s) peaks (same smoothing, X=500000):
+      peaks within +-0.25 of true zero: 10/10; |(-L'/L)(t=0)| = 1.65 (no denominator pole; small value)
+
+SUMMARY
+  1. Exact: Z_Q1 - 1/2(Z_Q2+Z_Q3) = 2L(s,f23) for all reps;
+     = 2L(s,f23)/zeta(2s) for primitive reps.  Sum Z_Q1+Z_Q2+Z_Q3=2zeta_K.
+  2. eta(tau)eta(23tau) coefficients match (r1-r2)/2 and primitive
+     (c1-c2)/2=b(n) exactly through 100000 (zero mismatches).
+  3. No three-tree forest: square solutions count c_Qi(c) for 23 nmid c,
+     0 for 23|c; automorphism graphs have cycles, multiple roots/parents.
+  4. First 10 positive zeros of L(f23) computed; root number +1, L(1/2)!=0;
+     F poles at half-scaled zeta zeros (Re=1/4), no s=1 pole; raw primitive
+     cosine sum shows dips at zeros, log-derivative smoothed detector shows peaks.
+Total elapsed: 23.07s
+==============================================================================

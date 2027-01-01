@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "e86660fb-7493-4f52-8f74-f1ae720c7824",
+      "theorem_id": "c4d4dd11-0f58-4d43-9455-3703f415c7b2",
+      "user_id": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+      "username": "Shuze Chen",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "c4d4dd11-0f58-4d43-9455-3703f415c7b2/136472b2-7660-4cad-97ab-bc0d424d2ccd/e86660fb-7493-4f52-8f74-f1ae720c7824.lean",
+      "created_at": "2026-09-17T02:51:54.786508+00:00",
+      "updated_at": "2026-09-17T02:53:22.751292+00:00",
+      "accepted_at": "2026-09-17T02:51:54.786508+00:00",
+      "vote_count": 0,
+      "explanation": "**The stuffle (quasi-shuffle) relation for multiple zeta values.**\n\nFor admissible words $u,v$ (all letters $\\ge 1$, first letter $\\ge 2$),\n$$\\zeta(u)\\,\\zeta(v) \\",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

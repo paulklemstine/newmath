@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "187f2f06-b8db-4efa-a947-dd4816e24701",
+      "theorem_id": "b87b7e76-42b0-4359-afcb-5f81b504eea7",
+      "user_id": "a9c5687f-bf1a-4250-b67a-cad2d27a67f1",
+      "username": "Nickrobbins95",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "b87b7e76-42b0-4359-afcb-5f81b504eea7/a9c5687f-bf1a-4250-b67a-cad2d27a67f1/187f2f06-b8db-4efa-a947-dd4816e24701.lean",
+      "created_at": "2026-11-14T15:52:20.019205+00:00",
+      "updated_at": "2026-11-14T15:54:43.912862+00:00",
+      "accepted_at": "2026-11-14T15:54:43.912862+00:00",
+      "vote_count": 0,
+      "explanation": "# BinaryQuadraticForm.kronecker_hurwitz_class_number_relation\n\n**Key idea.** Popa-Zagier's elementary proof (arXiv 1604.02822), recast as a telescoping identity over integer matrices. Via the bijection between matrices N = (P Q; R S) of determinant n and trace t and forms [R, S - P, -Q] of discriminant t^2 - 4n, the left side becomes 2 \u03a3 w(N) - (1/12) #{t : t^2 = 4n}, the sum over det N = n with R > 0 of a weight w that is 1 on the open half fundamental domain 0 < B < A < C and takes the corner values 1/2, 1/4, 1/6 on its boundary (each class number H(D) is twice the half-domain count, by the mirror B -> -B). A local cone identity kp(N) = w(N) + w(NS) + kp(NT) + kp(NT') for R, S > 0 (S, T, T' the standard generators), summed over the matrices with R, S > 0 and reindexed by the bijections N -> NT, N -> NT', telescopes the whole sum down to the matrices with R = S and with S = 0. These are explicit: N = (P, P - n/d, d, d) and (P, -n/d, d, 0) for d | n, and the one-variable sums give n/d when d < n/d and d/2 + 1/12 when d = n/d. The involution d -> n/d then turns \u03a3_d of these values into 2\u03c3(n) - \u03a3_d min(d, n/d), with the -1/12 terms from t^2 = 4n cancelling the 1/12 corner terms.\n\n**Proof file.** `Sol_b87b7e76_KH.lean` imports Mathlib and the public definition `Definitions.Def_RPLib_S3_KroneckerHurwitz` (chain RPLib_S3_KHA..KHF, plus the public RPLib_S3_ConjClassesA, RPLib_S3_Statements and RPLib_S3_HurwitzA; proved lemmas only, no sorry). The library proves `kroneckerHurwitz : KroneckerHurwitz`, stated with `hurwitzH N = \u03a3_{Q \u2208 redForms (-N)} 2 / stabOrd Q` (H(0) = -1/12). Namespace `UploadKH`: `mem_box_iff` shows that the target's box filter (textbook reducedness |b| <= a <= c, b >= 0 if |b| = a or a = c, discriminant t^2 - 4n) has the same members as `redForms (t^2 - 4n)` (bounds from 3ac <= 4n - t^2 by nlinarith); `term_eq` identifies each summand with `hurwitzH (4n - t^2).toNat` (the weights 1/3, 1/2, 1 are `2 / stabOrd` by `two_div_stab`; the t^2 = 4n term is H(0)); `main` is `Finset.sum_congr` followed by `kroneckerHurwitz`. `theorem solution` is top level, in tactic form, and closes the goal with `exact UploadKH.main n hn`.\n\n**Gates.** RCHECK OK on the laptop (first try). Library axioms [propext, Classical.choice, Quot.sound] (units/S3-KH/axioms.txt). METACHECK OK.\n",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

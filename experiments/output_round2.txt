@@ -1,0 +1,28 @@
+== A. P_K(s) = w_K * zeta_K(s)/zeta(2s) ==
+  Q(i), D=-4           w=4 s=2: direct=  5.56839685 formula= 5.568403091 diff=-6.24e-6
+  Q(i), D=-4           w=4 s=3: direct= 4.579491216 formula= 4.579491216 diff=-1.06e-11
+      Residue prediction 12h/(pi sqrt D) = 1.9098593171   (w * L(1,chi)/zeta(2) = 1.9098593171)
+
+  Q(sqrt(-2)), D=-8    w=2 s=2: direct= 3.236400412 formula= 3.236403794 diff=-3.38e-6
+  Q(sqrt(-2)), D=-8    w=2 s=3: direct=  2.42864197 formula=  2.42864197 diff=-4.77e-12
+      Residue prediction 12h/(pi sqrt D) = 1.35047447424   (w * L(1,chi)/zeta(2) = 1.35047447424)
+
+  Q(sqrt(-3)), D=-3    w=6 s=2: direct= 7.124614565 formula= 7.124623673 diff=-9.11e-6
+  Q(sqrt(-3)), D=-3    w=6 s=3: direct=   6.2671893 formula=   6.2671893 diff=-2.03e-11
+      Residue prediction 12h/(pi sqrt D) = 2.20531558169   (w * L(1,chi)/zeta(2) = 2.20531558169)
+
+  Q(sqrt(-7)), D=-7    w=2 s=2: direct= 3.501429517 formula= 3.501433564 diff=-4.05e-6
+  Q(sqrt(-7)), D=-7    w=2 s=3: direct= 2.583711696 formula= 2.583711696 diff=-6.53e-12
+      Residue prediction 12h/(pi sqrt D) = 1.44371794062   (w * L(1,chi)/zeta(2) = 1.44371794062)
+
+== C. Eisensteinian forest zeta (Zimhoni seeds) ==
+  forest s=2: direct=0.0343464309065 formula=0.0343467754867 diff=-3.45e-7
+  forest s=3: direct=0.00361342591862 formula=0.00361342591905 diff=-4.31e-13
+  (all seeds, incl. multiples of (1-omega)):
+  all    s=2: direct=0.0381626244219 formula=0.0381630838741 diff=-4.59e-7
+  all    s=3: direct=0.00374725650808 formula=0.00374725650865 diff=-5.74e-13
+
+== D. Q(sqrt(-3)) Hecke angle-twist (infinity type 6) ==
+  s=2: direct = 5.226537665 (imag 1.05e-18)
+         6 L(s,psi_6)/zeta(2s) = 5.226537441   diff = 2.23e-7
+

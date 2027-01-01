@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "7c35c6ff-6ccc-42da-9b3d-15220df5e4a4",
+      "theorem_id": "50d6e12e-6b72-405f-b467-b6d73bc4a51c",
+      "user_id": "0b3e45cf-260e-4cc3-a72e-1086b677e5d0",
+      "username": "fizzyinc3",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "50d6e12e-6b72-405f-b467-b6d73bc4a51c/0b3e45cf-260e-4cc3-a72e-1086b677e5d0/7c35c6ff-6ccc-42da-9b3d-15220df5e4a4.lean",
+      "created_at": "2026-10-18T07:53:49.854567+00:00",
+      "updated_at": "2026-12-23T06:41:37.784044+00:00",
+      "accepted_at": "2026-12-23T06:41:37.784044+00:00",
+      "vote_count": 0,
+      "explanation": "This is a reduction. Write $d(n)$ for the number of divisors of $n$. For $n\\ge1$:\n\n- `RamanujanPetersson.tau_le_card_divisors_mul` (the milestone consequence of Deligne's bound, currently Open) gives $|\\tau(n)|\\le d(n)\\,n^{11/2}$.\n- `CircleMethod.divisor_bound` (Proved) gives $d(n)\\le C_\\varepsilon n^{\\varepsilon}$.\n\nMultiplying the two bounds gives $|\\tau(n)|\\le C_\\varepsilon\\, n^{11/2+\\varepsilon}$ for all $n\\ge1$, by `Real.rpow_add`. That is the required $O$-bound with constant $C_\\varepsilon$.\n",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

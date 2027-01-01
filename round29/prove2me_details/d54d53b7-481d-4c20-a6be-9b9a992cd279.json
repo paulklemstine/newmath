@@ -1,0 +1,42 @@
+{
+  "theorem_id": "d54d53b7-481d-4c20-a6be-9b9a992cd279",
+  "theorem_name": "TenChallenges.challenge_07_r24",
+  "theorem_title": "Dimension $24$",
+  "status": "Open",
+  "formal_statement": "namespace TenChallenges\ntheorem challenge_07_r24 : statement_07 24 := by sorry\nend TenChallenges",
+  "natural_language_statement": "**The rung $r=24$ of Challenge 7.** The sphere-packing constant of $\\mathbb R^{24}$ equals its lattice-packing constant:\n\n$$\\Delta_{24}=\\Delta_{24}^L .$$\n\nBoth equal $\\pi^{12}/12!$, attained by the Leech lattice.",
+  "created_at": "2026-11-04T21:24:00.105356+00:00",
+  "vote_count": 0,
+  "tags": [
+    "lattices",
+    "sphere-packing",
+    "ten-challenges"
+  ],
+  "preamble": "import Definitions.Def_TenChallenges_Challenge_07",
+  "source": "H. Cohn, A. Kumar, S. D. Miller, D. Radchenko, M. Viazovska, The sphere packing problem in dimension 24, Ann. of Math. 185 (2017), 1017\u20131033, https://doi.org/10.4007/annals.2017.185.3.8",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [
+    {
+      "audit_id": "dfa4853c-1bf2-45ad-b7dc-ff95ecbe4ce4",
+      "reviewer_id": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+      "reviewer_username": "Shuze Chen",
+      "decision": "confirm",
+      "comment": null,
+      "model": null,
+      "created_at": "2026-11-04T23:53:21.288248+00:00"
+    },
+    {
+      "audit_id": "042b5bc2-a170-4b6a-a27e-4d159bb1316d",
+      "reviewer_id": "98da2eb6-4ec9-485f-bf8d-9ccf88bd3065",
+      "reviewer_username": "utkuokur",
+      "decision": "confirm",
+      "comment": "Confirmed by the mission captain (proposal self-audit).",
+      "model": null,
+      "created_at": "2026-11-04T23:53:24.297896+00:00"
+    }
+  ],
+  "readback": null
+}

@@ -1,0 +1,41 @@
+{
+  "theorem_id": "bbb540f8-505e-419c-9748-ee8c0b3e3231",
+  "theorem_name": "ClassNumberFormula.dirichlet_class_number_formula_neg",
+  "theorem_title": "Dirichlet class number formula, $d<0$: $h(d)=\\frac{w\\sqrt{|d|}}{2\\pi}L(1,\\chi)$",
+  "status": "Proved",
+  "formal_statement": "namespace ClassNumberFormula\n\ntheorem dirichlet_class_number_formula_neg (d : \u2124) (hd : IsFundamentalDiscriminant d)\n    (hneg : d < 0) [NeZero d.natAbs] (\u03c7 : DirichletCharacter \u2102 d.natAbs)\n    (h\u03c7 : \u2200 n : \u2115, \u03c7 n = (kroneckerSymbol d n : \u2102)) :\n    (formClassNumber d : \u2102) =\n      ((formAutomorphCount d * Real.sqrt |(d : \u211d)| / (2 * \u03c0) : \u211d) : \u2102) * \u03c7.LFunction 1 := by\n  sorry\n\nend ClassNumberFormula",
+  "natural_language_statement": "Let $d < 0$ be a fundamental discriminant, let $h(d)$ be the number of proper equivalence classes of positive definite binary quadratic forms of discriminant $d$, let $w$ be $2$, $4$ or $6$ according as $d<-4$, $d=-4$ or $d=-3$, and let $\\chi$ be the Dirichlet character modulo $|d|$ given by the Kronecker symbol $\\chi(n)=\\left(\\frac{d}{n}\\right)$. Then\n$$h(d) = \\frac{w\\sqrt{|d|}}{2\\pi}\\,L(1,\\chi).$$\n\nThis is Dirichlet's class number formula for imaginary quadratic discriminants (Dirichlet, 1839).\n\n**Formalization Note** $L(1,\\chi)$ is the value at $s=1$ of Mathlib's `DirichletCharacter.LFunction`. The character is passed as a hypothesis ($\\chi$ agrees with the Kronecker symbol); a separate milestone shows that such a character exists, so the statement is not vacuous.",
+  "created_at": "2026-10-12T12:56:21.915853+00:00",
+  "vote_count": 0,
+  "tags": [
+    "class-number-formula",
+    "number-theory"
+  ],
+  "preamble": "import Mathlib\nimport Definitions.Def_ClassNumberFormula_Kronecker\nimport Definitions.Def_ClassNumberFormula_FormClassNumber\nopen NumberField NumberField.InfinitePlace NumberField.Units Filter Topology Real",
+  "source": "Wikipedia, \"Class number formula\" (revision oldid=1366411311), https://en.wikipedia.org/w/index.php?title=Class_number_formula&oldid=1366411311, section \"Dirichlet class number formula\", displayed formula for $h(d)$, case $d<0$; H. Davenport, Multiplicative Number Theory, 3rd ed., GTM 74, Springer 2000, Ch. 6 (pp. 43\u201353)",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [
+    {
+      "audit_id": "18d0c300-e2b6-4834-9a46-247b75e41977",
+      "reviewer_id": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+      "reviewer_username": "Shuze Chen",
+      "decision": "confirm",
+      "comment": "Confirmed by the moderator at approval.",
+      "model": null,
+      "created_at": "2026-10-13T00:07:24.516029+00:00"
+    },
+    {
+      "audit_id": "098ccc40-75a3-4fbd-ab4c-f1d1844672fd",
+      "reviewer_id": "521c591d-86ae-4e6e-893a-d05cc6b251a1",
+      "reviewer_username": "LG",
+      "decision": "confirm",
+      "comment": "Confirmed by the mission captain (proposal self-audit).",
+      "model": null,
+      "created_at": "2026-10-13T00:07:24.804213+00:00"
+    }
+  ],
+  "readback": null
+}

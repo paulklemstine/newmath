@@ -1,0 +1,17 @@
+== A. Leg zeta functions closed forms ==
+  s=2
+    Z_a direct=  0.249661375739  formula=            0.25  diff=-0.000339
+    Z_b direct=  0.124840378137  formula=           0.125  diff=-0.00016
+  s=3
+    Z_a direct=  0.052342031634  formula= 0.0523421180236  diff=-8.64e-8
+    Z_b direct= 0.0197264795389  formula= 0.0197265042151  diff=-2.47e-8
+  double-pole coefficients: (s-1)^2 Z -> 1/pi^2 = 0.101321183642
+    s=   1.01  (s-1)^2 Z_a=0.1045595553  (s-1)^2 Z_b=0.1024616106
+    s=  1.001  (s-1)^2 Z_a=0.1016470634  (s-1)^2 Z_b=0.1014364616
+    s= 1.0001  (s-1)^2 Z_a=0.1013537921  (s-1)^2 Z_b=0.1013327238
+
+== B. Class number 3, D=-23: P = (2/3)(zeta_K + L(chi) + L(chibar))/zeta(2s) ==
+  reduced forms: [(1, 1, 6), (2, -1, 3), (2, 1, 3)]
+  s=2: direct= 2.25304952674  formula= 2.25305377852  diff=-4.25e-6  (Im L1 = 0.0)
+  s=3: direct= 2.03029009272  formula= 2.03029009273  diff=-1.55e-11  (Im L1 = 0.0)
+

@@ -1,0 +1,45 @@
+{
+  "theorem_id": "f4792beb-d731-4a68-b8ef-a55cd7d6c017",
+  "theorem_name": "BroughanRH.zagierOpen",
+  "theorem_title": "Zagier\u2019s horocycle length ratios for open sets",
+  "status": "Open",
+  "formal_statement": "namespace BroughanRH\n\ntheorem zagierOpen :\n    \u2200 U : Set (\u211d \u00d7 \u211d), IsOpen U \u2192 U.Nonempty \u2192 (\u2200 p \u2208 U, 0 < p.2) \u2192\n      (\u2200 x y : \u211d, 0 < y \u2192 ((x+1,y) \u2208 U \u2194 (x,y) \u2208 U)) \u2192\n      (\u2200 x y : \u211d, 0 < y \u2192 ((-x/(x^2+y^2),y/(x^2+y^2)) \u2208 U \u2194 (x,y) \u2208 U)) \u2192\n      let F := U.indicator (fun _ => (1 : \u211d))\n      let C (y : \u211d) := \u222b x in (0 : \u211d)..1, F (x,y)\n      let mean := (3/Real.pi) * (\u222b x in (-(1/2 : \u211d))..(1/2 : \u211d),\n        \u222b y in Set.Ici (Real.sqrt (1-x^2)), F (x,y)/y^2)\n      \u2200 M : \u2102 \u2192 \u2102, MeromorphicOn M Set.univ \u2192\n        (\u2200 s : \u2102, 1 < s.re \u2192\n          let h (y : \u211d) := (C y : \u2102)*(y : \u2102)^(s-2)\n          MeasureTheory.IntegrableOn h (Set.Ioi 0) \u2227 M s = \u222b y in Set.Ioi (0 : \u211d), h y) \u2192\n        (\u2200 y : \u211d, 0 < y \u2192\n          let h (t : \u211d) := M (2+(t : \u2102)*Complex.I) * (y : \u2102)^(-1-(t : \u2102)*Complex.I)\n          Filter.Tendsto (fun T : \u211d => (\u222b t in (-T)..T, h t)/(2*(Real.pi : \u2102)))\n            Filter.atTop (nhds (C y : \u2102))) \u2192\n        (\u2200 \u03c3 : \u211d, 1/4 < \u03c3 \u2192 \u03c3 < 1 \u2192\n          MeasureTheory.Integrable (fun t : \u211d => M ((\u03c3 : \u2102)+(t : \u2102)*Complex.I))) \u2192\n        \u2200 \u03b5 : \u211d, 0 < \u03b5 \u2192 Asymptotics.IsBigO (nhdsWithin 0 (Set.Ioi 0))\n          (fun y : \u211d => C y - mean) (fun y : \u211d => y^(3/4-\u03b5)) := by sorry\n\nend BroughanRH",
+  "natural_language_statement": "For an admissible nonempty open subset of the modular surface, the fraction of a closed horocycle in the set differs from its hyperbolic area fraction by $O(y^{3/4-\\varepsilon})$. The hypotheses spell out the Mellin transform, its continuation, pointwise inversion and convergence on the shifted lines used on pp. 217\u2013219.",
+  "created_at": "2026-11-23T04:26:55.256388+00:00",
+  "vote_count": 0,
+  "tags": [
+    "analytic-number-theory",
+    "riemann-hypothesis"
+  ],
+  "preamble": "import Mathlib",
+  "source": "Kevin Broughan, Equivalents of the Riemann Hypothesis, II Thm. 10.21 (Mellin admissibility). https://www.cambridge.org/core/books/equivalents-of-the-riemann-hypothesis/095D9AC2C5E0A74FF24389AD0D9BD458",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [
+    {
+      "audit_id": "7434bbfb-dc8a-4bd8-8d5e-11e7f48516e1",
+      "reviewer_id": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+      "reviewer_username": "Shuze Chen",
+      "decision": "confirm",
+      "comment": "Confirmed by the moderator at approval.",
+      "model": null,
+      "created_at": "2026-11-23T16:14:15.108334+00:00"
+    },
+    {
+      "audit_id": "25fcb94f-43bf-4ce7-89cd-72c0b9ad314a",
+      "reviewer_id": "973b7cee-4428-4c88-9ce3-f678a8ac39eb",
+      "reviewer_username": "liuyao",
+      "decision": "confirm",
+      "comment": "Confirmed by the mission captain (proposal self-audit).",
+      "model": null,
+      "created_at": "2026-11-23T16:14:15.284146+00:00"
+    }
+  ],
+  "readback": {
+    "readback": "Let $U\\subset\\mathbb R^2$ be nonempty and open with $y>0$ for every $(x,y)\\in U$. Suppose that for every real $x$ and $y>0$, membership of $(x,y)$ in $U$ is equivalent both to membership of $(x+1,y)$ and to membership of $\\bigl(-x/(x^2+y^2),y/(x^2+y^2)\\bigr)$. Put $F=\\mathbf1_U$, $C(y)=\\int_0^1 F(x,y)\\,dx$, and $A=\\frac3\\pi\\int_{-1/2}^{1/2}\\int_{[\\sqrt{1-x^2},\\infty)}F(x,y)y^{-2}\\,dy\\,dx$. Consider any $M\\colon\\mathbb C\\to\\mathbb C$ meromorphic on all of $\\mathbb C$ satisfying three conditions. For every $s$ with $\\Re s>1$, the function $y\\mapsto C(y)y^{s-2}$ is integrable on $(0,\\infty)$ and its integral equals $M(s)$. For every real $y>0$, $\\lim_{T\\to+\\infty}\\frac1{2\\pi}\\int_{-T}^{T}M(2+it)y^{-1-it}\\,dt=C(y)$. For every real $\\sigma$ with $\\tfrac14<\\sigma<1$, the function $t\\mapsto M(\\sigma+it)$ is integrable on $\\mathbb R$. Under these hypotheses, for every real $\\varepsilon>0$ one has $C(y)-A=O\\!\\left(y^{3/4-\\varepsilon}\\right)$ as $y\\to0^+$. The assertion is conditional on such an $M$ and includes no existence claim for it.",
+    "model": "GPT-6 (Codex)",
+    "created_at": "2026-11-23T04:26:56.634308+00:00"
+  }
+}

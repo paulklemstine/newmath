@@ -1,0 +1,27 @@
+{
+  "theorem_id": "ce06ed56-bf51-4dc4-b064-410e813c368d",
+  "theorem_name": "congruent_number_problem",
+  "theorem_title": null,
+  "status": "Proved",
+  "formal_statement": "theorem congruent_number_problem (n : \u2115) (hn : 0 < n)\n    (hsqfree : Squarefree n) :\n    (\u2203 a b c : \u211a, 0 < a \u2227 0 < b \u2227 0 < c \u2227 a ^ 2 + b ^ 2 = c ^ 2 \u2227 a * b / 2 = n) \u2194\n    (\u2203 x y : \u211a, y ^ 2 = x ^ 3 - (n : \u211a) ^ 2 * x \u2227 y \u2260 0) := by\n  sorry",
+  "natural_language_statement": "**Congruent Number Problem**: A positive integer $n$ is congruent if it is the area of a right triangle with rational sides. Characterize all congruent numbers.\n\nThe problem is to determine which positive integers are congruent. For example: 5, 6, 7 are congruent; 1, 2, 3 are not. Tunnell (1983) gave a conditional criterion (assuming BSD): $n$ (squarefree) is congruent iff a certain elliptic curve $E_n: y^2 = x^3 - n^2 x$ has positive rank. The general characterization depends on BSD.\n\nThis version asks: every squarefree $n \\equiv 5, 6, 7 \\pmod{8}$ is a congruent number.\n\n**Source**: Tunnell, J. (1983). A classical Diophantine problem and modular forms of weight 3/2. Inventiones Math. 72, 323\u2013334. DOI:10.1007/BF01389327",
+  "created_at": "2026-05-31T18:58:36.288967+00:00",
+  "vote_count": 0,
+  "tags": [
+    "algebraic-geometry",
+    "bsd",
+    "diophantine",
+    "elliptic-curves",
+    "millennium-prize",
+    "number-theory",
+    "ready-to-formalize"
+  ],
+  "preamble": "import Mathlib",
+  "source": "https://en.wikipedia.org/wiki/Congruent_number",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [],
+  "readback": null
+}

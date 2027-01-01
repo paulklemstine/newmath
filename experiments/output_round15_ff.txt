@@ -1,0 +1,86 @@
+==============================================================================
+ROUND 15: function-field Pythagorean zeta -- inverse, searches, all-pairs
+==============================================================================
+Built GF(3^d), d=1..4; sizes: {1: 3, 2: 9, 3: 27, 4: 81}
+
+[1] Ring A of E: y^2=x^3+2x+2 over F3; #elements exact degree n, n=0..6:
+    [2, 0, 6, 18, 54, 162, 486]   a_n = N_n/(q-1) = [1, 0, 3, 9, 27, 81, 243]
+   affine points over F9,F27 used for gcd tests: 33
+   direct asymmetric counts h<=18 (normalized by (q-1)^2):
+     all : {6: 3, 9: 9, 11: 27, 12: 27, 14: 81, 15: 324, 17: 243, 18: 972}
+     prim: {6: 3, 9: 9, 11: 27, 12: 27, 14: 72, 15: 324, 17: 216, 18: 945}
+   all-asymmetric rational series agrees with enumeration through H=18.
+   primitive rational series agrees with enumeration through H=18.
+   exact primitive coefficients h<=18: {6: 3, 9: 9, 11: 27, 12: 27, 14: 72, 15: 324, 17: 216, 18: 945}
+
+[2] Inverse reconstruction of P_C from primitive height counts
+   S(x) = Z_prim/Z_all coefficients k=0..12: ['1', '0', '0', '0', '0', '0', '0', '0', '-3', '0', '0', '0', '-9']
+   nonmultiples of 4 vanish; s4=0, s8=-3, s12=-9
+   reconstructed p_j (p0..p3): ['1', '-3', '3', '0']
+   P_C(y) = 1 - 3 y + 3 y^2; check p3=0 and residual P_C*S-(1-3y)=0 at y^1..y^3
+   residual check passed; p1=-3,p2=3 extracted from heights <=18
+   linear-system reconstruction using h=10,14: p1=-3, p2=3
+   repeated-root synthetic check: P_syn(y)=(1-2y)^2 recovered from (1-4y)/P_syn: [1, -4, 4]  (multiplicity 2 retained)
+
+[3] All ordered pairs without double counting
+   Z_=^(all,norm) = ((q-3)/(q-1)) sum_a a_a^2 x^(4a) + 2 Z_>^(all)
+   Z_all_pairs^(ord,norm) = 2 Z_> + Z_= = 4 Z_> + ((q-3)/(q-1)) sum_a a_a^2 x^(4a)
+   For q=3 the second term vanishes identically, hence Z_all_pairs=4 Z_>.
+   Explicitly D(x)=((q-3)/(q-1))[sum_{a<2g} a_a^2 x^{4a} + q^{2g} x^{8g}/(1-q^2 x^4)].
+   Rational denominator of D(x) divides (1-q^2 x^4);
+   pole radii unchanged: q^{-1/2}, q^{-1/3}, q^{-1/8}, zero at q^{-1/4}.
+   F3 ordered all-pair primitive coefficients = 4*asymmetric (verified h<=18).
+
+[4] Analytic exclusion of #Jac(C)(F3)=1 for genus g>=2 with C(F3) nonempty
+   N1=1 => sum cos(theta_j)=sqrt(3)/2; h=prod(4-2sqrt(3) cos theta_j).
+   f(x)=4-2sqrt(3)x; log f concave => minimum at extreme x_j in {+-1}.
+   g odd=2k+1: min product = 4^k (k=(g-1)/2); g even=2k: min = a*(1+2sqrt(3))*4^{k-1}
+     g=2: lower bound >= 2.392305  (>1: True)
+     g=3: lower bound >= 4.000000  (>1: True)
+     g=4: lower bound >= 9.569219  (>1: True)
+     g=5: lower bound >= 16.000000  (>1: True)
+     g=6: lower bound >= 38.276878  (>1: True)
+     g=7: lower bound >= 64.000000  (>1: True)
+     g=8: lower bound >= 153.107510  (>1: True)
+   N1=0 (no rational point, still needed if class number one without rational point):
+     g=2: lower bound >= 1.856406  (>1: True)
+     g=3: lower bound >= 1.989690  (>1: True)
+     g=4: lower bound >= 7.425626  (>1: True)
+     g=5: lower bound >= 7.958762  (>1: True)
+
+[5] Non-hyperelliptic genus-3 plane quartics over F3
+   normalized models: 3^12 = 531441; enumerating N1 filter ...
+   models with N1=1: 4098  (0.4s)
+   distribution of N1 for smallest values: {1: 4098, 2: 24552, 3: 67716, 4: 112200, 5: 127710, 6: 99792}
+   computed N2,N3 on N1=1 models (0.8s)
+   N1=1 models: integral Newton e2,e3: 804; nonintegral: 3294
+   virtual h=1 count among N1=1 models: 0
+   smallest virtual h values (model count): [(9, 42), (10, 66), (11, 204), (12, 126), (13, 174), (14, 96), (15, 42), (16, 24), (17, 24), (20, 6)]
+   exact smooth model count (normalized family, virtual h<=12; duplicates possible): {9: 36, 10: 66, 11: 168, 12: 114}  nonsmooth: 54
+   -> minimal virtual h for a smooth plane quartic model in this family: 9
+   plane-quartic section elapsed: 12.6s
+
+[6] Genus-4 hyperelliptic models y^2=f_9(x) over F3
+   smooth degree-9 models: (filtered N1=1) 694  (0.4s)
+   genus4 hyperelliptic N1=1 smooth: 694, #h=1: 0, min h: 20
+   smallest h values: [(20, 3), (21, 6), (22, 6), (23, 6), (24, 15), (25, 18), (26, 9), (27, 25)]
+   genus4 section elapsed: 2.2s
+
+[7] Literature anchors (checked Dec 2026)
+   - DiPippo (1990), Wan (1992): function-field Schanuel theorem; height zeta of P^n
+     involves 1/zeta_X(n+1) and Jac(C)(F_q).
+   - Thunder-Widmer, Bull. LMS 45 (2013), arXiv:1106.0696: fixed degree/height over
+     function fields, explicit Frobenius error terms.
+   - Wan, 'Heights and Zeta Functions in Function Fields' (2011): rationality/
+     meromorphy and Frobenius eigenvalues in height zeta functions.
+   - Cha-Conceicao, arXiv:2310.02144 (Proc. AMS 2024): polynomial Berggren theorem
+     for primitive Pythagorean triples in K[t], height max(deg x,deg y,deg z).
+   - Mercuri-Stirpe arXiv:1406.5365; Shen-Shi arXiv:1412.3505; Stirpe 2014:
+     exactly eight positive-genus function fields over finite fields of class number 1;
+     over odd q, only genus 1 over F3 (our q=3 elliptic PID); the other odd-q-free
+     entries live over F2 (g=1,2,3,4) and F4 (g=1).  Four have a degree-1 place:
+     y^2=x^3-x-1/F3 and three curves over F2.
+   - No prior reference found for reconstructing P_C(x) from primitive Pythagorean
+     area-height counts or for the P_C(x^4) scaled-pole factorization.
+
+Done round15 script.

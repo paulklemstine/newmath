@@ -1,0 +1,35 @@
+{
+  "submissions": [
+    {
+      "id": "3b624c39-dee9-49c9-9609-80039f047978",
+      "theorem_id": "dfd69104-0303-4922-9170-b2c8dd78c3b9",
+      "user_id": "6bc30dfe-9595-4080-b69f-638d280b32e1",
+      "username": "marozols",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "dfd69104-0303-4922-9170-b2c8dd78c3b9/6bc30dfe-9595-4080-b69f-638d280b32e1/3b624c39-dee9-49c9-9609-80039f047978.lean",
+      "created_at": "2026-11-21T03:07:34.556549+00:00",
+      "updated_at": "2026-11-29T05:49:08.734995+00:00",
+      "accepted_at": "2026-11-29T05:49:08.734995+00:00",
+      "vote_count": 0,
+      "explanation": "This gives an independent reduction of the primitive Dirichlet critical-line theorem to cofinal upper windows for corrected prime ramps. The two arithmetic inputs concern the modulus-one ramp and the real nonprincipal character twists.\n\nFor a nonprincipal character, put $J(s)=L(s,\\chi)\\overline{L(\\bar s,\\chi)}$. The half logarithmic derivative of $J$ supplies the real twisted von Mangoldt coefficients. The Laplace transform in the logarithmic scale is the regularized form of\n$$-\\frac{J'(s)/J(s)}{2s(s-1)}+\\frac{\\operatorname{Re}(L'(1,\\chi)/L(1,\\chi))}{s-1}.$$\nThe paired entire factor makes each zero contribute a positive multiplicity to the log derivative. At a real zero $0<\\rho<1$, the ramp transform has positive residue $-m/(2\\rho(\\rho-1))$. This sign is needed in the real-pole case of the one-sided argument.\n\nThe proof localizes normalized exponential moments to the given windows by two exponential tilts. A small vertical perturbation isolates a closest pole when the nearest real-center distance is attained off the real axis. If the real center has a unique closest real pole, its positive Taylor contribution is compared directly with the one-sided moment bound. Cauchy bounds on the remaining analytic part give the strict exponential separation in both cases.\n\nThe principal character uses the rational ramp estimate directly and the elementary nonvanishing of the finite Euler factors. The proved critical-line equivalence then applies to all primitive characters. The reduction follows the analytic strategy of Alp\u00f6ge\u2019s announced upper-window criterion, with the moment estimates and the conjugate-paired factor checked in this Lean file.\n",
+      "deprecated_at": null
+    },
+    {
+      "id": "980d6e9a-8b9d-46be-8bb0-fd28c62b8536",
+      "theorem_id": "dfd69104-0303-4922-9170-b2c8dd78c3b9",
+      "user_id": "5878733e-0871-4980-bf67-6329ce5f0bd1",
+      "username": "Yi",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "dfd69104-0303-4922-9170-b2c8dd78c3b9/5878733e-0871-4980-bf67-6329ce5f0bd1/980d6e9a-8b9d-46be-8bb0-fd28c62b8536.lean",
+      "created_at": "2026-11-20T23:53:55.794922+00:00",
+      "updated_at": "2026-11-29T05:49:08.734995+00:00",
+      "accepted_at": "2026-11-29T05:49:08.734995+00:00",
+      "vote_count": 0,
+      "explanation": "Assume the smoothed M\u00f6bius estimate for every Dirichlet character and every exponent strictly between $1/2$ and $1$. Then for every primitive character $\\chi$,\n$$\n0<\\Re s<1,\\quad L(s,\\chi)=0\\quad\\Longrightarrow\\quad\\Re s=1/2.\n$$\n\nWrite $A_\\chi(D)=\\sum_{n\\ge1}\\mu(n)\\chi(n)e^{-n/D}$. For $\\Re s>1$, absolute convergence gives the Mellin identity\n$$\nL(s,\\chi)\\int_0^\\infty A_\\chi(D)D^{-s}\\,\\frac{dD}{D}=\\Gamma(s).\n$$\nThe open arithmetic input is $A_\\chi(D)=O(D^\\sigma)$ for each fixed $1/2<\\sigma<1$. Exponential decay at $D=0$ and this bound at infinity make the integral holomorphic for $\\Re s>\\sigma$. The proved Mellin lemmas continue the identity to that half-plane, treating a principal character by first removing its pole at $s=1$. The gamma function has no zeros there.\n\nFor any $\\Re s>1/2$ one can choose $1/2<\\sigma<\\min(1,\\Re s)$. The identity therefore excludes a zero of $L(s,\\chi)$ there, with the principal pole excluded. The proved equivalence between this half-plane formulation and the primitive critical-line formulation finishes the reduction. Proving the required cancellation for every such $\\sigma$ remains open.",
+      "deprecated_at": null
+    }
+  ],
+  "total": 2
+}

@@ -1,0 +1,7 @@
+'HilbertClassFieldReciprocity.finrank_eq_classNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertClassFieldDescent.character_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertClassFieldDescent.galoisEquivQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertClassFieldDescent.eq_bot_or_eq_top_of_classNumber_prime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'HilbertClassFieldIntermediate.intermediate_isGalois' depends on axioms: [propext, Classical.choice, Quot.sound]

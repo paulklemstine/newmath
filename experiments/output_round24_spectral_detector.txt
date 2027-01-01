@@ -1,0 +1,218 @@
+==============================================================================
+ROUND 24 — SPECTRAL DETECTOR S(t;X) AUDIT AND CORRECTED TREE DETECTOR
+==============================================================================
+
+[1] EXACT IDENTITY / PROPOSITION AUDIT (mpmath, 30 dps)
+Z_Z[i](3) closed form 4*zeta(3/2)*L(3/2,chi4) = 9.03362168310095
+paper claim     4*zeta(3)*L(3,chi4)              = 4.65891361560384
+true Z_T(3)=B(3/2)                               = 0.194019213751025
+paper table 2/(1+2^-3/2)*L(3,chi4)               = 1.43170731645048
+F(3)=zeta(3)B(3/2)                               = 0.233222135235016
+direct truncated seed sum X=50, Z_T(3)           = 0.187632241846406 (tail O(1/X))
+direct truncated term sum X=50, F(3)             = 0.222837219905341 (tail O(1/X))
+At s=4: -Zall'/Zall                          = 0.240447854363324
+  paper -zeta'/zeta - L'/L (same s)          = 0.05196986944137  (wrong)
+  correct (1/2)[-zeta'/zeta(s/2)-L'/L(s/2)]  = 0.240447854363324  diff=-2.47e-32
+At s=4: paper eq(123) RHS                    = -0.88163976201147
+  actual -zeta'/zeta(s)                      = 0.0636697649553711  diff=-0.945
+Correct additive formula in u=s/2:
+  -Z_T'(s)/Z_T(s) = -(1/2) T'(u)/(T(u)-1),  T(u)=zeta(u)L(u,chi4)/((1+2^-u)zeta(2u)).
+Correct F(s)=zeta(s)B(s/2)=1/2[zeta(s/2)L(s/2,chi4)/(1+2^-s/2)-zeta(s)].
+Residues: Res_{s=2} F = pi/6, Res_{s=1} F = -1/2; Res_{s=2} Z_T = 1/pi.
+Z_T has SIMPLE POLES at s=rho_k (from 1/zeta(s)); F is analytic at rho_k (zeros cancel).
+
+First six zeros and residues C_j of Z_T(s) at s=rho_j=1/2+i gamma_j:
+  j    gamma_j           |C_j|       Re(C_j)      Im(C_j)
+  1  14.1347251417  0.878243807  0.600704857  0.640676095
+  2  21.0220396388  0.372724608  -0.259578531  0.267474521
+  3  25.0108575801  0.821150919  0.0649716754  -0.818576517
+  4  30.4248761259  1.24316526  1.14642737  0.480795341
+  5  32.9350615877  0.386121723  -0.0796178101  0.377824019
+  6  37.5861781588  0.670502291  -0.149892627  0.653533108
+
+F(1/2 - i gamma_j) check (should be finite/nonzero, no zeta-zero singularity):
+  j=1: F=(0.3906378193 - 0.5767471441j), |F|=0.69658824
+  j=2: F=(-0.221420432 - 0.3612732125j), |F|=0.42372791
+  j=3: F=(0.4525794935 + 1.031468214j), |F|=1.1263902
+
+[2] SPECTRAL GRID COMPUTATIONS
+t grid: 10.0..39.99999999999936, dt=0.01, N=3001
+X=250: seeds=9944, k-scaled terms=16235, elapsed=2.6s
+X=500: seeds=39788, k-scaled terms=65193, elapsed=8.5s
+X=1000: seeds=159139, k-scaled terms=261286, elapsed=33.7s
+
+[3] PAPER DETECTOR S(t;X) = Re sum_{k sqrt(c)<=X} (k sqrt(c))^-1/2 exp(i t log(k sqrt(c)))
+    Main terms from F(s)=zeta(s)B(s/2): poles s=2 (res pi/6), s=1 (res -1/2).
+
+X=250: raw |P| range [50.7,204.1], raw Re range [-189.7,193.5]
+  j  gamma       S_raw=ReP       Re(M2+M1)     R_orig=Re(P-M)   ReF(1/2-ig)   R_orig-ReF
+  1    14.1347        55.6179        55.0782       0.539655     0.390638     0.149017
+  2    21.0220         9.2468         9.2937      -0.046889    -0.221420     0.174531
+  3    25.0109        -5.8168        -6.0467       0.229877     0.452579    -0.222702
+  residual Re contrast at gamma1-3: [1.335, 0.911, 0.793]; p_random=[0.52, 0.818, 0.879]; p_shift=0.833; p_fisher=0.793
+  raw S contrast at gamma1-3: [1.45, 1.455, 1.438] (expected ~1, oscillatory)
+  max|Re R_orig - Re F| on 10 check t = 0.2227, median=0.1545
+  top |Re R_orig| local maxima: t=28.16(2.40), t=30.11(1.83), t=26.23(1.51), t=39.18(1.49), t=36.33(1.36)
+
+X=500: raw |P| range [146.7,577.1], raw Re range [-534.4,558.3]
+  j  gamma       S_raw=ReP       Re(M2+M1)     R_orig=Re(P-M)   ReF(1/2-ig)   R_orig-ReF
+  1    14.1347        -6.8846        -6.9695       0.084885     0.390638    -0.305753
+  2    21.0220      -261.7670      -261.4581      -0.308904    -0.221420    -0.087484
+  3    25.0109      -232.6656      -233.1619       0.496324     0.452579     0.043745
+  residual Re contrast at gamma1-3: [1.049, 2.374, 1.216]; p_random=[0.755, 0.211, 0.669]; p_shift=0.677; p_fisher=0.573
+  raw S contrast at gamma1-3: [1.55, 1.359, 1.315] (expected ~1, oscillatory)
+  max|Re R_orig - Re F| on 10 check t = 0.3058, median=0.1154
+  top |Re R_orig| local maxima: t=28.17(2.49), t=29.88(1.78), t=26.30(1.63), t=38.92(1.63), t=30.69(1.56)
+
+X=1000: raw |P| range [412.1,1634.5], raw Re range [-1535.9,1602.0]
+  j  gamma       S_raw=ReP       Re(M2+M1)     R_orig=Re(P-M)   ReF(1/2-ig)   R_orig-ReF
+  1    14.1347      -404.4160      -405.2138       0.797806     0.390638     0.407169
+  2    21.0220       547.5909       548.1419      -0.550941    -0.221420    -0.329521
+  3    25.0109       -26.2995       -27.2110       0.911471     0.452579     0.458891
+  residual Re contrast at gamma1-3: [2.48, 2.125, 1.288]; p_random=[0.184, 0.358, 0.706]; p_shift=0.353; p_fisher=0.317
+  raw S contrast at gamma1-3: [1.552, 1.398, 1.596] (expected ~1, oscillatory)
+  max|Re R_orig - Re F| on 10 check t = 0.4589, median=0.3297
+  top |Re R_orig| local maxima: t=28.14(2.63), t=30.42(2.01), t=26.36(1.69), t=38.67(1.65), t=36.36(1.60)
+
+[4] CORRECTED PRIMITIVE DETECTOR
+    P_T(X,t)=sum_{T, c<=X^2} c^-1/4 exp(i t log sqrt(c))
+    R_T(X,t)=P_T - (1/pi) X^(3/2+it)/(3/2+it);  pole at s=rho_j gives Re/abs peak ~ C_j log X.
+
+X=250: raw primitive |P_T| max=124.6; residual |R_T| range [0.00,6.38], median=0.876
+  j  gamma       R_re(exact)  pred ReC*lnX  |R|exact   pred |C|lnX  t_peak(|R|) off   contrast
+  1    14.1347       3.1662       3.3168     4.7165       4.8492       14.11 -0.025     4.43
+  2    21.0220      -1.1816      -1.4333     2.0816       2.0580       20.89 -0.132     3.45
+  3    25.0109       0.2266       0.3587     4.1994       4.5340       24.99 -0.021     3.74
+  4    30.4249       5.6955       6.3300     6.3510       6.8641       30.49 +0.065     3.50
+  5    32.9351      -0.0769      -0.4396     1.9871       2.1320       32.69 -0.245     3.24
+  6    37.5862      -0.6766      -0.8276     3.7265       3.7022       37.59 +0.004     3.75
+  complex |R_T| contrast at gamma1-3: [4.43, 3.45, 3.74]; p_random=[0.008, 0.1216, 0.0672]; p_shift=0.0488; p_fisher=0.0012
+  real Re R_T contrast at gamma1-3: [7.15, 4.65, 5.56]; p_random=[0.017, 0.102, 0.057]; p_shift=0.037; p_fisher=0.003
+  top |R_T| local maxima (t, |R|, Re, Im, nearest j, offset):
+    t=  30.49 |R|=  6.383 Re=  6.173 Im= -1.623 near=4 off=+0.065
+    t=  14.11 |R|=  4.721 Re=  2.895 Im= -3.729 near=1 off=-0.025
+    t=  24.99 |R|=  4.202 Re=  0.496 Im=  4.172 near=3 off=-0.021
+    t=  37.59 |R|=  3.727 Re= -0.635 Im= -3.672 near=6 off=+0.004
+    t=  32.44 |R|=  2.657 Re= -2.502 Im=  0.893 near=5 off=-0.495
+    t=  20.89 |R|=  2.134 Re= -1.770 Im= -1.193 near=2 off=-0.132
+    t=  39.23 |R|=  1.277 Re=  1.277 Im=  0.014 near=6 off=+1.644
+    t=  12.42 |R|=  1.255 Re= -1.225 Im= -0.271 near=1 off=-1.715
+    t=  28.70 |R|=  1.208 Re= -1.138 Im= -0.406 near=4 off=-1.725
+    t=  15.80 |R|=  1.015 Re=  0.419 Im=  0.924 near=1 off=+1.665
+    t=  11.15 |R|=  1.002 Re= -0.890 Im=  0.460 near=1 off=-2.985
+    t=  35.88 |R|=  0.943 Re= -0.824 Im=  0.458 near=6 off=-1.706
+  six strongest |R_T| peaks within 0.15 of distinct first six zeros: 5/6
+
+X=500: raw primitive |P_T| max=351.3; residual |R_T| range [0.01,6.95], median=0.930
+  j  gamma       R_re(exact)  pred ReC*lnX  |R|exact   pred |C|lnX  t_peak(|R|) off   contrast
+  1    14.1347       3.3974       3.7331     5.1529       5.4579       14.13 -0.005     4.67
+  2    21.0220      -1.9355      -1.6132     2.5640       2.3163       21.12 +0.098     4.46
+  3    25.0109       0.2864       0.4038     4.7953       5.1031       24.99 -0.021     4.35
+  4    30.4249       6.3074       7.1246     6.9400       7.7258       30.46 +0.035     4.29
+  5    32.9351      -0.4475      -0.4948     1.2245       2.3996       32.69 -0.245     1.34
+  6    37.5862      -0.6523      -0.9315     4.2162       4.1669       37.55 -0.036     4.47
+  complex |R_T| contrast at gamma1-3: [4.67, 4.46, 4.35]; p_random=[0.0432, 0.0804, 0.0928]; p_shift=0.0480; p_fisher=0.0024
+  real Re R_T contrast at gamma1-3: [6.44, 6.56, 5.27]; p_random=[0.05, 0.049, 0.077]; p_shift=0.058; p_fisher=0.002
+  top |R_T| local maxima (t, |R|, Re, Im, nearest j, offset):
+    t=  30.46 |R|=  6.950 Re=  6.611 Im= -2.145 near=4 off=+0.035
+    t=  14.13 |R|=  5.153 Re=  3.336 Im= -3.927 near=1 off=-0.005
+    t=  24.99 |R|=  4.798 Re=  0.627 Im=  4.757 near=3 off=-0.021
+    t=  37.55 |R|=  4.223 Re= -1.152 Im= -4.063 near=6 off=-0.036
+    t=  21.12 |R|=  2.609 Re= -1.305 Im= -2.259 near=2 off=+0.098
+    t=  32.19 |R|=  2.211 Re= -1.418 Im=  1.697 near=5 off=-0.745
+    t=  28.78 |R|=  1.498 Re= -1.375 Im= -0.596 near=4 off=-1.645
+    t=  23.50 |R|=  1.256 Re=  1.121 Im= -0.566 near=3 off=-1.511
+    t=  12.59 |R|=  1.221 Re= -1.166 Im= -0.363 near=1 off=-1.545
+    t=  36.11 |R|=  1.183 Re= -1.082 Im=  0.479 near=6 off=-1.476
+    t=  33.53 |R|=  1.166 Re=  1.164 Im= -0.064 near=5 off=+0.595
+    t=  15.66 |R|=  1.129 Re=  0.543 Im=  0.990 near=1 off=+1.525
+  six strongest |R_T| peaks within 0.15 of distinct first six zeros: 5/6
+
+X=1000: raw primitive |P_T| max=994.6; residual |R_T| range [0.02,8.58], median=1.051
+  j  gamma       R_re(exact)  pred ReC*lnX  |R|exact   pred |C|lnX  t_peak(|R|) off   contrast
+  1    14.1347       4.1801       4.1495     5.8099       6.0667       14.06 -0.075     4.69
+  2    21.0220      -1.8421      -1.7931     2.7902       2.5747       21.01 -0.012     4.54
+  3    25.0109       0.8477       0.4488     5.4638       5.6723       25.08 +0.069     4.83
+  4    30.4249       7.9791       7.9192     8.5753       8.5875       30.41 -0.015     4.48
+  5    32.9351      -1.3392      -0.5500     2.8807       2.6672       32.90 -0.035     2.54
+  6    37.5862      -0.8867      -1.0354     5.2067       4.6317       37.57 -0.016     3.99
+  complex |R_T| contrast at gamma1-3: [4.69, 4.54, 4.83]; p_random=[0.0684, 0.0992, 0.054]; p_shift=0.1435; p_fisher=0.0024
+  real Re R_T contrast at gamma1-3: [9.9, 6.55, 5.31]; p_random=[0.021, 0.103, 0.15]; p_shift=0.099; p_fisher=0.004
+  top |R_T| local maxima (t, |R|, Re, Im, nearest j, offset):
+    t=  30.41 |R|=  8.581 Re=  7.785 Im= -3.609 near=4 off=-0.015
+    t=  14.06 |R|=  5.871 Re=  2.944 Im= -5.079 near=1 off=-0.075
+    t=  25.08 |R|=  5.514 Re= -0.612 Im=  5.480 near=3 off=+0.069
+    t=  37.57 |R|=  5.208 Re= -1.219 Im= -5.063 near=6 off=-0.016
+    t=  32.90 |R|=  2.885 Re= -1.753 Im= -2.292 near=5 off=-0.035
+    t=  21.01 |R|=  2.791 Re= -1.934 Im= -2.013 near=2 off=-0.012
+    t=  29.08 |R|=  2.268 Re= -1.861 Im= -1.296 near=4 off=-1.345
+    t=  31.72 |R|=  1.937 Re= -0.292 Im=  1.915 near=5 off=-1.215
+    t=  12.75 |R|=  1.809 Re= -1.676 Im= -0.682 near=1 off=-1.385
+    t=  28.06 |R|=  1.742 Re= -1.644 Im=  0.575 near=4 off=-2.365
+    t=  39.67 |R|=  1.646 Re=  1.620 Im=  0.295 near=6 off=+2.084
+    t=  26.48 |R|=  1.634 Re= -0.767 Im= -1.443 near=3 off=+1.469
+  six strongest |R_T| peaks within 0.15 of distinct first six zeros: 6/6
+
+[5] LOG-WEIGHT VARIANT AND X-SCALING
+    P_log(X,t)=sum_T log(c) c^-1/4 exp(i t log sqrt(c)) = truncated -2 Z_T'(s0).
+    Its residual peaks scale like C_j (ln X)^2 (double pole at rho_j in -Z_T').
+
+X=250: |R_log| range [0.26,39.62], median=6.753
+  j  gamma       |R_log|exact   pred |C|ln^2X   t_peak off    contrast
+  1    14.1347        28.936        26.775     14.13 -0.005      2.34
+  2    21.0220        11.655        11.363     20.78 -0.242      2.20
+  3    25.0109        25.876        25.034     25.00 -0.011      2.38
+  4    30.4249        39.183        37.900     30.54 +0.115      2.20
+  5    32.9351        16.428        11.772     32.69 -0.245      1.48
+  6    37.5862        22.025        20.441     37.56 -0.026      2.23
+  log-weight |R| contrast at gamma1-3: [2.34, 2.2, 2.38]; p_random=[0.04318, 0.13635, 0.01599]; p_shift=0.0752; p_fisher=0.0012
+  top |R_log| peaks: t=30.54(39.6,near=4), t=14.13(28.9,near=1), t=25.00(25.9,near=3), t=37.56(22.0,near=6), t=32.50(19.3,near=5), t=20.76(12.6,near=2), t=12.46(6.9,near=1), t=39.25(6.9,near=6), t=27.18(6.8,near=3), t=15.81(6.7,near=1)
+  six strongest |R_log| peaks within 0.15 of distinct first six zeros: 4/6
+
+X=500: |R_log| range [0.75,46.19], median=8.260
+  j  gamma       |R_log|exact   pred |C|ln^2X   t_peak off    contrast
+  1    14.1347        34.214        33.919     14.15 +0.015      2.81
+  2    21.0220        17.369        14.395     21.16 +0.138      2.21
+  3    25.0109        32.805        31.714     24.98 -0.031      2.70
+  4    30.4249        46.020        48.013     30.49 +0.065      2.60
+  5    32.9351         6.036        14.913     32.69 -0.245      0.83
+  6    37.5862        28.111        25.896     37.49 -0.096      2.79
+  log-weight |R| contrast at gamma1-3: [2.81, 2.21, 2.7]; p_random=[0.01999, 0.22351, 0.08437]; p_shift=0.1040; p_fisher=0.0048
+  top |R_log| peaks: t=30.49(46.2,near=4), t=14.15(34.2,near=1), t=24.98(32.8,near=3), t=37.49(28.4,near=6), t=21.16(17.8,near=2), t=32.10(14.6,near=5), t=36.10(9.6,near=6), t=33.70(9.6,near=5), t=27.05(9.5,near=3), t=23.48(9.2,near=3)
+  six strongest |R_log| peaks within 0.15 of distinct first six zeros: 5/6
+
+X=1000: |R_log| range [0.41,68.10], median=12.846
+  j  gamma       |R_log|exact   pred |C|ln^2X   t_peak off    contrast
+  1    14.1347        43.164        41.907     14.03 -0.105      2.96
+  2    21.0220        20.470        17.785     20.97 -0.052      3.46
+  3    25.0109        42.051        39.183     25.14 +0.129      2.67
+  4    30.4249        68.024        59.320     30.40 -0.025      3.57
+  5    32.9351        28.025        18.425     33.02 +0.085      2.11
+  6    37.5862        41.863        31.994     37.55 -0.036      2.98
+  log-weight |R| contrast at gamma1-3: [2.96, 3.46, 2.67]; p_random=[0.14594, 0.05318, 0.20432]; p_shift=0.0792; p_fisher=0.0064
+  top |R_log| peaks: t=30.40(68.1,near=4), t=14.03(43.8,near=1), t=25.14(43.0,near=3), t=37.55(42.0,near=6), t=33.02(28.3,near=5), t=20.97(20.5,near=2), t=29.08(19.0,near=4), t=26.59(17.9,near=3), t=28.04(15.3,near=4), t=12.78(14.8,near=1)
+  six strongest |R_log| peaks within 0.15 of distinct first six zeros: 6/6
+
+X=2000 exact-gamma scaling check:
+  seeds=636617, terms=1046176, elapsed=1.1s
+  j  gamma       |R_T|       pred|C|lnX    |R_log|     pred|C|ln^2X   Re R_T   Re R_orig
+  1    14.1347     6.190       6.675     48.344        50.739     4.038      0.004
+  2    21.0220     3.097       2.833     25.315        21.534    -1.851      0.223
+  3    25.0109     5.583       6.241     43.688        47.441     0.268      0.464
+  4    30.4249     8.796       9.449     71.522        71.822     8.114      1.416
+  5    32.9351     2.882       2.935     28.582        22.308    -0.998     -0.657
+  6    37.5862     4.908       5.096     37.809        38.737    -1.239      0.579
+
+Scaling of corrected residual at gamma1-3 (exact gamma):
+  X     lnX    |R_T(g1)| |R_T(g2)| |R_T(g3)|  ReR_T(g1) ReR_T(g2) ReR_T(g3)   |R_log(g1)|
+  250   5.521     4.716     2.082     4.199      3.166     -1.182      0.227       28.936
+  500   6.215     5.153     2.564     4.795      3.397     -1.935      0.286       34.214
+  1000  6.908     5.810     2.790     5.464      4.180     -1.842      0.848       43.164
+  2000  7.601     6.190     3.097     5.583      4.038     -1.851      0.268       48.344
+
+Matched real detector checks (using known phase of C_j, X=1000):
+  j=1: t_peak=14.110 off=-0.025, peak=5.838, contrast=10.47
+  j=2: t_peak=21.010 off=-0.012, peak=2.791, contrast=11.06
+  j=3: t_peak=25.040 off=+0.029, peak=5.493, contrast=9.72
+
+Total elapsed: 55.5s

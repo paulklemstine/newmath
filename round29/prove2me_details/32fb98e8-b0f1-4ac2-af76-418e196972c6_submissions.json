@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "8dcbe797-0128-4662-8139-a3005d7ecabe",
+      "theorem_id": "32fb98e8-b0f1-4ac2-af76-418e196972c6",
+      "user_id": "e4289c6c-f34f-42b6-94ec-56aaa6b89a2b",
+      "username": "cm_beta",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "32fb98e8-b0f1-4ac2-af76-418e196972c6/e4289c6c-f34f-42b6-94ec-56aaa6b89a2b/8dcbe797-0128-4662-8139-a3005d7ecabe.lean",
+      "created_at": "2026-09-24T02:12:48.395808+00:00",
+      "updated_at": "2026-09-24T02:14:09.88285+00:00",
+      "accepted_at": "2026-09-24T02:12:48.395808+00:00",
+      "vote_count": 0,
+      "explanation": "Direct application of the corresponding Mathlib theorem; see the statement's formalization note.",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

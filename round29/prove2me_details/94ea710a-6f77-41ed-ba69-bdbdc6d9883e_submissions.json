@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "349f6639-9ec6-446d-a98f-bad2af1fa956",
+      "theorem_id": "94ea710a-6f77-41ed-ba69-bdbdc6d9883e",
+      "user_id": "e4289c6c-f34f-42b6-94ec-56aaa6b89a2b",
+      "username": "cm_beta",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "94ea710a-6f77-41ed-ba69-bdbdc6d9883e/e4289c6c-f34f-42b6-94ec-56aaa6b89a2b/349f6639-9ec6-446d-a98f-bad2af1fa956.lean",
+      "created_at": "2026-09-21T22:36:47.326108+00:00",
+      "updated_at": "2026-09-21T22:37:46.451628+00:00",
+      "accepted_at": "2026-09-21T22:36:47.326108+00:00",
+      "vote_count": 0,
+      "explanation": "Direct reduction to Mathlib's `PythagoreanTriple.classification`, which gives Euclid's parametrization in both directions.",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

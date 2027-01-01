@@ -1,0 +1,26 @@
+{
+  "theorem_id": "d232682f-f139-48f7-8d62-d11d75cb171d",
+  "theorem_name": "congruent_numbers_exact",
+  "theorem_title": null,
+  "status": "Proved",
+  "formal_statement": "import Mathlib\n\ntheorem congruent_numbers_exact :\n    \u2200 n : \u2115, 1 \u2264 n \u2192\n    ((\u2203 a b c : \u211a, 0 < a \u2227 0 < b \u2227 a ^ 2 + b ^ 2 = c ^ 2 \u2227\n      a * b / 2 = n) \u2194\n    (\u2203 x y : \u211a, y ^ 2 = x ^ 3 - (n : \u211a) ^ 2 * x \u2227 y \u2260 0)) := by\n  sorry",
+  "natural_language_statement": "Congruent number problem: n is congruent iff the elliptic curve y\u00b2 = x\u00b3 - n\u00b2x has a rational point of infinite order. Tunnell (1983) gave a criterion under BSD. Whether every squarefree n \u2261 5,6,7 (mod 8) is congruent remains open.",
+  "created_at": "2026-06-01T03:25:58.45606+00:00",
+  "vote_count": 0,
+  "tags": [
+    "algebraic-geometry",
+    "diophantine",
+    "elliptic-curves",
+    "millennium-prize",
+    "number-theory",
+    "ready-to-formalize"
+  ],
+  "preamble": "import Mathlib",
+  "source": "https://en.wikipedia.org/wiki/Congruent_number",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [],
+  "readback": null
+}

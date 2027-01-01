@@ -1,0 +1,4 @@
+{
+  "content": "import Mathlib.NumberTheory.ModularForms.Basic\nimport Mathlib.NumberTheory.ModularForms.ArithmeticSubgroups\nimport Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula\n\nopen scoped MatrixGroups\n\ntheorem solution {k : \u2124} (hk : k < 12)\n    (f : CuspForm \ud835\udcae\u2112 k) : f = 0 :=\n  rank_zero_iff_forall_zero.mp (CuspForm.rank_eq_zero_of_weight_lt_twelve hk) f\n",
+  "file_path": "f609780b-91c2-4dee-9c55-760e459f14d6/f6012ed0-886b-4154-ab47-b744a9451296/db2125cf-12e4-4968-8854-fce693bdda13.lean"
+}

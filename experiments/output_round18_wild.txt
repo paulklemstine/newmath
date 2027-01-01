@@ -1,0 +1,159 @@
+==============================================================================
+PART 1. NUMBER-FIELD TWISTED RATIONAL-SCALE PRINCIPLE
+==============================================================================
+
+Field Q(sqrt(-15)): h=2, Cl=[2], ideals<=1024: 1668
+  PARI Ldata matching max error (first 30 coeffs): 4.90e-16
+  max |Qhat_direct - (1/h)sum L(3s)L(s)|: 2.94e-15
+  max |L(4s)Phat - Qhat|: 0.00e+00
+  first Phat(chi_1) coefficients: 1:1.000+0.000i, 4:3.000+0.000i, 6:2.000+0.000i, 9:1.000+0.000i, 10:2.000+0.000i, 15:1.000+0.000i
+
+Field Q(sqrt(-20)): h=2, Cl=[2], ideals<=1024: 1436
+  PARI Ldata matching max error (first 30 coeffs): 4.90e-16
+  max |Qhat_direct - (1/h)sum L(3s)L(s)|: 1.10e-15
+  max |L(4s)Phat - Qhat|: 0.00e+00
+  first Phat(chi_1) coefficients: 1:1.000+0.000i, 4:1.000+0.000i, 5:1.000+0.000i, 6:2.000+0.000i, 9:3.000+0.000i, 14:2.000+0.000i
+
+Field Q(sqrt(-23)): h=3, Cl=[3], ideals<=1024: 2016
+  PARI Ldata matching max error (first 30 coeffs): 2.39e-15
+  max |Qhat_direct - (1/h)sum L(3s)L(s)|: 7.35e-15
+  max |L(4s)Phat - Qhat|: 4.44e-16
+  first Phat(chi_1) coefficients: 1:1.000+0.000i, 4:1.000+0.000i, 6:2.000+0.000i, 8:2.000+0.000i, 9:1.000+0.000i, 12:2.000+0.000i
+
+Field Q(sqrt(-47)): h=5, Cl=[5], ideals<=512: 1183
+  PARI Ldata matching max error (first 30 coeffs): 1.11e-15
+  max |Qhat_direct - (1/h)sum L(3s)L(s)|: 3.57e-15
+  max |L(4s)Phat - Qhat|: 2.22e-16
+  first Phat(chi_1) coefficients: 1:1.000+0.000i, 4:1.000+0.000i, 9:1.000+0.000i, 12:2.000+0.000i, 14:2.000+0.000i
+
+------------------------------------------------------------------------------
+Residues of Phat(chi;s) at first scaled zeros rho/4 (rho=1/2+i gamma)
+------------------------------------------------------------------------------
+
+D=-15, h=2, character r=1 (all nontrivial conjugate characters share L for imaginary quadratic K)
+  gamma=   6.64845334473  |Qhat(rho/4)|=    2.351558  Res Phat=(0.08552129884 - 0.2323791952j)  |Res|=0.2476166
+  gamma=   8.03973715568  |Qhat(rho/4)|=   1.5381489  Res Phat=(-0.1974803916 + 0.0472832255j)  |Res|=0.20306208
+  gamma=   9.83144443289  |Qhat(rho/4)|=  0.72838995  Res Phat=(0.001377884634 - 0.08795416896j)  |Res|=0.087964961
+  gamma=   11.2492062078  |Qhat(rho/4)|=   8.4560954  Res Phat=(-0.5153865695 + 1.103273188j)  |Res|=1.2177171
+  gamma=   11.9588456261  |Qhat(rho/4)|=   11.339851  Res Phat=(0.6525359582 - 0.7437497519j)  |Res|=0.98942755
+
+D=-23, h=3, character r=1 (all nontrivial conjugate characters share L for imaginary quadratic K)
+  gamma=   5.11568332882  |Qhat(rho/4)|=   1.0594839  Res Phat=(-0.07117884029 - 0.04302466481j)  |Res|=0.083171805
+  gamma=   7.15926229054  |Qhat(rho/4)|=   1.0348286  Res Phat=(-0.08036780003 - 0.003583448003j)  |Res|=0.08044765
+  gamma=   8.88139657369  |Qhat(rho/4)|=   1.2309646  Res Phat=(0.09503335788 + 0.0462097768j)  |Res|=0.10567253
+  gamma=   10.2820274009  |Qhat(rho/4)|=   4.0450118  Res Phat=(0.05816061841 + 0.3712419388j)  |Res|=0.37577019
+  gamma=    11.430036353  |Qhat(rho/4)|=   1.6085016  Res Phat=(-0.1116954893 + 0.006425695088j)  |Res|=0.11188017
+
+------------------------------------------------------------------------------
+Pole verification: (s-s0) Phat(chi;s) -> Res at s0=rho_1/4
+------------------------------------------------------------------------------
+
+D=-15, gamma_1=6.64845334473, R=(0.08552129884 - 0.2323791952j)
+  delta= 0.01: |delta*Phat-R|=0.0066508672 (ratio to delta 0.665087)
+  delta=0.001: |delta*Phat-R|=0.00066669891 (ratio to delta 0.666699)
+  delta=0.0001: |delta*Phat-R|=6.6683014e-5 (ratio to delta 0.66683)
+
+D=-23, gamma_1=5.11568332882, R=(-0.07117884029 - 0.04302466481j)
+  delta= 0.01: |delta*Phat-R|=0.0013399092 (ratio to delta 0.133991)
+  delta=0.001: |delta*Phat-R|=0.00013357472 (ratio to delta 0.133575)
+  delta=0.0001: |delta*Phat-R|=1.3352993e-5 (ratio to delta 0.13353)
+
+------------------------------------------------------------------------------
+Trivial-character residues at scaled zeros of zeta_K (chi=1)
+------------------------------------------------------------------------------
+
+D=-15, chi=1 (Phat(1;s)=(1/h)sum_psi L(3s,psi)L(s,psi^-1)/zeta_K(4s))
+  gamma=   3.05701820981  |Qhat(rho/4)|=  0.46443344  Res Phat=(-0.1303220194 - 0.005653775418j)  |Res|=0.1304446
+  gamma=   5.34319209368  |Qhat(rho/4)|=  0.76903186  Res Phat=(-0.08283253319 + 0.0971859567j)  |Res|=0.12769628
+  gamma=   7.26763059827  |Qhat(rho/4)|=   2.0236128  Res Phat=(0.1389781746 - 0.03839401128j)  |Res|=0.14418403
+
+D=-23, chi=1 (Phat(1;s)=(1/h)sum_psi L(3s,psi)L(s,psi^-1)/zeta_K(4s))
+  gamma=   2.87133984893  |Qhat(rho/4)|=  0.61009736  Res Phat=(-0.1888058617 - 0.01624838193j)  |Res|=0.18950373
+  gamma=   4.21518980423  |Qhat(rho/4)|=  0.92315232  Res Phat=(0.04203442204 + 0.2069730799j)  |Res|=0.21119836
+  gamma=   6.73118915072  |Qhat(rho/4)|=   1.0262514  Res Phat=(0.02255785781 - 0.07477768031j)  |Res|=0.078106072
+
+------------------------------------------------------------------------------
+Main residues at s=1 and s=1/3 (character formula)
+------------------------------------------------------------------------------
+
+D=-15: Res_1 zeta_K = pi*h/sqrt(|D|) = 1.62231147039; lfun check (1.62231147044 + 0.0j) (stability 2.55e-11)
+  r=0: Res_1 Phat=(0.962124341 + 0.0j) | Res_(1/3) Phat=(-0.093964273 + 0.0j)
+  r=1: Res_1 Phat=(0.70166914 + 0.0j) | Res_(1/3) Phat=(0.0507814992 + 0.0j)
+
+D=-20: Res_1 zeta_K = pi*h/sqrt(|D|) = 1.40496294621; lfun check (1.40496294624 + 0.0j) (stability 1.82e-11)
+  r=0: Res_1 Phat=(0.801132735 + 0.0j) | Res_(1/3) Phat=(-0.0886279831 + 0.0j)
+  r=1: Res_1 Phat=(0.633091468 + 0.0j) | Res_(1/3) Phat=(0.0500719724 + 0.0j)
+
+D=-23: Res_1 zeta_K = pi*h/sqrt(|D|) = 1.96520205411; lfun check (1.96520205414 + 0.0j) (stability 1.52e-11)
+  r=0: Res_1 Phat=(0.792006527 + 0.0j) | Res_(1/3) Phat=(-0.0906160588 + 0.0j)
+  r=1: Res_1 Phat=(0.596945146 + 0.0j) | Res_(1/3) Phat=(0.0496204208 + 0.0j)
+  r=2: Res_1 Phat=(0.596945146 + 0.0j) | Res_(1/3) Phat=(0.0496204208 + 0.0j)
+
+D=-47: Res_1 zeta_K = pi*h/sqrt(|D|) = 2.29124192853; lfun check (2.29124192851 + 0.0j) (stability 7.33e-12)
+  r=0: Res_1 Phat=(0.556457043 + 0.0j) | Res_(1/3) Phat=(-0.0827843057 + 0.0j)
+  r=1: Res_1 Phat=(0.45367939 + 0.0j) | Res_(1/3) Phat=(0.0476662854 + 0.0j)
+  r=2: Res_1 Phat=(0.420129057 + 0.0j) | Res_(1/3) Phat=(0.0462456425 + 0.0j)
+  r=3: Res_1 Phat=(0.420129057 + 0.0j) | Res_(1/3) Phat=(0.0462456425 + 0.0j)
+  r=4: Res_1 Phat=(0.45367939 + 0.0j) | Res_(1/3) Phat=(0.0476662854 + 0.0j)
+
+------------------------------------------------------------------------------
+Exact class-group L-values at s=1 for genus fields D=-15,-20
+------------------------------------------------------------------------------
+  D=-15: L_K(1,chi)=(0.26022515449374450989 + 0.0j); formula 2*pi*log(phi)/(3*sqrt(15))= 0.26022515449374450989; diff=0.0
+  D=-20: L_K(1,chi)=(0.3380423917429695273 + 0.0j); formula pi*log(phi)/(2*sqrt(5))= 0.3380423917429695273; diff=0.0
+
+==============================================================================
+PART 2. EXACT SPECIAL VALUES (CM CUSP FORMS, THETA, CLASS-GROUP)
+==============================================================================
+
+CM cusp-form central values (arithmetic normalization L(s)=sum a_n n^-s):
+  L(2, 9.4.a.a=eta(3z)^8)       = 0.7599657499933076359136227
+  Gamma(1/3)^9/(96 pi^4)       = 0.7599657499933076359136227
+  absolute difference           = 4.5278e-71
+  L(1, 32.2.a.a=eta(4z)^2eta(8z)^2) = 0.6555143885730299526162099
+  Gamma(1/4)^2/(8 sqrt(2 pi))  = 0.6555143885730299526162099
+  absolute difference           = 0.0
+  In the cusp-paper normalized convention L_paper(s)=L_arith(s+(k-1)/2),
+  these are the central values L_paper(1/2, 9.4.a.a) and L_paper(1/2, 32.2.a.a).
+
+Negative primitive theta values Z_L^prim(-n)=Z_L(-n)/zeta(-2n):
+  A2^{prim}(-2) = 2*pi**2*zeta(3)/(9*zeta(5))  ~= 2.54251637813656
+  D4^{prim}(-2) = 7*pi**2*zeta(3)/(30*zeta(5))  ~= 2.66964219704339
+  D4^{prim}(-3) = pi**2*zeta(5)/(5*zeta(7))  ~= 2.0298654375687
+  D4^{prim}(-1) = 3  ~= 3.0
+  E6^{prim}(-2) = -9 + pi**2*zeta(3)/zeta(5)  ~= 2.44132370161452
+  E8^{prim}(-2) = 10*pi**2*zeta(3)/(63*zeta(5))  ~= 1.8160831272404
+  E8^{prim}(-1) = 30*zeta(5)/(pi**2*zeta(3))  ~= 2.6220742269329
+  E8^{prim}(-3) = 1  ~= 1.0
+  derivative-form checks (max residual): 3.6223e-71
+
+Delta arithmetic critical values L(n,Delta), n=4..8:
+  L(4,Delta) = 0.501617647510902215
+  L(5,Delta) = 0.666709188434003644
+  L(6,Delta) = 0.792122838646030569
+  L(7,Delta) = 0.877354125388660916
+  L(8,Delta) = 0.930707030298126094
+  ratios L(n)/L(6) numeric: 4:0.6332573978, 5:0.8416739878, 6:1.0, 7:1.107598573, 8:1.174952905
+  PSLQ [Lambda(4), Lambda(6)] -> [-4, 5]
+  PSLQ [Lambda(8), Lambda(6)] -> [-4, 5]
+  Lambda(5)=Lambda(7) holds to 1.769e-74 (functional equation)
+  (functional equation gives Lambda(4)=Lambda(8), Lambda(5)=Lambda(7);
+   Manin period relation gives Lambda(4)/Lambda(6)=5/4 numerically.)
+
+==============================================================================
+PART 3. FINITE-DIMENSIONAL COMPANION SPECTRUM OF GENUS-2 P_0 DENOMINATOR
+==============================================================================
+denominator degree = 42
+number of factors = 8; factor degrees = [1, 2, 2, 2, 3, 8, 8, 16]
+  radius        1: predicted  3, numerical count  3, max | |x|-r | = 0.00e+00
+  radius 3^{-1/2}: predicted  4, numerical count  4, max | |x|-r | = 1.11e-16
+  radius 3^{-1/3}: predicted  3, numerical count  3, max | |x|-r | = 3.33e-16
+  radius 3^{-1/8}: predicted 32, numerical count 32, max | |x|-r | = 1.11e-15
+companion matrix dimension = 42; charpoly equals monic denominator polynomial: True
+Spectrum interpretation: 32 roots on |x|=3^{-1/8} are the scaled Frobenius
+eigenvalues beta^{-1/4} (16 from P_C(x^4), 16 from the two L_C(x^4,chi));
+10 roots on |x|=1,3^{-1/2},3^{-1/3} are universal geometric/local poles.
+This is an exact finite-dimensional linear-algebra invariant of the rational
+function P_0(x), not a quantum Hamiltonian or finite model of infinite spectra.
+
+Done.

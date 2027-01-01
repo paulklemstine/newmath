@@ -1,0 +1,378 @@
+ROUND20 CATALOG SCAN (read-only)
+dir files lines decls sorry axiom native_decide
+Applications 498 100941 6840 1 2 20
+Novelty 990 210354 13852 6 5 73
+Physics 409 85108 5634 2 1 40
+Geometry 547 104255 7736 3 1 176
+Combinatorics 308 71893 4889 2 4 11
+Probability 534 108976 6540 4 1 27
+Cryptography 398 77264 5574 16 1 16
+Tropical 316 59086 4414 0 2 11
+EML 47 7201 740 0 0 31
+Logic 258 62128 4686 5 5 18
+Shared 398 75629 5244 2 0 20
+Speculative 209 42017 3064 108 1 224
+MachineLearning 426 98634 6817 2 0 18
+TOTAL 5338 1103486 76030 151 23 685
+
+exact-duplicate groups: 176; files in groups: 424
+files containing sorry/axiom token: 161
+filename keyword matches: 319
+
+Top duplicate groups:
+9 Probability/Softplus_zero.lean ...
+9 Probability/NeuralCoding/Softplus_zero.lean ...
+7 Applications/PrimePersistentHomology.lean ...
+7 Novelty/FibonacciGcdSynchronization.lean ...
+6 Geometry/CarmichaelComposite.lean ...
+5 Applications/One_plus_exp_pos.lean ...
+5 Novelty/Fib_gcd_identity.lean ...
+4 Applications/CollisionFactoringSynthesis.lean ...
+
+Files with sorry/axiom (first 25):
+5 0 Speculative/AutoResearch/KleinFourClassField.lean
+4 0 Probability/NumberTheory/ErdosRenyiThreshold.lean
+2 0 Cryptography/UniversalPosets/Bounds.lean
+1 1 Logic/ProvabilityLogic/SelfSoundSystems.lean
+0 2 Novelty/ArithmetizedQFTReflection.lean
+2 0 Speculative/AutoResearch/MachineLearning/PACBayes/KLProperties.lean
+2 0 Speculative/AutoResearch/NeuroSymbolicRLHFObjective.lean
+1 1 Speculative/AutoResearch/RetrocausalHeyting.lean
+1 0 Applications/AdjacentSumPolytopes/Arctangent.lean
+0 1 Applications/JokeSurpriseUniqueness.lean
+0 1 Applications/ProofDAG/Acyclicity.lean
+1 0 Combinatorics/BabelCodeasanovelmathematicalstructure/SalvagedBest.lean
+1 0 Combinatorics/Hilbert6AxiomatizationofPhysics/SalvagedBest.lean
+0 1 Combinatorics/ModalFrameCounting.lean
+0 1 Combinatorics/ModalFrameCycleAxioms.lean
+0 1 Combinatorics/ModalFrameDefinability.lean
+0 1 Combinatorics/TransferReachability.lean
+0 1 Cryptography/BLSAggregate.lean
+1 0 Cryptography/FactoringBarriers/APCoverReduction.lean
+1 0 Cryptography/FactoringBarriers/DegreeFour.lean
+1 0 Cryptography/FactoringBarriers/DimensionalClosure.lean
+1 0 Cryptography/FactoringBarriers/HarveyFloor.lean
+1 0 Cryptography/FactoringBarriers/LehmanPairs.lean
+1 0 Cryptography/FactoringBarriers/MultiplierDoubling.lean
+1 0 Cryptography/FactoringBarriers/NoFreeSearch.lean
+
+High-signal filename matches (selected):
+Applications/AdjacentSumPolytopes/AperiodicDensity.lean
+Applications/AdjacentSumPolytopes/Determinant.lean
+Applications/AdjacentSumPolytopes/Periodicity.lean
+Applications/Algebra/BraidWrithe.lean
+Applications/BerggrenTrees/BerggrenAux.lean
+Applications/BettiWhittaker/PeriodAlgebra.lean
+Applications/CakeModuli/ModuliDimension.lean
+Applications/Combinatorics/TropicalModuliDimension.lean
+Applications/Consciousness/SelfModelLattice.lean
+Applications/DiophantineLatticeSpectral.lean
+Applications/GraphTheory/ImpossibleFiguresFirstCohomology.lean
+Applications/HyperbolicNumberTheory/CayleyPythagoreanBridge.lean
+Applications/HyperbolicNumberTheory/ModularOrbit.lean
+Applications/IsingModel/TransferMatrix.lean
+Applications/LFunctionUniverse/PeriodicUniverse.lean
+Applications/LFunctionUniverse/SelbergCensus.lean
+Applications/Langlands/IdeleClassGroup.lean
+Applications/MaxDeterminant4x4.lean
+Applications/ModalFractionTransfer.lean
+Applications/PosetTheory/SiegelWeilE8ThetaContrarian.lean
+Applications/Pythagorean/FibonacciPythagoreanTriples.lean
+Applications/Pythagorean/RankLatticeMorphism.lean
+Applications/SiegelWeilE8ThetaContrarian.lean
+Applications/TheoremNetworks/FlagComplex.lean
+Combinatorics/BerggrenCongruent.lean
+Combinatorics/BerggrenCongruentDefs.lean
+Combinatorics/BerggrenCongruentDescent.lean
+Combinatorics/BerggrenCongruentElliptic.lean
+Combinatorics/BerggrenCongruentFermat.lean
+Combinatorics/BerggrenCongruentGenocchi.lean
+Combinatorics/BerggrenCongruentGrowth.lean
+Combinatorics/BerggrenCongruentMain.lean
+Combinatorics/BerggrenCongruentTwo.lean
+Combinatorics/CWorldModalTransfer.lean
+Combinatorics/EllipticLabNotes.lean
+Combinatorics/EllipticModP.lean
+Combinatorics/EllipticPointCount.lean
+Combinatorics/EllipticSecondMoment.lean
+Combinatorics/EllipticVerticalMoment.lean
+Combinatorics/EnergyAscentBerggrenLetters.lean
+Combinatorics/EnergyAscentPellSpine.lean
+Combinatorics/FranklLattice.lean
+Combinatorics/Hyperelliptic.lean
+Combinatorics/Jacobian.lean
+Combinatorics/MagnitudeMirrorTransfer.lean
+Combinatorics/PowerSumCarmichaelPeriod.lean
+Combinatorics/ThreeQubitHyperdeterminant.lean
+Combinatorics/TransferReachability.lean
+Cryptography/BB84/ThresholdContinuedFraction.lean
+Cryptography/Berggren3Adic/LadicFlag.lean
+Cryptography/BerggrenModular/Modular.lean
+Cryptography/BerggrenTrees/BerggrenFreeMonoid.lean
+Cryptography/FactoringBarriers/UMWCoveringFrontier.lean
+Cryptography/IsogenySIDH/ModularTwoIsogeny.lean
+Cryptography/KnotAndBraidTheory/BraidGroup.lean
+Cryptography/LWE/LatticeProblems.lean
+Cryptography/LatticePointEnumerator.lean
+Cryptography/LatticePointExamples.lean
+Cryptography/LatticePointFourier.lean
+Cryptography/LatticePointUniqueness.lean
+Cryptography/LogisticMapChaos.lean
+Cryptography/MarkoffTransfer/BerggrenMarkoffTransfer.lean
+Cryptography/MarkoffTransfer/SilverBranchTransfer.lean
+Cryptography/PerNPredictor/TransferRegression.lean
+Cryptography/PosetTheory/BerggrenGreenIncomparability.lean
+Cryptography/Price2Adic/BerggrenContrast.lean
+Cryptography/TernaryReversible/Periodicity.lean
+Cryptography/Transreal/PoleTransfer.lean
+Cryptography/Transreal/Transfer.lean
+Cryptography/WeilPairingDeterminant.lean
+EML/SPBExtended/BerggrenGenesis.lean
+EML/SPBExtended/LatticeTreeCorrespondence.lean
+Geometry/BerggrenRamanujan.lean
+Geometry/CakeModuli.lean
+Geometry/FlagComplex.lean
+Geometry/HyperbolicBerggrenBranchExact.lean
+Geometry/HyperbolicBerggrenDensity.lean
+Geometry/HyperbolicBerggrenGeodesics.lean
+Geometry/HyperbolicBerggrenGeodesicsII.lean
+Geometry/HyperbolicBerggrenResidual.lean
+Geometry/HyperbolicBerggrenSandwichExact.lean
+Geometry/HyperbolicBerggrenTreeDepth.lean
+Geometry/InformationTheory/AperiodicMonotile.lean
+Geometry/KernelPatterns/BraidFlats.lean
+Geometry/KnotTheory/AlexanderLatticePaths.lean
+Geometry/MissingDataCohomology.lean
+Geometry/PadicBerggrenDynamics.lean
+Geometry/PadicBerggrenNullCone.lean
+Geometry/PadicBerggrenOrbits.lean
+Geometry/PadicBerggrenParity.lean
+Geometry/PowerSumCarmichaelPeriod.lean
+Geometry/PythagoreanHydra/BerggrenAddress.lean
+Geometry/PythagoreanHydra/BerggrenDescent.lean
+Geometry/PythagoreanHydra/PythagoreanHydra.lean
+Geometry/RamseyTheory/CliqueComplexFlag.lean
+Geometry/RamseyTheory/MissingDataCohomology.lean
+Geometry/SchubertCalculus/FlagCount.lean
+Geometry/SchubertCalculus/FlagVariety.lean
+Geometry/SchubertCalculus/Flags.lean
+Geometry/SchubertCalculus/GeneralFlags.lean
+Geometry/SingularModuliBarrier.lean
+Geometry/SingularModuliCore.lean
+Geometry/SingularModuliMultiPrime.lean
+Geometry/Stereographic/ModularPeriodicity.lean
+Geometry/TaxicabRationalTransfer.lean
+Geometry/Teichmuller/ModuliSpace.lean
+Logic/AlmostLossless/Hashing.lean
+Logic/BerggrenAbcQuality.lean
+Logic/BerggrenAbcSpectrum.lean
+Logic/KneeLatticeHomomorphism.lean
+Logic/Multiverse/PMorphismTransfer.lean
+Logic/NeuralCoding/BettiWhittakerPeriods.lean
+Logic/NumberTheory/ModularComposition.lean
+Logic/PosetTheory/BelnapBilattice.lean
+Logic/QuantumSystems/QuantumBerggrenSuperposition.lean
+MachineLearning/BerggrenAudit.lean
+MachineLearning/BerggrenBoundaryHecke.lean
+MachineLearning/BerggrenBoxAudit.lean
+MachineLearning/BerggrenBoxDensity.lean
+MachineLearning/BerggrenBoxExact.lean
+MachineLearning/BerggrenBoxRatio.lean
+MachineLearning/BerggrenBranchGrowth.lean
+MachineLearning/BerggrenChargeQuantization.lean
+MachineLearning/BerggrenCoprimeSieve.lean
+MachineLearning/BerggrenEuclidParam.lean
+MachineLearning/BerggrenEvenLatticeEmbedding.lean
+MachineLearning/BerggrenGeneratorTypes.lean
+MachineLearning/BerggrenGeodesicDichotomy.lean
+MachineLearning/BerggrenHolyConstruction.lean
+MachineLearning/BerggrenHolyRigidity.lean
+MachineLearning/BerggrenHorocycleStars.lean
+MachineLearning/BerggrenHyperbolicStars.lean
+MachineLearning/BerggrenLorentzReflections.lean
+MachineLearning/BerggrenNiemeierMoonshine.lean
+MachineLearning/BerggrenSilverUnits.lean
+MachineLearning/BerggrenSpineBinet.lean
+MachineLearning/BerggrenSplitPrimeSpectrum.lean
+MachineLearning/BerggrenSpokeIndex.lean
+MachineLearning/BerggrenStarMultiplicity.lean
+MachineLearning/BerggrenTraceField.lean
+MachineLearning/BerggrenTreeCompleteness.lean
+MachineLearning/BerggrenTreeFreeness.lean
+MachineLearning/BerggrenTreeStars.lean
+MachineLearning/BerggrenUnitLocus.lean
+MachineLearning/CASpacetimeAperiodicity.lean
+MachineLearning/GoldenMeanChaos.lean
+MachineLearning/GoldenMeanPeriodicCensus.lean
+MachineLearning/GoldenMeanZeta.lean
+MachineLearning/HigherPythagorean/BerggrenBridge.lean
+MachineLearning/LFunctions/IharaZetaDefs.lean
+MachineLearning/NumberTheory/SymmetryTransfer.lean
+MachineLearning/PRNGBerlekampMassey.lean
+MachineLearning/PRNGCompressionBound.lean
+MachineLearning/PRNGCompressionCore.lean
+MachineLearning/PRNGCompressionDepth.lean
+MachineLearning/PRNGCompressionRates.lean
+MachineLearning/PRNGCompressionUniversal.lean
+MachineLearning/PRNGSeedDetection.lean
+MachineLearning/PRNGSeedRecoveryLCG.lean
+MachineLearning/PRNGSeedRecoveryLFSR.lean
+MachineLearning/PosetTheory/FiniteGroupPeriodicLaw.lean
+MachineLearning/SheafCohomologyRobustness/Cohomology.lean
+Novelty/ArgumentationMeetSemilattice.lean
+Novelty/AsaiPeriodicOptimal.lean
+Novelty/AttentionTransitionTransfer.lean
+Novelty/BakryEmeryLattice.lean
+Novelty/BerggrenCausalSet.lean
+Novelty/BerggrenCausalSetBoundary.lean
+Novelty/BerggrenCausalSetGeometry.lean
+Novelty/BerggrenCausalSetPell.lean
+Novelty/BerggrenCausalSetPhysics.lean
+Novelty/BerggrenCausalSetSummary.lean
+Novelty/BerggrenTreeCounting.lean
+Novelty/BerggrenTreeCriticalLine.lean
+Novelty/BerggrenTreeHyperbolicSubtree.lean
+Novelty/BerggrenTreePrimeHypotenuse.lean
+Novelty/BerggrenTreeSilverGrowth.lean
+Novelty/BerggrenTreeSilverResidues.lean
+Novelty/BerggrenTreeZetaAbscissa.lean
+Novelty/BerggrenTreeZetaCore.lean
+Novelty/ConsistencyTransferSharpness.lean
+Novelty/DeterminantSpectrum.lean
+Novelty/DiophantineLatticeCharacteristic.lean
+Novelty/DiophantineLatticeCompleteSquare.lean
+Novelty/DiophantineLatticeExactOrder.lean
+Novelty/DiophantineLatticeGapSpectrum.lean
+Novelty/DiophantineLatticeMultiplicity.lean
+Novelty/DiophantineLatticeReduction.lean
+Novelty/DiophantineLatticeShiftedTheta.lean
+Novelty/DiophantineLatticeSpectralGap.lean
+Novelty/DiophantineLatticeTorsionGap.lean
+Novelty/DiophantineLatticeWeightEnumerator.lean
+Novelty/ECAFixedVarietyPeriodThree.lean
+Novelty/ECAPeriodicPointLattice.lean
+Novelty/ECARule30Chaos.lean
+Novelty/EquidistantBIBDPellObstruction.lean
+Novelty/FranklLattice.lean
+Novelty/GCDMomentFactorisationLattice.lean
+Novelty/GraphZetaGlobalRH.lean
+Novelty/HeightSpectrumTransfer.lean
+Novelty/HyperbolicBerggrenSilverGrowth.lean
+Novelty/IharaZeta.lean
+Novelty/IharaZetaRamanujanRH.lean
+Novelty/ImaginaryQuadraticPrimeZeta.lean
+Novelty/ImaginaryQuadraticPrimeZetaGeneral.lean
+Novelty/ImpossibleFiguresCohomology.lean
+Novelty/KappaCellPeriod.lean
+Novelty/KleinFourEllipticStructure.lean
+Novelty/LFunctions/SelbergClassCensus.lean
+Novelty/Lattice.lean
+Novelty/NonstandardTransfer.lean
+Novelty/PellSpineApparition.lean
+Novelty/PellSpineCompanionDivisibility.lean
+Novelty/PellSpineCore.lean
+Novelty/PellSpineDivisibility.lean
+Novelty/PellSpineFermatLaw.lean
+Novelty/PellSpinePythagorean.lean
+Novelty/PellSpineSilverUnit.lean
+Novelty/PellSpineUnitGroup.lean
+Novelty/PowerSumGCDLattice.lean
+Novelty/PrimeZetaAbscissa.lean
+Novelty/QuadraticHecke.lean
+Novelty/RamanujanRhoMockTheta.lean
+Novelty/RigidCY3Modularity.lean
+Novelty/SiegelWeilE8Theta.lean
+Novelty/SiegelWeilE8ThetaDeepening.lean
+Novelty/SiegelWeilE8ThetaMoebius.lean
+Novelty/StrangeAttractorPeriodic.lean
+Novelty/StrangeAttractorPeriodicGrowth.lean
+Novelty/StrangeAttractorZeta.lean
+Novelty/TransferPreorderRealization.lean
+Novelty/WangStripeAperiodicity.lean
+Novelty/WeightMonodromyCohomologyAlgebra.lean
+Novelty/ZetaModularity.lean
+Physics/Chaos/ChaosExtensions.lean
+Physics/DiophantineLatticeBinaryEnumerator.lean
+Physics/DiophantineLatticeCoveringRadius.lean
+Physics/DiophantineLatticeRankTwoStrict.lean
+Physics/GradedTransitivityPeriodic.lean
+Physics/HigherPythagorean/BerggrenBridge.lean
+Physics/HigherPythagoreanTrees/PellQuintuples.lean
+Physics/NavierStokes/ModeTransfer.lean
+Physics/PlanckFoamCovering.lean
+Physics/PosetTheory/PeriodicTableSpectral.lean
+Physics/Quantum/BerggrenLorentzSim.lean
+Physics/Quantum/QuantumBerggrenSuperposition.lean
+Physics/QuantumCayleyDeterminant.lean
+Physics/QuantumDoubleBraided.lean
+Physics/QuantumGroupDeterminant.lean
+Physics/QuantumSL2Braiding.lean
+Physics/TernaryPythagoreanTrees/Berggren.lean
+Probability/CollatzBerggrenBranching.lean
+Probability/CollatzBerggrenCycleBounds.lean
+Probability/CollatzBerggrenFibre.lean
+Probability/CollatzBerggrenRigidity.lean
+Probability/CollatzBerggrenWordIdentity.lean
+Probability/HigherPythagorean/BerggrenBridge.lean
+Probability/IsingChainPeriodic.lean
+Probability/JacobianCore.lean
+Probability/MarkovAperiodicSpectrum.lean
+Probability/Moduli.lean
+Probability/PRNGBerlekampMassey.lean
+Probability/PRNGClassifier.lean
+Probability/PRNGComplexityHierarchy.lean
+Probability/PRNGEnumerationL1.lean
+Probability/PRNGEvidence.lean
+Probability/PRNGLCGFingerprint.lean
+Probability/PRNGLFSRDetection.lean
+Probability/PRNGLinearComplexity.lean
+Probability/PRNGNoiseTolerance.lean
+Probability/PRNGRecoveryAlgorithm.lean
+Probability/PRNGRouterCapacity.lean
+Probability/PRNGSeedRecovery.lean
+Probability/PRNGTwoLSharpness.lean
+Probability/PRNGZeroSeedBound.lean
+Shared/BerggrenTQC/BoundaryBraiding.lean
+Shared/BerggrenTQC/BraidObstruction.lean
+Shared/BerggrenTQC/IsingBraiding.lean
+Shared/CFPeriodNull.lean
+Shared/ChebotarevGeodesicTransfer.lean
+Shared/EntropyLatticeCrypto.lean
+Shared/GilbertLatticeBasic.lean
+Shared/GilbertLatticeConnectivity.lean
+Shared/GilbertLatticeConstructions.lean
+Shared/GilbertLatticeCriticalRadii.lean
+Shared/GilbertLatticeDiagonalCut.lean
+Shared/GilbertLatticeLowerBound.lean
+Shared/GilbertLatticeSumTwoSquares.lean
+Shared/GilbertLatticeSummary.lean
+Shared/GilbertLatticeZigzag.lean
+Shared/HalfPeriodDigitSum.lean
+Shared/HalfPeriodMidy.lean
+Shared/HigherPythagorean/BerggrenBridge.lean
+Shared/KnotAndBraidTheory/TL_Braid_Local.lean
+Shared/LFunctions/SelbergClassCensus.lean
+Shared/LanglandsTensorTransfer.lean
+Shared/ModularCayley/MatrixModularAction.lean
+Shared/MoonshineTauHecke.lean
+Shared/PoleOrderObstructionLattice.lean
+Shared/PosetTheory/HalfPeriodMidy.lean
+Shared/SelbergClassCensus.lean
+Shared/SolomonZeta/PadicLattice.lean
+Shared/SolomonZeta/SubspaceLattice.lean
+Shared/Stoneweierstrasslattice/StoneWeierstrassLattice.lean
+Shared/ToposSubobjectLattice.lean
+Speculative/AbstractAlgebra/PisanoPeriodFactoring.lean
+Speculative/AutoResearch/BerggrenFactoring.lean
+Speculative/AutoResearch/RLHFBooleanLattice.lean
+Speculative/AutoResearch/RLHFSupermodularFKG.lean
+Speculative/AutoResearch/RLHFSymbolicConstraintLattice.lean
+Speculative/AutoResearch/SingleForbiddenMinorLattice.lean
+Speculative/BerggrenTrees/BerggrenPellComplete.lean
+Speculative/Berggrenfreesemigroup/BerggrenFreeSemigroup.lean
+Speculative/NumberTheory/BerggrenDescentComplete.lean
+Speculative/NumberTheory/SelbergSieveWeight.lean
+Speculative/NumberTheory/ZetaQuantumGroup.lean
+Tropical/Algebra/Tropical_Hecke_Eigenvalue_Certificate_for_Neural_Network_Robustness.lean
+Tropical/AnalogyConceptLattice.lean
+Tropical/Round7DigitLattice.lean

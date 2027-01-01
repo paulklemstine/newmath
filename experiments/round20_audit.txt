@@ -1,0 +1,87 @@
+B  124 Algebra/BerggrenPellComplete.lean                                 decls= 40 native_decide=32
+-   26 Algebra/BerggrenPriceInterlock.lean                               decls=  0 
+-   55 Algebra/BerggrenPriceInterlock/Classification.lean                decls=  2 
+-  151 Algebra/BerggrenPriceInterlock/Core.lean                          decls= 15 
+-  264 Algebra/BerggrenPriceInterlock/Interlock.lean                     decls= 30 decide=6
+-  199 Algebra/BerggrenPriceInterlock/NNode.lean                         decls= 21 
+-  144 Algebra/BerggrenPriceInterlock/Orthogonality.lean                 decls= 10 decide=1
+-   74 Algebra/BerggrenPriceInterlock/RatioLaw.lean                      decls=  4 
+-  265 Algebra/BerggrenPriceInterlock/Trees.lean                         decls= 26 
+-  104 Algebra/BerggrenTrees/Parent_hyp_lt.lean                          decls= 11 
+-  132 Algebra/ClassGroupDialBoundary.lean                               decls= 11 decide=2
+-  108 Algebra/ClassGroupDialTensor.lean                                 decls=  7 
+-  528 Algebra/ClassGroupResidueDial.lean                                decls= 50 decide=15
+-  267 Algebra/ClassGroupResidueDialD84.lean                             decls= 29 decide=15
+-  349 Algebra/HilbertClassFieldDescent.lean                             decls= 26 
+-   84 Algebra/HilbertClassFieldIntermediate.lean                        decls=  7 
+-  117 Algebra/HilbertClassFieldLanglands.lean                           decls= 11 
+-  110 Algebra/IdealClassGroupBridge.lean                                decls=  5 
+-  184 Algebra/MixedClassGroupCount.lean                                 decls= 10 decide=2
+-  364 Algebra/PGLQuotient/CuspTail.lean                                 decls= 14 
+-  245 Algebra/PGLQuotient/HeightThreshold.lean                          decls= 15 
+-  409 Algebra/PGLQuotient/HeightZetaGeneral.lean                        decls= 13 
+-  233 Algebra/PGLQuotient/HeightZetaRankTwo.lean                        decls= 13 decide=3
+-  228 Algebra/PGLQuotient/OpenStratum.lean                              decls= 10 
+-  336 Algebra/PGLQuotient/TwistedWeight.lean                            decls= 26 
+-  268 Algebra/PGLQuotient/VertexModel.lean                              decls= 30 
+-  110 Algebra/PGLQuotient/VertexVolumeConsistency.lean                  decls= 10 
+-  202 Algebra/PGLQuotient/VertexVolumeGeneral.lean                      decls=  8 
+-  249 Algebra/PGLQuotient/VertexVolumeRankThree.lean                    decls= 16 decide=7
+-  290 Algebra/PGLQuotient/VolumeAlgebra.lean                            decls= 28 
+-  238 Algebra/ReciprocalZeroHarmonics/Convergence.lean                  decls= 12 
+-  227 Algebra/ReciprocalZeroHarmonics/Core.lean                         decls= 25 
+-  178 Algebra/ReciprocalZeroHarmonics/GraphOperations.lean              decls= 11 
+-  124 Algebra/ReciprocalZeroHarmonics/PrimeChords.lean                  decls= 11 
+-  183 Algebra/ReciprocalZeroHarmonics/Rationality.lean                  decls= 10 decide=1
+-  100 Algebra/ReciprocalZeroHarmonics/WindowDichotomy.lean              decls=  3 
+-   32 Algebra/SublevelZeroEqDivisors/Sublevel_zero_eq_divisors.lean     decls=  4 
+B  196 Algebra/WittenZetaLeadingResidue.lean                             decls= 17 decide=1
+-  105 Applications/Langlands/EisensteinPole.lean                        decls=  3 
+B  138 Applications/Langlands/IdeleClassGroup.lean                       decls=  8 decide=1
+B  122 Applications/NahmSums/Discriminant.lean                           decls=  6 decide=1
+-   74 Applications/NahmSums/DiscriminantSet.lean                        decls=  2 decide=1
+-   83 Applications/NahmSums/QPochhammer.lean                            decls=  5 
+-  286 Bridges/MetrizedJacobian.lean                                     decls= 11 decide=12
+-  366 Combinatorics/Jacobian.lean                                       decls= 35 
+-  153 Computation/BerggrenAlignmentClasses.lean                         decls=  7 
+-  134 Computation/BerggrenGeodesicCensus.lean                           decls=  4 
+-  262 Computation/BerggrenHorocycleGap.lean                             decls= 18 
+B  695 Computation/BerggrenHyperbolicGeodesics.lean                      decls= 63 
+-  267 Computation/BerggrenLinePencil.lean                               decls= 16 
+B  258 Computation/BerggrenPellClassification.lean                       decls= 16 
+-  375 Computation/BerggrenRationalLines.lean                            decls= 25 
+-  313 Computation/BerggrenSquareDiscriminant.lean                       decls= 10 
+-  376 Computation/BerggrenZetaAbscissa.lean                             decls= 27 
+-  441 Computation/BerggrenZetaCounting.lean                             decls= 23 decide=1
+-  236 Computation/BerggrenZetaLegs.lean                                 decls= 29 
+B  387 Computation/BerggrenZetaSeeds.lean                                decls= 30 
+-  347 Computation/BerggrenZetaSilver.lean                               decls= 42 
+-  175 Computation/BerggrenZetaTauberian.lean                            decls=  8 
+-  125 MachineLearning/LFunctions/IharaZetaDefs.lean                     decls= 14 
+-  198 Novelty/DiophantineLatticeShiftedTheta.lean                       decls= 14 
+-  309 Novelty/EisensteinRepresentation.lean                             decls=  7 native_decide=1 decide=1
+B  163 Novelty/FunctionalEquationPrimitivity.lean                        decls=  8 decide=4
+B  159 Novelty/FunctionalEquationPrimitivityDeep.lean                    decls=  7 
+-  297 Novelty/GaussianRigidCM.lean                                      decls= 11 native_decide=1 decide=1
+B  105 Novelty/HilbertClassFieldReciprocity.lean                         decls=  6 decide=1
+-  213 Novelty/IharaZeta.lean                                            decls= 12 native_decide=1 decide=8
+-  212 Novelty/IharaZetaRamanujanRH.lean                                 decls=  7 decide=4
+-  147 Novelty/ImaginaryQuadraticPrimeZeta.lean                          decls=  9 
+-  166 Novelty/ImaginaryQuadraticPrimeZetaGeneral.lean                   decls= 11 
+-  272 Novelty/LFunctions/SelbergClassCensus.lean                        decls= 30 decide=5
+-  119 Novelty/QuadraticHecke.lean                                       decls=  6 decide=4
+-  273 Novelty/SiegelWeilE8Theta.lean                                    decls= 19 decide=18
+-  290 Novelty/SiegelWeilE8ThetaDeepening.lean                           decls= 18 decide=20
+-  197 Novelty/SiegelWeilE8ThetaMoebius.lean                             decls= 15 admit=1 decide=5
+-  101 Novelty/ZetaModularity.lean                                       decls=  8 decide=1
+-  128 NumberTheory/ClassFieldTransfer.lean                              decls=  8  STALE:Catalog.NumberTheory.HilbertClassFieldDescent
+-  116 NumberTheory/CyclicClassGroupDescent.lean                         decls=  4  STALE:Catalog.NumberTheory.HilbertClassFieldDescent
+-  304 NumberTheory/ElementaryAbelianClassField.lean                     decls= 23 decide=6 STALE:Catalog.NumberTheory.HilbertClassFieldDescent,Catalog.NumberTheory.SubspaceCounting
+-  349 NumberTheory/HilbertClassFieldDescent.lean                        decls= 26  STALE:Catalog.NumberTheory.HilbertClassFieldIntermediate
+-   84 NumberTheory/HilbertClassFieldIntermediate.lean                   decls=  7  STALE:Catalog.NumberTheory.HilbertClassFieldLanglands
+-  117 NumberTheory/HilbertClassFieldLanglands.lean                      decls= 11  STALE:Catalog.Novelty.HilbertClassFieldReciprocity,Catalog.Algebra.IdealClassGroupBridge
+-  362 NumberTheory/KleinFourClassField.lean                             decls= 32 decide=16 STALE:Catalog.NumberTheory.HilbertClassFieldDescent
+-  186 NumberTheory/OrientedZeta.lean                                    decls= 14  STALE:Catalog.NumberTheory.Zeta
+-  550 NumberTheory/SpectralZeta.lean                                    decls= 42 decide=3 STALE:Catalog.NumberTheory.Zeta,Catalog.NumberTheory.OrientedDouble
+-  170 NumberTheory/Zeta.lean                                            decls= 12  STALE:Catalog.NumberTheory.Factorization
+-   72 Speculative/NumberTheory/ZetaQuantumGroup.lean                    decls= 10 decide=1

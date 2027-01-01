@@ -1,0 +1,23 @@
+{
+  "theorem_id": "fe2b17e9-d9cc-4380-a904-e56ee4d55d14",
+  "theorem_name": "Titchmarsh.perronKernel_error_le",
+  "theorem_title": "Perron kernel: $\\frac{1}{2\\pi i}\\int_{2-iT}^{2+iT}y^s\\,\\frac{ds}{s}$ approximates $\\mathbf 1_{y>1}$",
+  "status": "Proved",
+  "formal_statement": "namespace Titchmarsh\n\ntheorem perronKernel_error_le :\n    \u2203 K : \u211d, 0 \u2264 K \u2227 \u2200 y : \u211d, 0 < y \u2192 y \u2260 1 \u2192 \u2200 T : \u211d, 1 \u2264 T \u2192\n      \u2016Weil.perronIntegral (fun _ => 1) y 2 T - (if 1 < y then 1 else 0)\u2016 \u2264\n        K * y ^ 2 * (1 + 1 / |Real.log y|) / T := by sorry\n\nend Titchmarsh",
+  "natural_language_statement": "For $y>0$ and $T\\ge1$, let\n\n$$\nI(y,T)=\\frac{1}{2\\pi i}\\int_{2-iT}^{2+iT}\\frac{y^{s}}{s}\\,ds\n$$\n\nbe the truncated Perron integral on the line $\\operatorname{Re}s=2$, and let $\\delta(y)=1$ if $y>1$ and $\\delta(y)=0$ if $0<y<1$. There is an absolute constant $K\\ge0$ such that for all $y>0$ with $y\\ne1$ and all $T\\ge1$\n\n$$\n\\bigl|I(y,T)-\\delta(y)\\bigr|\\le K\\,\\frac{y^{2}}{T}\\left(1+\\frac{1}{|\\log y|}\\right).\n$$\n\nThis is the kernel estimate behind every truncated Perron formula. It is a slightly weakened form of the classical bound $|I(y,T)-\\delta(y)|\\le y^{c}/(\\pi T|\\log y|)$ (Davenport, *Multiplicative Number Theory*, Ch. 17, Lemma, with $c=2$; Titchmarsh\u2013Heath-Brown, proof of Lemma 3.12). It yields Perron's formula for any Dirichlet series with bounded coefficients when summed over $y=x/n$.\n\n**Formalization Note.** $I(y,T)$ is the platform definition `Weil.perronIntegral (fun _ => 1) y 2 T`, the integral over $t\\in[-T,T]$ of $y^{2+it}/(2+it)$, normalized by $1/(2\\pi)$.",
+  "created_at": "2026-11-20T23:29:56.389585+00:00",
+  "vote_count": 0,
+  "tags": [
+    "analytic-number-theory",
+    "contour-integration",
+    "perron-formula"
+  ],
+  "preamble": "import Definitions.Def_Weil_perron\nimport Mathlib.Analysis.SpecialFunctions.Log.Basic",
+  "source": "H. Davenport, Multiplicative Number Theory, 3rd ed., GTM 74, Chapter 17, Lemma (p. 105), with c = 2 (weakened constant form); E. C. Titchmarsh, The Theory of the Riemann Zeta-function, 2nd ed. rev. Heath-Brown, proof of Lemma 3.12, pp. 60-61. https://sites.math.rutgers.edu/~zeilberg/EM18/TitchmarshZeta.pdf",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [],
+  "readback": null
+}

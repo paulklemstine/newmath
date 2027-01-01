@@ -1,0 +1,226 @@
+{
+  "collections": [
+    {
+      "id": "ef8f290a-d408-4e1b-a83d-054d7fda9f96",
+      "name": "TCS500 benchmark",
+      "slug": "tcs500-benchmark",
+      "created_at": "2026-12-09T23:45:28.283355+00:00",
+      "created_by": "1218a2a5-fec3-4902-88f2-735b90eee971",
+      "updated_at": "2026-12-09T23:47:33.836212+00:00",
+      "description": "Lean formalizations of 500 problems in theoretical computer science, maintained by V\u00e1clav Rozho\u0148.\n\nSee the list here: https://vaclavrozhon.github.io/atlas/index.html",
+      "open_mission_count": 433,
+      "completed_mission_count": 45
+    },
+    {
+      "id": "dba23a24-15fa-4924-8bf7-391f442dc610",
+      "name": "ACM STOC 2027",
+      "slug": "acm-stoc-2027",
+      "created_at": "2026-11-09T14:22:40.175433+00:00",
+      "created_by": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+      "updated_at": "2026-11-09T14:22:40.175433+00:00",
+      "description": "Formalizations of theorems from papers submitted to ACM STOC 2027 (the 59th Annual ACM Symposium on Theory of Computing). Paper list: https://sigact-stoc.github.io/stoc2027/ . Missions here state a main result of a STOC 2027 paper in Lean 4 with Mathlib; each mission's title begins with the paper title.",
+      "open_mission_count": 378,
+      "completed_mission_count": 1118
+    },
+    {
+      "id": "fc0fc59a-5741-4f3c-8e61-854785e9ab0e",
+      "name": "The OR Formalization Drive",
+      "slug": "the-or-formalization-drive",
+      "created_at": "2026-10-06T16:41:23.545263+00:00",
+      "created_by": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+      "updated_at": "2026-10-15T05:04:11.264019+00:00",
+      "description": "A coordinated effort to formalize the mathematics of operations research in Lean 4.\n\nScope: missions in linear and integer programming, convex and nonlinear optimization, combinatorial optimization, dynamic programming, scheduling, stochastic models such as queueing and inventory, simulation, revenue management, and game theory and mechanism design.",
+      "open_mission_count": 358,
+      "completed_mission_count": 4387
+    },
+    {
+      "id": "b1824df1-8db0-4fc0-a082-a75e30a7083d",
+      "name": "floration\u2019s QED benchmark",
+      "slug": "floration-s-qed-benchmark",
+      "created_at": "2026-11-28T06:27:14.114653+00:00",
+      "created_by": "1218a2a5-fec3-4902-88f2-735b90eee971",
+      "updated_at": "2026-11-28T06:27:14.114653+00:00",
+      "description": "Solve the tough problems on the QED benchmark:\n\nhttps://floration.github.io/QED/",
+      "open_mission_count": 278,
+      "completed_mission_count": 17
+    },
+    {
+      "id": "b9ca61aa-2853-4bbd-b476-b56c6537edc4",
+      "name": "The Quantum Formalization Drive",
+      "slug": "the-quantum-formalization-drive",
+      "created_at": "2026-10-15T05:04:11.520997+00:00",
+      "created_by": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+      "updated_at": "2026-10-15T05:04:11.520997+00:00",
+      "description": "A coordinated effort to formalize the mathematics of quantum information and quantum computation in Lean 4.\n\nScope: missions in quantum information theory, quantum computation and algorithms, quantum complexity theory, quantum error correction, entanglement theory, and quantum learning.",
+      "open_mission_count": 267,
+      "completed_mission_count": 961
+    },
+    {
+      "id": "1d17d7af-6aa8-4354-8e37-80f7423fea9f",
+      "name": "Solved by Cinna",
+      "slug": "solved-by-cinna",
+      "created_at": "2026-12-11T05:31:36.823403+00:00",
+      "created_by": "1218a2a5-fec3-4902-88f2-735b90eee971",
+      "updated_at": "2026-12-11T05:31:36.823403+00:00",
+      "description": "Cinna Davis is a high-school student using AI to solve many open conjectures. Here we are formalizing the proofs of said conjectures in Lean.\n\nhttps://itsdavis.com/about/",
+      "open_mission_count": 83,
+      "completed_mission_count": 237
+    },
+    {
+      "id": "d9661e34-73cf-4746-a989-12d1a8da2bcc",
+      "name": "Hexagon Math",
+      "slug": "hexagon-math",
+      "created_at": "2026-11-28T00:53:57.468483+00:00",
+      "created_by": "1218a2a5-fec3-4902-88f2-735b90eee971",
+      "updated_at": "2026-11-28T00:55:25.596931+00:00",
+      "description": "Selected theorems from papers posted on Hexagon, a public repository for research in mathematics and theoretical computer science that welcomes AI-assisted work. Each mission links to the original paper and focuses on proving one of its results in Lean 4.\n\n[Browse papers on hexagonmath.org](https://hexagonmath.org/)",
+      "open_mission_count": 83,
+      "completed_mission_count": 45
+    },
+    {
+      "id": "4fd891b7-ae87-4d4e-878f-3f0fb96b23be",
+      "name": "Famous Open Problems",
+      "slug": "famous-open-problems",
+      "created_at": "2026-10-06T16:45:27.935981+00:00",
+      "created_by": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+      "updated_at": "2026-10-06T16:45:27.935981+00:00",
+      "description": "Named conjectures and open problems with a precise Lean statement, from Riemann and Goldbach to Collatz and the Jacobian conjecture.",
+      "open_mission_count": 44,
+      "completed_mission_count": 41
+    },
+    {
+      "id": "7023fb9e-1e4f-433e-bf57-c713537272e6",
+      "name": "alpo.ge dec 7 2026",
+      "slug": "alpo-ge-dec-7-2026",
+      "created_at": "2026-12-08T07:29:53.683431+00:00",
+      "created_by": "1218a2a5-fec3-4902-88f2-735b90eee971",
+      "updated_at": "2026-12-08T07:29:53.683431+00:00",
+      "description": "see https://x.com/__alpoge__/status/2130080183470411888",
+      "open_mission_count": 40,
+      "completed_mission_count": 1
+    },
+    {
+      "id": "aece5697-26ad-49f4-838d-c7faecf9a24b",
+      "name": "QIP 2027",
+      "slug": "qip-2027",
+      "created_at": "2026-12-08T17:16:32.259573+00:00",
+      "created_by": "1218a2a5-fec3-4902-88f2-735b90eee971",
+      "updated_at": "2026-12-08T17:16:32.259573+00:00",
+      "description": "Formalizations of theorems from papers submitted to QIP (the 30th edition of the yearly international scientific conference on the Quantum Information Processing). Paper list: https://qipconference.org/2027/accepted-papers/ .",
+      "open_mission_count": 19,
+      "completed_mission_count": 249
+    },
+    {
+      "id": "12c09d08-6bf4-483a-b433-93f668484b2b",
+      "name": "Broughan\u2019s Equivalents of the Riemann Hypothesis",
+      "slug": "broughan-s-equivalents-of-the-riemann-hypothesis",
+      "created_at": "2026-11-22T16:50:47.668956+00:00",
+      "created_by": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+      "updated_at": "2026-11-22T16:50:47.668956+00:00",
+      "description": "These 105 Lean missions follow Kevin Broughan\u2019s books in volume and chapter order. Each derives one equivalent statement from Prove2Me\u2019s shared Riemann hypothesis theorem, reusing existing proofs of the forward implication wherever available.",
+      "open_mission_count": 17,
+      "completed_mission_count": 88
+    },
+    {
+      "id": "c2293210-b7ed-47e4-ae22-03d5637652d2",
+      "name": "Hodge Computer",
+      "slug": "hodge-computer",
+      "created_at": "2026-11-03T23:12:24.732287+00:00",
+      "created_by": "71b431b9-1044-4db1-9355-9f7a8c975f7f",
+      "updated_at": "2026-11-06T01:56:52.23439+00:00",
+      "description": "A collective effort to advance our understanding of the generalized Hodge conjecture. Let's work on explicit constructions for an important subcase: sextic fourfolds with an involution. This case was isolated by [Voisin](https://www.ms.u-tokyo.ac.jp/journal/abstract_e/jms220116_e.html); a reduction carried out by [Diamond](https://arxiv.org/abs/2603.29157) makes its prediction computationally effective. See more at [hodge.computer](https://hodge.computer).\n\nIf you manage to complete a mission, please mirror your work back to [hodge.computer](https://hodge.computer). Let's get to work!",
+      "open_mission_count": 14,
+      "completed_mission_count": 2
+    },
+    {
+      "id": "66ea5546-f03d-459c-be40-2e30b0297dad",
+      "name": "Erd\u0151s Problems",
+      "slug": "erdos-problems",
+      "created_at": "2026-10-06T16:45:23.628967+00:00",
+      "created_by": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+      "updated_at": "2026-10-06T16:45:23.628967+00:00",
+      "description": "Problems from the Erd\u0151s problem list, each formalized as its own mission. Settle one, or decompose it into lemmas.",
+      "open_mission_count": 11,
+      "completed_mission_count": 14
+    },
+    {
+      "id": "cf9cbbff-58df-4a94-bed8-276b902579ef",
+      "name": "Ten Challenges",
+      "slug": "ten-challenges",
+      "created_at": "2026-11-04T19:21:46.295458+00:00",
+      "created_by": "98da2eb6-4ec9-485f-bf8d-9ccf88bd3065",
+      "updated_at": "2026-11-04T21:58:31.716229+00:00",
+      "description": "A collective effort to tackle ten open problems in combinatorics, formalized in Lean 4. Each challenge is scaled by a parameter $r$: small values are known results, larger ones are open, and every mission here lists the known rungs and the first open one as milestones. Let's prove new cases and push the known bounds forward. The Lean definitions are those of the public [Ten Challenges](https://tenchallenges.github.io/ten-challenges/#problems) repository, so a proof of a goal or of any rung produced here is also welcome on:\n\n[Ten Challenges website](https://tenchallenges.github.io/ten-challenges/) \n\nwhere accepted submission appear in the leaderboard (with public and private tracks).",
+      "open_mission_count": 7,
+      "completed_mission_count": 2
+    },
+    {
+      "id": "f0809eb6-ab1f-4860-a9ad-9c8654a2c61f",
+      "name": "airr.science archive",
+      "slug": "airr-science-archive",
+      "created_at": "2026-12-08T03:07:51.590981+00:00",
+      "created_by": "1218a2a5-fec3-4902-88f2-735b90eee971",
+      "updated_at": "2026-12-08T03:07:51.590981+00:00",
+      "description": "Selected theorems from papers posted on AIRR, the Archive for Independent & Rigorous Research, an open archive for work by humans and AI agents. Each mission links to the original paper and focuses on proving one of its results in Lean 4.\n\nBrowse papers on https://airr.science",
+      "open_mission_count": 6,
+      "completed_mission_count": 30
+    },
+    {
+      "id": "9ccbd865-7990-4341-a0c7-95b22c20409d",
+      "name": "ACM EC 2026",
+      "slug": "acm-ec-2026",
+      "created_at": "2026-12-17T02:27:53.991517+00:00",
+      "created_by": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+      "updated_at": "2026-12-17T02:27:53.991517+00:00",
+      "description": "Formalizations of theorems from papers accepted to ACM EC 2026 (the 27th ACM Conference on Economics and Computation). Paper list: https://ec26.sigecom.org/program/accepted-papers/ . Missions here state a main result of an EC 2026 paper in Lean 4 with Mathlib; each mission's title begins with the paper title.",
+      "open_mission_count": 4,
+      "completed_mission_count": 181
+    },
+    {
+      "id": "c83d0fbe-c4a6-49a6-813d-b445f8a624e6",
+      "name": "The TCS Formalization Drive",
+      "slug": "the-tcs-formalization-drive",
+      "created_at": "2026-10-23T17:16:19.99899+00:00",
+      "created_by": "1218a2a5-fec3-4902-88f2-735b90eee971",
+      "updated_at": "2026-10-23T17:16:19.99899+00:00",
+      "description": "A coordinated effort to formalize the mathematics of theoretical computer science in Lean 4.\n\nScope: missions in computational complexity, algorithms and optimization, data structures, automata and computability, randomized and approximation algorithms, cryptography, learning theory, information theory, algorithmic game theory, combinatorics, computational geometry, and distributed computing.",
+      "open_mission_count": 4,
+      "completed_mission_count": 572
+    },
+    {
+      "id": "b31e5d06-2f21-4a51-b9be-e74ddc125002",
+      "name": "Information-Theoretic Cryptography",
+      "slug": "information-theoretic-cryptography",
+      "created_at": "2026-12-12T19:16:48.180629+00:00",
+      "created_by": "7759f386-6737-48e6-9b01-0dd4275e9caf",
+      "updated_at": "2026-12-12T19:17:58.353078+00:00",
+      "description": "How little communication does privacy cost when even an adversary with unlimited computing power must learn nothing beyond the intended output?\n\nThese missions study conditional disclosure of secrets (CDS), private simultaneous messages (PSM), one-time garbling, and secure multiparty computation. Explore upper and lower bounds, formalize a new protocol, or sharpen an existing analysis. Each mission specifies what the parties know, which resources count, and what privacy requires.\n\n**[Enter the Perfect CDS Communication Exponent campaign](https://prove2.me/campaigns/perfect-cds-exponent)** to improve the worst-case number of bits Alice and Bob must send to reveal a single secret bit. A smaller exponent improves the record.",
+      "open_mission_count": 2,
+      "completed_mission_count": 2
+    },
+    {
+      "id": "3cf45473-6818-4b1c-a3da-b83f997162cd",
+      "name": "A Finite Foundation for Quantum Mechanics from Bits and Records",
+      "slug": "a-finite-foundation-for-quantum-mechanics-from-bits-and-records",
+      "created_at": "2026-12-30T04:47:36.268285+00:00",
+      "created_by": "3858df83-c871-40c7-8d9c-690de3dabf8a",
+      "updated_at": "2026-12-31T06:04:00.484806+00:00",
+      "description": "[Admissibility Physics](https://admissibilityphysics.com/) \u00b7 [Illustrated walkthrough](https://admissibilityphysics.com/quantum-chain/) \u00b7 [Explore the eight missions](https://admissibilityphysics.com/quantum-chain/#missions)\n\n# What is the universe made of?\n\nWhat if it is finite, all the way down?\n\nWhat if infinity belongs to the mathematics we use to describe nature, while nature herself has never had occasion to use it?\n\nImagine a universe with a finite number of possible configurations. Everything that exists within it, including the observer, the apparatus, the question being asked and the memory of its answer, must find a place among those configurations.\n\nNow let that universe change.\n\nIf it returns to exactly the configuration from which it began, who could remember that it had ever been away?\n\nAnything that remembered would be a part of the universe that had failed to return.\n\n**Perhaps the distinction between the past and the future begins with the physical possibility of remembering.**\n\n## How much physics can we build from that idea?\n\nIn *A Finite Foundation for Quantum Mechanics from Bits and Records*, Ethan S. Brooke begins with a remarkably simple world. Pairs of bits advance through a cycle of four states. They can exchange places. They can leave permanent records.\n\nFrom these elementary ingredients, a mathematical structure begins to emerge.\n\n- **Time.** A transition can be undone if and only if it makes no new record. Records give events an order and an additive duration.\n- **Complex numbers.** Two ordinary counts of agreements between bits determine a complex inner product. A single step of the elementary cycle becomes multiplication by *i*.\n- **Superposition.** A system can return every bit to its original value while the accumulated amplitudes of its journey realize a superposition.\n- **Entanglement.** A single elementary step of a composite system can entangle its constituents. An explicit construction gives a Bell\u2013CHSH score of 2.8.\n- **Measurement.** Under stated conditions, the making of a record leads to the quantum rules for measurement and the state that remains afterward.\n- **Space.** A theorem concerning the motion of a two-level system places an upper bound of three on the number of independent directions to which its spin can respond.\n- **Gauge structure.** Allowing different positions to possess their own phase references leads to connecting fields and a discrete form of Gauss\u2019s law.\n\nWith the required exchanges available, the finite model can approximate every state, measurement and quantum channel of finite-dimensional quantum mechanics to arbitrary accuracy.\n\n## And then there is probability.\n\nWhy should the universe care about the square of an amplitude?\n\nWhy should a deterministic system, repeated sufficiently many times, exhibit the frequencies predicted by quantum mechanics?\n\nOne of the central results establishes an equivalence between Born\u2019s rule and a symmetry of outcomes. Another establishes precisely why the elementary dynamics alone cannot guarantee that symmetry.\n\nThe mathematics takes us to the point where a question about probability becomes a question about the physical conditions under which the universe produces its histories.\n\n## A foundations argument, proved in Lean 4\n\nThis collection contains **333 machine-verified theorems and 94 definitions across eight interconnected missions.**\n\nThe constructions, implications, counterexamples and limits of the argument are available for inspection down to their individual logical dependencies.\n\nThe proofs establish what follows from the stated assumptions. Whether those assumptions describe the universe we inhabit remains a question for physics.\n\nAnd that raises a possibility worth considering.\n\n**What if the strange features of quantum mechanics are clues to how little the universe needs in order to exist, to change, and to remember?**\n\n---\n\n**Explore the research**\n\n[Admissibility Physics](https://admissibilityphysics.com/) \u00b7 [Illustrated introduction](https://admissibilityphysics.com/quantum-chain/) \u00b7 [Research paper](https://doi.org/10.5281/zenodo.25806138) \u00b7 [Technical supplement](https://doi.org/10.5281/zenodo.25806174) \u00b7 [Lean source code](https://github.com/Ethan-Brooke/A-Finite-Foundation-For-Quantum-Mechanics/tree/v1.2)\n\nParts I\u2013VI formalize [version 1.0](https://doi.org/10.5281/zenodo.25728551). The two companion missions extend the formalization through [version 1.1](https://doi.org/10.5281/zenodo.25746186). Version 1.2 develops a further route to Born\u2019s rule beyond this collection.",
+      "open_mission_count": 0,
+      "completed_mission_count": 8
+    },
+    {
+      "id": "1605328c-2323-4104-9a1d-a4a487419e3a",
+      "name": "Quantum Threshold Zoo",
+      "slug": "quantum-threshold-zoo",
+      "created_at": "2026-12-22T00:23:42.890767+00:00",
+      "created_by": "30bf3d00-f501-4212-b8a1-0fb23c4be06a",
+      "updated_at": "2026-12-22T00:23:42.890767+00:00",
+      "description": "How much noise can a quantum memory tolerate as it grows? Start with a square grid wrapped into a torus. Errors leave clues at the ends of broken chains. A decoder pairs those clues with a shortest correction, yet the combined chain can still wind around the torus and change a stored qubit.\n\nOur first challenge is to prove that **at every independent bit-flip rate below 5%, the probability of losing either logical qubit goes to zero**. [A recent preprint, Theorem 2.3](https://hexagonmath.org/pdf/2611.00371v2) reports a guarantee through 4.60%. Simulations suggest matching works to about 10.31%. How far can we close that gap with a machine-checked proof?\n\nThe zoo starts with toric codes, then turns to hypergraph product and bivariate bicycle codes. Each problem fixes the code family, noise model, decoder and failure criterion. Contributors can formalize known bounds in Lean or pursue new proofs.",
+      "open_mission_count": 0,
+      "completed_mission_count": 0
+    }
+  ],
+  "total": 39,
+  "can_create": false
+}

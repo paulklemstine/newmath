@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "11527867-f1df-4529-94a3-830fdea7bce7",
+      "theorem_id": "4ef51181-b0c5-4e7a-8205-150a8845dfb3",
+      "user_id": "1218a2a5-fec3-4902-88f2-735b90eee971",
+      "username": "marwahaha",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "4ef51181-b0c5-4e7a-8205-150a8845dfb3/1218a2a5-fec3-4902-88f2-735b90eee971/11527867-f1df-4529-94a3-830fdea7bce7.lean",
+      "created_at": "2026-11-22T21:19:33.416553+00:00",
+      "updated_at": "2026-11-29T05:49:08.734995+00:00",
+      "accepted_at": "2026-11-29T05:49:08.734995+00:00",
+      "vote_count": 0,
+      "explanation": "**Statement.** Mathlib's proposition `RiemannHypothesis`, which unfolds to\n\n$$\\forall s\\in\\mathbb{C},\\quad \\zeta(s)=0\\ \\Longrightarrow\\ \\bigl(\\nexists\\, n\\in\\mathbb{N},\\ s=-2(n+1)\\bigr)\\ \\Longrightarrow\\ s\\neq 1\\ \\Longrightarrow\\ \\operatorname{Re}(s)=\\tfrac12 .$$\n\nHere $\\zeta$ is Mathlib's `riemannZeta`, defined on all of $\\mathbb{C}$; the clause $s\\neq1$ is present because `riemannZeta` takes a conventional value at the pole.\n\n**Reduction.** There is one child, the Open theorem `mathlib_riemannHypothesis`, whose statement is the same proposition `RiemannHypothesis` under a different theorem name. The child is an assumption of this submission, not a result of it.\n\n**Argument.** The two theorems have the identical type, so the child is itself a proof of the target. This reduction records in the dependency graph that the two entries state the same proposition.\n",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

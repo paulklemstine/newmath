@@ -1,0 +1,34 @@
+== 1. Berggren tree zeta closed form ==
+  s=2  direct= 0.0568399112289  formula= 0.0568403090662  diff=-3.98e-7
+  s=3  direct=0.00883235728779  formula=0.00883235728828  diff=-4.97e-13
+
+== 2. Character-twisted Berggren zeta Z_psi(s) ==
+  principal mod 1        s=2 direct= 0.05683991123 formula= 0.05684030907 diff=-3.98e-7
+  principal mod 1        s=3 direct=0.008832357288 formula=0.008832357288 diff=-4.97e-13
+  chi4 mod 4             s=2 direct= 0.05683991123 formula= 0.05684030907 diff=-3.98e-7
+  chi4 mod 4             s=3 direct=0.008832357288 formula=0.008832357288 diff=-4.97e-13
+  principal mod 3        s=2 direct= 0.05683991123 formula= 0.05684030907 diff=-3.98e-7
+  principal mod 3        s=3 direct=0.008832357288 formula=0.008832357288 diff=-4.97e-13
+  chi_3 mod 3 (odd)      s=2 direct=-0.03724211806 formula=  -0.037242118 diff=-6.31e-11
+  chi_3 mod 3 (odd)      s=3 direct=-0.007725447728 formula=-0.007725447728 diff=-1.51e-16
+  chi_5 mod 5 (even)     s=2 direct=-0.008517913713 formula=-0.008517913808 diff=9.51e-11
+  chi_5 mod 5 (even)     s=3 direct=-0.0006267265771 formula=-0.0006267265771 diff=2.41e-16
+
+== 3. d=2 cousin S_2(s) = sum_{m,n>=1, gcd=1} (m^2+2n^2)^(-s) ==
+  s=2  direct=  0.1841006739  formula=  0.1841009486  diff=-2.75e-7
+  s=3  direct= 0.04466049242  formula= 0.04466049242  diff=-1.21e-13
+
+== 4. Angle-twisted (Hecke L-function) identities ==
+   sum_w cos(k theta(w)) c(w)^{-s}
+     = 1/2 ( L(s,psi_k) (1 - e^{i pi k/4} 2^{-s}) / ((1-2^{-2s}) zeta(2s)) - 1 )
+  k=4 s=2  direct=  -0.0147457026186  formula=  -0.0147457022983  diff=-3.2e-10
+  k=4 s=3  direct= -0.00249681596785  formula= -0.00249681596785  diff=-6.41e-16
+  k=8 s=2  direct=  -0.0351974291517  formula=  -0.0351974290158  diff=-1.36e-10
+  k=8 s=3  direct= -0.00682915530217  formula= -0.00682915530217  diff=-1.84e-15
+
+== 5. Residue: (s-1) Z(s) -> 1/(2 pi) ==
+  s=     1.1  (s-1)Z(s)=0.14463759830432  1/(2pi)= 0.1591549430919
+  s=    1.01  (s-1)Z(s)=0.15765223039088  1/(2pi)= 0.1591549430919
+  s=   1.001  (s-1)Z(s)=0.15900415421541  1/(2pi)= 0.1591549430919
+  s=  1.0001  (s-1)Z(s)=0.15913985902043  1/(2pi)= 0.1591549430919
+

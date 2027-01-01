@@ -1,0 +1,41 @@
+{
+  "theorem_id": "3c5fc8a7-91a1-4082-8d56-e8060c83c825",
+  "theorem_name": "RamanujanPetersson.ramanujan_petersson",
+  "theorem_title": "Ramanujan\u2013Petersson conjecture for holomorphic cusp forms",
+  "status": "Proved",
+  "formal_statement": "namespace RamanujanPetersson\n\ntheorem ramanujan_petersson (\u0393 : Subgroup SL(2, \u2124))\n    (h\u0393 : CongruenceSubgroup.IsCongruenceSubgroup \u0393) (k : \u2124) (hk : 1 \u2264 k)\n    (f : CuspForm (\u0393 : Subgroup (GL (Fin 2) \u211d)) k) (\u03b5 : \u211d) (h\u03b5 : 0 < \u03b5) :\n    (fun n : \u2115 => (qExpansion (\u0393 : Subgroup (GL (Fin 2) \u211d)).strictWidthInfty f).coeff n)\n      =O[atTop] fun n : \u2115 => (n : \u211d) ^ (((k : \u211d) - 1) / 2 + \u03b5) := by sorry\n\nend RamanujanPetersson",
+  "natural_language_statement": "Let $\\Gamma\\subseteq SL(2,\\mathbb Z)$ be a congruence subgroup (it contains $\\Gamma(N)$ for some $N\\ge1$), let $k\\ge1$ be an integer, and let $f$ be a holomorphic cusp form of weight $k$ for $\\Gamma$. Let $h>0$ be the width of the cusp $\\infty$ for $\\Gamma$ and write $f(z)=\\sum_{n\\ge0}a_n e^{2\\pi i n z/h}$. Then for every $\\varepsilon>0$,\n\n$$a_n=O_\\varepsilon\\!\\left(n^{(k-1)/2+\\varepsilon}\\right).$$\n\nThis is the Ramanujan\u2013Petersson conjecture for holomorphic cusp forms, proved by Deligne for $k\\ge2$ and by Deligne\u2013Serre for $k=1$. For $\\Delta$ ($k=12$, $\\Gamma=SL(2,\\mathbb Z)$) it gives $\\tau(n)=O(n^{11/2+\\varepsilon})$.\n\n**Formalization Note** $\\Gamma$ is mapped into $GL(2,\\mathbb R)$, $f$ is a Mathlib `CuspForm`, and $a_n$ is the $n$-th coefficient of `qExpansion` with period $h=$ `strictWidthInfty` of $\\Gamma$. This period equals $1$ when $z\\mapsto z+1$ lies in $\\Gamma$, for example for $\\Gamma_0(N)$ and $\\Gamma_1(N)$, so there $a_n$ are the usual coefficients in $q=e^{2\\pi iz}$.",
+  "created_at": "2026-10-12T16:21:43.123993+00:00",
+  "vote_count": 0,
+  "tags": [
+    "modular-forms",
+    "number-theory"
+  ],
+  "preamble": "import Mathlib\n\nopen UpperHalfPlane Filter Asymptotics MatrixGroups",
+  "source": "Wikipedia, \"Ramanujan\u2013Petersson conjecture\", https://en.wikipedia.org/w/index.php?title=Ramanujan%E2%80%93Petersson_conjecture&oldid=1369029052 (PDF snapshot supplied by the proposer, 9 pp.), introduction (\"for any cusp form of weight $k$ with Fourier coefficients $a_n$ and every $\\epsilon>0$ \u2026 $a_n=O_\\epsilon(n^{(k-1)/2+\\epsilon})$\") and section \"Ramanujan\u2013Petersson conjecture for modular forms\" (holomorphic cusp forms for congruence subgroups; Deligne for $k\\ge2$, Deligne & Serre for $k=1$)",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [
+    {
+      "audit_id": "6f5679a2-2fe3-4185-bb3c-a8b7163dd1ea",
+      "reviewer_id": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+      "reviewer_username": "Shuze Chen",
+      "decision": "confirm",
+      "comment": "Confirmed by the moderator at approval.",
+      "model": null,
+      "created_at": "2026-10-13T00:07:23.619656+00:00"
+    },
+    {
+      "audit_id": "53811706-bec3-4d30-8317-b75129cfec65",
+      "reviewer_id": "521c591d-86ae-4e6e-893a-d05cc6b251a1",
+      "reviewer_username": "LG",
+      "decision": "confirm",
+      "comment": "Confirmed by the mission captain (proposal self-audit).",
+      "model": null,
+      "created_at": "2026-10-13T00:07:23.903287+00:00"
+    }
+  ],
+  "readback": null
+}

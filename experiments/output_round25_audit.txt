@@ -1,0 +1,57 @@
+Round 25 audit verification
+========================================================================
+
+[1] Gaussian lattice identities
+s=2: Z_all=6.0268120396919401235, Z_prim=5.5684030906615824443
+s=3: Z_all=4.6589136156038434402, Z_prim=4.5794912155945468749
+s=4: Z_all=4.2814306608057805856, Z_prim=4.2640446319971955307
+
+[2] Primitive Berggren tree closed form
+s=2: T(s)=0.056840309066158244431
+s=3: T(s)=0.0088323572882829861022
+s=4: T(s)=0.0016523096467288859622
+direct seeds c<=200000 at s=2: 0.056839513000597129908
+closed form minus direct: 7.9606556e-7 (O(1/X) tail)
+
+[3] s=2 special value
+6G/pi^2 - 1/2 = 0.05684030906615824443094597
+2/5(15G/pi^2 - 5/4) = 0.05684030906615824443094597
+revised-paper printed 0.05684015 differs from true value by: 1.591e-7
+
+[4] Isolation quotient at s=2 (missing zeta(2s) factor)
+paper numerator/L  = 1.5325891897119209314 (should equal zeta(2))
+zeta(2)            = 1.6449340668482264365
+corrected quotient = 1.6449340668482264365
+
+[5] Pythagorean area = parity-filtered B2 Witten quotient
+Z_Delta(2) direct=0.029411764705882352765; 1/34=0.029411764705882352941
+Z_Delta(4) direct=0.00077293885660989125068; 1437/1859138=0.00077293885660989125068
+xi_B2(2) inferred=0.031377417381185760606; pi^8/302400=0.031377417381185760606
+
+[6] Depth branch growth constants
+B: lambda=5.8284271247461900976, alpha=4.9748737341529163354, beta=0.025126265847083664597
+Binet c_B(1)=29.0, c_B(2)=169.0
+Binet recurrence checks: c(2)=6c(1)-c(0): 169
+n=0: c_A=5, c_C=5
+n=1: c_A=13, c_C=17
+n=2: c_A=25, c_C=37
+n=3: c_A=41, c_C=65
+
+[7] Corrected primitive-tree residue at first zeta zero
+rho_1 = 1/2 + 14.13472514173469379 i
+C_1 = (0.60070485714696327703 + 0.64067609532738299131j); |C_1|=0.87824380699433087186
+Round 24 reported C_1 = 0.60070+0.64068i; |Res|=0.878244
+
+[8] Pythagorean quadruple zeta
+Z_quad(0)=1.0
+Z_quad(3)=7.6394372684109761169
+Z_quad(4)=6.3813473975636672379
+Z_quad(5)=6.1115498147287808935
+Z_quad has a simple pole at s=2 with residue 3/beta(2)=3/G = 3.2752321911117183044
+24/pi = 7.6394372684109761169 ; 96/(5pi)= 6.1115498147287808935
+
+[9] Generalized forms D=5 check
+D=5: ring class h(-20)=2, Pic[2]=C2, q=h/|Pic[2]|=1; only trivial character in (G/G[2])^vee.
+S_5(s)=2*zeta(s)*L(s,chi_{-20})/[(1+2^-s)(1+5^-s)zeta(2s)].
+
+Done.

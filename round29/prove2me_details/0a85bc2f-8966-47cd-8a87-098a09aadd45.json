@@ -1,0 +1,23 @@
+{
+  "theorem_id": "0a85bc2f-8966-47cd-8a87-098a09aadd45",
+  "theorem_name": "e8_has_240_roots",
+  "theorem_title": null,
+  "status": "Proved",
+  "formal_statement": "theorem e8_has_240_roots : 24 * 10 = 240 := by sorry",
+  "natural_language_statement": "E8 root count: 24 * 10 = 240",
+  "created_at": "2026-11-22T12:37:01.094726+00:00",
+  "vote_count": 0,
+  "tags": [
+    "dwr",
+    "e8",
+    "root-count"
+  ],
+  "preamble": "",
+  "source": null,
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [],
+  "readback": null
+}

@@ -1,0 +1,43 @@
+import Algebra.HilbertClassFieldLanglands
+import Algebra.IdealClassGroupBridge
+import Novelty.FunctionalEquationPrimitivity
+import Novelty.FunctionalEquationPrimitivityDeep
+import Algebra.WittenZetaLeadingResidue
+import Algebra.PGLQuotient.HeightZetaGeneral
+import Algebra.PGLQuotient.HeightZetaRankTwo
+import Algebra.ReciprocalZeroHarmonics.Convergence
+import Algebra.ReciprocalZeroHarmonics.WindowDichotomy
+import Algebra.ReciprocalZeroHarmonics.Rationality
+import Computation.BerggrenZetaAbscissa
+import Computation.BerggrenZetaTauberian
+import Computation.BerggrenZetaLegs
+import Algebra.BerggrenPellComplete
+import Applications.NahmSums.QPochhammer
+import Algebra.SublevelZeroEqDivisors.Sublevel_zero_eq_divisors
+
+#print axioms HilbertClassFieldLanglands.unramifiedGL1Correspondence
+#print axioms HilbertClassFieldLanglands.finrank_one_iff_ringOfIntegers_pid
+#print axioms classNumber_one_iff_pid
+#print axioms FEPrimitivity.rootNumber_reciprocity
+#print axioms FEPrimitivity.completedLFunction_central
+#print axioms FEPrimitivityDeep.rootNumber_mul_rootNumber_inv
+#print axioms FEPrimitivityDeep.completedLFunction_inv_eq
+#print axioms WittenZeta.universalLeadingResidue_pos
+#print axioms WittenZeta.ordinary_residue_from_normalized
+#print axioms PGLQuotient.heightZeta_rational_general
+#print axioms PGLQuotient.heightZeta_unbounded_general
+#print axioms PGLQuotient.heightZeta_rank_two
+#print axioms PGLQuotient.vertexVolume_rank_two
+#print axioms ReciprocalZeroHarmonics.summable_renormalized_of_rvm
+#print axioms ReciprocalZeroHarmonics.tendsto_pairedHarmonic
+#print axioms ReciprocalZeroHarmonics.tail_bound_of_separated
+#print axioms ReciprocalZeroHarmonics.not_summable_unpaired
+#print axioms ReciprocalZeroHarmonics.windowSum_pairedOrdinates_eq_zero_iff
+#print axioms ReciprocalZeroHarmonics.harmonicSum_roots_rat
+#print axioms ReciprocalZeroHarmonics.localFactor_chord
+#print axioms BerggrenZeta.summable_zterm_iff
+#print axioms BerggrenZeta.abscissa_ge_one_of_counting
+#print axioms BerggrenZeta.abscissae_agree
+#print axioms BerggrenZeta.B2iter_1
+#print axioms NahmRank4.qPoch_natDegree
+#print axioms sublevel_zero_eq_divisors

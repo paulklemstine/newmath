@@ -1,0 +1,240 @@
+==============================================================================
+ROUND 28 / TRACK 1 -- INDUCED (JUMP) CONGRUENCE RUELLE OPERATOR
+==============================================================================
+Script: experiments/pythagorean_zeta_round28_induced_ruelle.py
+Read-only outside ~/newmath; ~/lean untouched. Date: 2026-12-31.
+
+==============================================================================
+SECTION 0. BASELINE AUDIT AND WHAT "CONGRUENCE SPECTRAL GAP" CAN MEAN
+==============================================================================
+Exact dynamics on u=n/m: M_A=[[2,-1],[1,0]], M_C=[[1,2],[0,1]],
+F_A(u)=1/(2-u), F_C(u)=u/(1+2u), derivative magnitudes (2-u)^-2,(1+2u)^-2.
+A is parabolic at u=1, C parabolic at u=0; <A,C>=Gamma_theta=<S,T^2> is an
+index-3 non-uniform LATTICE in PSL2(Z) (contains Gamma(2)), NOT a thin group.
+BGS super-approximation is a thin-group theorem and does not apply here.
+
+Mod-p reductions (BFS in <A,C>):
+   p   ord(A) ord(C)      |<A,C> mod p|      |SL2(Fp)| full?
+   5       5       5            120              120    YES
+   7       7       7            336              336    YES
+  11      11      11           1320             1320    YES
+  13      13      13           2184             2184    YES
+  17      17      17           4896             4896    YES
+  19      19      19           6840             6840    YES
+  23      23      23          12144            12144    YES
+  29      29      29          24360            24360    YES
+  31      31      31          29760            29760    YES
+Confirmed: for every odd p, A and C are unipotent of order p and generate
+all of SL2(Fp).  Finite-order A^p=C^p=I mod p => rho(A)^p=rho(C)^p=I for
+every complex representation rho; this makes the twisted jump tails periodic
+mod p and gives them explicit Hurwitz-zeta poles (analysed in Section 1).
+
+delta_AC independent recomputation (scalar block operator, p=1 and p=5):
+   N    M    J     p=1 root         p=5 root         difference
+   5   10    4   0.828951411562    0.828951411562    7.8e-16
+   6   12    5   0.828950926311    0.828950926311    6.2e-15
+   8   20    8   0.828950923861    0.828950923861    4.2e-14
+  10   30   10   0.828950928850    0.828950928851    9.8e-13
+Adopted baseline delta_AC = 0.8289509287 +/- 2e-9 CONFIRMED (N=10 gives
+  0.828950928850; periodic-p grouping equals p=1 to 9.2e-14).
+
+Meaning of "congruence spectral gap" (three distinct statements):
+  (i) UNWEIGHTED lattice gap: expansion of SL2(Fp) by A,C, governed by
+      Selberg 3/16 / property (tau) for the lattice Gamma_theta (uniform in p).
+  (ii) TWISTED RUELLE RESONANCE gap: for each nontrivial irrep rho of
+      SL2(Fp), L_{s,rho} has spectral radius <1 at s=delta_AC; define
+      sigma_1(p)=max_{rho!=1} rightmost zero of det(I-L_{s,rho})=0 and
+      Delta_p=delta_AC-sigma_1(p).  Uniform positivity of inf_p Delta_p is a
+      WEIGHTED noncommutative dynamical statement, NOT implied by Selberg/BGS.
+  (iii) Operator spectral-radius proxy: rho_rho(delta)=||L_{delta,rho}||_spec<1;
+      its real unit-circle crossing is NOT generally a determinant zero.
+Track-1 wording "BGS congruence spectral gap" is invalid as a proof; the
+twisted resonance gap is an independent numerical/conjectural question.
+
+==============================================================================
+SECTION 1. EXACT INDUCED JUMP OPERATOR AND PERIODIC HURWITZ TAILS
+==============================================================================
+Induce {A,C}* on mixed blocks C^m A^n (m,n>=1); every block is strictly
+contracting on the Cantor cylinders (removes neutral fixed orbits).
+  A_m=1+u(2m-1), B_m=1+2mu, R_m=B_m/A_m, D_{n,m}=n A_m+B_m=A_m(n+R_m),
+  |F_{A^n C^m}'(u)|=D_{n,m}^-2,  1-F_{A^n C^m}(u)=1/(n+R_m).
+On y=1-u in [0,1/2], scalar f(1-y)=sum_k c_k y^k; block action is exact in
+the n-sum (z=2s+k):
+  n-sum = p^{-z} sum_{r=1}^p rho(A^r) zeta(z, (r+R_m)/p).
+The pure C-run jump tail is similarly, with rho(C)^k periodic of period p,
+  sum_{k>=1} rho(C)^k |(F_C^k)'(u)|^s
+    = (2u)^-2s p^-2s sum_{r=1}^p rho(C^r) zeta(2s,(r+1/(2u))/p),
+and symmetrically A-runs in y=1-u give (1+ny)^-2s (symmetric polygamma/
+Hurwitz tail).  The m>M tail is expanded in w=1/(m+a0), a0=(1-u)/(2u):
+  zeta(z, (r+1+delta w)/p) Taylor, delta=1/2, plus
+  sum_{m>M: m=r' mod p} (m+a0)^-(2s+j) = p^-(2s+j) zeta(2s+j,(m0(r')+a0)/p).
+Column-vector convention uses rho(M_w)^T with M_w=A^n C^m, hence the built
+operator coefficient is (rho(C)^m)^T (rho(A)^n)^T, matching word order.
+
+Poles from finite-order unipotents:
+  zeta(z,q) has a simple pole at z=1 with residue 1.  Since A^p=C^p=I,
+  sum_{n>=1} rho(A^n)(n+R)^-z has a simple pole at z=1 with residue
+  p^-1 sum_{r=1}^p rho(A^r) = P_A (the projector onto A-invariant vectors).
+  In the block at z=2s+k this is a pole at s=(1-k)/2: s=1/2 (k=0), 0 (k=1),
+  -1/2, ...; analogously for the m-sum and C.  For trivial rho these are
+  the genuine parabolic boundary at Re s=1/2.  For nontrivial rho P_A may be
+  nonzero (principal/Steinberg have fixed vectors), so the meromorphic
+  continuation has a pole at Re s=1/2 and further left; these are NOT
+  resonances above the absolute-convergence line Re s=1/2.  All roots
+  quoted below have Re>0.54>1/2 and lie in the absolutely convergent region.
+
+Numerical pure-C-run periodic grouping check (p=5 Pr1, u=0.37, L=200 blocks):
+  max matrix error finite block sum vs Hurwitz finite-block sum = 6.7e-16
+  (asymptotic tail beyond k=500 is ~0.042 at s=delta; analytic Hurwitz adds it.)
+
+==============================================================================
+SECTION 2. REPRESENTATION AUDIT AND FULL-IRREP CHECK
+==============================================================================
+Representations constructed:
+  * Steinberg dim p (sum-zero subspace of permutation rep on P^1(Fp));
+  * principal series Ind_B chi_k, k=1..(p-1)/2 (dim p+1; quadratic k gives
+    the reducible sum of its two split pieces, spectrum union).
+Tested homomorphism/unitarity:
+  max hom error=1.4e-15; max unitarity error=2.3e-16; max A^p/C^p error=4.8e-15
+
+Omitted by the direct list: discrete-series irreps dim p-1 (and their
+quadratic split pieces dim (p-1)/2).  To audit the omission we build the
+regular-enough module V=Ind_U^G(1) (+) Ind_U^G(psi) (+) Ind_U^G(psi^nu)
+(nu non-square), decompose by joint eigenvalues of central class sums on
+V into isotypic sectors (number expected p+4 = # conjugacy classes), and
+evaluate max_{sector!=trivial} rho_sector(delta_AC).
+
+   p   #sectors/#classes  max rho(delta) ALL sectors   dim   principal/St max
+   5        9 /  9             0.22025183            24      0.22025183
+   7       11 / 11             0.25294935            32      0.25294935
+  11       15 / 15             0.26548012            48      0.26548012
+  13       17 / 17             0.21734001            56      0.21734001
+  17       21 / 21             0.23306942            72      0.23306942
+For p=5,7,11,13,17 the full irrep decomposition has exactly p+4 isotypic
+sectors, and the largest twisted spectral radius at s=delta_AC is attained
+by a principal-series sector already in our direct list; omitted discrete
+series do not dominate at s=delta_AC for these primes.  For p>=19 only the
+direct principal+Steinberg list is evaluated (scope caveat).
+
+==============================================================================
+SECTION 3. LEADING NONTRIVIAL RESONANCES AND CONGRUENCE GAPS
+==============================================================================
+Definition used: rho_rho(delta) is spectral radius of L_{delta,rho}; the
+real crossing sigma_cross is where rho_rho(s)=1 (|lambda|=1), NOT generally
+a determinant zero; the genuine resonances are zeros of det(I-L_{s,rho})=0
+(eigenvalue lambda=1), found by complex Newton on det from several seeds.
+
+Table at N=5, M=10, J=4 (root then re-refined at N=6, M=12, J=5):
+  p  rep   d    rho(delta)   sigma_cross   Re(sigma1)   Im(sigma1)   Delta_p   N5-N6
+   5 Pr1    6   0.22025538    0.657666    0.626844    -0.071498    0.202107   1.4e-06
+     other candidates rho(delta) at N=5: St=0.219622, Pr2=0.212822 (min=0.212822)
+   7 Pr2    8   0.25294866    0.610322    0.594636    -0.000000    0.234315   1.8e-06
+     other candidates rho(delta) at N=5: Pr3=0.219459, Pr1=0.207385, St=0.184725 (min=0.184725)
+  11 Pr4   12   0.26547918    0.605516    0.584259    -0.000000    0.244692   1.0e-06
+     other candidates rho(delta) at N=5: Pr1=0.247588, Pr2=0.239349, Pr5=0.234481 (min=0.180631)
+  13 Pr1   14   0.21734002    0.617942    0.575843    -0.075982    0.253108   2.1e-06
+     other candidates rho(delta) at N=5: Pr2=0.213533, Pr3=0.206264, Pr5=0.204497 (min=0.170647)
+  17 Pr1   18   0.23307147    0.606666    0.588174    +0.064414    0.240777   9.3e-07
+     other candidates rho(delta) at N=5: Pr3=0.211249, Pr4=0.211058, Pr5=0.207765 (min=0.161001)
+  19 Pr8   20   0.24650450    0.595797    0.576706    -0.000000    0.252245   1.6e-06
+     other candidates rho(delta) at N=5: Pr4=0.216992, Pr5=0.203751, Pr2=0.201387 (min=0.172141)
+  23 Pr8   24   0.22296314    0.579872    0.567437    -0.000000    0.261514   2.3e-07
+     other candidates rho(delta) at N=5: Pr6=0.218293, Pr3=0.214520, Pr7=0.212227 (min=0.175521)
+  29 Pr10  30   0.24127542    0.589967    0.565142    -0.000000    0.263809   2.1e-06
+     other candidates rho(delta) at N=5: Pr2=0.209597, Pr5=0.204458, Pr3=0.201814 (min=0.165991)
+  31 Pr8   32   0.21360001    0.555467    0.541799    +0.000000    0.287152   4.4e-07
+     other candidates rho(delta) at N=5: Pr10=0.212257, Pr11=0.207460, Pr5=0.197787 (min=0.167336)
+
+AUDIT CORRECTION TO ROUND 27: for p>=7 Round27 reported s_res=sigma_cross
+(the |lambda|=1 crossing) as a real determinant zero.  The crossing eigen-
+value is generally complex (e.g. p=7 phase -1.43, p=11 phase +1.45, p=19
+phase -1.39), so det(I-L) does not vanish there.  The true leading zeros
+above are lower in real part; the corrected gaps are larger by ~0.015-0.04.
+For p=5 Round27 did find the complex zero (0.626843+/-0.071498i); we confirm it.
+
+Falsification test:
+  Delta_p across p=5..31: min=0.202107, max=0.287152; values: 0.2021, 0.2343, 0.2447, 0.2531, 0.2408, 0.2522, 0.2615, 0.2638, 0.2872
+  rho_rho(delta) across tested worst sectors: min=0.2136, max=0.2655; no drift to 1.
+  Verdict: numerics show a stable POSITIVE FLOOR Delta_p ~ 0.20-0.29, not
+  Delta_p -> 0.  This falsifies the specific numerical drift-to-zero worry,
+  but does NOT prove a uniform epsilon_0 (see Section 5).
+
+==============================================================================
+SECTION 4. CONVERGENCE, TRUNCATION ERROR, AND RAW COLLOCATION COMPARISON
+==============================================================================
+Raw (uninduced) twisted operator diagnostic: collocate directly on [0,1]
+with the two parabolic branches; parabolic pinch produces unstable cluster.
+   p=5 Pr1 raw collocation at s=delta_AC (uninduced):
+     N=20: max|lambda|=1.000285, #|1-lambda|<0.05 = 8, min|1-lambda|=0.0003
+     N=30: max|lambda|=1.000202, #|1-lambda|<0.05 = 10, min|1-lambda|=0.0002
+   (uninduced spectrum is not a reliable compact spectrum; induced blocks used below.)
+
+Scalar convergence of induced block operator (already above): N=5 error
+  ~5.5e-7; N=6 error ~2.4e-9; N=8 ~4.8e-9; N=10 matches adopted value.
+Twisted root convergence for selected worst reps (Newton at N=4,5,6):
+  p= 5 Pr1 (seed from N=6):
+     N=4 M= 8 J=4 -> +0.6268418 +0.0714911j  |det|=1.6e-14
+     N=5 M=10 J=4 -> +0.6268426 +0.0714978j  |det|=1.2e-10
+     N=6 M=12 J=5 -> +0.6268440 +0.0714977j  |det|=2.3e-13
+     N=6 M=15 J=6 -> +0.6268440 +0.0714977j  |det|=2.0e-13
+  p=13 Pr1 (seed from N=6):
+     N=4 M= 8 J=4 -> +0.5758406 +0.0759761j  |det|=3.6e-14
+     N=5 M=10 J=4 -> +0.5758451 +0.0759822j  |det|=1.0e-13
+     N=6 M=12 J=5 -> +0.5758429 +0.0759820j  |det|=2.8e-10
+     N=6 M=15 J=6 -> +0.5758429 +0.0759820j  |det|=2.1e-10
+  p=19 Pr8 (seed from N=6):
+     N=4 M= 8 J=4 -> +0.5767058 -0.0000000j  |det|=8.2e-15
+     N=5 M=10 J=4 -> +0.5767077 +0.0000000j  |det|=1.7e-10
+     N=6 M=12 J=5 -> +0.5767061 -0.0000000j  |det|=5.6e-13
+     N=6 M=15 J=6 -> +0.5767061 +0.0000000j  |det|=2.5e-13
+  p=31 Pr8 (seed from N=6):
+     N=4 M= 8 J=4 -> +0.5417948 -0.0000000j  |det|=4.5e-14
+     N=5 M=10 J=4 -> +0.5417984 +0.0000000j  |det|=2.2e-13
+     N=6 M=12 J=5 -> +0.5417988 +0.0000000j  |det|=5.8e-10
+     N=6 M=15 J=6 -> +0.5417988 +0.0000000j  |det|=3.9e-10
+
+Error budget: N=5,M=10,J=4 root error <= ~2e-6; N=6,M=12,J=5
+  vs M=15,J=6 shifts roots by <1e-8 in tested cases.  M/J truncation is
+  controlled by the analytic Hurwitz tail; N controls Chebyshev resolution.
+
+==============================================================================
+SECTION 5. PROVED / NUMERICAL / OPEN LEDGER AND OBSTRUCTIONS
+==============================================================================
+PROVED (exact algebra / identities):
+  * <A,C>=Gamma_theta index 3 lattice in PSL2(Z); mod odd p reduction is
+    SL2(Fp), A,C unipotent of order p.  No reduction of analytic u exists;
+    twisted cocycle L_{s,rho} is well-defined (column convention above).
+  * Induced block operator and pure C/A-run Hurwitz identities; periodic
+    p-grouping is exact for Re s>1/2; Hurwitz poles at s=(1-k)/2 with
+    residue projectors P_A,P_C (boundary at Re s=1/2, not interior resonances).
+  * Full irrep audit p=5..17: V=Ind_U1 (+) Ind_U psi (+) Ind_U psi^nu
+    decomposes into p+4 isotypic sectors and includes all irreps.
+NUMERICAL (computer-assisted, finite truncation):
+  * delta_AC=0.8289509287+/-2e-9 reconfirmed (N=5..10, p=1 vs p=5).
+  * Corrected leading twisted zeros sigma1(p) and positive floor Delta_p:
+      p= 5 Pr1  d= 6 rho(delta)=0.220255 sigma1=+0.626844-0.071498j Delta=0.202107
+      p= 7 Pr2  d= 8 rho(delta)=0.252949 sigma1=+0.594636-0.000000j Delta=0.234315
+      p=11 Pr4  d=12 rho(delta)=0.265479 sigma1=+0.584259-0.000000j Delta=0.244692
+      p=13 Pr1  d=14 rho(delta)=0.217340 sigma1=+0.575843-0.075982j Delta=0.253108
+      p=17 Pr1  d=18 rho(delta)=0.233071 sigma1=+0.588174+0.064414j Delta=0.240777
+      p=19 Pr8  d=20 rho(delta)=0.246505 sigma1=+0.576706-0.000000j Delta=0.252245
+      p=23 Pr8  d=24 rho(delta)=0.222963 sigma1=+0.567437-0.000000j Delta=0.261514
+      p=29 Pr10 d=30 rho(delta)=0.241275 sigma1=+0.565142-0.000000j Delta=0.263809
+      p=31 Pr8  d=32 rho(delta)=0.213600 sigma1=+0.541799+0.000000j Delta=0.287152
+  * Convergence tested N=4..6, M=8..15, J=4..6; root error ~2e-6.
+  * Raw uninduced collocation shows the expected parabolic cluster defect.
+OPEN / OBSTRUCTIONS (why no uniform proof):
+  * For p>=19 only principal+Steinberg tested; discrete-series sectors could
+    in principle hide a worse resonance (though all-irrep p<=17 match).
+  * Leading zeros computed from the worst rho(delta) sector and search seeds
+    near the real crossing; high-Im complex zeros were not exhaustively mapped.
+  * Uniform weighted Dolgopyat/expander estimate for L_{s,rho} is absent;
+    BGS/Selberg do not control weighted u-dependent cocycles at s=delta_AC.
+  * Below Re s=1/2 the operator is meromorphic continuation; zeros there
+    need zeta-renormalization and are outside the absolutely convergent region.
+  * Therefore: no theorem Delta_p>=epsilon_0>0 is proved; numerical evidence
+    supports a positive floor ~0.20-0.29 for p=5..31 in tested sectors.
+
+==============================================================================
+Runtime: 98.0 s.  ~/lean untouched (read-only).
+==============================================================================

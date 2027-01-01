@@ -1,0 +1,142 @@
+
+=== A. READ-ONLY BOUNDARY, LEAN INVENTORY (37 = 24 + 13), LOGS ===
+PASS - /home/raver1975/lean clean (git status empty): ''
+  observed BerggrenZeta files (26): ['BoundaryCorrection', 'BrandtHeckeCommutativity', 'BrandtLevel14Commutativity', 'ClosedForm', 'CubicForestD23', 'Defs', 'DihedralForestD47', 'DihedralForestD71', 'E8HarmonicDelta', 'E8HarmonicTower', 'EulerProduct', 'FiniteProduct', 'Gegenbauer24DTower', 'InducedJumpMap', 'OrientedArea', 'ParabolicSubmonoid', 'PerronKernel', 'QuaternionNormBounds', 'QuaternionX011', 'QuaternionX014', 'QuaternionX015', 'SchottkyGenus4Gram', 'Summability', 'SymplecticHermiteLadder', 'TreeZeta', 'TwinForestD5']
+  observed Prove2meBridge files (14): ['AffineCoboundaryInvariance', 'Basic', 'BinaryQuadraticForm', 'BinaryQuadraticFormCard_automorphs', 'BinaryQuadraticFormExistsUnique_reduced_and_finite', 'FiniteAbelianPoleCancellation', 'FractionalTorusHeatTrace', 'FractionalTorusHeatTraceShortest', 'GenericPoleCancellation', 'MacWilliamsDualCertificate', 'NewmathLinks', 'NonAbelianTraceCancellation', 'RationalLargeSieve', 'SiegelGramInvariance']
+  extras beyond 24+13 baseline: ['BrandtLevel14Commutativity', 'SchottkyGenus4Gram', 'MacWilliamsDualCertificate']
+PASS - All 24 directive BerggrenZeta baseline modules are present: 26 files, extras=['BrandtLevel14Commutativity', 'SchottkyGenus4Gram']
+PASS - All 13 directive Prove2meBridge baseline modules are present: 14 files, extras=['MacWilliamsDualCertificate']
+PASS - Directive Lean baseline inventory 24+13=37 present (Round35 extras are concurrent writes)
+PASS - No sorry/admit/native_decide/axiom declaration lines in all 40 current modules: []
+PASS - Round34 berggren-zeta build log: 8051 jobs, success
+PASS - Round34 prove2me-bridge build log: 8732 jobs, success
+PASS - check_axioms logs: 283 BerggrenZeta + 158 Prove2meBridge declarations: (283, 158)
+PASS - All logged axioms are standard {propext, Classical.choice, Quot.sound}: [('Classical.choice', 'Quot.sound', 'propext'), ('Quot.sound', 'propext'), ('propext',)]
+PASS - No sorryAx/trustCompiler in axiom logs
+
+=== B. PART I ITEMS 1-4: CORE, D=5, DELTA_AC, SAITO-KUROKAWA, E8 TOWER ===
+PASS - det A=+1, det C=+1, det B=-1
+PASS - N_A^2=N_C^2=0
+PASS - Res_{s=1} 4*zeta(s)*L(s,chi_-4) = pi (L(1,chi_-4)=pi/4): 3.1415926535897932385
+PASS - Z_T(2) = 0.05684030906615824443... = 6G/pi^2 - 1/2: 0.0568403090661582444309459705992
+PASS - Directive omits numeric Z_T(2) (no stale 0.05684015 text)
+PASS - D=5 class-labelled difference at s=1 is 0.685017105054...: 0.68501710505369
+PASS - D=5 denominator vanishes at s=2*pi*i/log2 => difference NOT entire
+PASS - TwinForestD5 is finite ZMod 2 only
+PASS - D=31 has no dedicated module; only GenericPoleCancellation.modelD31
+PASS - D=23,47,71 dedicated modules exist
+PASS - Directive item 2 lists D=5,23,31,47,71 without repeating the "not entire" caveat
+PASS - delta_AC = 0.8289509286538316; stale 0.703 differs by >0.125: 0.8289509286538316
+PASS - delta_AB = 0.7194980248366437; delta_W_no_run = 0.3980730046629834
+PASS - ParabolicSubmonoid proves only Summable height^-(19/20) / -(49/50) (upper bounds)
+PASS - No lower-bound/two-sided/bracket theorem in ParabolicSubmonoid
+PASS - Directive still quotes the false "two-sided Lean bracket delta_AC~0.703" as a rejected claim
+PASS - IFS images: g_C([0,1])=[0,1/3], g_B([0,1])=[1/3,1/2], g_A([0,1])=[1/2,1]
+PASS - Selberg lengths: B=2asinh(1)=1.762747174, AB=2asinh(2)=2.887270950, AC=2arccosh(2)=2.633915794
+PASS - E4*E6*Delta q^1..4 = (1,-288,-128844,-2014208): [1, -288, -128844, -2014208]
+PASS - Correct SK eigenvalues 2784,107352; tau formula gives false 3048,236448
+PASS - Directive states corrected a_p(E4E6Delta)+p^10+p^11 = 2784,107352 and NOT tau(p)
+PASS - chi10 cross-check E6*Delta a2=-528,a3=-4284 => 240,21960
+PASS - Q11 counts (4,4,8,20)/(0,12,12,12), raw diff=4*f11
+PASS - Q14 counts (6,0,6,6)/(0,6,18,0), raw diff=6*f14 = (6,-6,-12,6)
+PASS - f14=eta(q)eta(2q)eta(7q)eta(14q) leading (1,-1,-2,1,0,...); a3=-2, a5=0: [1, -1, -2, 1, 0, 2, 1]
+PASS - C8^(3)(1)=1287; zonal root value 103680; theta shell 240*103680=24883200
+PASS - PART I item 4 still says S12/S16/S18/S22/S24 over Q(sqrt(144169)) (imprecise: only S24)
+PASS - Evidence: S24 is 2D over Q(sqrt(144169)); S28 over Q(sqrt(18209))
+
+=== C. PART I ROUND33/34 NUMBERS: MACWILLIAMS 8D/24D, GENUS4/3, FAURE, CAVITY ===
+PASS - Round33 8D LP: 20 grid points, F_LP>=F_E8 all 20, min gap 1.0889256e-3 at (.15,.15)
+PASS - Round33 LP: max primal-dual gap 2.723e-9 < 1e-8 and cont violation 5.551e-17
+PASS - Round34 24D LP: 20 grid points, F_LP24>=F_Lambda24 all 20, min margin 4.49513e-5: 4.4951299999929084e-05
+PASS - Round34 LP: max primal-dual gaps 5.768e-17 (raw) / 9.895e-15 (normalized) both <1e-8
+PASS - Round34 LP: mean relative gaps Lambda24 0.232689 vs E8 0.102133; Lambda24 tighter 4/20
+PASS - Exact Fraction witness y1 printed = 423299135319721/604462909807314587353088
+PASS - Exact Fraction witness y2 printed = 8224175597869415/9223372036854775808
+PASS - Round34 exact certificates: two points, shells=2000 violations=0
+PASS - Round34 LP output has no primal vector x or A,b,c matrix; no JSON was saved
+PASS - Round34 genus-4 D4: E8^2=7257600, D16+=2096640, diff=5160960=2^14*3^2*5*7
+PASS - Round34 genus-4 Schottky ratios 1,-1,2,6,-12,40 match Clery-van der Geer
+PASS - Round34 genus-3 H2B: (Y12,X12,F12) match and 529920(X12^(3)+70 F12^(3))
+PASS - Round34 Faure JSON heights: W_AC N128 137, W_no_run T150 band 37, extended 81
+PASS - Round34 <r>: W_AC 0.535991 CI [0.496437,0.576296]; W_no_run 0.558580 CI [0.482143,0.638130]
+PASS - Round34 affine p=17/19 gaps 0.183583189175 / 0.157718695748; min p5..19 0.105806 at p5
+PASS - Round34 H4B coboundary null: max|Delta|=0, max|lambda-1|=5.109e-15<1e-10
+PASS - Round34 cavity open-vs-closed sigma_DC: +12.265% (p=.0078) at g=.25; +13.695% (p=.0156) at g=.50
+PASS - Round34 cavity vs matched single: max |sigma_DC| 2.038%, max |IPR20| 1.869%
+PASS - Round34 cavity vs flat null max|sigma|=23.894%; pole-spectrum flat_3ap vs flat_single 0.005%
+PASS - Round34 cavity mandatory Hermiticity/Lindblad/Kubo/flat-null/sum-rule pass
+PASS - Round34 cavity caveat: D2_scale vs matched single exceeds 5% (21.664%) at g=0.50
+PASS - Round34 baseline audit output reports 133/133 PASS
+
+=== D. TRACK 1: LP WEAK DUALITY, FRACTIONS, SCHOTTKY T_D4, BRANDT LEVEL 14 ===
+PASS - LP weak duality c^T x <= b^T y holds on 200 random rational feasible instances
+PASS - Directive LP weak-duality statement uses A:m x n, x>=0, Ax<=b, y>=0, A^T y>=c => c^T x<=b^T y
+PASS - T_D4 symmetric even-diagonal positive definite with leading principal minors 2,3,4,4: [2, 3, 4, 4]
+PASS - GL4(Z) invariance det(U^T T U)=det(U)^2 det(T)=det(T), det=+-1, even diagonal preserved
+PASS - Level-14 derived B(3) = [[1,3],[3,1]]: [[1, 3], [3, 1]]
+PASS - Level-14 derived B(5) = [[3,3],[3,3]]: [[3, 3], [3, 3]]
+PASS - B14(3) and B14(5) commute: B3*B5 = B5*B3 = [[12,12],[12,12]]
+PASS - B14(p) rows sum to p+1: Eisenstein right eigenvector (1,1), eigenvalues 4,6
+PASS - B14(p) cusp right eigenvector (1,-1): eigenvalues a_3(f14)=-2, a_5(f14)=0
+PASS - Level-14 Ramanujan-Petersson: a3^2=4<=12, a5^2=0<=20
+PASS - Independent level-14 ideal-class enumeration reproduces B(3),B(5): {3: [[1, 3], [3, 1]], 5: [[3, 3], [3, 3]]}
+
+=== E. TRACK 2: GENUS-4/3 GRAM MATRICES AND 3-LOOP LEECH DETERMINANT ===
+PASS - Four genus-4 root Gram matrices have distinct determinants 4,5,8,9 => GL4(Z)-inequivalent: {'D4': 4, 'A4': 5, 'A3+A1': 8, 'A2+A2': 9}
+PASS - All four Gram matrices are positive definite (all leading minors >0)
+PASS - Independent D4 counts: E8^2=7257600, D16+=2096640, diff=5160960: (7257600, 2096640, 5160960)
+PASS - Leech shell-2 has 196560 vectors; inner-product histogram {-4:1,-2:4600,-1:47104,0:93150,1:47104,2:4600,4:1}
+PASS - Leech triple realizing Gram det 32 exists: (0, 191959, 195667)
+PASS - Explicit Leech triple Gram = [[4,-2,-2],[-2,4,0],[-2,0,4]], det(2T3)=32: [[32, -16, -16], [-16, 32, 0], [-16, 0, 32]]
+PASS - No det(2T3)=20 triple for representatives of inner-product classes (min realized Leech is 32): 0
+PASS - 3D Hermite bound: det(Gram)>=mu^3/gamma_3^3 = mu^3/2; mu=4 -> 32 (Leech), mu=2 -> 4 (rootful)
+PASS - Rootful A3 triple Gram [[2,-1,0],[-1,2,-1],[0,-1,2]] has det 4
+PASS - Round33 genus-2 Leech minimum det(2T)=12 at T=(2,+-2,2) is confirmed in output
+
+=== F. TRACK 3: LEE/STEANE MAPPING, THERMAL NOISE, 24D LP GAP ===
+PASS - Round32/34 GKP code has no thermal-noise / nbar implementation
+PASS - Round32 total variance code is sigma0^2 + sinh(2 Delta^2)/4 + cosh^2 Delta^2 * gamma/(2(1-gamma))
+PASS - Round32 uses 7 inner blocks per shot: X shape (7*N_SHOTS, d), reshaped (N_SHOTS, 7)
+PASS - Round32 uses two mod-2 functionals per block and notes E8 has 8 inner logical bits
+PASS - Track3 mapping caution: 12-mode Leech has 24 real dims -> 2^24 classes (24 bits/12 qubits), Steane needs 7 outer qubits
+PASS - Round34 24D LP grid has 20 rows and is stored only in output_round34_leech_macwilliams.txt
+PASS - Round34 Track3 reports Lambda24 relative gap tighter than E8 only at sigma=0.15 (4/20)
+
+=== G. TRACK 4: SFF DATA, UNFOLDING, SHUFFLED NULL, p=23 FEASIBILITY ===
+PASS - W_no_run leading band has 37 levels < 120; W_AC has 137 >= 120
+PASS - JSON stores raw heights plus unfolding (C,beta), not a precomputed unfolded list
+PASS - JSON W_no_run power unfolding: beta=1.032331, C=0.215196; W_AC: beta=1.605295, C=0.089183
+  SFF W_no_run_T150_band: N=37
+    tau   K(obs)   null_mean   null_sd
+    0.25    0.0557    0.5502    0.5312
+    0.50    0.2101    0.7784    0.7299
+    1.00    0.2101    0.4892    0.4763
+    1.50    0.1294    0.6618    0.6075
+    2.00    0.2234    0.7057    0.6188
+    sliding-window number variance: {'1.0': 0.7297, '2.0': 1.5946, '5.0': 3.4324, '10.0': 9.7838}
+  SFF W_AC_T100_band_N128: N=137
+    tau   K(obs)   null_mean   null_sd
+    0.25    1.2617    0.5057    0.4638
+    0.50    0.3447    0.5530    0.5440
+    1.00    2.3577    1.0367    0.9646
+    1.50    0.2970    0.9052    0.9527
+    2.00    0.0189    0.9388    0.9216
+    sliding-window number variance: {'1.0': 0.8321, '2.0': 1.3796, '5.0': 3.0219, '10.0': 5.438}
+PASS - SFF diagnostic computed for both sets with shuffled-spacing null (finite-N noise is large): {'W_no_run_T150_band': [0.0557, 0.2101, 0.2101, 0.1294, 0.2234], 'W_AC_T100_band_N128': [1.2617, 0.3447, 2.3577, 0.297, 0.0189]}
+PASS - p=23: |SL2(F23)| = 23*(23^2-1) = 12144; nonzero dual orbit is single orbit of size 528
+PASS - p=23: main lift has no fixed point; null lift fixed point -v0=(22,21); tA_null=(-1,-1), tC_null=(4,0)
+PASS - p=23 operator dimensions: N=8 4752, N=24 13200, N=32 17424, N=40 21648
+
+=== H. TRACK 5: 2D MODE DATA, FLUX/PERIODICITY, BOTT INDEX SETUP ===
+PASS - Round34 cavity JSON stores only mode diagnostics (profile IPR/FD ks), not psi_m(x,y) arrays
+PASS - Round34 script defines solve_modes/sample_profiles/normalize_profiles (profiles recomputable)
+PASS - Round34 JSON contains 2 NaN tokens (closed-cavity top_rms_inside/outside); parse with Python or fix
+PASS - Hofstadter torus flux condition: Phi*L^2 must be integer
+PASS - => 16x16 with Phi=1/3 has total flux 256/3 (not integer): use L=12 or twisted BC
+PASS - Round34 cavity grid: L in {20,16}, M=8, g_LM in [0,1.5], band k_center=50
+PASS - Round34 cavity script has no Bott/Hofstadter/Hartree-Fock implementation
+PASS - Track5 Bott index requires projector P and periodic torus; audit recommends stating P and gap explicitly: B = (1/(2*pi)) * Im Tr log(U V U^dagger V^dagger)
+
+======================================================================
+TOTAL: 103 checks, 103 passed, 0 failed
+======================================================================

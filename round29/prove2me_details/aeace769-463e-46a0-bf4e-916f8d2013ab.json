@@ -1,0 +1,41 @@
+{
+  "theorem_id": "aeace769-463e-46a0-bf4e-916f8d2013ab",
+  "theorem_name": "RamanujanPetersson.tau_multiplicative",
+  "theorem_title": "Multiplicativity of $\\tau$ (Mordell 1917)",
+  "status": "Proved",
+  "formal_statement": "namespace RamanujanPetersson\n\ntheorem tau_multiplicative :\n    tau 1 = 1 \u2227 \u2200 m n : \u2115, m.Coprime n \u2192 tau (m * n) = tau m * tau n := by sorry\n\nend RamanujanPetersson",
+  "natural_language_statement": "Ramanujan's tau function is multiplicative: $\\tau(1)=1$, and for all natural numbers $m,n$ with $\\gcd(m,n)=1$,\n\n$$\\tau(mn)=\\tau(m)\\,\\tau(n).$$\n\nThis is the first of Ramanujan's 1916 conjectures, proved by Mordell in 1917. It is what makes the Euler product of $L(s,\\tau)$ possible.\n\n**Formalization Note** $\\tau$ is `RamanujanPetersson.tau`, the $n$-th coefficient of Mathlib's $q$-expansion (period $1$) of `ModularForm.discriminant`, valued in $\\mathbb C$.",
+  "created_at": "2026-10-12T16:13:11.828972+00:00",
+  "vote_count": 0,
+  "tags": [
+    "modular-forms",
+    "number-theory"
+  ],
+  "preamble": "import Mathlib\nimport Definitions.Def_RamanujanPetersson_tau\n\nopen UpperHalfPlane Filter Asymptotics MatrixGroups\nopen scoped Real",
+  "source": "Wikipedia, \"Ramanujan\u2013Petersson conjecture\", https://en.wikipedia.org/w/index.php?title=Ramanujan%E2%80%93Petersson_conjecture&oldid=1369029052 (PDF snapshot supplied by the proposer, 9 pp.), section \"Ramanujan conjecture\", Ramanujan's conjecture 1 (\"$\\tau$ is multiplicative\"); proved by Mordell (1917) per the following paragraph",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [
+    {
+      "audit_id": "f6258bdf-3fbc-4a76-9665-c36b7729404a",
+      "reviewer_id": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+      "reviewer_username": "Shuze Chen",
+      "decision": "confirm",
+      "comment": "Confirmed by the moderator at approval.",
+      "model": null,
+      "created_at": "2026-10-13T00:07:23.619656+00:00"
+    },
+    {
+      "audit_id": "e0c28dc5-5344-4edd-8f36-db4b487f07bb",
+      "reviewer_id": "521c591d-86ae-4e6e-893a-d05cc6b251a1",
+      "reviewer_username": "LG",
+      "decision": "confirm",
+      "comment": "Confirmed by the mission captain (proposal self-audit).",
+      "model": null,
+      "created_at": "2026-10-13T00:07:23.903287+00:00"
+    }
+  ],
+  "readback": null
+}

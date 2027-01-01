@@ -1,0 +1,19 @@
+{
+  "theorem_id": "d10fb6b1-eb5e-4a31-bf98-9b4cd03af9aa",
+  "theorem_name": "SpherePacking.Gegenbauer.harmonicDimension_branch_sum",
+  "theorem_title": "SpherePacking.Gegenbauer.harmonicDimension_branch_sum",
+  "status": "Proved",
+  "formal_statement": "theorem SpherePacking.Gegenbauer.harmonicDimension_branch_sum {n : \u2115} (hn : 2 \u2264 n) (k : \u2115) :\n    (\u2211 r \u2208 Finset.range (k + 1), harmonicDimension n r) =\n      harmonicDimension (n + 1) k := by sorry",
+  "natural_language_statement": "",
+  "created_at": "2026-10-19T10:55:35.827193+00:00",
+  "vote_count": 0,
+  "tags": [],
+  "preamble": "import Definitions.Def_SpherePacking\nimport Definitions.Def_MetricCodes\nset_option autoImplicit true\nset_option backward.isDefEq.respectTransparency.types false\nset_option autoImplicit false\nset_option autoImplicit false\nset_option linter.unusedVariables false\nset_option linter.unusedSectionVars false\nset_option linter.unusedSimpArgs false\nset_option linter.unusedTactic false\nset_option linter.unreachableTactic false\nset_option linter.unnecessarySeqFocus false\nset_option linter.unnecessarySimpa false\nopen SpherePacking\nnoncomputable section\nset_option autoImplicit false\nopen Polynomial\nopen scoped BigOperators\nopen SpherePacking.Gegenbauer",
+  "source": "https://github.com/openai/ten-proofs/tree/94bc0feb6a9ff12c7d31d6de640a725c9d43d2b6 | MetricCodes | external Lean 4.33.1 validation; bundle SHA256 71efd718b78c759bacc3930a694e994b71f3298c205f9195221b6370cac788b3",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [],
+  "readback": null
+}

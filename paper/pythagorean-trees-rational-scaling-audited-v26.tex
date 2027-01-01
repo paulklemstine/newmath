@@ -1,0 +1,503 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,top=2.4cm,bottom=2.4cm,left=2.2cm,right=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\title{\textbf{Pythagorean Trees, Rational Scaling, and the Riemann Zeta Function: Exact Algebraic Identities, Spectral Caveats, and Delimited Structural Extensions (Round 27 audit revision of the Round 26 synthesis)}}
+\author{Paul Klemstine\thanks{Audited synthesis of Rounds 1--26 of the \texttt{newmath} program, incorporating the Round 24, 25 and 26 audits and the Round 27 audit of the Round 26 synthesis paper and Round 27 plan.}}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a mathematically audited synthesis of the \texttt{newmath} program on the Berggren tree of primitive Pythagorean triples and its Dirichlet series. Using the norm height $c=m^2+n^2$ on the Gaussian lattice $\mathbb Z[i]$ and on the primitive tree $\mathcal T$, we record the exact $D_4$ boundary-ray identity
+\[
+Z_{\mathrm{prim}}(s)=4+4\cdot2^{-s}+8(1+2^{-s})\zeta_{\mathcal T}(s),
+\]
+equivalently
+\[
+\zeta_{\mathcal T}(s)=\frac{1}{2(1+2^{-s})}
+\left(\frac{\zeta(s)L(s,\chi_{-4})}{\zeta(2s)}-1-2^{-s}\right),
+\]
+and the corrected Gaussian-lattice quotient isolating $\zeta(s)$ with the required $\zeta(2s)$ factor. We state the Rational Scale Principle $Z_{H^\alpha}(s)=Z_H(\alpha s)$ and its singularity dictionary, including the square-root-height pole theorem: subject to simple zeros and non-cancellation, the primitive tree series $Z_{\mathcal T}(s)=T(s/2)$ has simple poles at the nontrivial zeros $\rho$ of $\zeta$ with residue
+\[
+\operatorname*{Res}_{s=\rho}Z_{\mathcal T}(s)
+=\frac{\zeta(\rho/2)L(\rho/2,\chi_{-4})}{2(1+2^{-\rho/2})\zeta'(\rho)}.
+\]
+We explain why raw cosine or Perron sums of the full Gaussian lattice, of the $k$-scaled tree series, or of an entire cusp-form coefficient sequence cannot give logarithmic peaks at zeros: zeros are zeros, not poles. We present instead the primitive-tree detector, whose finite-$X$ Perron resonances align numerically with the first six zeros at $X=1000$ (a finite-window observation, not a proof). We then state the Round 25--26 structural results in their correct scope: Hurwitz and Lipschitz quaternion zeta functions; the exact Eisenstein/class-number series for Pythagorean quadruples; harmonic-weighted $3$D theta series of weight $k+3/2$ on $\Gamma_0(4)$, where degrees $1,2,3$ vanish on full shells and degree $4$ gives the one-dimensional cusp identity $\theta_{H_4}=12f_{11/2}$ with Shimura lift of weight $10$ (no elliptic/Waldspurger/BSD link); the ideal-class character formula over $G[2]$ for $a^2+Db^2=c^2$ together with the class-labelled $D=5$ difference carrying local factors and not entire; the exact $D=-23$, $h=3$ class-character identity $\frac12(Z_{Q_1}-Z_{Q_2})=L(s,\eta(\tau)\eta(23\tau))$ (yet no three forests); exact branch zetas for the Berggren sub-monoids; the fact that $\langle A,C\rangle=\Gamma_\theta$ is a lattice of full-circle limit set while the semigroup $\{A,C\}^*$ has a parabolic Cantor attractor of dimension $\delta_{AC}=0.8289509287\pm2\times10^{-9}$ (rigorous computer-assisted window $[0.80,0.86]$, numerical resonances only, spectral gap unproved); the classical $E_8$/Leech/Ramanujan $\Delta$ theta identities with the octonion nonassociativity caveat; the parity-filtered $B_2/C_2$ Witten quotient for triangle areas; and a class-restricted collision-enumerator barrier rather than a general factoring attack. We distinguish throughout among proved algebra, conditional analytic statements, finite numerical observations, and the exact scope of the Lean~4 files.
+\end{abstract}
+
+\section{Introduction}
+Primitive Pythagorean triples $(a,b,c)\in\mathbb Z_{>0}^3$ with $a^2+b^2=c^2$ and $\gcd(a,b,c)=1$ are parametrized uniquely by coprime integers $m>n>0$ with $m\not\equiv n\pmod 2$:
+\begin{equation}\label{eq:euclid}
+a=m^2-n^2,\qquad b=2mn,\qquad c=m^2+n^2.
+\end{equation}
+Berggren~\cite{Berggren1934} showed that the primitive triples form one rooted ternary tree $\mathcal T$ generated from $(3,4,5)$ by the matrices
+\begin{equation}\label{eq:berggren_matrices}
+A=\begin{pmatrix}1&-2&2\\2&-1&2\\2&-2&3\end{pmatrix},\quad
+B=\begin{pmatrix}1&2&2\\2&1&2\\2&2&3\end{pmatrix},\quad
+C=\begin{pmatrix}-1&2&2\\-2&1&2\\-2&2&3\end{pmatrix},
+\end{equation}
+which preserve $J=\operatorname{diag}(1,1,-1)$ and embed the tree in $O(2,1;\mathbb Z)$ acting on $\mathbb H^2$. In seed coordinates $(m,n)$, the same moves are represented by
+\[
+M_A=\begin{pmatrix}2&-1\\1&0\end{pmatrix},\qquad
+M_B=\begin{pmatrix}2&1\\1&0\end{pmatrix},\qquad
+M_C=\begin{pmatrix}1&2\\0&1\end{pmatrix}.
+\]
+We use the norm height $c=m^2+n^2=N(m+ni)$ and study Dirichlet series in both the norm exponent $s$ (terms $c^{-s}$) and Euclidean-height exponents such as $c^{-s/2}$; we always state which variable is in use. This paper is a corrected synthesis: it preserves the valid exact identities of Rounds 1--25, adds the exact Round 26 results in their audited form, repairs errors in the Round 26 synthesis draft (notably the $D=23$ forest wording, the harmonic quadruple overclaims, the $\delta_{AC}$ value and Ruelle spectral-gap claim, the $E_8$ octonion-order wording, the $D=5$ table row, and the Lean scope), and separates proved statements from numerical and formal claims.
+
+\section{The Rational Scale Principle}
+\begin{definition}[Rational Scale Principle]
+Let $\mathcal S$ be a countable discrete set with a positive height $H:\mathcal S\to\mathbb R_{>0}$ whose Dirichlet series $Z_H(s)=\sum_{x\in\mathcal S}H(x)^{-s}$ converges for $\operatorname{Re}(s)>\sigma_a$ and continues meromorphically to $\mathbb C$. For $\alpha\in\mathbb Q_{>0}$, the rescaled height $H_\alpha(x)=H(x)^\alpha$ induces the identity
+\begin{equation}\label{eq:rational_scale}
+Z_{H_\alpha}(s)=\sum_{x\in\mathcal S}\frac1{(H(x)^\alpha)^s}=Z_H(\alpha s).
+\end{equation}
+\end{definition}
+\begin{proposition}[Singularity transport]\label{prop:scale_transport}
+Under $H\mapsto H^\alpha$:
+\begin{enumerate}
+\item every zero or pole $s_0=\sigma_0+it_0$ of $Z_H(s)$ maps bijectively to $s_0/\alpha=(\sigma_0/\alpha)+i(t_0/\alpha)$ with the same multiplicity;
+\item if $Z_H$ satisfies a functional equation with symmetry $s\leftrightarrow2\sigma_*-s$, then $Z_{H_\alpha}$ satisfies the transformed symmetry $s\leftrightarrow2\sigma_*/\alpha-s$;
+\item the abscissa of absolute convergence scales as $\sigma_a/\alpha$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Immediate from the substitution $w=\alpha s$ in $Z_{H_\alpha}(s)=Z_H(w)$.
+\end{proof}
+\begin{remark}[Where the zeros and poles actually lie]\label{rem:critical}
+For the norm-indexed primitive tree,
+\[
+T(s)=\sum_{(a,b,c)\in\mathcal T}c^{-s}
+=\frac1{2(1+2^{-s})}\left(\frac{\zeta(s)L(s,\chi_{-4})}{\zeta(2s)}-1-2^{-s}\right)
+\qquad(\operatorname{Re}s>1).
+\]
+Its rightmost singularity is a simple pole at $s=1$ (residue $1/(2\pi)$). The denominator $\zeta(2s)$ produces poles at $s=\rho/2$ for nontrivial zeros $\rho$ of $\zeta$, subject to non-cancellation; under RH these lie on $\operatorname{Re}s=1/4$. The factor $1+2^{-s}$ gives local poles on $\operatorname{Re}s=0$. Zeros of $\zeta(s)$ and $L(s,\chi_{-4})$ are \emph{not} zeros of $T$: at such a point $T=-1/2$. Under the rescaling $\alpha=1/2$ (height $\sqrt c$), the poles at $\rho/2$ move to $s=\rho$, which lie on $\operatorname{Re}s=1/2$ only under RH; this is a pole-location dictionary, not a proof of RH. For the area height $\Delta=mn(m^2-n^2)$ (homogeneous degree $4$), the unscaled series has main poles at $s=1/2,1/3$ and scaled poles at $\rho/4$ (on $\operatorname{Re}s=1/8$ under RH); rescaling by $\alpha=1/2$ moves them to $s=1,2/3$ and $\rho/2$.
+\end{remark}
+
+\section{Gaussian Lattice, $D_4$ Boundary Rays, and the Corrected Quotient}
+For $\operatorname{Re}(s)>1$ define
+\begin{align}
+\mathcal Z_{\mathbb Z[i]}(s)
+&=\sum_{(m,n)\in\mathbb Z^2\setminus\{(0,0)\}}\frac1{(m^2+n^2)^s},\label{eq:def_all}\\
+\mathcal Z_{\mathrm{prim}}(s)
+&=\sum_{\substack{(m,n)\in\mathbb Z^2\setminus\{(0,0)\}\\\gcd(m,n)=1}}
+ \frac1{(m^2+n^2)^s},\label{eq:def_prim}\\
+\zeta_{\mathcal T}(s)
+&=\sum_{(a,b,c)\in\mathcal T}\frac1{c^s}
+=\sum_{\substack{m>n>0\\\gcd(m,n)=1,\ m\not\equiv n\!\!\!\pmod2}}
+ \frac1{(m^2+n^2)^s}.\label{eq:def_tree}
+\end{align}
+\begin{theorem}[Exact norm-indexed identities]\label{thm:main_identities}
+For $\operatorname{Re}(s)>1$:
+\begin{enumerate}
+\item \textbf{Dedekind product and pole residue:}
+\begin{equation}\label{eq:dedekind}
+\mathcal Z_{\mathbb Z[i]}(s)=4\zeta_{\mathbb Q(i)}(s)
+=4\zeta(s)L(s,\chi_{-4}),\qquad
+\operatorname*{Res}_{s=1}\mathcal Z_{\mathbb Z[i]}(s)=\pi.
+\end{equation}
+\item \textbf{Primitivity sieve:}
+\begin{equation}\label{eq:prim_sieve}
+\mathcal Z_{\mathrm{prim}}(s)
+=\frac{\mathcal Z_{\mathbb Z[i]}(s)}{\zeta(2s)}
+=\frac{4\zeta(s)L(s,\chi_{-4})}{\zeta(2s)}.
+\end{equation}
+\item \textbf{Exact Berggren tree formula ($D_4$ boundary rays):}
+\begin{equation}\label{eq:tree_exact}
+\mathcal Z_{\mathrm{prim}}(s)=4+4\cdot2^{-s}+8(1+2^{-s})\zeta_{\mathcal T}(s),
+\end{equation}
+and hence
+\begin{equation}\label{eq:tree_solved}
+\zeta_{\mathcal T}(s)
+=\frac1{2(1+2^{-s})}
+\left(\frac{\zeta(s)L(s,\chi_{-4})}{\zeta(2s)}-1-2^{-s}\right).
+\end{equation}
+\item \textbf{Linear and quadratic completions:}
+\begin{align}
+\zeta_{\mathcal T,\mathrm{lin}}(s)
+&=\sum_{k\ge1}\sum_{(a,b,c)\in\mathcal T}\frac1{(kc)^s}
+=\zeta(s)\zeta_{\mathcal T}(s),\label{eq:lin_comp}\\
+\zeta_{\mathcal T,\mathrm{quad}}(s)
+&=\sum_{k\ge1}\sum_{(a,b,c)\in\mathcal T}\frac1{(k^2c)^s}
+=\zeta(2s)\zeta_{\mathcal T}(s)
+=\frac{\zeta(s)L(s,\chi_{-4})-(1+2^{-s})\zeta(2s)}{2(1+2^{-s})}.\label{eq:quad_comp}
+\end{align}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) Every nonzero Gaussian ideal has four generators of the same norm, giving the Dedekind factorization; $L(1,\chi_{-4})=\pi/4$ gives residue $\pi$. (2) Unique scaling $(m,n)=d(m_0,n_0)$ with $\gcd(m_0,n_0)=1$ contributes $d^{-2s}$, hence $\zeta(2s)$. (3) Partition primitive lattice points into four $D_4$-orbit types: the four axes $(\pm1,0),(0,\pm1)$ of norm $1$ (contribution $4$); the four diagonals $(\pm1,\pm1)$ of norm $2$ (contribution $4\cdot2^{-s}$); opposite-parity interior points, which have orbit size $8$ and biject with seeds of $\mathcal T$ (contribution $8\zeta_{\mathcal T}(s)$); and odd-odd interior points, which are $(1+i)$ times an opposite-parity primitive point and have norm doubled (contribution $8\cdot2^{-s}\zeta_{\mathcal T}(s)$). Summing gives~\eqref{eq:tree_exact}. (4) Summing geometric series over $k$ gives~\eqref{eq:lin_comp}--\eqref{eq:quad_comp}; note that \((k^2a,k^2b,k^2c)\) is a proper subset (parameter scalings), whereas \((ka,kb,kc)\) gives all integer multiples.
+\end{proof}
+\begin{corollary}[Corrected quotient identity]\label{cor:isolate}
+Since $\mathcal Z_{\mathbb Z[i]}=\zeta(2s)\mathcal Z_{\mathrm{prim}}$ and $\zeta_{\mathcal T,\mathrm{quad}}=\zeta(2s)\zeta_{\mathcal T}$,
+\begin{equation}\label{eq:pure_zeta}
+\zeta(s)=\frac{\mathcal Z_{\mathbb Z[i]}(s)}{4L(s,\chi_{-4})}
+=\frac{(1+2^{-s})\bigl(\zeta(2s)+2\zeta_{\mathcal T,\mathrm{quad}}(s)\bigr)}
+{L(s,\chi_{-4})}.
+\end{equation}
+\end{corollary}
+\begin{remark}
+The first equality in~\eqref{eq:pure_zeta} is the classical Dedekind factorization; the second is its elementary rewriting using~\eqref{eq:quad_comp}. It uses the full Gaussian lattice and is not an isolation of $\zeta$ from the tree alone. In particular, the unscaled tree $\zeta_{\mathcal T}$ still contains $1/\zeta(2s)$.
+\end{remark}
+\begin{remark}[Numerical verification at $s=2$]
+At $s=2$ the formula~\eqref{eq:tree_solved} gives
+\[
+\zeta_{\mathcal T}(2)=\frac{2}{5}\left(\frac{15G}{\pi^2}-\frac54\right)
+=\frac{6G}{\pi^2}-\frac12
+=0.056840309066158244\ldots,
+\]
+where $G=L(2,\chi_{-4})$ is Catalan's constant; a direct seed sum with $c\le 2\cdot10^5$ gives $0.056839513\ldots$, consistent with the $O(1/X)$ tail. Also $\mathcal Z_{\mathbb Z[i]}(2)=4\zeta(2)L(2,\chi_{-4})=6.0268120397\ldots$ and $\mathcal Z_{\mathrm{prim}}(2)=5.5684030907\ldots$.
+\end{remark}
+
+\section{Spectral Zero Extraction: What Fails and What Works}
+\subsection{Logarithmic derivative}
+For $\operatorname{Re}(s)>1$, from~\eqref{eq:dedekind},
+\begin{equation}\label{eq:log_deriv}
+-\frac{\mathcal Z'_{\mathbb Z[i]}(s)}{\mathcal Z_{\mathbb Z[i]}(s)}
+=-\frac{\zeta'(s)}{\zeta(s)}-\frac{L'(s,\chi_{-4})}{L(s,\chi_{-4})}
+=\sum_{n\ge1}\frac{\Lambda(n)(1+\chi_{-4}(n))}{n^s}.
+\end{equation}
+The identity is in the norm variable $s$; no half-scaling occurs here.
+\subsection{Why raw cosine sums fail}
+Suppose one forms the full-lattice cosine partial sum
+\begin{equation}\label{eq:Sraw}
+S_{\mathrm{raw}}(t;X)
+=\sum_{\substack{(m,n)\in\mathbb Z^2\setminus\{(0,0)\}\\m^2+n^2\le X}}
+\frac{\cos\bigl(t\log(m^2+n^2)\bigr)}{\sqrt{m^2+n^2}}
+=\Re\sum_{N\le X}r_2(N)N^{-1/2+it}.
+\end{equation}
+With $u=1/2-it$, this is the partial sum of the Dirichlet series $\mathcal Z_{\mathbb Z[i]}(u)=4\zeta(u)L(u,\chi_{-4})$, which has a simple pole at $u=1$ with residue $\pi$ and no other poles in $\operatorname{Re}(u)>0$. Perron's formula therefore gives the pole-leakage main term
+\begin{equation}\label{eq:pole_leakage}
+M(t;X)=\Re\left(\frac{\pi X^{1/2+it}}{1/2+it}\right)
+=\pi X^{1/2}\frac{\frac12\cos(t\log X)+t\sin(t\log X)}{\frac14+t^2}
+=O\!\left(\frac{X^{1/2}}{1+|t|}\right).
+\end{equation}
+After subtracting $M(t;X)$ (and, if desired, applying a smooth cutoff), the residual tends to the smooth analytic background $\Re\mathcal Z_{\mathbb Z[i]}(1/2-it)$ up to truncation error. It does \emph{not} develop logarithmic peaks at $t=\gamma_k$: the zeros $\rho_k=1/2+i\gamma_k$ of $\zeta$ are zeros, not poles, of $\mathcal Z_{\mathbb Z[i]}$, so they contribute no residue to the Perron integral. Smoothing can alter the main-term kernel but cannot create a singularity absent from the analytic continuation. In particular, a claim that each simple zero produces an $O(\log X)$ peak in the raw cosine transform is false.
+
+The Round 24 numerical test concerned a different raw series, the $k$-scaled primitive-tree sum with height $y=k\sqrt c$:
+\begin{equation}\label{eq:Fkscaled}
+F(s)=\sum_{(a,b,c)\in\mathcal T}\sum_{k\ge1}(k\sqrt c)^{-s}
+=\zeta(s)Z_{\mathcal T}(s)
+=\frac12\left(\frac{\zeta(s/2)L(s/2,\chi_{-4})}{1+2^{-s/2}}-\zeta(s)\right),
+\end{equation}
+where $Z_{\mathcal T}(s)=\zeta_{\mathcal T}(s/2)$. Its only poles in $\operatorname{Re}s>0$ are $s=2$ (residue $\pi/6$) and $s=1$ (residue $-1/2$); the factor $\zeta(s)$ cancels the primitive-tree poles at the zeros of $\zeta$. For this series, subtracting the $s=2,1$ main terms leaves a residual tending to smooth $F(1/2-it)$, and Round 24 found null spectra at $\gamma_1,\gamma_2,\gamma_3$. Thus neither \eqref{eq:Sraw} nor the old $k$-scaled detector is a valid zero detector.
+
+\subsection{The corrected primitive-tree detector}
+Put $Z_{\mathcal T}(s)=\sum_{(a,b,c)\in\mathcal T}c^{-s/2}=T(s/2)$ in the Euclidean height $y=\sqrt c$. It has a simple pole at $s=2$ with residue $1/\pi$, and possible boundary poles on $\operatorname{Re}s=0$ from $1+2^{-s/2}=0$. Subject to simplicity and non-cancellation,
+\begin{equation}\label{eq:residue}
+\operatorname*{Res}_{s=\rho}Z_{\mathcal T}(s)
+=C_\rho
+=\frac{\zeta(\rho/2)L(\rho/2,\chi_{-4})}
+{2(1+2^{-\rho/2})\zeta'(\rho)}
+\end{equation}
+for every nontrivial zero $\rho$ of $\zeta$; trivial zeros cancel. For $c\le X^2$, define
+\begin{equation}\label{eq:corrected_detector}
+P_{\mathcal T}(X,t)
+=\sum_{\mathcal T,\ c\le X^2}c^{-1/4}e^{it\log\sqrt c},\qquad
+R_{\mathcal T}(X,t)=P_{\mathcal T}(X,t)-\frac1\pi\frac{X^{3/2+it}}{3/2+it}.
+\end{equation}
+Perron's formula near $t=\gamma_j$ yields a logarithmic resonance $\overline{C_{\rho_j}}\log X$ of width $\sim1/\log X$ superposed on an $O(1)$ smooth background. In the Round 24 test at $X=1000$ ($159{,}139$ seeds), the six strongest local maxima of $|R_{\mathcal T}|$ lie within $0.075$ of $\gamma_1,\ldots,\gamma_6$; the amplitudes match $|C_j|\log X$ within $1$--$15\%$, and the Fisher null test gives $p\approx0.0024$. A $\log c$-weighted variant, corresponding to $-2Z'_{\mathcal T}(s)$, turns the simple poles into double poles and produces peaks growing like $|C_j|(\log X)^2$, again aligned with the first six zeros and Fisher $p\approx0.0064$.
+\begin{remark}[Status]
+The residue formula~\eqref{eq:residue} is algebraic given analytic continuation and the stated non-cancellation and simplicity hypotheses. The resonance calculation is a finite-$X$ Perron observation, not a proof that zeros are all detected or that $C_\rho\ne0$ for all zeros; only finitely many zeros were checked. It does not prove RH.
+\end{remark}
+
+\section{Structural Results}
+\subsection{Hurwitz quaternions, Lipschitz quaternions, and Pythagorean quadruples}
+Let $\mathcal H=\{q=(A+Bi+Cj+Dk)/2:A,B,C,D\in\mathbb Z,\ A\equiv B\equiv C\equiv D\pmod2\}$ be the Hurwitz maximal order, with norm $N(q)=q\bar q=(A^2+B^2+C^2+D^2)/4$. Its theta series is
+\[
+\theta_{\mathcal H}(q)=1+24\sum_{n\ge1}\sigma_1^{\mathrm{odd}}(n)q^n
+=2E_2(2z)-E_2(z)=\theta_{D_4}(q),
+\]
+so $\mathcal H$ is isospectral to the $D_4$ root lattice and is not the $E_8$ lattice (the latter appears in the rank-eight octonion/Cayley order, not here). The exact zeta functions are
+\begin{equation}\label{eq:hurwitz_zeta}
+Z_{\mathcal H}(s)=\sum_{q\in\mathcal H\setminus\{0\}}N(q)^{-s}
+=24(1-2^{1-s})\zeta(s)\zeta(s-1),
+\qquad
+Z_{\mathcal H}^{\mathrm{prim}}(s)=\frac{Z_{\mathcal H}(s)}{\zeta(2s)}.
+\end{equation}
+At $s=2$, $Z_{\mathcal H}$ has a simple pole of residue $2\pi^2$; $Z_{\mathcal H}^{\mathrm{prim}}$ has residue $2\pi^2/\zeta(4)=180/\pi^2$. At $s=1$ the factor $1-2^{1-s}$ cancels the pole of $\zeta(s)$, so $s=1$ is removable with value $-12\log2$, not a pole.
+
+For the Lipschitz order $\mathcal L=\mathbb Z^4$ (integer quaternions, not closed under the Hurwitz units),
+\begin{equation}\label{eq:lipschitz_zeta}
+Z_{\mathcal L}(s)=\sum_{(a,b,c,d)\in\mathbb Z^4\setminus\{0\}}(a^2+b^2+c^2+d^2)^{-s}
+=8(1-2^{2-2s})\zeta(s)\zeta(s-1),
+\end{equation}
+with simple pole at $s=2$ of residue $\pi^2$, removable at $s=1$ with value $-8\log2$, and primitive zeta $Z_{\mathcal L}^{\mathrm{prim}}=Z_{\mathcal L}/\zeta(2s)$. The theta series $\theta_{\mathcal H}$ has four $D_4$-cosets: coset $0$ contributes $\theta_{D_4}(q^2)$, and each of the three nonzero cosets contributes $8\sum_{n\ \mathrm{odd}}\sigma_1(n)q^n$; primitive boundary shells are the $24$ units of norm $1$ plus the $24$ norm-$2$ roots.
+
+These quaternion zetas must be distinguished from the Pythagorean quadruple series of Round 24. For primitive solutions of $a^2+b^2+c^2=d^2$, $d$ is odd and exactly one of $a,b,c$ is odd; in spinor form $v=(m+iq,n-ip)\in\mathbb Z[i]^2$, primitivity means $\gcd_{\mathbb Z[i]}(m+iq,n-ip)$ is a unit and $d$ is odd (rational gcd $1$ is insufficient). With $P(d)=6g(d)$ for odd $d$, where $g$ is multiplicative with $g(p^a)=p^{a-1}(p-1)$ for $p\equiv1\pmod4$ and $g(p^a)=p^{a-1}(p+1)$ for $p\equiv3\pmod4$,
+\begin{equation}\label{eq:quad_zeta}
+Z_{\mathrm{Pyth}}(s)=\sum_{d\ \mathrm{odd}}P(d)d^{-s}
+=\frac{6\zeta(s-1)(1-2^{1-s})}{\beta(s)},\qquad
+F_{\mathrm{Pyth}}(s)=\sum_{d\ge1}r_3(d^2)d^{-s}
+=\frac{6\zeta(s-1)\zeta(s)(1-2^{1-s})}{\beta(s)},
+\end{equation}
+where $\beta(s)=L(s,\chi_{-4})$. Thus $Z_{\mathrm{Pyth}}$ has a pole at $s=2$ with residue $3/G$, poles at nontrivial zeros of $\beta$, and no elliptic/BSD interpretation.
+
+Indeed, $\theta_3(q)^3=\sum r_3(n)q^n$ is weight $3/2$ on $\Gamma_0(4)$ with $\dim M_{3/2}(\Gamma_0(4))=1$ and $\dim S_{3/2}(\Gamma_0(4))=0$: it is pure Eisenstein, with $r_3(n)=12H(4n)$. Its normalized Shimura $t=1$ lift is the weight-$2$ Eisenstein series
+\[
+S_1(\theta_3^3)=\frac14\theta_{\mathcal H},\qquad
+\sum_{d\mid n}\chi_{-4}(d)r_3(n^2/d^2)=6\sigma_1^{\mathrm{odd}}(n).
+\]
+Hence there is no cusp component, no weight-$2$ cusp form, no Waldspurger parametrization of elliptic-curve central $L$-values, and no BSD link.
+
+\paragraph{Harmonic-weighted $3$D quadruples.} For a homogeneous harmonic polynomial $P_k(a,b,c)$ of degree $k\ge1$, set
+\[
+\Theta_{P_k}(\tau)=\sum_{(a,b,c)\in\mathbb Z^3}P_k(a,b,c)\,q^{a^2+b^2+c^2}
+=\sum_{n\ge1}c_{P_k}(n)q^n,\qquad q=e^{2\pi i\tau}.
+\]
+Poisson summation gives $\Theta_{P_k}\in M_{k+3/2}(\Gamma_0(4))$ with the standard theta multiplier (trivial character for even $k$); for $k>0$ it is cuspidal whenever nonzero. The shells are invariant under the $48$ signed permutations $O_h$, so only the $O_h$-average of $P_k$ survives. There is no nonzero $O_h$-invariant harmonic of degree $1,2,3$ (odd degree vanishes under $v\mapsto-v$; degree $2$ invariant is the non-harmonic norm), while the degree-$4$ invariant harmonic space is one-dimensional. Put
+\[
+H_4(a,b,c)=5(a^4+b^4+c^4)-3(a^2+b^2+c^2)^2
+=2P_4,\qquad
+P_4(a,b,c)=a^4+b^4+c^4-3(a^2b^2+b^2c^2+c^2a^2).
+\]
+Both $\nabla^2 H_4=\nabla^2 P_4=0$, and every degree-$4$ harmonic gives a scalar multiple of $\Theta_{H_4}$. The exact cusp identity is
+\begin{equation}\label{eq:H4_cusp}
+\Theta_{H_4}(\tau)=12\,f_{11/2}(\tau),\qquad
+\Theta_{P_4}(\tau)=6\,f_{11/2}(\tau)\in S_{11/2}(\Gamma_0(4)),
+\end{equation}
+where $f_{11/2}=q-2q^2-8q^3+16q^4+20q^5-36q^6-32q^8-75q^9+\cdots$ spans the one-dimensional cusp space $S_{11/2}(\Gamma_0(4))$. Coefficientwise, $c_{H_4}(d^2)=12a_{f_{11/2}}(d^2)$, verified directly through $|v|^2\le400$ and by ordered quadruple enumeration through $d\le120$. For the height series ($d$ square-shell index), writing $g$ for the unique weight-$10$ level-$2$ newform,
+\begin{equation}\label{eq:H4_dirichlet}
+C_{H_4}(s)=\sum_{d\ge1}\frac{c_{H_4}(d)}{d^s}
+=12\,\frac{L(g,s)}{L(s-4,\chi_{-4})},\qquad
+C_{H_4}^{\mathrm{prim}}(s)=\frac{C_{H_4}(s)}{\zeta(s-4)},
+\end{equation}
+convergent for $\operatorname{Re}s>11/2$; off $p=2$ the nonprimitive local factor is $(1-\chi_{-4}(p)p^{4-s})/(1-A_g(p)p^{-s}+p^{9-2s})$, and the primitive one multiplies by $1-p^{4-s}$. By Shimura correspondence a weight-$9/2$ cusp form lifts to weight $8$ and $f_{11/2}$ lifts to the weight-$10$ form $g$. In general weight $k+3/2=(k+1)+1/2$ lifts to weight $2k+2$: $k=1,2$ give weights $4,6$ (but $\dim S_{5/2}(\Gamma_0(4))=\dim S_{7/2}(\Gamma_0(4))=0$), $k=3$ gives weight $8$, and $k=4$ gives weight $10$. Only $k=0$ gives weight $2$, where $\theta_3^3$ is Eisenstein. Restricting to a positive octant or twisting by a character breaks $O_h$ and can make sector sums nonzero, but partial-sector sums are not standard full-lattice harmonic theta series and do not produce new weight-$2$ cusp forms or elliptic-curve $L(E_D,1)$; for $k>0$ no Waldspurger/elliptic/BSD link exists. Waldspurger for $f_{11/2}$ concerns quadratic twists of the weight-$10$ form $g$ at center $s=5$, and the square-height series~\eqref{eq:H4_dirichlet} is a Shimura-convolution quotient, not a cusp $L$-function.
+
+\subsection{Quadratic forms $a^2+Db^2=c^2$ and class-number characters}
+Let $D>0$ be squarefree, $\mathcal O=\mathbb Z[\sqrt{-D}]$, $G=\operatorname{Pic}(\mathcal O)$, $h=|G|$, and $q=h/|G[2]|$. Primitive solutions of $a^2+Db^2=c^2$ correspond to split-only ideals $\mathfrak a$ with $[\mathfrak a]^2=1$, i.e.\ classes in $G[2]$, not to all $h$ ideal classes. For $D\equiv1,2\pmod4$ (and for the odd-height sector when $D\equiv3\pmod4$),
+\begin{equation}\label{eq:forms_char}
+S_D^{\mathrm{odd}}(s)=\frac{w_D}{q}
+\sum_{\chi\in(G/G[2])^\vee}A_\chi(s),\qquad
+A_\chi(s)=\prod_{p\ \mathrm{split}}
+\frac{1-p^{-2s}}{(1-\chi(\mathfrak p)p^{-s})(1-\chi(\bar{\mathfrak p})p^{-s})},
+\end{equation}
+with $w_1=4$ and $w_D=2$ for $D>1$; for $D\equiv1,2\pmod4$ this is the full series. The identity was checked coefficientwise for all odd coefficients $c\le260$ for fourteen discriminants. For $D\equiv3\pmod4$ an extra even-height sector appears with a conductor-$2$ parity condition; $D=3,7$ have class number $1$ yet nonzero even-height solutions, so neither $h(-D)$ nor $h(-4D)$ alone counts geometric sectors. The only verified generalized Berggren tree is $D=2$ (Cha--Nguyen--Tauber~\cite{ChaNguyenTauber}); for $D=3$ the standard algorithm fails to produce a tree, and for $D=5,7$ no finite-root ternary tree is known.
+
+\paragraph{The $D=5$ case and the corrected difference identity.}
+For $K=\mathbb Q(\sqrt{-5})$, discriminant $-20$, $h(-20)=2$ and $G=C_2=G[2]$. Hence $q=1$, the untwisted total is the single Euler product
+\[
+S_5(s)=\frac{2\zeta(s)L(s,\chi_{-20})}{(1+2^{-s})(1+5^{-s})\zeta(2s)},
+\]
+and there is no canonical two-tree or two-forest decomposition. Enumeration to $c\le1000$ gives $241$ absolute ($962$ signed) primitive solutions; the positive-cone graph has $83$ minimal roots and $9$ multi-parent nodes, the small positive automorphisms both mix the ideal classes, and the full signed solution set is one connected component. The two ideal classes are nevertheless visible as $c\equiv1\pmod4$ (principal, square parametrization) and $c\equiv3\pmod4$ (nonprincipal, form $[2,2,3]$). If we label the two class series $T_1(s)$ and $T_g(s)$, then the \emph{class-labelled} difference is
+\begin{equation}\label{eq:D5_diff}
+T_1(s)-T_g(s)
+=\frac{2L(s,\chi_{-4})L(s,\chi_5)}{(1-2^{-s})(1+5^{-s})\zeta(2s)}
+=2A_{\chi_g}(s),
+\end{equation}
+where $\chi_g$ is the real order-$2$ unramified genus/class Hecke character with $L(s,\chi_g)=L(s,\chi_{-4})L(s,\chi_5)$; $\chi_{-20}$ is a different (odd) Dirichlet character already present in the total $S_5$. The difference has no pole at $s=1$ (its value there is $2A_{\chi_g}(1)\approx0.6850171051$), but it is \emph{not entire}: it has poles at zeros of $\zeta(2s)$ (for example at $s=\rho/2$, where the numerator is generically nonzero) and local poles on $\operatorname{Re}s=0$ from the factors $(1-2^{-s})^{-1}$ and $(1+5^{-s})^{-1}$. The same phenomenon holds for $D=6,10,13,15$ (all with $G=C_2=G[2]$, $q=1$), and the general statement is the character formula~\eqref{eq:forms_char}, not a geometric forest theorem.
+
+\paragraph{The $D=-23$ class-character cusp identity (no forests).}
+Let $K=\mathbb Q(\sqrt{-23})$, $\mathcal O_K=\mathbb Z[(1+\sqrt{-23})/2]$, discriminant $-23$, $w_K=2$, $h(-23)=3$, $\operatorname{Cl}(K)\cong C_3=\langle g\rangle$. The reduced positive-definite forms are
+\[
+Q_1=x^2+xy+6y^2,\qquad Q_2=2x^2+xy+3y^2,\qquad Q_3=2x^2-xy+3y^2=[2,-1,3],
+\]
+with $Q_3(x,y)=Q_2(x,-y)$, and put $Z_{Q_i}(s)=\sum_{(x,y)\ne(0,0)}Q_i(x,y)^{-s}$, $Z_{Q_i}^{\mathrm{prim}}(s)=\sum_{\gcd(x,y)=1}Q_i(x,y)^{-s}$. Let $\chi$ be either nontrivial cubic class-group character ($\chi(g)=\omega$) and $f_{23}(\tau)=\eta(\tau)\eta(23\tau)=q-q^2-q^3+q^6+q^8-q^{13}-q^{16}+q^{23}-\cdots\in S_1(\Gamma_0(23),\chi_{-23})$. Then
+\begin{equation}\label{eq:D23}
+Z_{Q_1}-\tfrac12(Z_{Q_2}+Z_{Q_3})=2L(s,\chi)=2L(s,f_{23}),\qquad
+Z_{Q_1}^{\mathrm{prim}}-\tfrac12(Z_{Q_2}^{\mathrm{prim}}+Z_{Q_3}^{\mathrm{prim}})
+=\frac{2L(s,f_{23})}{\zeta(2s)},
+\end{equation}
+and, since $Z_{Q_2}=Z_{Q_3}$, equivalently $\frac12(Z_{Q_1}-Z_{Q_2})=L(s,f_{23})$. Also $Z_{Q_1}+Z_{Q_2}+Z_{Q_3}=2\zeta_K(s)=2\zeta(s)L(s,\chi_{-23})$. All three classes have the same simple pole at $s=1$ with residue $2\pi/\sqrt{23}$, so the signed combination cancels it identically and is entire. Here $L(s,\chi)=L(s,\bar\chi)=L(s,f_{23})$ is the non-abelian two-dimensional Artin $L$-function of $\operatorname{Ind}_K^{\mathbb Q}\chi$ attached to the irreducible representation of $\operatorname{Gal}(H_K/\mathbb Q)\cong S_3$ (the splitting field of $x^3-x-1$). This is the classical Hecke theta/class-character identity, not a new automorphic theorem; its primitive version carries exactly the factor $1/\zeta(2s)$ (coefficient checks through $n\le10^5$: zero mismatches for all-rep and primitive forms; first primitive difference at $n=4$, $a(4)=0$ vs $b(4)=-1$). There are \emph{no} three generalized Berggren forests: primitive square solutions $Q_i(x,y)=c^2$ count $c_{Q_i}(c)$ for $23\nmid c$ and $0$ for $23\mid c$ (ramified exception), and the natural reflection graphs have cycles, multiple roots and multi-parent nodes. Moreover, $a^2+23b^2=c^2$ lives over the order $\mathbb Z[\sqrt{-23}]$ of discriminant $-92$ (reduced forms $[1,0,23],[3,\pm2,8]$), not over the maximal-order discriminant $-23$ forms $Q_i$; the displayed identity is a class-character theta identity, not a literal three-forest decomposition. The completed $L$-function has root number $+1$, $L(1/2)=0.174036326988\ne0$, first ten positive zeros beginning $5.1156833288,7.1592622905,8.8813965737,\ldots,18.0806617434$, and $\Lambda(s)=\Lambda(1-s)$. Raw cosine sums of $a(n)=(r_{Q_1}(n)-r_{Q_2}(n))/2$ show \emph{dips} at zeros, not peaks; smoothed $-F'/F$ for $F=2L(f_{23})/\zeta(2s)$ shows peaks matching all ten zeros within $0.25$ but has a false peak at $t=0$ from the denominator zero $\zeta(2s)$ at $s=1/2$, and poles from $1/\zeta(2s)$ at $s=\rho_\zeta/2$ ($\operatorname{Re}=1/4$ under RH); the denominator-free $-L'/L$ removes the false peak and still matches $10/10$ in a finite-$X$ test. This is numerical evidence on the critical line, not a proof of GRH or of the zero list.
+
+\subsection{Tree depth, sub-monoids, and fractal dynamics}
+In the seed matrices, $A$ and $C$ are parabolic ($\operatorname{tr}=2,\det=1$, spectral radius $1$), while $B$ is hyperbolic ($\det=-1$, eigenvalues $1\pm\sqrt2$). Along pure branches:
+\begin{equation}\label{eq:branch_growth}
+c_{A^n}=2n^2+6n+5,\qquad
+c_{C^n}=4n^2+8n+5,\qquad
+c_{B^n}=\alpha\lambda^n+\beta\lambda^{-n},
+\end{equation}
+with
+\[
+\lambda=3+2\sqrt2,\qquad
+\alpha=\frac{10+7\sqrt2}{4}=4.9748737\ldots,\qquad
+\beta=\frac{10-7\sqrt2}{4},
+\]
+and recurrence $c_{B^{n+1}}=6c_{B^n}-c_{B^{n-1}}$ (sequence $5,29,169,985,\ldots$); along $B^n(3,4,5)$ one has $|a-b|=1$. Mixed words avoiding $B$ are hyperbolic: $M_AM_C$ has eigenvalues $2\pm\sqrt3$, so alternating $CA$ grows per letter at rate $2+\sqrt3$. Exact branch zetas are:
+\begin{itemize}
+\item $B$-branch: $\lambda=3+2\sqrt2$, $r=\beta/\alpha$,
+\[
+Z_B(s)=\alpha^{-s}\sum_{k\ge0}(-1)^k\binom{s+k-1}{k}
+\frac{r^k}{1-\lambda^{-(s+2k)}},
+\]
+meromorphic with abscissa $0$, simple poles $s=-2k+2\pi i m/\log\lambda$ ($k\ge0$, $m\in\mathbb Z$), and residue $1/\log\lambda=0.567296\ldots$ at $s=0$;
+\item $A,C$-branches: abscissa $1/2$, simple pole at $s=1/2$ with residues $1/(2\sqrt2)$ and $1/4$;
+\item alternating $CA$: constant Binet term $1/3$, abscissa $0$, and poles on every line $\operatorname{Re}s=-k$ ($k\ge0$), at $s=-k+2\pi im/\log(7+4\sqrt3)$.
+\end{itemize}
+For a fixed word $g$, the repeated-word series has abscissa $0$ if $\rho(M_g)>1$, $1/2$ if parabolic, and diverges if elliptic (none occur in the positive monoid); among $9840$ words of length $\le8$, $9824$ are hyperbolic, $16$ parabolic (exactly the pure $A^n,C^n$ words), and none elliptic.
+
+\paragraph{The group $\langle A,C\rangle$ versus the semigroup $\{A,C\}^*$.}
+$A$ and $C$ are parabolic but fix \emph{distinct} points ($1$ and $0$ on the slope line). With $S=\bigl(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\bigr)$ and $T=\bigl(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\bigr)$, one has $T^2=C$ and $T^2S=A$, so
+\[
+\langle A,C\rangle=\langle S,T^2\rangle=\Gamma_\theta,
+\]
+the theta group of index $3$ in $PSL_2(\mathbb Z)$, conjugate to $\Gamma_0(2)$ (not $\Gamma_0(4)$). It is a non-uniform lattice with full-circle limit set of Hausdorff dimension $1$; it is not a thin or Schottky group. Adding the orientation-reversing generator $M_B$ gives an orientation-preserving subgroup containing $N=M_BM_AM_B^{-1}$, which lies outside $\Gamma_\theta$; since $[\mathrm{PSL}_2(\mathbb Z):\Gamma_\theta]=3$ is prime, the orientation-preserving subgroup is all of $\mathrm{PSL}_2(\mathbb Z)$, not $\Gamma_0(4)$. Thus the three-branch Berggren Möbius/Ruelle operator belongs to the theta/reflection orbifold or $\mathrm{PSL}_2(\mathbb Z)$ reflection extension, and yields no Maass eigenvalues of $\Gamma_0(4)$.
+
+The fractal statement belongs solely to the semigroup attractor $\Lambda_{AC}$ of $\{A,C\}^*$. On $x=n/m\in[0,1]$ the forward maps induced by $M_A,M_B,M_C$ are
+\[
+g_A(x)=\frac1{2-x},\qquad g_B(x)=\frac1{2+x},\qquad g_C(x)=\frac{x}{1+2x},
+\]
+with exact disjoint partition $g_C([0,1])=[0,1/3]$, $g_B([0,1])=[1/3,1/2]$, $g_A([0,1])=[1/2,1]$ (so $A([0,1])=[1/2,1]$, $C([0,1])=[0,1/3]$, gap $(1/3,1/2)$). Hence $\Lambda_{AC}$ is an uncountable nowhere-dense parabolic Cantor set. For every word $w$ there is an exact height--derivative identity
+\[
+c(w)=\frac{4(1+u_w^2)}{|F_w'(1/2)|},\qquad u_w=F_w(1/2)\in[0,1],
+\]
+with $F_M(u)=(c+du)/(a+bu)$ and $4\le c(w)|F_w'(1/2)|\le8$, verified on all $8190$ binary words of length $\le12$ (max residual $8.9\times10^{-16}$). Hence the height abscissa of $\sum_{w\in\{A,C\}^*}c(w)^{-s}$ equals the Hausdorff dimension
+\[
+\sigma_a(\{A,C\}^*)=\dim_H(\Lambda_{AC})=\delta_{AC}=0.8289509287\pm2\times10^{-9}
+\]
+(high-precision block-induced transfer-operator collocation; practical rigorous computer-assisted window $[0.80,0.86]$, exact closed form unknown). The value $0.703$ appearing in earlier drafts is unsupported and absent from the Round 24--25 data; a severely truncated block estimate near $M\approx7$--$8$ can produce it spuriously. Finite sub-IFS values $s_{20}=0.774892$, $s_{40}=0.797783$, $s_{80}=0.810509$, $s_{120}=0.815254$ extrapolate to the same limit. Since $\delta_{AC}<1$, the series over $\{A,C\}^*$ converges at $s=1$ (no pole at $s=1$); the full ternary tree has abscissa $1$ and simple pole at $s=1$ (residue $1/(2\pi)$). The raw transfer operator $(\mathcal L_sf)(x)=\sum_{g\in G}|g'(x)|^s f(g(x))$ is non-compact at parabolic endpoints $u=0,1$; raw Chebyshev collocation produces a spurious cluster near $\lambda=1$, so one uses compact induced run-block operators. For the induced operators, numerical zeros of $\det(I-\mathcal L_s^{\mathrm{ind}})$ include, for $\{A,C\}^*$, the real secondary root $0.37229157$ and complex roots $0.31530170+13.98775649i$, $0.06746636+9.05542587i$, $0.2889443+18.0001i$, plus a tentative $0.4676+25.0023i$; for $\{A,B\}^*$ and $\{B,C\}^*$ the leading value is $0.7194980248$ and the rightmost secondary root in $0\le\operatorname{Im}s\le30$ is $0.43856391+24.02424395i$. These give finite-window numerical gaps (e.g.\ $0.28093411$ for AB) but do \emph{not} prove a positive asymptotic spectral gap; continuation below $\operatorname{Re}s=1/2$ requires Hurwitz-zeta meromorphic continuation, high-frequency accumulation toward $\operatorname{Re}s=1/2$ is not excluded, and no spectral-gap theorem is claimed. Other constrained dimensions are $\delta(\{A,B\}^*)=\delta(\{B,C\}^*)=0.7194980248$, $\delta(\text{no }AA)=\delta(\text{no }CC)=0.6717113045$, $\delta(\text{no }BB\text{ in }AB)=0.6695182302$, and $\delta(\text{ACS max A-run }1,2,3)=0.6717113,0.7207287,0.7447905$; every proper constrained submonoid tested has $\delta<1$ and no pole at $s=1$.
+
+The depth--height pressure $P(s)=\lim n^{-1}\log\sum_{|w|=n}c(w)^{-s}$ satisfies $P(1)=0$ for the full ternary tree; the naive silver bound gives only $\log3/\log\lambda=0.623238\ldots$. The exact depth generating function is
+\[
+D(s,z)=\sum_{w\in\{A,B,C\}^*}z^{|w|}c(w)^{-s}
+=4^{-s}\bigl[(I-zL_s)^{-1}g_s\bigr](1/2),\qquad g_s(x)=(1+x^2)^{-s},
+\]
+with radius $R(s)=e^{-P(s)}$. Node sets are countable, so literal Hausdorff dimension of a node set is $0$; the height abscissa of the semigroup is the fractal dimension above.
+
+\subsection{Triangle areas and the parity-filtered $B_2/C_2$ Witten quotient}
+Let $\Delta=\frac12ab=mn(m^2-n^2)=mn(m-n)(m+n)$. With $d=m-n$ and $n=n$, the area polynomial is
+\[
+\Delta=dn(d+n)(d+2n),
+\]
+which is the product of the four positive roots of $B_2$ (equivalently $C_2$) evaluated at $(d,n)$; this is \emph{not} the cubic $xy(x+y)$ of the $\mathfrak{su}(3)=A_2$ Witten zeta. The exact identity is
+\begin{equation}\label{eq:area_B2}
+Z_\Delta(s)=\sum_{\mathcal T}\Delta^{-s}
+=\frac{\xi_{B_2}(s)}{(1+2^{-2s})\zeta(4s)},\qquad
+\xi_{B_2}(s)=\sum_{d,n\ge1}\frac1{[dn(d+n)(d+2n)]^s}.
+\end{equation}
+Here $\xi_{B_2}$ is the normalized $B_2$ Witten series ($\zeta_{\mathfrak{so}(5)}(s)=6^s\xi_{B_2}(s)$). Consequently $Z_\Delta$ has abscissa of convergence $1/2$, main poles at $s=1/2$ and $s=1/3$, scaled poles at $\rho/4$ from $1/\zeta(4s)$ (on $\operatorname{Re}s=1/8$ under RH, subject to non-cancellation), and local poles on $\operatorname{Re}s=0$ from $1+2^{-2s}=0$. Under the rescaling $\Delta\mapsto\sqrt\Delta$ ($\alpha=1/2$, so $Z_{H^\alpha}(s)=Z_H(s/2)$), abscissae and pole locations are multiplied by $2$. Exact special values include $Z_\Delta(2)=1/34$ and $Z_\Delta(4)=1437/1859138$; $\xi_{B_2}(2)=\pi^8/302400$. The classical Lambek--Moser--Wild expansion $P(X)=cX^{1/2}-c'X^{1/3}+\cdots$ is recovered from the two main poles; the report \texttt{paper/quarter-scaled-zeros-paper.md} gives details and references to Witten, Komori--Matsumoto--Tsumura~\cite{KMT}, Au and Matuzas.
+
+\subsection{A class-restricted factoring barrier, not an attack}
+Any odd composite $N=uv$ gives the triple $N^2+((u-v)/2)^2=((u+v)/2)^2$, so Pythagorean collisions can encode factors. The machine-checked result of the program is nevertheless a barrier, not an algorithm: for modular collision / $r$-SUM enumeration schemes (where the scheme enumerates an explicit finite set of modular values and reveals a factor only through a collision), a useful collision forces either $p\le rM$ or $\sqrt{pq}<|A|^r$, yielding an unconditional $\sqrt N$ lower bound for that restricted model. This is formalized in the collision-barrier Lean files of the catalog. It does not extend to general factoring: GNFS factors $n$-bit semiprimes in $2^{\tilde O(n^{1/3})}\ll2^{n/2}$. The old 3SUM conditional is vacuous because the 3SUM hypothesis was refuted by the October-2026 Alman--Vassilevska Williams algorithm~\cite{AlmanVW}; and VP versus VNP is a separate algebraic-circuit bridge project, not a factoring reduction. No cryptographic or integer-factoring attack is claimed.
+
+\section{Completing the Division Algebra Ladder: $E_8$, Leech, and Ramanujan's $\Delta$}
+By Hurwitz's theorem there are exactly four normed division algebras over $\mathbb R$: $\mathbb R,\mathbb C,\mathbb H,\mathbb O$. The lattice ladder, however, is not a ladder of associative maximal orders: the Hurwitz quaternions $\mathcal H$ give the rank-$4$ $D_4$ theta, and integral octonions (Coxeter--Kirmse/octavians) model $E_8$ with $240$ units, but octonions are nonassociative, so there is no associative maximal order/ideal zeta distinct from the $E_8$ lattice theta. The associative bridge is $E_8\cong\{(\alpha,\beta)\in\mathcal H^2:\alpha\equiv\beta\pmod{(1+i)\mathcal H}\}$ (index $4$ in $\mathcal H^2$, even unimodular rank $8$). We therefore treat $E_8$ as a lattice, not as an octonion order.
+
+Index an even lattice $L$ by half-norm $n=\frac12\|v\|^2\in\mathbb Z_{>0}$, and let $r_L(n)=\#\{v\in L:\frac12\|v\|^2=n\}$, $Z_L(s)=\sum_{n\ge1}r_L(n)n^{-s}$, $Z_L^{\mathrm{prim}}(s)=Z_L(s)/\zeta(2s)$ (Möbius over $d^2\mid n$). The classical identity $\theta_{E_8}=E_4=1+240\sum_{n\ge1}\sigma_3(n)q^n$ is the rank-$8$ Siegel--Weil identity ($M_4$ is one-dimensional). Hence, for $\operatorname{Re}s>4$,
+\begin{equation}\label{eq:E8}
+Z_{E_8}(s)=240\zeta(s)\zeta(s-3),\qquad
+Z_{E_8}^{\mathrm{prim}}(s)=\frac{240\zeta(s)\zeta(s-3)}{\zeta(2s)},
+\end{equation}
+with $r_{E_8}^{\mathrm{prim}}(n)=240n^3\prod_{p\mid n}(1+p^{-3})$ (verified exactly for $n\le300$). The main simple pole is at $s=4$ with residue $240\zeta(4)=8\pi^4/3$ for $Z_{E_8}$, and $240\zeta(4)/\zeta(8)=25200/\pi^4$ for the primitive quotient; the primitive quotient also has simple poles at $s=\rho/2$ for nontrivial zeros $\rho$ of $\zeta$ (on $\operatorname{Re}=1/4$ under RH) and a zero at $s=1/2$. Under $H\mapsto H^\alpha$ the main pole moves to $4/\alpha$, the primitive residue to $25200/(\alpha\pi^4)$, and the zeta-pole lines to $\operatorname{Re}s=1/(4\alpha)$; at $\alpha=1/2$ the primitive poles sit at $s=\rho$ (on $\operatorname{Re}=1/2$ under RH), a singularity dictionary, not an RH proof.
+
+Both $E_8^{\oplus3}$ and the Leech lattice $\Lambda_{24}$ are even unimodular rank-$24$, so their theta series lie in $M_{12}(\mathrm{SL}_2(\mathbb Z))=\mathbb C E_4^3\oplus\mathbb C\Delta$, where $\Delta=\eta^{24}=q\prod(1-q^n)^{24}=\sum\tau(n)q^n$ is the normalized weight-$12$ cusp form. Since $\theta_{E_8^{\oplus3}}=E_4^3$ (constant term $1$, $q$-coefficient $720$) and the Leech lattice is rootless ($r_\Lambda(1)=0$),
+\begin{equation}\label{eq:Leech}
+\theta_{\Lambda_{24}}=E_4^3-720\Delta,\qquad
+Z_{E_8^{\oplus3}}(s)-Z_{\Lambda_{24}}(s)=720L(s,\Delta),\qquad
+\frac1{720}\bigl(Z_{E_8^{\oplus3}}(s)-Z_{\Lambda_{24}}(s)\bigr)=L(s,\Delta)=\sum_{n\ge1}\frac{\tau(n)}{n^s}.
+\end{equation}
+Here $L(s,\Delta)$ is the entire weight-$12$ Hecke $L$-function, with coefficients $1,-24,252,-1472,4830,\ldots$ (verified exactly through $n\le300$; multiplicativity and Hecke recurrence checked; Deligne's bound $|\tau(p)|\le2p^{11/2}$ holds as a theorem and is verified numerically on the tested range). These are classical Siegel--Weil/Niemeier theta identities, not a new L-function or proof of Ramanujan--Petersson. The primitive difference is instead
+\begin{equation}\label{eq:Leech_prim}
+Q(s):=Z_\Lambda^{\mathrm{prim}}(s)-Z_{E_8^3}^{\mathrm{prim}}(s)
+=\frac{Z_\Lambda(s)-Z_{E_8^3}(s)}{\zeta(2s)}
+=-720\,\frac{L(s,\Delta)}{\zeta(2s)}.
+\end{equation}
+$Q$ has no main pole at $s=12$ or $s=1$, but is \emph{not} entire: it has simple poles at $s=\rho/2$ from $1/\zeta(2s)$ (on $\operatorname{Re}=1/4$ under RH), a zero at $s=1/2$ and at $s=0$, and regular cancellation of trivial zeros at negative integers; the nontrivial zeros of $L(s,\Delta)$ remain zeros of $Q$ at $\operatorname{Re}s=6$ unnormalized. Thus the primitive Leech--$E_8^3$ quotient is a mixed-scale meromorphic object, not an isolation of $\Delta$ on a single critical line; no tree interpretation of $\tau(n)$ is claimed. In $16$D, $E_8\oplus E_8$ and $D_{16}^+$ are isospectral (since $\dim M_8=1$), so their difference isolates no cusp form.
+
+\section{Corrected Summary Table}
+\begin{table}[htbp]
+\centering
+\caption{Norm-indexed scalings and singularities. In the first rows, $s$ is the norm exponent unless the height column explicitly contains $s/2$. ``Non-canc.'' means subject to non-cancellation; locations on $\operatorname{Re}s=1/(2d)$ are conditional on RH. Removable points are marked as such.}
+\label{tab:summary}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Ensemble} & \textbf{Height} & \textbf{Exact generating function} & \textbf{Singularities}\\
+\midrule
+Primitive tree $\mathcal T$ & $c^{-s}$ &
+$\frac{1}{2(1+2^{-s})}\bigl(\frac{\zeta(s)L(s,\chi_{-4})}{\zeta(2s)}-1-2^{-s}\bigr)$ &
+pole $s=1$ (res $1/(2\pi)$); poles at $\rho/2$ (non-canc.); local $\operatorname{Re}s=0$\\
+Primitive tree, $\alpha=\frac12$ & $c^{-s/2}$ &
+$\frac{1}{2}\bigl(\frac{\zeta(s/2)L(s/2,\chi_{-4})}{(1+2^{-s/2})\zeta(s)}-1\bigr)$ &
+pole $s=2$ (res $1/\pi$); poles at $\rho$ (non-canc.); local $\operatorname{Re}s=0$\\
+All linear multiples & $(kc)^{-s}$ & $\zeta(s)\zeta_{\mathcal T}(s)$ &
+double pole $s=1$; $\rho/2$ poles remain\\
+Square/parameter multiples & $(k^2c)^{-s}$ & $\zeta(2s)\zeta_{\mathcal T}(s)=\frac12\bigl(\frac{\zeta(s)L(s,\chi_{-4})}{1+2^{-s}}-\zeta(2s)\bigr)$ &
+$1/\zeta(2s)$ canceled; pole $s=1$; local $\operatorname{Re}s=0$\\
+Gaussian lattice & $(m^2+n^2)^{-s}$ & $4\zeta(s)L(s,\chi_{-4})$ &
+pole $s=1$ (res $\pi$); zeros of $\zeta$ and $L$ (zeros, not poles)\\
+$D=5$ class-labelled diff. & $c^{-s}$, on $T_1-T_g$ &
+$\frac{2L(s,\chi_{-4})L(s,\chi_5)}{(1-2^{-s})(1+5^{-s})\zeta(2s)}$ &
+finite/nonzero at $s=1$; poles at zeros of $\zeta(2s)$ (e.g.\ $\rho/2$) and local $\operatorname{Re}s=0$; not entire\\
+$D=-23$ class-character diff. & all-rep $Q_i^{-s}$ &
+$\frac12(Z_{Q_1}-Z_{Q_2})=L(s,\eta(\tau)\eta(23\tau))$; primitive divided by $\zeta(2s)$ &
+entire (all-rep); primitive has poles at $\rho_\zeta/2$; no $s=1$ pole; no forests\\
+Hurwitz quaternions $\mathcal H$ & $N(q)^{-s}$ & $24(1-2^{1-s})\zeta(s)\zeta(s-1)$ &
+pole $s=2$ (res $2\pi^2$); $s=1$ removable (value $-12\log2$); primitive division by $\zeta(2s)$\\
+Lipschitz $\mathbb Z^4$ & $(a^2+b^2+c^2+d^2)^{-s}$ & $8(1-2^{2-2s})\zeta(s)\zeta(s-1)$ &
+pole $s=2$ (res $\pi^2$); $s=1$ removable (value $-8\log2$); primitive division by $\zeta(2s)$\\
+Pythagorean quadruples & $d^{-s}$ & $\frac{6\zeta(s-1)(1-2^{1-s})}{\beta(s)}$ &
+pole $s=2$ (res $3/G$); poles at zeros of $\beta$; no BSD/elliptic link\\
+Harmonic quadruples $H_4$ & $d^{-s}$ (square shells) &
+$\Theta_{H_4}=12f_{11/2}$; $C_{H_4}=12L(g,s)/L(s-4,\chi_{-4})$; primitive $/\zeta(s-4)$ &
+cusp weight $11/2$ on $\Gamma_0(4)$; quotient meromorphic, poles at $s=4+\rho$; no elliptic link\\
+Parabolic $\{A,C\}^*$ & $c^{-s}$ & pressure/transfer zeta (no Euler product) &
+abscissa $\delta_{AC}=0.8289509287\pm2\times10^{-9}$ (window $[0.80,0.86]$); no pole at $s=1$; expected pole $s=\delta$; continuation beyond $\operatorname{Re}\delta$ unproved\\
+Triangle area & $\Delta^{-s}$, $\Delta=mn(m^2-n^2)$ &
+$\xi_{B_2}(s)/[(1+2^{-2s})\zeta(4s)]$ &
+$\sigma_a=\frac12$; main poles $\frac12,\frac13$; poles $\rho/4$; local $\operatorname{Re}s=0$\\
+$E_8$ lattice & $(1/2\|v\|^2)^{-s}$ & $240\zeta(s)\zeta(s-3)$; primitive $/\zeta(2s)$ &
+pole $s=4$ (res $8\pi^4/3$); primitive pole $s=4$ (res $25200/\pi^4$), poles $\rho/2$\\
+24D diff. $E_8^{\oplus3}-\Lambda_{24}$ & $(1/2\|v\|^2)^{-s}$ &
+$Z_{E_8^3}-Z_\Lambda=720L(s,\Delta)$; primitive $=-720L(s,\Delta)/\zeta(2s)$ &
+all-rep entire $L(s,\Delta)$; primitive meromorphic poles $\rho/2$, zeros of $\Delta$ at $\operatorname{Re}s=6$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Formal Verification Scope}
+The statements actually formalized in Lean~4 must be cited with their exact scope.
+\begin{itemize}
+\item \texttt{lean/berggren-zeta/BerggrenZeta/ClosedForm.lean} exists, has no \texttt{sorry}, \texttt{admit}, \texttt{axiom}, or \texttt{native\_decide}, and depends only on the standard axioms $[\texttt{propext},\texttt{Classical.choice},\texttt{Quot.sound}]$. It proves the Euler-product identity
+\[
+\sum_{n\ge1}\frac{g(n)}{n^s}
+=\frac{\zeta(s)L(s,\chi_{-4})}{(1+2^{-s})\zeta(2s)}\qquad(\operatorname{Re}s>1),
+\]
+where $g(n)=2^{\omega(n)}$ if all prime factors of $n$ are $1\bmod4$ and $g(n)=0$ otherwise; this is $2T(s)+1$ in closed form. It does not formalize the tree-node bijection, residues, or analytic continuation.
+\item \texttt{lean/berggren-zeta/BerggrenZeta/BoundaryCorrection.lean} exists (850 lines), has no \texttt{sorry}, \texttt{admit}, \texttt{native\_decide}, or new axiom, and its checked declarations depend only on $[\texttt{propext},\texttt{Classical.choice},\texttt{Quot.sound}]$. It proves the finite $D_4$ orbit partition of primitive Gaussian points and the exact \emph{coefficient-level} formal Dirichlet identity
+\[
+\texttt{primCoeff}=4\cdot\delta_1+4\cdot\delta_2+8\cdot\texttt{treeCoeff}+8\cdot\texttt{scaleTwo}(\texttt{treeCoeff}),
+\]
+which is Theorem~\ref{thm:main_identities}(3) at the level of coefficient sequences $\mathbb N\to\mathbb Q$. It does \emph{not} formalize convergence of infinite Dirichlet series, the analytic equality $\sum N^{-s}$, the Dedekind product, the residue $\pi$, or the explicit bijection from Euclid pairs to ordered Berggren triples.
+\item \texttt{lean/berggren-zeta/BerggrenZeta/PerronKernel.lean} exists (91 lines), has no \texttt{sorry}/\texttt{admit}/\texttt{native\_decide}/new axiom, and proves only the \emph{algebraic} identities
+\[
+\Re\!\left(\frac{\pi e^{(\frac12+it)\log X}}{\frac12+it}\right)
+=\pi\sqrt X\,\frac{\frac12\cos(t\log X)+t\sin(t\log X)}{\frac14+t^2}
+\]
+and the explicit inequality $\left|\frac{\frac12\cos\theta+t\sin\theta}{\frac14+t^2}\right|\le\frac4{1+|t|}$, hence $|M(t;X)|\le\frac{4\pi\sqrt X}{1+|t|}$. It does \emph{not} prove Perron's formula, analytic continuation, the residue $\pi$, zero-resonance amplitudes, or exponential decay of Mellin/Gaussian kernels.
+\item \texttt{lean/berggren-zeta/BerggrenZeta/ParabolicSubmonoid.lean} (2134 lines) proves, with no \texttt{sorry}/\texttt{admit}/\texttt{native\_decide}/new axiom and standard axioms only, the literal theorem
+\[
+\texttt{BerggrenZeta.Parabolic.parabolic\_height\_summable}:\quad
+\mathsf{Summable}\bigl(w:\mathsf{List}\ \mathsf{Bool}\mapsto (\mathsf{height}\ w)^{-(49/50:\mathbb R)}\bigr),
+\]
+where $\mathsf{height}\ w=m_w^2+n_w^2$ is the height of $w$ starting at seed $(2,1)$ under $A=[[2,-1],[1,0]]$ and $C=[[1,2],[0,1]]$. This gives the rigorous explicit bound $\sigma_a(\{A,C\}^*)\le49/50=0.98<1$ and hence convergence at $s=1$ (no pole at $s=1$), via run-length decomposition, rational run-weight bounds, a $28$-block \texttt{norm\_num} head table, and dyadic Cauchy-condensation tail bounds. It does \emph{not} prove the sharp abscissa $\delta_{AC}\approx0.82895$, the leading eigenvalue, meromorphic continuation, Ruelle resonances, or a spectral gap.
+\item \texttt{lean/berggren-zeta/BerggrenZeta/TwinForestD5.lean} (112 lines) is a finite-group/local-coefficient module: it formalizes the Fourier identity on $G=\mathbb Z/2\mathbb Z$ (\texttt{classDifference\_eq\_weighted\_char}), totalization, and a split-prime local coefficient identity (\texttt{local\_factor\_identity}). It does \emph{not} prove the false two-geometric-forest theorem, the analytic identity $Z_{F_1}-Z_{F_2}=2L(s,\chi_{-4})L(s,\chi_5)$ (which lacks the local denominators), class-number computation, analytic continuation, pole cancellation, or any Dirichlet-series convergence; it is not a proof of an analytic twin-forest formula.
+\item \texttt{lean/catalog-additions/Computation/BerggrenHyperbolicGeodesics.lean} exists and is source-clean of forbidden keywords; it is a byte-identical copied Catalog dependency, not a \texttt{BerggrenZeta} module. It formalizes distance/ring/hypercycle and Pell-orbit facts, not analytic continuation or Maass spectra.
+\item \texttt{lean/rational-scale/RationalScale/} exists (source-clean of forbidden keywords; standard axioms checked for its declarations). It includes the finite root-system face-sum framework and formal Dirichlet/quotation algebra, but does \emph{not} prove the analytic functoriality $Z_{H^\alpha}(s)=Z_H(\alpha s)$. \textbf{Erratum:} \texttt{RootSystemHeightZeta.lean} still encodes the pre-audit transposed non-simply-laced tables for $C_2,G_2,B_2,B_3,C_3$ (see \texttt{ERRATA.md}); those named closed forms must not be cited as true. The abstract face-sum framework, $A$-type cases, $A_3(\omega_2)$, $D_4$, and the rank-two Catalog bridge are unaffected. \texttt{RationalScale/BoundaryCorrection.lean} does not exist.
+\item \texttt{lean/gln-artin/GlnArtin/} exists and is source-clean of forbidden keywords, with $78$ checked declarations on standard axioms. It formalizes abstract/existential Hilbert and ray-class field transport, real-quadratic examples, and class-number arithmetic, but Hilbert fields are existential (\texttt{exists\_isHilbertClassField}) rather than explicit; \texttt{classNumber\_quad5\_eq\_two} and \texttt{classNumber\_quad23\_eq\_three} are conditional on \texttt{Quad5ClassNumberInputs} and \texttt{Quad23ClassNumberInputs}; analytic $L$-functions and Chebotarev/Frobenius compatibility are not formalized.
+\item \texttt{lean/mzv/Mzv/ShuffleTwoTwo.lean} uses \texttt{native\_decide} (axioms \texttt{Lean.ofReduceBool} and \texttt{Lean.trustCompiler}); the copied \texttt{catalog-additions/Algebra/BerggrenPellComplete.lean} also uses \texttt{native\_decide} (32 occurrences). These should not be summarized as standard-axiom theorems. The weight-$12$/$16$ MZV relation certificates are 90-digit/PSLQ-conditional, and only $7$ of the $9$ weight-$16$ quotient dimensions are new.
+\end{itemize}
+The Round 26 checks built \texttt{berggren-zeta} successfully (8038 jobs) and all newly added Round 26 declarations depend only on $[\texttt{propext},\texttt{Classical.choice},\texttt{Quot.sound}]$. The Round 13 check of the external family-384 development is a kernel-checked snapshot (standard axioms) for Dedekind ERH; it supplies zero location only and does not prove $(L^*)$, simplicity, non-cancellation, or convergence of the explicit formula used in the area error analysis. No claim in this paper that an analytic, spectral, quadruple, area, or class-number theorem is verified by the \texttt{newmath} Lean files should be inferred.
+
+\section{Conclusion}
+The Berggren tree remains a concrete bridge between elementary Diophantine geometry and analytic number theory, but the correct bridge is narrower and more interesting than the original draft suggested. The exact $D_4$ boundary-ray formula and the Gaussian-lattice quotient with $\zeta(2s)$ are elementary consequences of the Dedekind factorization; the square-root-height tree zeta has poles at Riemann zeros only conditionally on simplicity and non-cancellation; the old raw cosine and $k$-scaled detectors fail because they confuse zeros of an analytic continuation with poles, while the primitive-tree detector works numerically at finite height. The structural chapters must likewise be stated in their correct forms: $B_2/C_2$ Witten quotients for areas; exact branch zetas and a semigroup Cantor dimension $\delta_{AC}=0.8289509287\pm2\times10^{-9}$ (window $[0.80,0.86]$, not $0.703$) with numerical resonances only and no proved spectral gap or $\Gamma_0(4)$ Maass claim; class-group characters over $G[2]$ with the class-labelled $D=5$ difference carrying its local factors and meromorphic continuation rather than a forest or entire $L$-function; the exact $D=-23$ class-character theta identity $\frac12(Z_{Q_1}-Z_{Q_2})=L(s,\eta(\tau)\eta(23\tau))$ with no three forests and with the order-discriminant caveat; harmonic-weighted quadruples giving the weight-$11/2$ cusp identity $\theta_{H_4}=12f_{11/2}$ with Shimura weight $10$ and no elliptic/Waldspurger/BSD link; classical $E_8$/Leech identities recovering $L(s,\Delta)$ with the nonassociative octonion caveat and the primitive quotient $Q=-720L(\Delta,s)/\zeta(2s)$; a restricted collision-factoring barrier rather than a general attack; and Lean scope limited to coefficient-level, algebraic, finite-group, and explicit $49/50$-summability results. None of these results proves the Riemann Hypothesis; their value is as exact algebraic identities, conditional singularity dictionaries, and sharply delimited computational experiments.
+
+\begin{thebibliography}{9}
+\bibitem{Berggren1934} B. Berggren, \emph{Pytagoreiska trianglar}, Tidskrift f\"or Element\"ar Matematik, Fysik och Kemi \textbf{17} (1934), 129--139.
+\bibitem{KlemstineNewMath} P. Klemstine, \emph{The \texttt{newmath} Research Program: Berggren Zeta Functions, Rational Scale Principle, Audits, and Lean~4 Verification}, GitHub repository \texttt{paulklemstine/newmath}, 2026; internal reports \texttt{round23/}--\texttt{round27/}, \texttt{paper/quarter-scaled-zeros-paper.md}.
+\bibitem{Davenport2000} H. Davenport, \emph{Multiplicative Number Theory}, 3rd ed., Graduate Texts in Mathematics 74, Springer, 2000.
+\bibitem{Zagier1994} D. Zagier, \emph{Values of zeta functions and their applications}, First European Congress of Mathematics, Vol.~II, Progr. Math. 120, Birkh\"auser, 1994, 497--512.
+\bibitem{ChaNguyenTauber} B. Cha, E. Nguyen, B. Tauber, \emph{Quadratic forms and their Berggren trees}, J. Number Theory \textbf{185} (2018), 218--256.
+\bibitem{KMT} Y. Komori, K. Matsumoto, H. Tsumura, \emph{The Theory of Zeta-Functions of Root Systems}, Springer, 2023.
+\bibitem{Hecke1926} E. Hecke, \emph{Zur Theorie der elliptischen Modulfunktionen}, Math. Ann. \textbf{97} (1926), 210--242.
+\bibitem{Shimura1973} G. Shimura, \emph{On modular forms of half integral weight}, Ann. of Math. (2) \textbf{97} (1973), 440--481.
+\bibitem{Deligne1974} P. Deligne, \emph{La conjecture de Weil. I}, Publ. Math. IH\'ES \textbf{43} (1974), 273--307.
+\bibitem{Waldspurger1981} J.-L. Waldspurger, \emph{Sur les coefficients de Fourier des formes modulaires de poids demi-entier}, J. Math. Pures Appl. \textbf{60} (1981), 375--484.
+\bibitem{AlmanVW} J. Alman, V. Vassilevska Williams, \emph{Faster 3SUM and APSP}, arXiv:2610.06783 (2026), as audited in the \texttt{newmath} collision-barrier report.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,30 @@
+'HilbertClassFieldLanglands.unramifiedGL1Correspondence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HilbertClassFieldLanglands.finrank_one_iff_ringOfIntegers_pid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'classNumber_one_iff_pid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FEPrimitivity.rootNumber_reciprocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FEPrimitivity.completedLFunction_central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FEPrimitivityDeep.rootNumber_mul_rootNumber_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FEPrimitivityDeep.completedLFunction_inv_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittenZeta.universalLeadingResidue_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittenZeta.ordinary_residue_from_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PGLQuotient.heightZeta_rational_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PGLQuotient.heightZeta_unbounded_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PGLQuotient.heightZeta_rank_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PGLQuotient.vertexVolume_rank_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReciprocalZeroHarmonics.summable_renormalized_of_rvm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReciprocalZeroHarmonics.tendsto_pairedHarmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReciprocalZeroHarmonics.tail_bound_of_separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReciprocalZeroHarmonics.not_summable_unpaired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReciprocalZeroHarmonics.windowSum_pairedOrdinates_eq_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReciprocalZeroHarmonics.harmonicSum_roots_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReciprocalZeroHarmonics.localFactor_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerggrenZeta.summable_zterm_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerggrenZeta.abscissa_ge_one_of_counting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BerggrenZeta.abscissae_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit/Axioms.lean:41:14: error(lean.unknownIdentifier): Unknown constant `BerggrenZeta.B2iter_1`
+'NahmRank4.qPoch_natDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sublevel_zero_eq_divisors' depends on axioms: [propext, Classical.choice, Quot.sound]

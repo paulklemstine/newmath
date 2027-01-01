@@ -1,0 +1,21 @@
+{
+  "theorem_id": "8e80d8e8-ce1c-58aa-b2d0-63dea873af14",
+  "theorem_name": "ModularCurve.exists_modularForm_coe_eq_discriminant_slash_heckeDiagMatrix",
+  "theorem_title": "\u0394\u2223\u2081\u2082diag(p,1) is a modular form on \u0393\u2080(p)",
+  "status": "Proved",
+  "formal_statement": "theorem ModularCurve.exists_modularForm_coe_eq_discriminant_slash_heckeDiagMatrix (p : \u2115) [NeZero p] : \u2203 D : ModularForm (CongruenceSubgroup.Gamma0 p) 12, \u21d1D = ModularForm.discriminant \u2223[(12 : \u2124)] ModularForm.heckeDiagMatrix p := by sorry",
+  "natural_language_statement": "Let $p$ be a natural number, assumed nonzero. Write $\\alpha_p :=$ [`ModularForm.heckeDiagMatrix p`](def/ModularForm_HeckeOperator.html#L21) for the element of $\\mathrm{GL}_2(\\mathbb{R})$ which, since $p \\neq 0$, is the upper triangular matrix $!![p,0;0,1]$ viewed as an invertible real matrix via its nonzero determinant $p \\cdot 1$ (for $p = 0$ the definition returns the identity, a case excluded by the hypothesis). The assertion is that there exists a modular form $D$ of weight $12$ for the congruence subgroup $\\Gamma_0(p)$ whose underlying function $\\mathbb{H} \\to \\mathbb{C}$ is equal to $\\Delta \\mid_{12} \\alpha_p$, the weight-$12$ slash action of $\\alpha_p$ applied to the function underlying the modular discriminant $\\Delta$; with the determinant normalisation used for the slash action in weight $k = 12$, this function is $\\tau \\mapsto p^{11}\\Delta(p\\tau)$. So the content is that this translate of $\\Delta$, a priori only a function on the upper half plane, satisfies weight-$12$ invariance under $\\Gamma_0(p)$, is holomorphic, and is bounded at the cusps of $\\Gamma_0(p)$.\n\nThis is the classical statement that the image of $\\Delta$ under the degeneracy operator $V_p$ lies in the space of weight-$12$ modular forms on $\\Gamma_0(p)$. It is used to compute $q$-expansion coefficients of $\\Delta$-related forms of level $p$ and $p^2$, and hence in the divisibility statements about coefficients of cusp forms that feed the level-lowering input.",
+  "created_at": "2026-09-05T04:30:50.903374+00:00",
+  "vote_count": 0,
+  "tags": [
+    "flt"
+  ],
+  "preamble": "import Definitions.Def_ModularForm_HeckeOperator\nimport Mathlib.NumberTheory.ModularForms.Discriminant\n\nset_option maxHeartbeats 4000000\nset_option synthInstance.maxHeartbeats 400000\nset_option backward.isDefEq.respectTransparency.types false\n\nopen scoped ModularForm",
+  "source": "https://github.com/anthropics/fermats-last-theorem/blob/aa2d8b34692b16c70f699536de0d8e75b9a3e9ef/Theorems/Thm_ModularCurve_exists_modularForm_coe_eq_discriminant_slash_heckeDiagMatrix.lean",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [],
+  "readback": null
+}

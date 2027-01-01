@@ -1,0 +1,19 @@
+{
+  "theorem_id": "ed5d9664-045b-55da-aad0-21ec57951492",
+  "theorem_name": "collection13_elliptic_zeta_relations",
+  "theorem_title": "Relations among elliptic multiple zeta values",
+  "status": "Open",
+  "formal_statement": "theorem collection13_elliptic_zeta_relations  :\n    P2M.Zeta.Elliptic.problem79 := by sorry",
+  "natural_language_statement": "**Lean formulation**\n\nThe formal question evaluates tangentially regularized integrals pointwise. It uses coefficients of the corrected Fay expressions after clearing a common denominator. The length restriction applies only to the initial linear combination.\n\n**Motivating question**\n\nConsider A-cycle elliptic multiple zeta values as holomorphic functions on the upper half-plane. For each $L\\ge4$, are all rational linear relations among those of length at most $L$ consequences of normalization, shuffle, reversal and the corrected Fay relations in Section 5, equations (5.5)\u2013(5.9), of the second reference? Intermediate lengths are unrestricted.",
+  "created_at": "2026-12-26T13:26:19.164494+00:00",
+  "vote_count": 0,
+  "tags": [],
+  "preamble": "import Mathlib\nimport Definitions.Def_BalancedEllipticZetaRelations",
+  "source": "https://arxiv.org/abs/1509.08760, https://arxiv.org/abs/2612.21704",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [],
+  "readback": null
+}

@@ -1,0 +1,219 @@
+
+==============================================================================
+A. LEAN INVENTORY / HYGIENE (read-only check)
+==============================================================================
+  [PASS] Lean inventory file present: Defs.lean
+  [PASS] Lean inventory file present: Summability.lean
+  [PASS] Lean inventory file present: FiniteProduct.lean
+  [PASS] Lean inventory file present: EulerProduct.lean
+  [PASS] Lean inventory file present: ClosedForm.lean
+  [PASS] Lean inventory file present: OrientedArea.lean
+  [PASS] Lean inventory file present: TreeZeta.lean
+  [PASS] Lean inventory file present: BoundaryCorrection.lean
+  [PASS] Lean inventory file present: PerronKernel.lean
+  [PASS] Lean inventory file present: TwinForestD5.lean
+  [PASS] Lean inventory file present: CubicForestD23.lean
+  [PASS] Lean inventory file present: ParabolicSubmonoid.lean
+  [PASS] Lean inventory file present: DihedralForestD47.lean
+  [PASS] Lean inventory file present: E8HarmonicDelta.lean
+  [PASS] No sorry/admit/native_decide/axiom declaration in listed Lean modules :: matches=[]
+  [PASS] ParabolicSubmonoid exact upper-bound statement present :: theorem parabolic_height_summable : Summable (fun w : List Bool => (height w) ^ (-(19/20 : ℝ)))
+  [PASS] ParabolicSubmonoid retains 49/50 theorem
+  [PASS] ParabolicSubmonoid contains only summability at 19/20 and 49/50 (no lower-bound declaration) :: lower-bound declarations found=[]
+  [PASS] TwinForestD5.lean is finite Z/2 Fourier model :: ClassGroup5=ZMod 2; lemma classDifference_eq_weighted_char
+  [PASS] TwinForestD5.lean has no analytic Epstein/L-series theorem
+  [PASS] E8HarmonicDelta C8 polynomial is corrected one
+  [PASS] E8HarmonicDelta has zonal8_harmonic and P8ZonalShell_eq_103680
+  [INFO] Round29 Track1 Lean module InducedJumpMap.lean present? :: True
+  [INFO] Round29 Track1 Lean module E8HarmonicTower.lean present? :: False
+  [INFO] Note: lake build/check_axioms were run separately; see report evidence (8041 jobs, exit 0)
+
+==============================================================================
+B. CORE TREE / GAUSSIAN / PERRON / RATIONAL SCALE
+==============================================================================
+  [PASS] det M_A = +1
+  [PASS] det M_B = -1
+  [PASS] det M_C = +1
+  [PASS] N_A, N_C entries
+  [PASS] N_A^2 = N_C^2 = 0
+  [PASS] M_A^1 = I + 1 N_A
+  [PASS] M_C^1 = I + 1 N_C
+  [PASS] M_A^2 = I + 2 N_A
+  [PASS] M_C^2 = I + 2 N_C
+  [PASS] M_A^3 = I + 3 N_A
+  [PASS] M_C^3 = I + 3 N_C
+  [PASS] M_A^4 = I + 4 N_A
+  [PASS] M_C^4 = I + 4 N_C
+  [PASS] M_A^5 = I + 5 N_A
+  [PASS] M_C^5 = I + 5 N_C
+  [PASS] M_A^6 = I + 6 N_A
+  [PASS] M_C^6 = I + 6 N_C
+  [PASS] parameter matrix M_A sends (2,1) to primitive triple :: (5,12,13)
+  [PASS] parameter matrix M_B sends (2,1) to primitive triple :: (21,20,29)
+  [PASS] parameter matrix M_C sends (2,1) to primitive triple :: (15,8,17)
+  [PASS] Z_T(2) formula = 6G/pi^2 - 1/2 :: 0.056840309066 vs 0.056840309066
+  [FAIL] Z_T(2) ~ 0.05684015 :: 0.056840309066
+  [PASS] Direct tree sum at s=2 matches formula (R<=1200) :: partial=0.0568401985, diff=-1.11e-07
+  [PASS] Res_{s=1} Z_{Z[i]} = 4*L(1,chi_-4) = pi :: 3.141592653590
+  [PASS] Perron kernel max |(1/2 cos + t sin)/(1/4+t^2)| <= 4 <= 4/(1+|t|) :: max on grid=2.000000
+  [PASS] Rational Scale identity Z_{H^alpha}(s)=Z_H(alpha s) under repo definition H^alpha(x)=H(x)^alpha
+
+==============================================================================
+C. D=5 CLASS-LABELLED DIFFERENCE
+==============================================================================
+  [PASS] T_1-T_g coefficients equal 2 L(chi_-4)L(chi_5)/[(1-2^-s)(1+5^-s)zeta(2s)] :: max error c<= 250: 0
+  [PASS] A_{chi_g}(1) = 0.3425085525, finite nonzero; 2A=0.6850171051 :: 0.3425085525, 2A=0.6850171051
+  [PASS] Denominator factor 1-2^{-s} vanishes at s=2*pi*i/log2 (not cancelled by 1+5^{-s}) :: |1-2^-s|=6.43e-16, 1+5^-s=(0.5632906230758776-0.8996026456756032j)
+  [INFO] D=5 formula is meromorphic (factors 1-2^{-s}, 1+5^{-s}, zeta(2s) in denominator), NOT entire
+  [INFO] Lean TwinForestD5.lean only proves finite Z/2 classDifference_eq_weighted_char and local_factor_identity
+  [INFO] Round25 forest-d5-audit.md line 11/16 and line 137: coefficient checks c<=1000 zero error
+
+==============================================================================
+D. D=23, D=31, D=47 CLASS-CHARACTER IDENTITIES
+==============================================================================
+  [PASS] D=23: r_Q2+ = r_Q2- (y -> -y)
+  [PASS] D=23: (r_Q1-r_Q2+)/2 integral
+  [PASS] D=23: (Z_Q1-Z_Q2+)/2 = L(s, eta(tau)eta(23tau)) coefficients n<=200
+  [PASS] D=23 primitive: (c_Q1-c_Q2+)/2 = L(f23)/zeta(2s) coefficients n<=200
+  [PASS] D=23 form discriminants = -23
+  [PASS] D=31: r_Q2+ = r_Q2-
+  [PASS] D=31: (r_Q1-r_Q2+)/2 integral
+  [PASS] D=31 primitive: (c_Q1-c_Q2+)/2 = L(f31)/zeta(2s) coefficients n<=200
+  [PASS] D=31 Hecke relation a(p^2)=a(p)^2-chi_-31(p) for primes p<=14
+  [PASS] D=31 form discriminants = -31
+  [PASS] D=31: eta(tau)eta(31tau) has non-integral q exponent (T multiplier) :: 32 mod 24 = 8
+  [PASS] D=47: r_Q2+ = r_Q2-, r_Q3+ = r_Q3-
+  [PASS] D=47 all form discriminants = -47
+  [PASS] D=47 golden ratio weight sum 1+(phi-1)-phi=0
+  [PASS] D=47 conjugate weight sum 1-phi+(phi-1)=0
+  [INFO] D=47 L1(n=1..5) pairs (a, b) for a+b*sqrt5: :: [('1', '0'), ('-1/2', '1/2'), ('-1/2', '-1/2'), ('1/2', '-1/2'), ('0', '0')]
+  [PASS] D=47 L1(1)=1
+  [PASS] D=47 L1(2)=(-1+sqrt5)/2=0.618034 matches Round27 first coefficients :: (Fraction(-1, 2), Fraction(1, 2))
+  [PASS] D=47 cos formulas equal phi formulas for L1,L2 (n<=50) :: max diff=0.00e+00
+  [PASS] D=47 primitive: L1^prim coefficients = Z_Qj^prim cos combination n<=200
+  [INFO] D=47 Round27: L1(1/2)=0.247742642522895, L2(1/2)=0.359728385187674; orbit 47.1.b.a
+
+==============================================================================
+E. MOBIUS IFS, INDUCED MAPS, HYPERBOLICITY, PERIODICITY
+==============================================================================
+  [PASS] max g_A^(k)' on x in [0,1/3], k>=1 is 9/25 :: 0.360000000000 at k=1,x=1/3
+  [PASS] max g_C^(k)' on y in [1/2,1], k>=1 is 1/4 :: 0.250000000000 at k=1,y=1/2
+  [PASS] g_A^(k)([0,1/3]) subset [1/2,1] all k>=1 :: range [0.500000,0.935484]
+  [PASS] g_C^(k)([1/2,1]) subset [0,1/3] all k>=1 :: range [0.033333,0.333333]
+  [PASS] g_A^1 endpoints 0 -> 1/2, 1/3 -> 3/5
+  [PASS] g_C^1 endpoints 1/2 -> 1/4, 1 -> 1/3
+  [PASS] g_A^1 derivative = (1+k(1-x))^{-2}
+  [PASS] g_C^1 derivative = (1+2kx)^{-2}
+  [PASS] g_A^2 derivative = (1+k(1-x))^{-2}
+  [PASS] g_C^2 derivative = (1+2kx)^{-2}
+  [PASS] g_A^5 derivative = (1+k(1-x))^{-2}
+  [PASS] g_C^5 derivative = (1+2kx)^{-2}
+  [PASS] g_A^10 derivative = (1+k(1-x))^{-2}
+  [PASS] g_C^10 derivative = (1+2kx)^{-2}
+  [PASS] M_A^2 = M_C^2 = I mod 2
+  [PASS] M_A^3 = M_C^3 = I mod 3
+  [PASS] M_A^4 = M_C^4 = I mod 4
+  [PASS] M_A^5 = M_C^5 = I mod 5
+  [PASS] M_A^6 = M_C^6 = I mod 6
+  [PASS] M_A^7 = M_C^7 = I mod 7
+  [PASS] M_A^8 = M_C^8 = I mod 8
+  [PASS] M_A^9 = M_C^9 = I mod 9
+  [PASS] M_A^10 = M_C^10 = I mod 10
+  [PASS] M_A^11 = M_C^11 = I mod 11
+  [PASS] M_A^12 = M_C^12 = I mod 12
+  [INFO] Directive line 36 wording 'g_C=... on [0,1/3], ...' is domain-ambiguous: the maps are on [0,1]
+  [INFO] with images g_C([0,1])=[0,1/3], g_B([0,1])=[1/3,1/2], g_A([0,1])=[1/2,1]
+
+==============================================================================
+F. SELBERG LENGTH RULES
+==============================================================================
+  [PASS] det(A) = 1
+  [PASS] det(B) = -1
+  [PASS] det(C) = 1
+  [PASS] B (det=-1, tr=2): 2 asinh(1)=1.762747 = half geodesic length of B^2 :: 2asinh(1)=1.7627471740, ell(B^2)/2=1.7627471740
+  [PASS] Naive det+1 formula on B gives 0 (wrong for glide reflection)
+  [PASS] A is parabolic (det+1, tr=2): length formula gives 0, not a geodesic
+  [PASS] C is parabolic (det+1, tr=2): length formula gives 0, not a geodesic
+  [PASS] det(AB) = (-1)^#B
+  [PASS] AB: 2 asinh(|tr|/2) = half length of square :: tr=4, ell=2.88727095
+  [PASS] det(BA) = (-1)^#B
+  [PASS] BA: 2 asinh(|tr|/2) = half length of square :: tr=4, ell=2.88727095
+  [PASS] det(AC) = (-1)^#B
+  [PASS] AC: 2 arccosh(|tr|/2) matches matrix multiplier :: tr=4, ell=2.63391579
+  [PASS] det(CA) = (-1)^#B
+  [PASS] CA: 2 arccosh(|tr|/2) matches matrix multiplier :: tr=4, ell=2.63391579
+  [PASS] det(ABAB) = (-1)^#B
+  [PASS] ABAB: 2 arccosh(|tr|/2) matches matrix multiplier :: tr=18, ell=5.77454190
+
+==============================================================================
+G. GEGENBAUER C_k^(3), E8 SHELL SUMS, S24
+==============================================================================
+  [PASS] Gegenbauer formula reproduces C8^(3)
+  [PASS] C12^(3) leading 372736, C14^(3) leading 1966080
+  [PASS] C_k^(3)(1) = 1287,6188,11628,33649,53130 :: {8: 1287, 12: 6188, 14: 11628, 18: 33649, 20: 53130}
+  [PASS] C8(1/2)=18, C8(0)=15, C8(1)=1287
+  [PASS] C8^(3) satisfies Gegenbauer ODE (1-t^2)y''-7t y'+112y=0
+  [PASS] 8D zonal Laplacian PDE residue G_ss+4sG_sr+4rG_rr+16G_r = 0
+  [PASS] E8 root system constructed: 240 distinct roots
+  [PASS] E8 inner-product multiplicities with r0: 2:1,-2:1,1:56,-1:56,0:126 :: {'-2': 1, '-1': 56, '0': 126, '1': 56, '2': 1}
+  [PASS] P8 zonal shell n=1 sum = 16*(2*1287+112*18+126*15) = 103680 :: 103680
+  [PASS] P8RootSum(v)=sum_r(r.v)^8-30||v||^8 = 144 at root :: 144
+  [PASS] E8 shell sizes n=1,2 are 240,2160 :: 240,2160
+  [PASS] E8 shell sums k=8: c(1)=24883200, c(2)=-597196800
+  [PASS] E8 shell sums k=12: c(1)=252887040, c(2)=54623600640
+  [PASS] E8 shell sums k=14: c(1)=729907200, c(2)=-385391001600
+  [PASS] E8 shell sums k=18: c(1)=7514357760, c(2)=-2164135034880
+  [PASS] E8 shell sums k=20: c(1)=30470307840, c(2)/c(1)=14136/41
+  [PASS] Standard Tunnell: 2A=B (odd n=27: A=8,B=16); 2C=D (even n=34: C=4,D=8)
+  [PASS] Directive 'A=2B / C=2D' is reversed; counterexamples n=27 (A=8,B=16), n=34 (C=4,D=8)
+  [PASS] dim S_12=1, S_16=1, S_18=1, S_22=1, S_24=2 :: {12: 1, 16: 1, 18: 1, 22: 1, 24: 2}
+  [PASS] S24 basis B1=E4^3*Delta has q1=1,q2=696; B2=Delta^2 has q1=0,q2=1
+  [PASS] Hecke T2 matrix on (B1,B2) is [[696,1],[20736000,384]] :: [[696, 1], [20736000, 384]]
+  [PASS] T2 discriminant = 24^2 * 144169; eigenvalues 540 +/- 12 sqrt(144169)
+  [INFO] C8 note: directive PART I polynomial is the corrected C8; the Round-28 directive's
+  [INFO] 1/2(3003t^8-5460t^6+3150t^4-588t^2+21) is NOT C8^(3) (ERRATA.md §§7-8)
+
+==============================================================================
+H. DELTA_AC INDEPENDENT COLLOCATION AND ROUND-28 OUTPUT AUDIT
+==============================================================================
+  [PASS] Independent collocation N=10,M=30 gives delta_AC = 0.8289509287 +/-2e-9 :: N=8: 0.828950923861; N=10: 0.828950928850
+  [PASS] Round28 output confirms delta_AC=0.8289509287 +/- 2e-9
+  [PASS] Round28 output Delta_p in [0.202107,0.287152] (p=5..31)
+  [PASS] Round28 output N=10 p=1/p=5 roots agree
+  [PASS] Round28 mandatory audit: 36/36 pass
+  [PASS] Application2 output: Leech shell3=16773120, E8 shells 0..5=56881
+  [PASS] Application2 output: 402.6 MB codebook; Leech 11-design
+  [PASS] Leech shell3 / 2^24 = 99.975586% ~ 99.976%, spare 4096
+  [PASS] Track5 optical TMM max |R+T-1| < 1e-12 :: 4.796e-13
+  [PASS] Track5 N=2 fractions 1/5,1/20,1/12,1/6,1/10,1/15,1/3 exact and sum 1
+  [PASS] Application3 acoustic/optical TMM energy residual 1.89e-15 < 1e-12
+  [PASS] Application3 N=2 thickness ordering matches directive
+  [PASS] Round28 Track4 report: Leech +1.082 dB fails +1.5; E8 balanced 10.446 dB
+  [PASS] Round28 Application2 report: best oracle Leech +1.27 dB < +1.5 dB
+  [PASS] Round28 Application3 report flags low-hum/high-whine claim falsified
+
+==============================================================================
+I. PART III REQUIREMENTS vs CURRENT ROUND29 ARTIFACTS
+==============================================================================
+  [INFO] Track2 H2A/H2B script: experiments/pythagorean_zeta_round29_complex_ruelle.py :: MISSING
+  [INFO] Track2 output: experiments/output_round29_complex_ruelle.txt :: MISSING
+  [INFO] Track3 H3A/H3B script: experiments/pythagorean_zeta_round29_e8_s24_d71.py :: present
+  [INFO] Track3 output: experiments/output_round29_e8_s24_d71.txt :: present
+  [INFO] Track4 script: experiments/round29_llm_turyn_hessian.py :: MISSING
+  [INFO] Track4 output: experiments/output_round29_llm_turyn_hessian.txt :: MISSING
+  [INFO] Track5 script: experiments/round29_acoustic_lossy_2d.py :: MISSING
+  [INFO] Track5 output: experiments/output_round29_acoustic_lossy_2d.txt :: MISSING
+  [INFO] Track5 OpenSCAD export: experiments/berggren_n2_acoustic_tube.scad :: MISSING
+  [INFO] PART III.1 mandatory audit script: experiments/round29_audit.py :: MISSING
+  [INFO] PART III.1 mandatory audit output: experiments/output_round29_audit.txt :: MISSING
+  [INFO] Track1 Lean module: lean/berggren-zeta/BerggrenZeta/InducedJumpMap.lean :: present
+  [INFO] Track1 Lean module: lean/berggren-zeta/BerggrenZeta/E8HarmonicTower.lean :: MISSING
+  [INFO] THIS AUDIT report: round29/baseline-audit.md :: present
+  [INFO] round29/ current files: :: __pycache__, baseline-audit.md, directive.md, prove2me_collections, prove2me_collections.json, prove2me_search.json, prove2me_search2.json, prove2me_search3.json, round29_p2m_query.py, track3-e8-s24-d71.md
+  [INFO] experiments/*round29* current files: :: output_round29_baseline_audit.txt, output_round29_e8_s24_d71.txt, pythagorean_zeta_round29_e8_s24_d71.py, round29_baseline_audit.py
+  [INFO] PART III also requires ERRATA.md updates and README Round29 table (not yet present at audit time)
+
+==============================================================================
+SUMMARY: 148 passed, 1 failed; elapsed 8.91s
+FAILED: Z_T(2) ~ 0.05684015
+==============================================================================

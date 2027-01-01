@@ -1,0 +1,22 @@
+{
+  "theorem_id": "79fb659a-4a98-4c06-bb1a-ffbdb00bc133",
+  "theorem_name": "sphere_packing_optimal_dim9",
+  "theorem_title": null,
+  "status": "Proved",
+  "formal_statement": "import Mathlib\n\ntheorem sphere_packing_optimal_dim9 :\n    \u2200 (centers : Set (EuclideanSpace \u211d (Fin 9))),\n      (\u2200 x \u2208 centers, \u2200 y \u2208 centers, x \u2260 y \u2192 dist x y \u2265 1) \u2192\n      Filter.limsup (fun R : \u211d =>\n        (MeasureTheory.volume (centers \u2229 Metric.ball (0 : EuclideanSpace \u211d (Fin 9)) R)).toReal /\n        (MeasureTheory.volume (Metric.ball (0 : EuclideanSpace \u211d (Fin 9)) R)).toReal)\n        Filter.atTop \u2264 Real.pi ^ 4 / 384 := by\n  sorry",
+  "natural_language_statement": "Optimal sphere packing in dimension 9: The densest packing of unit spheres in \u211d\u2079 is unknown. The best known is the D\u2089\u207a lattice with density \u03c0\u2074/384 \u2248 0.2536. Dimension 8 (Viazovska 2016) and 24 (Viazovska et al. 2017) are solved; dimensions 9-23 (except 24) remain open.",
+  "created_at": "2026-05-31T20:41:57.409985+00:00",
+  "vote_count": 0,
+  "tags": [
+    "geometry",
+    "lattices"
+  ],
+  "preamble": "import Mathlib",
+  "source": "https://en.wikipedia.org/wiki/Sphere_packing",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [],
+  "readback": null
+}

@@ -1,0 +1,7427 @@
+[
+ {
+  "file": "Algebra/BerggrenPellComplete.lean",
+  "lines": 124,
+  "imports": [
+   "Mathlib"
+  ],
+  "decls": [
+   [
+    "def",
+    "B2"
+   ],
+   [
+    "def",
+    "B2iter"
+   ],
+   [
+    "def",
+    "B2hyp"
+   ],
+   [
+    "theorem",
+    "B2iter_0"
+   ],
+   [
+    "theorem",
+    "B2iter_1"
+   ],
+   [
+    "theorem",
+    "B2iter_2"
+   ],
+   [
+    "theorem",
+    "B2iter_3"
+   ],
+   [
+    "theorem",
+    "B2iter_4"
+   ],
+   [
+    "theorem",
+    "B2hyp_0"
+   ],
+   [
+    "theorem",
+    "B2hyp_1"
+   ],
+   [
+    "theorem",
+    "B2hyp_2"
+   ],
+   [
+    "theorem",
+    "B2hyp_3"
+   ],
+   [
+    "theorem",
+    "B2hyp_4"
+   ],
+   [
+    "theorem",
+    "pell_rec_0"
+   ],
+   [
+    "theorem",
+    "pell_rec_1"
+   ],
+   [
+    "theorem",
+    "pell_rec_2"
+   ],
+   [
+    "theorem",
+    "B2hyp_mod4_0"
+   ],
+   [
+    "theorem",
+    "B2hyp_mod4_1"
+   ],
+   [
+    "theorem",
+    "B2hyp_mod4_2"
+   ],
+   [
+    "theorem",
+    "B2hyp_mod4_3"
+   ],
+   [
+    "theorem",
+    "B2hyp_mod4_4"
+   ],
+   [
+    "theorem",
+    "B2_leg_diff_even"
+   ],
+   [
+    "theorem",
+    "B2_leg_diff_odd"
+   ],
+   [
+    "theorem",
+    "B2iter_pyth_0"
+   ],
+   [
+    "theorem",
+    "B2iter_pyth_1"
+   ],
+   [
+    "theorem",
+    "B2iter_pyth_2"
+   ],
+   [
+    "theorem",
+    "B2iter_pyth_3"
+   ],
+   [
+    "theorem",
+    "B2iter_pyth_4"
+   ],
+   [
+    "theorem",
+    "B2_eigenvec_neg1"
+   ],
+   [
+    "theorem",
+    "B2_char_poly_roots"
+   ],
+   [
+    "def",
+    "pellSeq"
+   ],
+   [
+    "theorem",
+    "pell_0"
+   ],
+   [
+    "theorem",
+    "pell_1"
+   ],
+   [
+    "theorem",
+    "pell_2"
+   ],
+   [
+    "theorem",
+    "pell_3"
+   ],
+   [
+    "theorem",
+    "pell_eq_0"
+   ],
+   [
+    "theorem",
+    "pell_eq_1"
+   ],
+   [
+    "theorem",
+    "pell_eq_2"
+   ],
+   [
+    "theorem",
+    "pell_eq_3"
+   ],
+   [
+    "theorem",
+    "pell_preserved"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 32,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": true,
+  "mtime": 1798608267.7368133
+ },
+ {
+  "file": "Algebra/BerggrenPriceInterlock.lean",
+  "lines": 26,
+  "imports": [
+   "Algebra.BerggrenPriceInterlock.Core",
+   "Algebra.BerggrenPriceInterlock.Trees",
+   "Algebra.BerggrenPriceInterlock.NNode",
+   "Algebra.BerggrenPriceInterlock.Interlock",
+   "Algebra.BerggrenPriceInterlock.Orthogonality",
+   "Algebra.BerggrenPriceInterlock.RatioLaw",
+   "Algebra.BerggrenPriceInterlock.Classification"
+  ],
+  "decls": [],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Algebra/BerggrenPriceInterlock/Classification.lean",
+  "lines": 55,
+  "imports": [
+   "Algebra.BerggrenPriceInterlock.Trees"
+  ],
+  "decls": [
+   [
+    "theorem",
+    "dvd_det_of_dvd_image"
+   ],
+   [
+    "theorem",
+    "node_map_parity"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Algebra/BerggrenPriceInterlock/Core.lean",
+  "lines": 151,
+  "imports": [
+   "Mathlib"
+  ],
+  "decls": [
+   [
+    "abbrev",
+    "Node"
+   ],
+   [
+    "def",
+    "IsNode"
+   ],
+   [
+    "def",
+    "root"
+   ],
+   [
+    "def",
+    "size"
+   ],
+   [
+    "theorem",
+    "isNode_root"
+   ],
+   [
+    "theorem",
+    "IsNode.size_ge"
+   ],
+   [
+    "theorem",
+    "size_root"
+   ],
+   [
+    "theorem",
+    "eq_root_of_size_eq"
+   ],
+   [
+    "def",
+    "applyWord"
+   ],
+   [
+    "theorem",
+    "applyWord_nil"
+   ],
+   [
+    "theorem",
+    "applyWord_cons"
+   ],
+   [
+    "theorem",
+    "isNode_applyWord"
+   ],
+   [
+    "theorem",
+    "exists_word"
+   ],
+   [
+    "theorem",
+    "word_unique"
+   ],
+   [
+    "theorem",
+    "exists_unique_word"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Algebra/BerggrenPriceInterlock/Interlock.lean",
+  "lines": 264,
+  "imports": [
+   "Algebra.BerggrenPriceInterlock.NNode"
+  ],
+  "decls": [
+   [
+    "def",
+    "bergMat"
+   ],
+   [
+    "def",
+    "priceMat"
+   ],
+   [
+    "def",
+    "vec"
+   ],
+   [
+    "theorem",
+    "bergMat_action"
+   ],
+   [
+    "theorem",
+    "priceMat_action"
+   ],
+   [
+    "theorem",
+    "det_bergMat"
+   ],
+   [
+    "theorem",
+    "det_priceMat"
+   ],
+   [
+    "theorem",
+    "no_conjugacy"
+   ],
+   [
+    "def",
+    "tvec"
+   ],
+   [
+    "def",
+    "bergT"
+   ],
+   [
+    "def",
+    "priceT"
+   ],
+   [
+    "def",
+    "swapT"
+   ],
+   [
+    "theorem",
+    "bergT_action"
+   ],
+   [
+    "theorem",
+    "priceT_action"
+   ],
+   [
+    "theorem",
+    "swap_bergT_zero"
+   ],
+   [
+    "theorem",
+    "swap_bergT_one"
+   ],
+   [
+    "theorem",
+    "swap_bergT_two"
+   ],
+   [
+    "theorem",
+    "swap_priceT_ne"
+   ],
+   [
+    "theorem",
+    "isNode_applyWord_berg"
+   ],
+   [
+    "theorem",
+    "isNode_applyWord_price"
+   ],
+   [
+    "theorem",
+    "price_fst_le"
+   ],
+   [
+    "theorem",
+    "berg_fst_le"
+   ],
+   [
+    "theorem",
+    "price_level_cube"
+   ],
+   [
+    "theorem",
+    "price_level_gt_fermat"
+   ],
+   [
+    "theorem",
+    "berg_replicate"
+   ],
+   [
+    "theorem",
+    "price_replicate"
+   ],
+   [
+    "theorem",
+    "price_staircase"
+   ],
+   [
+    "theorem",
+    "berg_staircase"
+   ],
+   [
+    "theorem",
+    "isNode_staircase"
+   ],
+   [
+    "theorem",
+    "depth_duality"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 6
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Algebra/BerggrenPriceInterlock/NNode.lean",
+  "lines": 199,
+  "imports": [
+   "Algebra.BerggrenPriceInterlock.Trees"
+  ],
+  "decls": [
+   [
+    "def",
+    "oddLeg"
+   ],
+   [
+    "def",
+    "evenLeg"
+   ],
+   [
+    "def",
+    "hypot"
+   ],
+   [
+    "theorem",
+    "pythagorean_triple"
+   ],
+   [
+    "theorem",
+    "oddLeg_odd"
+   ],
+   [
+    "theorem",
+    "primitive_triple"
+   ],
+   [
+    "def",
+    "fermatNode"
+   ],
+   [
+    "theorem",
+    "fermatNode_eq"
+   ],
+   [
+    "theorem",
+    "isNode_fermatNode"
+   ],
+   [
+    "theorem",
+    "oddLeg_fermatNode"
+   ],
+   [
+    "theorem",
+    "hypot_fermatNode"
+   ],
+   [
+    "theorem",
+    "evenLeg_fermatNode"
+   ],
+   [
+    "theorem",
+    "fermatNode_leftInverse"
+   ],
+   [
+    "theorem",
+    "fermatNode_rightInverse"
+   ],
+   [
+    "theorem",
+    "factorisation_of_node"
+   ],
+   [
+    "theorem",
+    "berg_N_node"
+   ],
+   [
+    "theorem",
+    "price_N_node"
+   ],
+   [
+    "theorem",
+    "berg_N_node_oddLeg"
+   ],
+   [
+    "theorem",
+    "price_N_node_oddLeg"
+   ],
+   [
+    "theorem",
+    "fermat_step_bound"
+   ],
+   [
+    "theorem",
+    "fermat_witness"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Algebra/BerggrenPriceInterlock/Orthogonality.lean",
+  "lines": 144,
+  "imports": [
+   "Algebra.BerggrenPriceInterlock.Interlock"
+  ],
+  "decls": [
+   [
+    "theorem",
+    "shared_edges"
+   ],
+   [
+    "theorem",
+    "shared_edges_exist"
+   ],
+   [
+    "theorem",
+    "isNode_line"
+   ],
+   [
+    "theorem",
+    "berg_depth_line"
+   ],
+   [
+    "theorem",
+    "fermat_one_step"
+   ],
+   [
+    "theorem",
+    "berg_depth_vs_fermat"
+   ],
+   [
+    "theorem",
+    "not_dvd_hypot_of_prime_three_mod_four"
+   ],
+   [
+    "theorem",
+    "not_dvd_hypot"
+   ],
+   [
+    "theorem",
+    "not_dvd_hypot_fifteen"
+   ],
+   [
+    "theorem",
+    "not_dvd_hypot_ninetyone"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 1
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Algebra/BerggrenPriceInterlock/RatioLaw.lean",
+  "lines": 74,
+  "imports": [
+   "Algebra.BerggrenPriceInterlock.Orthogonality"
+  ],
+  "decls": [
+   [
+    "theorem",
+    "berg_ratio_bound"
+   ],
+   [
+    "theorem",
+    "fermat_step_lower"
+   ],
+   [
+    "theorem",
+    "berg_depth_fermat_tradeoff"
+   ],
+   [
+    "theorem",
+    "price_depth_lower"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Algebra/BerggrenPriceInterlock/Trees.lean",
+  "lines": 265,
+  "imports": [
+   "Algebra.BerggrenPriceInterlock.Core"
+  ],
+  "decls": [
+   [
+    "def",
+    "bA"
+   ],
+   [
+    "def",
+    "bB"
+   ],
+   [
+    "def",
+    "bC"
+   ],
+   [
+    "def",
+    "pA"
+   ],
+   [
+    "def",
+    "pB"
+   ],
+   [
+    "def",
+    "pC"
+   ],
+   [
+    "def",
+    "berg"
+   ],
+   [
+    "def",
+    "price"
+   ],
+   [
+    "theorem",
+    "isNode_bA"
+   ],
+   [
+    "theorem",
+    "isNode_bB"
+   ],
+   [
+    "theorem",
+    "isNode_bC"
+   ],
+   [
+    "theorem",
+    "isNode_pA"
+   ],
+   [
+    "theorem",
+    "isNode_pB"
+   ],
+   [
+    "theorem",
+    "isNode_pC"
+   ],
+   [
+    "theorem",
+    "isNode_berg"
+   ],
+   [
+    "theorem",
+    "isNode_price"
+   ],
+   [
+    "theorem",
+    "size_berg"
+   ],
+   [
+    "theorem",
+    "size_price"
+   ],
+   [
+    "theorem",
+    "inj_berg"
+   ],
+   [
+    "theorem",
+    "inj_price"
+   ],
+   [
+    "theorem",
+    "disj_berg"
+   ],
+   [
+    "theorem",
+    "disj_price"
+   ],
+   [
+    "theorem",
+    "berg_parent"
+   ],
+   [
+    "theorem",
+    "price_parent"
+   ],
+   [
+    "theorem",
+    "berg_tree"
+   ],
+   [
+    "theorem",
+    "price_tree"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Algebra/BerggrenTrees/Parent_hyp_lt.lean",
+  "lines": 104,
+  "imports": [
+   "Mathlib"
+  ],
+  "decls": [
+   [
+    "def",
+    "IsPT"
+   ],
+   [
+    "def",
+    "invB1"
+   ],
+   [
+    "def",
+    "invB2"
+   ],
+   [
+    "def",
+    "invB3"
+   ],
+   [
+    "theorem",
+    "parent_hyp_lt"
+   ],
+   [
+    "theorem",
+    "parent_hyp_pos"
+   ],
+   [
+    "theorem",
+    "invB1_pos_case"
+   ],
+   [
+    "theorem",
+    "invB2_pos_case"
+   ],
+   [
+    "theorem",
+    "invB3_pos_case"
+   ],
+   [
+    "theorem",
+    "not_both_neg"
+   ],
+   [
+    "theorem",
+    "parent_exists"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Algebra/ClassGroupDialBoundary.lean",
+  "lines": 132,
+  "imports": [
+   "Mathlib",
+   "Algebra.ClassGroupResidueDial"
+  ],
+  "decls": [
+   [
+    "def",
+    "ReprP23"
+   ],
+   [
+    "def",
+    "ReprQ23"
+   ],
+   [
+    "theorem",
+    "genus23_no_separation"
+   ],
+   [
+    "theorem",
+    "reprP23_59"
+   ],
+   [
+    "theorem",
+    "reprQ23_13"
+   ],
+   [
+    "theorem",
+    "not_reprP23_13"
+   ],
+   [
+    "theorem",
+    "dial_fails_at_23"
+   ],
+   [
+    "theorem",
+    "no_residueDial_23"
+   ],
+   [
+    "theorem",
+    "product_fiber_card"
+   ],
+   [
+    "theorem",
+    "fiber_card_Z2"
+   ],
+   [
+    "theorem",
+    "fiber_card_klein"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 2
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Algebra/ClassGroupDialTensor.lean",
+  "lines": 108,
+  "imports": [
+   "Mathlib",
+   "Algebra.ClassGroupResidueDialD84"
+  ],
+  "decls": [
+   [
+    "theorem",
+    "dvd_left"
+   ],
+   [
+    "theorem",
+    "dvd_right"
+   ],
+   [
+    "def",
+    "ResidueDial.prod"
+   ],
+   [
+    "theorem",
+    "joint_factor_blind"
+   ],
+   [
+    "def",
+    "dial20_84"
+   ],
+   [
+    "theorem",
+    "stacked_pp_nn_blind"
+   ],
+   [
+    "theorem",
+    "stacked_witness"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Algebra/ClassGroupResidueDial.lean",
+  "lines": 528,
+  "imports": [
+   "Mathlib"
+  ],
+  "decls": [
+   [
+    "structure",
+    "ResidueDial"
+   ],
+   [
+    "theorem",
+    "unit_cast_of_isCoprime"
+   ],
+   [
+    "theorem",
+    "ResidueDial.index_unique"
+   ],
+   [
+    "theorem",
+    "ResidueDial.factor_blind"
+   ],
+   [
+    "def",
+    "ResidueDial.readout"
+   ],
+   [
+    "theorem",
+    "ResidueDial.readout_eq"
+   ],
+   [
+    "def",
+    "ReprP"
+   ],
+   [
+    "def",
+    "ReprQ"
+   ],
+   [
+    "def",
+    "repr20"
+   ],
+   [
+    "def",
+    "res20"
+   ],
+   [
+    "theorem",
+    "key20P"
+   ],
+   [
+    "theorem",
+    "key20Q"
+   ],
+   [
+    "theorem",
+    "sound20"
+   ],
+   [
+    "theorem",
+    "disj20"
+   ],
+   [
+    "def",
+    "dial20"
+   ],
+   [
+    "theorem",
+    "mod20_of_reprP"
+   ],
+   [
+    "theorem",
+    "mod20_of_reprQ"
+   ],
+   [
+    "theorem",
+    "not_reprP_and_reprQ"
+   ],
+   [
+    "theorem",
+    "dial20_factor_blind"
+   ],
+   [
+    "theorem",
+    "dial20_readout"
+   ],
+   [
+    "theorem",
+    "comp20"
+   ],
+   [
+    "theorem",
+    "reprP_mul_reprP"
+   ],
+   [
+    "theorem",
+    "reprQ_mul_reprQ"
+   ],
+   [
+    "theorem",
+    "reprP_mul_reprQ"
+   ],
+   [
+    "def",
+    "obs"
+   ],
+   [
+    "theorem",
+    "obs_pp_eq_obs_nn"
+   ],
+   [
+    "theorem",
+    "reprP_iff_residue"
+   ],
+   [
+    "theorem",
+    "reprQ_iff_residue"
+   ],
+   [
+    "theorem",
+    "obs_eq_of_residue_eq"
+   ],
+   [
+    "theorem",
+    "residue_pp_nn"
+   ],
+   [
+    "theorem",
+    "obs_pn"
+   ],
+   [
+    "theorem",
+    "obs_1189_eq_obs_21"
+   ],
+   [
+    "def",
+    "D20"
+   ],
+   [
+    "def",
+    "dialBit"
+   ],
+   [
+    "theorem",
+    "D20_mul_mem"
+   ],
+   [
+    "theorem",
+    "dialBit_mul"
+   ],
+   [
+    "theorem",
+    "dialBit_sq"
+   ],
+   [
+    "theorem",
+    "dialBit_eq_index"
+   ],
+   [
+    "def",
+    "boxP"
+   ],
+   [
+    "def",
+    "boxQ"
+   ],
+   [
+    "theorem",
+    "repsP_eq_boxP"
+   ],
+   [
+    "theorem",
+    "repsQ_eq_boxQ"
+   ],
+   [
+    "theorem",
+    "card_eq_two_mul_of_involutive"
+   ],
+   [
+    "theorem",
+    "four_dvd_boxP_card"
+   ],
+   [
+    "theorem",
+    "four_dvd_repP_ncard"
+   ],
+   [
+    "theorem",
+    "reps_21_ncard"
+   ],
+   [
+    "theorem",
+    "reps_21_Q_ncard"
+   ],
+   [
+    "theorem",
+    "reps_1189_ncard"
+   ],
+   [
+    "theorem",
+    "reps_87_ncard"
+   ],
+   [
+    "theorem",
+    "reps_87_P_ncard"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 15
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Algebra/ClassGroupResidueDialD84.lean",
+  "lines": 267,
+  "imports": [
+   "Mathlib",
+   "Algebra.ClassGroupResidueDial"
+  ],
+  "decls": [
+   [
+    "def",
+    "Reprf1"
+   ],
+   [
+    "def",
+    "Reprf2"
+   ],
+   [
+    "def",
+    "Reprf3"
+   ],
+   [
+    "def",
+    "Reprf4"
+   ],
+   [
+    "def",
+    "repr84"
+   ],
+   [
+    "def",
+    "res84"
+   ],
+   [
+    "def",
+    "isU84"
+   ],
+   [
+    "theorem",
+    "isU84_of_unit"
+   ],
+   [
+    "theorem",
+    "key84_f1"
+   ],
+   [
+    "theorem",
+    "key84_f2"
+   ],
+   [
+    "theorem",
+    "key84_f3"
+   ],
+   [
+    "theorem",
+    "key84_f4"
+   ],
+   [
+    "theorem",
+    "sound84"
+   ],
+   [
+    "theorem",
+    "disj84"
+   ],
+   [
+    "def",
+    "dial84"
+   ],
+   [
+    "theorem",
+    "index84_unique"
+   ],
+   [
+    "theorem",
+    "dial84_factor_blind"
+   ],
+   [
+    "theorem",
+    "dial84_readout"
+   ],
+   [
+    "def",
+    "klein"
+   ],
+   [
+    "class",
+    "indices"
+   ],
+   [
+    "theorem",
+    "comp84"
+   ],
+   [
+    "theorem",
+    "sq_principal"
+   ],
+   [
+    "def",
+    "obs84"
+   ],
+   [
+    "theorem",
+    "obs84_of_same_class"
+   ],
+   [
+    "theorem",
+    "obs84_collision"
+   ],
+   [
+    "def",
+    "boxf1"
+   ],
+   [
+    "theorem",
+    "repsf1_eq_boxf1"
+   ],
+   [
+    "theorem",
+    "reps_253_ncard"
+   ],
+   [
+    "theorem",
+    "reps_589_ncard"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 15
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Algebra/HilbertClassFieldDescent.lean",
+  "lines": 349,
+  "imports": [
+   "NumberTheory.HilbertClassFieldIntermediate"
+  ],
+  "decls": [
+   [
+    "theorem",
+    "normal_of_reciprocity"
+   ],
+   [
+    "def",
+    "restrictHom"
+   ],
+   [
+    "theorem",
+    "restrictHom_surjective"
+   ],
+   [
+    "theorem",
+    "restrictHom_ker"
+   ],
+   [
+    "def",
+    "artinImage"
+   ],
+   [
+    "theorem",
+    "mem_artinImage_iff"
+   ],
+   [
+    "def",
+    "galoisEquivQuotient"
+   ],
+   [
+    "theorem",
+    "galoisEquivQuotient_restrictHom"
+   ],
+   [
+    "theorem",
+    "finrank_eq_index"
+   ],
+   [
+    "theorem",
+    "finrank_top_eq_card"
+   ],
+   [
+    "theorem",
+    "character_descent"
+   ],
+   [
+    "theorem",
+    "eq_bot_or_eq_top_of_classNumber_prime"
+   ],
+   [
+    "def",
+    "intermediateFieldOrderIso"
+   ],
+   [
+    "theorem",
+    "ofDual_intermediateFieldOrderIso_apply"
+   ],
+   [
+    "theorem",
+    "artinImage_le_artinImage_iff"
+   ],
+   [
+    "theorem",
+    "artinImage_injective"
+   ],
+   [
+    "def",
+    "classField"
+   ],
+   [
+    "theorem",
+    "artinImage_classField"
+   ],
+   [
+    "theorem",
+    "existsUnique_intermediateField"
+   ],
+   [
+    "theorem",
+    "finrank_classField"
+   ],
+   [
+    "def",
+    "classFieldGaloisEquiv"
+   ],
+   [
+    "class",
+    "field"
+   ],
+   [
+    "theorem",
+    "card_intermediateField_eq_card_subgroup"
+   ],
+   [
+    "theorem",
+    "relIndex_eq_finrank"
+   ],
+   [
+    "def",
+    "classFieldGL1Correspondence"
+   ],
+   [
+    "theorem",
+    "classFieldGL1Correspondence_apply"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Algebra/HilbertClassFieldIntermediate.lean",
+  "lines": 84,
+  "imports": [
+   "NumberTheory.HilbertClassFieldLanglands"
+  ],
+  "decls": [
+   [
+    "theorem",
+    "fixingSubgroup_normal"
+   ],
+   [
+    "theorem",
+    "intermediate_isGalois"
+   ],
+   [
+    "theorem",
+    "intermediate_galoisGroup_commutative"
+   ],
+   [
+    "theorem",
+    "intermediate_degree_factorization"
+   ],
+   [
+    "theorem",
+    "intermediate_finrank_dvd_classNumber"
+   ],
+   [
+    "class",
+    "number"
+   ],
+   [
+    "theorem",
+    "top_finrank_dvd_classNumber"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Algebra/HilbertClassFieldLanglands.lean",
+  "lines": 117,
+  "imports": [
+   "Novelty.HilbertClassFieldReciprocity",
+   "Algebra.IdealClassGroupBridge"
+  ],
+  "decls": [
+   [
+    "abbrev",
+    "IdealClassCharacter"
+   ],
+   [
+    "abbrev",
+    "HilbertGaloisCharacter"
+   ],
+   [
+    "theorem",
+    "galoisGroup_commutative"
+   ],
+   [
+    "def",
+    "classToGalois"
+   ],
+   [
+    "def",
+    "galoisToClass"
+   ],
+   [
+    "theorem",
+    "classToGalois_galoisToClass"
+   ],
+   [
+    "theorem",
+    "galoisToClass_classToGalois"
+   ],
+   [
+    "def",
+    "unramifiedGL1Correspondence"
+   ],
+   [
+    "theorem",
+    "finrank_one_iff_ringOfIntegers_pid"
+   ],
+   [
+    "theorem",
+    "finrank_one_of_all_nonzero_ideals_principal"
+   ],
+   [
+    "theorem",
+    "all_nonzero_ideals_principal_of_finrank_one"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Algebra/IdealClassGroupBridge.lean",
+  "lines": 110,
+  "imports": [
+   "Mathlib"
+  ],
+  "decls": [
+   [
+    "theorem",
+    "subsingleton_classGroup_iff_isPrincipalIdealRing"
+   ],
+   [
+    "theorem",
+    "classGroup_trivial_of_all_principal"
+   ],
+   [
+    "theorem",
+    "all_nonzero_ideals_principal_of_classGroup_trivial"
+   ],
+   [
+    "theorem",
+    "classGroup_trivial_iff_all_nonzero_ideals_principal"
+   ],
+   [
+    "theorem",
+    "classNumber_one_iff_pid"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Algebra/MixedClassGroupCount.lean",
+  "lines": 184,
+  "imports": [
+   "Mathlib",
+   "Algebra.GaussianBinomialPascal",
+   "Algebra.SubgroupCountFiniteAbelian",
+   "NumberTheory.ElementaryAbelianClassField"
+  ],
+  "decls": [
+   [
+    "theorem",
+    "card_subgroup_of_subsingleton"
+   ],
+   [
+    "def",
+    "piFinSuccMulEquiv"
+   ],
+   [
+    "theorem",
+    "card_subgroup_pi_of_pairwise_coprime"
+   ],
+   [
+    "theorem",
+    "gaussBinom_eq"
+   ],
+   [
+    "theorem",
+    "card_subgroup_elementaryAbelian"
+   ],
+   [
+    "theorem",
+    "card_elementaryAbelian"
+   ],
+   [
+    "theorem",
+    "card_subgroup_mixed"
+   ],
+   [
+    "theorem",
+    "card_intermediateField_mixed"
+   ],
+   [
+    "theorem",
+    "card_intermediateField_klein_times_three"
+   ],
+   [
+    "theorem",
+    "card_subgroup_order_twelve_ne"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 2
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Algebra/PGLQuotient/CuspTail.lean",
+  "lines": 364,
+  "imports": [
+   "Algebra.PGLQuotient.HeightThreshold"
+  ],
+  "decls": [
+   [
+    "def",
+    "cuspTail"
+   ],
+   [
+    "lemma",
+    "summable_vertexWeight"
+   ],
+   [
+    "def",
+    "resBase"
+   ],
+   [
+    "lemma",
+    "resBase_nonneg"
+   ],
+   [
+    "lemma",
+    "resBase_lt_one"
+   ],
+   [
+    "lemma",
+    "prod_resBase"
+   ],
+   [
+    "lemma",
+    "summable_tailMajorant"
+   ],
+   [
+    "lemma",
+    "heightExp_split"
+   ],
+   [
+    "lemma",
+    "tailInjection_injective"
+   ],
+   [
+    "theorem",
+    "tailMass_le"
+   ],
+   [
+    "lemma",
+    "height_gt_iff"
+   ],
+   [
+    "theorem",
+    "cuspTail_upper"
+   ],
+   [
+    "theorem",
+    "cuspTail_lower"
+   ],
+   [
+    "theorem",
+    "cuspTail_asymptotic"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Algebra/PGLQuotient/HeightThreshold.lean",
+  "lines": 245,
+  "imports": [
+   "Algebra.PGLQuotient.VertexModel"
+  ],
+  "decls": [
+   [
+    "lemma",
+    "summable_pi_geom"
+   ],
+   [
+    "lemma",
+    "gapAt_coe"
+   ],
+   [
+    "def",
+    "gapRatio"
+   ],
+   [
+    "lemma",
+    "height_pow"
+   ],
+   [
+    "lemma",
+    "prod_gapRatio"
+   ],
+   [
+    "lemma",
+    "gapRatio_nonneg"
+   ],
+   [
+    "lemma",
+    "gapRatio_lt_one"
+   ],
+   [
+    "theorem",
+    "summable_weight_height_of_lt"
+   ],
+   [
+    "def",
+    "rayVertex"
+   ],
+   [
+    "lemma",
+    "gapAt_ray"
+   ],
+   [
+    "lemma",
+    "heightExp_ray"
+   ],
+   [
+    "lemma",
+    "pairExp_ray"
+   ],
+   [
+    "lemma",
+    "rayVertex_injective"
+   ],
+   [
+    "theorem",
+    "not_summable_weight_height_of_ge"
+   ],
+   [
+    "theorem",
+    "summable_weight_height_iff"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Algebra/PGLQuotient/HeightZetaGeneral.lean",
+  "lines": 409,
+  "imports": [
+   "Algebra.PGLQuotient.VertexVolumeGeneral",
+   "Algebra.PGLQuotient.HeightZetaRankTwo"
+  ],
+  "decls": [
+   [
+    "def",
+    "twZ"
+   ],
+   [
+    "def",
+    "gapRatioW"
+   ],
+   [
+    "lemma",
+    "prod_gapRatioW"
+   ],
+   [
+    "lemma",
+    "gapRatioW_nonneg"
+   ],
+   [
+    "lemma",
+    "gapRatioW_lt_one"
+   ],
+   [
+    "lemma",
+    "heightExp_cons"
+   ],
+   [
+    "lemma",
+    "twZ_cons_zero"
+   ],
+   [
+    "lemma",
+    "twZ_cons_succ"
+   ],
+   [
+    "lemma",
+    "summable_twZ"
+   ],
+   [
+    "theorem",
+    "twZMass_succ"
+   ],
+   [
+    "theorem",
+    "twZ_rational"
+   ],
+   [
+    "theorem",
+    "heightZeta_rational_general"
+   ],
+   [
+    "theorem",
+    "heightZeta_unbounded_general"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Algebra/PGLQuotient/HeightZetaRankTwo.lean",
+  "lines": 233,
+  "imports": [
+   "Algebra.PGLQuotient.CuspTail"
+  ],
+  "decls": [
+   [
+    "lemma",
+    "lam_rank_two_zero"
+   ],
+   [
+    "lemma",
+    "lam_rank_two_one"
+   ],
+   [
+    "lemma",
+    "heightExp_rank_two"
+   ],
+   [
+    "lemma",
+    "endDim_rank_two"
+   ],
+   [
+    "lemma",
+    "blockRank_rank_two_zero"
+   ],
+   [
+    "lemma",
+    "blockRank_rank_two_one"
+   ],
+   [
+    "lemma",
+    "autOrder_rank_two"
+   ],
+   [
+    "lemma",
+    "vertexWeight_rank_two"
+   ],
+   [
+    "def",
+    "heightZeta"
+   ],
+   [
+    "theorem",
+    "heightZeta_rank_two"
+   ],
+   [
+    "theorem",
+    "vertexMass_rank_two"
+   ],
+   [
+    "theorem",
+    "vertexVolume_rank_two"
+   ],
+   [
+    "theorem",
+    "heightZeta_rank_two_unbounded"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 3
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Algebra/PGLQuotient/OpenStratum.lean",
+  "lines": 228,
+  "imports": [
+   "Algebra.PGLQuotient.HeightThreshold"
+  ],
+  "decls": [
+   [
+    "lemma",
+    "sum_range_sub_eq"
+   ],
+   [
+    "lemma",
+    "lam_lt_of_gap_pos"
+   ],
+   [
+    "lemma",
+    "blockRank_open"
+   ],
+   [
+    "lemma",
+    "endDim_open"
+   ],
+   [
+    "lemma",
+    "autOrder_open"
+   ],
+   [
+    "def",
+    "pairCoef"
+   ],
+   [
+    "def",
+    "pairSum"
+   ],
+   [
+    "lemma",
+    "pairExp_shift"
+   ],
+   [
+    "lemma",
+    "pairExp_eq_fin_sum"
+   ],
+   [
+    "theorem",
+    "openStratum_mass"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Algebra/PGLQuotient/TwistedWeight.lean",
+  "lines": 336,
+  "imports": [
+   "Algebra.PGLQuotient.HeightThreshold"
+  ],
+  "decls": [
+   [
+    "def",
+    "sigmaExp"
+   ],
+   [
+    "def",
+    "firstBlockSize"
+   ],
+   [
+    "def",
+    "blockProdShift"
+   ],
+   [
+    "def",
+    "twWeight"
+   ],
+   [
+    "lemma",
+    "blockProdShift_zero"
+   ],
+   [
+    "lemma",
+    "twWeight_zero_zero"
+   ],
+   [
+    "lemma",
+    "one_sub_inv_pow_pos"
+   ],
+   [
+    "lemma",
+    "one_sub_inv_pow_mono"
+   ],
+   [
+    "lemma",
+    "blockProdShift_pos"
+   ],
+   [
+    "lemma",
+    "twWeight_pos"
+   ],
+   [
+    "lemma",
+    "twWeight_le_vertexWeight"
+   ],
+   [
+    "def",
+    "consV"
+   ],
+   [
+    "lemma",
+    "card_filter_range_succ"
+   ],
+   [
+    "lemma",
+    "gapAt_consV_zero"
+   ],
+   [
+    "lemma",
+    "gapAt_consV_succ"
+   ],
+   [
+    "lemma",
+    "lam_cons_succ"
+   ],
+   [
+    "lemma",
+    "lam_cons_zero"
+   ],
+   [
+    "lemma",
+    "sigmaExp_cons"
+   ],
+   [
+    "lemma",
+    "firstBlockSize_cons"
+   ],
+   [
+    "lemma",
+    "sum_tie_cons"
+   ],
+   [
+    "lemma",
+    "endDim_cons"
+   ],
+   [
+    "lemma",
+    "blockRank_consV_zero"
+   ],
+   [
+    "lemma",
+    "blockRank_consV_succ"
+   ],
+   [
+    "lemma",
+    "blockProdShift_cons"
+   ],
+   [
+    "lemma",
+    "twWeight_cons_zero"
+   ],
+   [
+    "lemma",
+    "twWeight_cons_succ"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Algebra/PGLQuotient/VertexModel.lean",
+  "lines": 268,
+  "imports": [
+   "Mathlib"
+  ],
+  "decls": [
+   [
+    "abbrev",
+    "Vertex"
+   ],
+   [
+    "def",
+    "gapAt"
+   ],
+   [
+    "def",
+    "lam"
+   ],
+   [
+    "def",
+    "endDim"
+   ],
+   [
+    "def",
+    "blockRank"
+   ],
+   [
+    "def",
+    "autOrder"
+   ],
+   [
+    "def",
+    "vertexWeight"
+   ],
+   [
+    "def",
+    "heightExp"
+   ],
+   [
+    "def",
+    "resExp"
+   ],
+   [
+    "def",
+    "pairExp"
+   ],
+   [
+    "def",
+    "height"
+   ],
+   [
+    "lemma",
+    "lam_antitone"
+   ],
+   [
+    "lemma",
+    "lam_sub"
+   ],
+   [
+    "lemma",
+    "lam_sub_indicator"
+   ],
+   [
+    "lemma",
+    "sum_lam_sub_eq_pairExp"
+   ],
+   [
+    "lemma",
+    "pairExp_eq"
+   ],
+   [
+    "lemma",
+    "pairExp_le_endDim"
+   ],
+   [
+    "lemma",
+    "endDim_le_pairExp"
+   ],
+   [
+    "lemma",
+    "one_le_blockRank"
+   ],
+   [
+    "lemma",
+    "inv_lt_one_of_one_lt"
+   ],
+   [
+    "lemma",
+    "blockFactor_le_one"
+   ],
+   [
+    "lemma",
+    "blockFactor_ge"
+   ],
+   [
+    "lemma",
+    "one_sub_inv_pos"
+   ],
+   [
+    "lemma",
+    "prod_blockFactor_le_one"
+   ],
+   [
+    "lemma",
+    "prod_blockFactor_ge"
+   ],
+   [
+    "lemma",
+    "prod_blockFactor_pos"
+   ],
+   [
+    "lemma",
+    "autOrder_pos"
+   ],
+   [
+    "lemma",
+    "vertexWeight_pos"
+   ],
+   [
+    "lemma",
+    "vertexWeight_le"
+   ],
+   [
+    "lemma",
+    "vertexWeight_ge"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Algebra/PGLQuotient/VertexVolumeConsistency.lean",
+  "lines": 110,
+  "imports": [
+   "Algebra.PGLQuotient.VertexVolumeGeneral",
+   "Algebra.PGLQuotient.HeightZetaRankTwo",
+   "Algebra.PGLQuotient.VertexVolumeRankThree"
+  ],
+  "decls": [
+   [
+    "lemma",
+    "Pfac_one"
+   ],
+   [
+    "lemma",
+    "Pfac_two"
+   ],
+   [
+    "lemma",
+    "Pfac_three"
+   ],
+   [
+    "lemma",
+    "Pfac_four"
+   ],
+   [
+    "theorem",
+    "vertexMass_rank_two_of_general"
+   ],
+   [
+    "theorem",
+    "vertexMass_rank_three_of_general"
+   ],
+   [
+    "theorem",
+    "vertexVolume_general_agrees_rank_two"
+   ],
+   [
+    "theorem",
+    "vertexVolume_general_agrees_rank_three"
+   ],
+   [
+    "theorem",
+    "vertexMass_rank_four"
+   ],
+   [
+    "theorem",
+    "vertexVolume_rank_four"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Algebra/PGLQuotient/VertexVolumeGeneral.lean",
+  "lines": 202,
+  "imports": [
+   "Algebra.PGLQuotient.TwistedWeight",
+   "Algebra.PGLQuotient.VolumeAlgebra"
+  ],
+  "decls": [
+   [
+    "lemma",
+    "summable_inv_pow_pairExp"
+   ],
+   [
+    "lemma",
+    "summable_twWeight"
+   ],
+   [
+    "lemma",
+    "summable_vertexWeight_succ"
+   ],
+   [
+    "theorem",
+    "twMass_succ"
+   ],
+   [
+    "theorem",
+    "twMass_eq"
+   ],
+   [
+    "theorem",
+    "vertexVolume_general"
+   ],
+   [
+    "theorem",
+    "vertexVolume_general_rank"
+   ],
+   [
+    "theorem",
+    "vertexVolume_general_pgl"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Algebra/PGLQuotient/VertexVolumeRankThree.lean",
+  "lines": 249,
+  "imports": [
+   "Algebra.PGLQuotient.CuspTail"
+  ],
+  "decls": [
+   [
+    "lemma",
+    "summable_ite_geom"
+   ],
+   [
+    "lemma",
+    "tsum_ite_geom"
+   ],
+   [
+    "lemma",
+    "lam_rank_three_zero"
+   ],
+   [
+    "lemma",
+    "lam_rank_three_one"
+   ],
+   [
+    "lemma",
+    "lam_rank_three_two"
+   ],
+   [
+    "lemma",
+    "endDim_rank_three"
+   ],
+   [
+    "lemma",
+    "blockRank_rank_three_zero"
+   ],
+   [
+    "lemma",
+    "blockRank_rank_three_one"
+   ],
+   [
+    "lemma",
+    "blockRank_rank_three_two"
+   ],
+   [
+    "lemma",
+    "autOrder_rank_three"
+   ],
+   [
+    "def",
+    "rk3Weight"
+   ],
+   [
+    "lemma",
+    "vertexWeight_rank_three"
+   ],
+   [
+    "lemma",
+    "rk3Weight_zero_row"
+   ],
+   [
+    "lemma",
+    "rk3Weight_succ_row"
+   ],
+   [
+    "theorem",
+    "vertexMass_rank_three"
+   ],
+   [
+    "theorem",
+    "vertexVolume_rank_three"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 7
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Algebra/PGLQuotient/VolumeAlgebra.lean",
+  "lines": 290,
+  "imports": [
+   "Mathlib"
+  ],
+  "decls": [
+   [
+    "def",
+    "Gpoly"
+   ],
+   [
+    "def",
+    "Jfac"
+   ],
+   [
+    "def",
+    "Pfac"
+   ],
+   [
+    "def",
+    "Cfac"
+   ],
+   [
+    "def",
+    "NumV"
+   ],
+   [
+    "def",
+    "DenV"
+   ],
+   [
+    "lemma",
+    "Jfac_zero_right"
+   ],
+   [
+    "lemma",
+    "Jfac_succ"
+   ],
+   [
+    "lemma",
+    "Pfac_succ"
+   ],
+   [
+    "lemma",
+    "Cfac_succ"
+   ],
+   [
+    "lemma",
+    "Gpoly_succ_left"
+   ],
+   [
+    "lemma",
+    "Jfac_succ_right"
+   ],
+   [
+    "lemma",
+    "Gpoly_succ_right"
+   ],
+   [
+    "lemma",
+    "Gpoly_zero"
+   ],
+   [
+    "lemma",
+    "Jfac_zero"
+   ],
+   [
+    "lemma",
+    "Gpoly_self_succ"
+   ],
+   [
+    "lemma",
+    "Gpoly_mul_Jfac_zero"
+   ],
+   [
+    "lemma",
+    "NumV_zero_right"
+   ],
+   [
+    "lemma",
+    "jfac_diff"
+   ],
+   [
+    "lemma",
+    "abel_zero"
+   ],
+   [
+    "lemma",
+    "abel_succ"
+   ],
+   [
+    "theorem",
+    "NumV_rec"
+   ],
+   [
+    "lemma",
+    "Jfac_pos"
+   ],
+   [
+    "lemma",
+    "Pfac_pos"
+   ],
+   [
+    "lemma",
+    "Cfac_pos"
+   ],
+   [
+    "lemma",
+    "DenV_pos"
+   ],
+   [
+    "lemma",
+    "one_lt_pow_succ"
+   ],
+   [
+    "lemma",
+    "NumDen_step"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Algebra/ReciprocalZeroHarmonics/Convergence.lean",
+  "lines": 238,
+  "imports": [
+   "Algebra.ReciprocalZeroHarmonics.Core"
+  ],
+  "decls": [
+   [
+    "theorem",
+    "log_le_four_rpow"
+   ],
+   [
+    "theorem",
+    "log_sq_le"
+   ],
+   [
+    "theorem",
+    "log_sq_div_le"
+   ],
+   [
+    "theorem",
+    "summable_log_sq_div"
+   ],
+   [
+    "def",
+    "pairedTerm"
+   ],
+   [
+    "theorem",
+    "pairedTerm_pos"
+   ],
+   [
+    "theorem",
+    "summable_renormalized_of_rvm"
+   ],
+   [
+    "theorem",
+    "harmonicSum_range_eq_sum"
+   ],
+   [
+    "theorem",
+    "tendsto_pairedHarmonic"
+   ],
+   [
+    "theorem",
+    "tail_bound_of_separated"
+   ],
+   [
+    "theorem",
+    "summable_of_separated"
+   ],
+   [
+    "theorem",
+    "not_summable_unpaired"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Algebra/ReciprocalZeroHarmonics/Core.lean",
+  "lines": 227,
+  "imports": [
+   "Mathlib"
+  ],
+  "decls": [
+   [
+    "def",
+    "harmonicSum"
+   ],
+   [
+    "theorem",
+    "harmonicSum_zero"
+   ],
+   [
+    "theorem",
+    "harmonicSum_cons"
+   ],
+   [
+    "theorem",
+    "harmonicSum_add"
+   ],
+   [
+    "def",
+    "rootPoly"
+   ],
+   [
+    "theorem",
+    "rootPoly_eval_zero"
+   ],
+   [
+    "theorem",
+    "rootPoly_eval_zero_ne"
+   ],
+   [
+    "theorem",
+    "deriv_rootPoly_eval_zero"
+   ],
+   [
+    "theorem",
+    "harmonicSum_eq_neg_deriv_div"
+   ],
+   [
+    "theorem",
+    "conj_harmonicSum"
+   ],
+   [
+    "def",
+    "ConjSymm"
+   ],
+   [
+    "def",
+    "windowSum"
+   ],
+   [
+    "theorem",
+    "window_conjSymm"
+   ],
+   [
+    "theorem",
+    "windowSum_real"
+   ],
+   [
+    "theorem",
+    "inv_add_conj_inv"
+   ],
+   [
+    "def",
+    "criticalZero"
+   ],
+   [
+    "theorem",
+    "criticalZero_re"
+   ],
+   [
+    "theorem",
+    "criticalZero_im"
+   ],
+   [
+    "theorem",
+    "criticalZero_ne_zero"
+   ],
+   [
+    "theorem",
+    "criticalZero_conj"
+   ],
+   [
+    "theorem",
+    "criticalZero_pair_inv"
+   ],
+   [
+    "def",
+    "pairedOrdinates"
+   ],
+   [
+    "theorem",
+    "pairedOrdinates_conjSymm"
+   ],
+   [
+    "theorem",
+    "harmonicSum_pairedOrdinates"
+   ],
+   [
+    "theorem",
+    "harmonicSum_pairedOrdinates_pos"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Algebra/ReciprocalZeroHarmonics/GraphOperations.lean",
+  "lines": 178,
+  "imports": [
+   "Algebra.ReciprocalZeroHarmonics.Rationality",
+   "MachineLearning.LFunctions.IharaZetaDefs"
+  ],
+  "decls": [
+   [
+    "def",
+    "cartesianAdj"
+   ],
+   [
+    "def",
+    "tensorVec"
+   ],
+   [
+    "theorem",
+    "tensorVec_ne_zero"
+   ],
+   [
+    "theorem",
+    "cartesianAdj_mulVec"
+   ],
+   [
+    "theorem",
+    "chord_cartesian_add"
+   ],
+   [
+    "theorem",
+    "cartesianAdj_symm"
+   ],
+   [
+    "theorem",
+    "cartesianAdj_diag"
+   ],
+   [
+    "theorem",
+    "cartesianAdj_zero_one"
+   ],
+   [
+    "theorem",
+    "cartesianAdj_degree"
+   ],
+   [
+    "theorem",
+    "adjMat_trace_eq_zero"
+   ],
+   [
+    "theorem",
+    "total_chord_eq_zero"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Algebra/ReciprocalZeroHarmonics/PrimeChords.lean",
+  "lines": 124,
+  "imports": [
+   "Algebra.ReciprocalZeroHarmonics.Core"
+  ],
+  "decls": [
+   [
+    "def",
+    "primeChord"
+   ],
+   [
+    "theorem",
+    "primeChord_one"
+   ],
+   [
+    "theorem",
+    "primeChord_nonneg"
+   ],
+   [
+    "theorem",
+    "primeChord_mul"
+   ],
+   [
+    "theorem",
+    "primeChord_prime_pow"
+   ],
+   [
+    "theorem",
+    "primeChord_prime"
+   ],
+   [
+    "theorem",
+    "primeChord_prime_eq_harmonicSum"
+   ],
+   [
+    "theorem",
+    "primeChord_prime_injective"
+   ],
+   [
+    "theorem",
+    "primeChord_not_injective"
+   ],
+   [
+    "theorem",
+    "primeChord_mono_of_dvd"
+   ],
+   [
+    "theorem",
+    "primeChord_pos"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Algebra/ReciprocalZeroHarmonics/Rationality.lean",
+  "lines": 183,
+  "imports": [
+   "Algebra.ReciprocalZeroHarmonics.Core",
+   "Novelty.IharaZeta"
+  ],
+  "decls": [
+   [
+    "theorem",
+    "harmonicSum_roots_rat"
+   ],
+   [
+    "theorem",
+    "harmonicSum_roots_isRational"
+   ],
+   [
+    "theorem",
+    "harmonicSum_roots_X_sq_sub_two"
+   ],
+   [
+    "theorem",
+    "sqrtTwo_isRoot"
+   ],
+   [
+    "theorem",
+    "harmonicSum_sqrtTwo_singleton_irrational"
+   ],
+   [
+    "theorem",
+    "quadratic_singleton_chord_rat_iff"
+   ],
+   [
+    "theorem",
+    "quadratic_pair_chord"
+   ],
+   [
+    "theorem",
+    "localFactor_root_inv"
+   ],
+   [
+    "theorem",
+    "localFactor_chord"
+   ],
+   [
+    "theorem",
+    "localFactor_chord_rat_iff"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 1
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Algebra/ReciprocalZeroHarmonics/WindowDichotomy.lean",
+  "lines": 100,
+  "imports": [
+   "Algebra.ReciprocalZeroHarmonics.Core"
+  ],
+  "decls": [
+   [
+    "theorem",
+    "windowSum_pairedOrdinates"
+   ],
+   [
+    "theorem",
+    "windowSum_pairedOrdinates_pos_of_mem"
+   ],
+   [
+    "theorem",
+    "windowSum_pairedOrdinates_eq_zero_iff"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Algebra/SublevelZeroEqDivisors/Sublevel_zero_eq_divisors.lean",
+  "lines": 32,
+  "imports": [
+   "Mathlib"
+  ],
+  "decls": [
+   [
+    "def",
+    "E"
+   ],
+   [
+    "def",
+    "sublevel_set"
+   ],
+   [
+    "theorem",
+    "sublevel_zero_eq_divisors"
+   ],
+   [
+    "theorem",
+    "sublevel_monotone"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Algebra/WittenZetaLeadingResidue.lean",
+  "lines": 196,
+  "imports": [
+   "Mathlib"
+  ],
+  "decls": [
+   [
+    "structure",
+    "RootInvariants"
+   ],
+   [
+    "def",
+    "RootInvariants.criticalExponent"
+   ],
+   [
+    "def",
+    "RootInvariants.gammaQuotient"
+   ],
+   [
+    "def",
+    "RootInvariants.universalLeadingResidue"
+   ],
+   [
+    "def",
+    "HasLeadingResidueAt"
+   ],
+   [
+    "theorem",
+    "proper_gamma_arguments_pos"
+   ],
+   [
+    "theorem",
+    "coxeter_gamma_argument_pos"
+   ],
+   [
+    "theorem",
+    "gammaQuotient_pos"
+   ],
+   [
+    "theorem",
+    "universalLeadingResidue_pos"
+   ],
+   [
+    "theorem",
+    "hasLeadingResidueAt_rpow_mul"
+   ],
+   [
+    "theorem",
+    "ordinary_residue_from_normalized"
+   ],
+   [
+    "def",
+    "RootInvariants.countingConstant"
+   ],
+   [
+    "theorem",
+    "countingConstant_eq_half_coxeter_mul"
+   ],
+   [
+    "theorem",
+    "parabolic_defect_identity"
+   ],
+   [
+    "theorem",
+    "parabolic_defect_pos"
+   ],
+   [
+    "theorem",
+    "metric_factor_cancellation"
+   ],
+   [
+    "theorem",
+    "universalLeadingResidue_dual"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 1
+  },
+  "built": true,
+  "mtime": 1798606990.4624486
+ },
+ {
+  "file": "Applications/Langlands/EisensteinPole.lean",
+  "lines": 105,
+  "imports": [
+   "Mathlib"
+  ],
+  "decls": [
+   [
+    "theorem",
+    "sub_tendsto"
+   ],
+   [
+    "theorem",
+    "eisenstein_arithmetic_factor_residue"
+   ],
+   [
+    "theorem",
+    "eisenstein_arithmetic_factor_blows_up"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Applications/Langlands/IdeleClassGroup.lean",
+  "lines": 138,
+  "imports": [
+   "Mathlib"
+  ],
+  "decls": [
+   [
+    "abbrev",
+    "IdeleGroup"
+   ],
+   [
+    "abbrev",
+    "ideleDiag"
+   ],
+   [
+    "abbrev",
+    "principalIdeles"
+   ],
+   [
+    "abbrev",
+    "IdeleClassGroupType"
+   ],
+   [
+    "theorem",
+    "ideleDiag_injective"
+   ],
+   [
+    "def",
+    "principalIdelesEquiv"
+   ],
+   [
+    "theorem",
+    "ideleClass_mk_surjective"
+   ],
+   [
+    "def",
+    "heckeCharEquiv"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 1
+  },
+  "built": true,
+  "mtime": 1798608473.0884795
+ },
+ {
+  "file": "Applications/NahmSums/Discriminant.lean",
+  "lines": 122,
+  "imports": [
+   "Mathlib"
+  ],
+  "decls": [
+   [
+    "def",
+    "disc"
+   ],
+   [
+    "theorem",
+    "det_congr"
+   ],
+   [
+    "theorem",
+    "disc_invariant"
+   ],
+   [
+    "theorem",
+    "disc_directSum_mul"
+   ],
+   [
+    "theorem",
+    "disc_diagonal"
+   ],
+   [
+    "theorem",
+    "realizable"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 1
+  },
+  "built": true,
+  "mtime": 1798608462.3711832
+ },
+ {
+  "file": "Applications/NahmSums/DiscriminantSet.lean",
+  "lines": 74,
+  "imports": [
+   "Mathlib"
+  ],
+  "decls": [
+   [
+    "theorem",
+    "target_characterization"
+   ],
+   [
+    "theorem",
+    "target_factorization"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 1
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Applications/NahmSums/QPochhammer.lean",
+  "lines": 83,
+  "imports": [
+   "Mathlib"
+  ],
+  "decls": [
+   [
+    "def",
+    "qPoch"
+   ],
+   [
+    "theorem",
+    "qPochFactor_natDegree"
+   ],
+   [
+    "theorem",
+    "qPoch_natDegree"
+   ],
+   [
+    "theorem",
+    "qPoch_natDegree_two_mul"
+   ],
+   [
+    "theorem",
+    "qPoch_coeff_zero"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Bridges/MetrizedJacobian.lean",
+  "lines": 286,
+  "imports": [
+   "Mathlib"
+  ],
+  "decls": [
+   [
+    "structure",
+    "MetrizedGraphData"
+   ],
+   [
+    "structure",
+    "CyclePeriodData"
+   ],
+   [
+    "def",
+    "computePeriodMatrix"
+   ],
+   [
+    "theorem",
+    "computePeriodMatrix_correct"
+   ],
+   [
+    "theorem",
+    "periodMatrix_symm"
+   ],
+   [
+    "theorem",
+    "periodMatrix_quadratic_form"
+   ],
+   [
+    "theorem",
+    "periodMatrix_posDef"
+   ],
+   [
+    "theorem",
+    "periodMatrix_stability_quadratic"
+   ],
+   [
+    "theorem",
+    "periodMatrix_energy_decomposition"
+   ],
+   [
+    "theorem",
+    "periodMatrix_energy_lower_bound"
+   ],
+   [
+    "theorem",
+    "uniform_length_period_equals_cycle_gram"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 12
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Combinatorics/Jacobian.lean",
+  "lines": 366,
+  "imports": [
+   "Combinatorics.Gonality"
+  ],
+  "decls": [
+   [
+    "def",
+    "lapHom"
+   ],
+   [
+    "lemma",
+    "lapHom_apply"
+   ],
+   [
+    "def",
+    "principal"
+   ],
+   [
+    "lemma",
+    "mem_principal_iff"
+   ],
+   [
+    "lemma",
+    "linEquiv_iff_sub_mem_principal"
+   ],
+   [
+    "abbrev",
+    "Pic"
+   ],
+   [
+    "def",
+    "degHom"
+   ],
+   [
+    "lemma",
+    "degHom_apply"
+   ],
+   [
+    "def",
+    "degPic"
+   ],
+   [
+    "lemma",
+    "degPic_mk"
+   ],
+   [
+    "def",
+    "Jac"
+   ],
+   [
+    "lemma",
+    "mem_jac_iff"
+   ],
+   [
+    "theorem",
+    "exists_unique_qreduced"
+   ],
+   [
+    "lemma",
+    "QReduced.lt_degree"
+   ],
+   [
+    "def",
+    "QRedZero"
+   ],
+   [
+    "def",
+    "toJac"
+   ],
+   [
+    "lemma",
+    "toJac_injective"
+   ],
+   [
+    "lemma",
+    "toJac_surjective"
+   ],
+   [
+    "def",
+    "jacEquivQReduced"
+   ],
+   [
+    "def",
+    "qredCoords"
+   ],
+   [
+    "lemma",
+    "qredCoords_injective"
+   ],
+   [
+    "instance",
+    "instFiniteQRedZero"
+   ],
+   [
+    "theorem",
+    "finite_jac"
+   ],
+   [
+    "theorem",
+    "card_jac_le_prod_degree"
+   ],
+   [
+    "theorem",
+    "subsingleton_jac_of_isTree"
+   ],
+   [
+    "theorem",
+    "nontrivial_jac_of_genus_pos"
+   ],
+   [
+    "theorem",
+    "jac_subsingleton_iff_isTree"
+   ],
+   [
+    "theorem",
+    "two_le_card_jac_of_genus_pos"
+   ],
+   [
+    "theorem",
+    "card_jac_eq_one_iff_isTree"
+   ],
+   [
+    "lemma",
+    "chip_neg"
+   ],
+   [
+    "lemma",
+    "qreduced_add_chip"
+   ],
+   [
+    "def",
+    "QRedDeg"
+   ],
+   [
+    "def",
+    "qredDegEquivZero"
+   ],
+   [
+    "theorem",
+    "card_qredDeg"
+   ],
+   [
+    "def",
+    "picEquivProdJac"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Computation/BerggrenAlignmentClasses.lean",
+  "lines": 153,
+  "imports": [
+   "Computation.BerggrenSquareDiscriminant"
+  ],
+  "decls": [
+   [
+    "theorem",
+    "alignment_iff_ratConic"
+   ],
+   [
+    "def",
+    "alignmentClass"
+   ],
+   [
+    "theorem",
+    "alignmentClass_eq_ratConic"
+   ],
+   [
+    "theorem",
+    "self_mem_alignmentClass"
+   ],
+   [
+    "theorem",
+    "alignmentClass_infinite"
+   ],
+   [
+    "theorem",
+    "alignment_trans"
+   ],
+   [
+    "theorem",
+    "alignmentClass_eq_of_mem"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Computation/BerggrenGeodesicCensus.lean",
+  "lines": 134,
+  "imports": [
+   "Computation.BerggrenPellClassification"
+  ],
+  "decls": [
+   [
+    "theorem",
+    "radial_eq_iff_onConic"
+   ],
+   [
+    "theorem",
+    "pellOrbit_parity_odd"
+   ],
+   [
+    "theorem",
+    "pellOrbit_isSeed_odd"
+   ],
+   [
+    "theorem",
+    "seeds_on_geodesic_infinite"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Computation/BerggrenHorocycleGap.lean",
+  "lines": 262,
+  "imports": [
+   "Computation.BerggrenLinePencil"
+  ],
+  "decls": [
+   [
+    "def",
+    "horocycle"
+   ],
+   [
+    "theorem",
+    "mem_horocycle_iff"
+   ],
+   [
+    "theorem",
+    "seeds_on_horocycle_finite"
+   ],
+   [
+    "theorem",
+    "horocycle_vs_geodesic"
+   ],
+   [
+    "lemma",
+    "metallicRatio_lt_metallicRatio"
+   ],
+   [
+    "lemma",
+    "metallicRatio_one"
+   ],
+   [
+    "theorem",
+    "pellStepLength_eq_two_log_metallic"
+   ],
+   [
+    "theorem",
+    "pellStepLength_strictMono"
+   ],
+   [
+    "theorem",
+    "two_log_goldenRatio_le_pellStepLength"
+   ],
+   [
+    "lemma",
+    "sqrt_five_bounds"
+   ],
+   [
+    "theorem",
+    "metallicRatio_pow_four_gt_six"
+   ],
+   [
+    "def",
+    "hyp"
+   ],
+   [
+    "theorem",
+    "hypotenuse_ratio_bounds"
+   ],
+   [
+    "def",
+    "lineCount"
+   ],
+   [
+    "theorem",
+    "lineCount_eq"
+   ],
+   [
+    "theorem",
+    "lineCount_lt_and_le"
+   ],
+   [
+    "theorem",
+    "lineCount_le_golden"
+   ],
+   [
+    "theorem",
+    "sum_lineCount_bounds"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Computation/BerggrenHyperbolicGeodesics.lean",
+  "lines": 695,
+  "imports": [
+   "Mathlib"
+  ],
+  "decls": [
+   [
+    "def",
+    "node"
+   ],
+   [
+    "lemma",
+    "node_re"
+   ],
+   [
+    "lemma",
+    "node_im"
+   ],
+   [
+    "def",
+    "base"
+   ],
+   [
+    "lemma",
+    "base_re"
+   ],
+   [
+    "lemma",
+    "base_im"
+   ],
+   [
+    "lemma",
+    "cosh_dist_re_im"
+   ],
+   [
+    "def",
+    "coshK"
+   ],
+   [
+    "theorem",
+    "cosh_dist_node"
+   ],
+   [
+    "lemma",
+    "one_le_coshK"
+   ],
+   [
+    "theorem",
+    "dist_node_eq_arcosh"
+   ],
+   [
+    "theorem",
+    "cosh_dist_base_node"
+   ],
+   [
+    "lemma",
+    "sqrt_lt_step"
+   ],
+   [
+    "lemma",
+    "step_lt_sqrt"
+   ],
+   [
+    "lemma",
+    "exp_dist_base_node"
+   ],
+   [
+    "theorem",
+    "log_lt_dist_base_node"
+   ],
+   [
+    "theorem",
+    "dist_base_node_lt_log"
+   ],
+   [
+    "theorem",
+    "residual_mem_Ioo"
+   ],
+   [
+    "def",
+    "gram"
+   ],
+   [
+    "lemma",
+    "sinh_dist_eq"
+   ],
+   [
+    "lemma",
+    "cosh_dist_add"
+   ],
+   [
+    "theorem",
+    "dist_lt_dist_add_dist_of_gram_pos"
+   ],
+   [
+    "theorem",
+    "dist_add_dist_of_gram_zero"
+   ],
+   [
+    "theorem",
+    "gram_eq_zero_of_dist_add_dist"
+   ],
+   [
+    "def",
+    "seedDet"
+   ],
+   [
+    "theorem",
+    "gram_eq_seedDet_sq"
+   ],
+   [
+    "theorem",
+    "gram_nonneg_node"
+   ],
+   [
+    "theorem",
+    "gram_quantization"
+   ],
+   [
+    "def",
+    "pellStep"
+   ],
+   [
+    "def",
+    "pellOrbit"
+   ],
+   [
+    "def",
+    "OnConic"
+   ],
+   [
+    "theorem",
+    "isCoprime_of_onConic"
+   ],
+   [
+    "theorem",
+    "onConic_pellStep"
+   ],
+   [
+    "theorem",
+    "onConic_pellOrbit"
+   ],
+   [
+    "theorem",
+    "pellOrbit_pos"
+   ],
+   [
+    "theorem",
+    "pellOrbit_strictMono"
+   ],
+   [
+    "theorem",
+    "pellStep_isSeed"
+   ],
+   [
+    "lemma",
+    "cosh_dist_base_conic"
+   ],
+   [
+    "lemma",
+    "cosh_dist_pellStep"
+   ],
+   [
+    "lemma",
+    "cosh_dist_base_pellStep"
+   ],
+   [
+    "theorem",
+    "pell_collinear"
+   ],
+   [
+    "def",
+    "pellStepLength"
+   ],
+   [
+    "theorem",
+    "exp_step_eq_metallic_sq"
+   ],
+   [
+    "lemma",
+    "dist_pellStep_eq"
+   ],
+   [
+    "theorem",
+    "dist_base_pellOrbit"
+   ],
+   [
+    "theorem",
+    "pellOrbit_isSeed"
+   ],
+   [
+    "theorem",
+    "pellSeeds_infinite"
+   ],
+   [
+    "def",
+    "moveL"
+   ],
+   [
+    "def",
+    "moveM"
+   ],
+   [
+    "def",
+    "moveR"
+   ],
+   [
+    "structure",
+    "IsSeed"
+   ],
+   [
+    "theorem",
+    "isSeed_moveL"
+   ],
+   [
+    "theorem",
+    "isSeed_moveM"
+   ],
+   [
+    "theorem",
+    "isSeed_moveR"
+   ],
+   [
+    "theorem",
+    "moveM_moveM_eq_pellStep_two"
+   ],
+   [
+    "theorem",
+    "gram_middle_spine_eq_one"
+   ],
+   [
+    "theorem",
+    "middle_spine_not_collinear"
+   ],
+   [
+    "def",
+    "vline"
+   ],
+   [
+    "theorem",
+    "isLeast_dist_vline"
+   ],
+   [
+    "theorem",
+    "isLeast_dist_vline_of_linear"
+   ],
+   [
+    "theorem",
+    "isLeast_dist_vline_zero"
+   ],
+   [
+    "theorem",
+    "moveR_dist_invariant"
+   ],
+   [
+    "theorem",
+    "left_spine_hypercycle"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": true,
+  "mtime": 1798608132.3140943
+ },
+ {
+  "file": "Computation/BerggrenLinePencil.lean",
+  "lines": 267,
+  "imports": [
+   "Computation.BerggrenGeodesicCensus"
+  ],
+  "decls": [
+   [
+    "def",
+    "metallicRatio"
+   ],
+   [
+    "lemma",
+    "sq_sqrt_metallic"
+   ],
+   [
+    "lemma",
+    "one_lt_metallicRatio"
+   ],
+   [
+    "lemma",
+    "metallicRatio_pos"
+   ],
+   [
+    "lemma",
+    "metallicRatio_sq"
+   ],
+   [
+    "lemma",
+    "inv_metallicRatio_root"
+   ],
+   [
+    "lemma",
+    "inv_metallicRatio_mem"
+   ],
+   [
+    "lemma",
+    "pellStepLength_pos"
+   ],
+   [
+    "theorem",
+    "onConic_unique"
+   ],
+   [
+    "theorem",
+    "lines_meet_only_at_base"
+   ],
+   [
+    "theorem",
+    "pellOrbit_fst_ge"
+   ],
+   [
+    "theorem",
+    "pellOrbit_seed_bounds"
+   ],
+   [
+    "theorem",
+    "pellOrbit_ratio_error"
+   ],
+   [
+    "theorem",
+    "pellOrbit_ratio_tendsto"
+   ],
+   [
+    "theorem",
+    "card_pellOrbit_within_radius"
+   ],
+   [
+    "theorem",
+    "hypotenuse_growth"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Computation/BerggrenPellClassification.lean",
+  "lines": 258,
+  "imports": [
+   "Computation.BerggrenHyperbolicGeodesics"
+  ],
+  "decls": [
+   [
+    "def",
+    "radial"
+   ],
+   [
+    "theorem",
+    "seedDet_base_eq"
+   ],
+   [
+    "theorem",
+    "seedDet_base_eq_zero_iff_radial"
+   ],
+   [
+    "theorem",
+    "seedDet_eq_zero_of_onConic"
+   ],
+   [
+    "theorem",
+    "dist_add_dist_of_seedDet_zero"
+   ],
+   [
+    "theorem",
+    "seedDet_eq_zero_of_dist_add_dist"
+   ],
+   [
+    "theorem",
+    "conic_k_le_n"
+   ],
+   [
+    "def",
+    "pellPred"
+   ],
+   [
+    "theorem",
+    "pellStep_pellPred"
+   ],
+   [
+    "theorem",
+    "onConic_pellPred"
+   ],
+   [
+    "theorem",
+    "pellPred_pos"
+   ],
+   [
+    "theorem",
+    "pell_classification"
+   ],
+   [
+    "theorem",
+    "dist_base_quantized"
+   ],
+   [
+    "theorem",
+    "dist_pellOrbit_succ"
+   ],
+   [
+    "lemma",
+    "dist_pellOrbit_le"
+   ],
+   [
+    "theorem",
+    "dist_pellOrbit"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": true,
+  "mtime": 1798608139.0702794
+ },
+ {
+  "file": "Computation/BerggrenRationalLines.lean",
+  "lines": 375,
+  "imports": [
+   "Computation.BerggrenHorocycleGap"
+  ],
+  "decls": [
+   [
+    "def",
+    "RatConic"
+   ],
+   [
+    "def",
+    "RatUnit"
+   ],
+   [
+    "def",
+    "ratStep"
+   ],
+   [
+    "theorem",
+    "ratUnit_iff_ratConic"
+   ],
+   [
+    "theorem",
+    "ratConic_ratStep"
+   ],
+   [
+    "theorem",
+    "exists_ratUnit"
+   ],
+   [
+    "theorem",
+    "ratConic_base"
+   ],
+   [
+    "theorem",
+    "ratUnit_sub_pos"
+   ],
+   [
+    "theorem",
+    "ratStep_pos"
+   ],
+   [
+    "theorem",
+    "ratStep_fst_lt"
+   ],
+   [
+    "def",
+    "ratOrbit"
+   ],
+   [
+    "theorem",
+    "ratConic_ratOrbit"
+   ],
+   [
+    "theorem",
+    "ratOrbit_pos"
+   ],
+   [
+    "theorem",
+    "ratOrbit_base_pos"
+   ],
+   [
+    "theorem",
+    "ratConic_infinite"
+   ],
+   [
+    "theorem",
+    "ratConic_real_div"
+   ],
+   [
+    "theorem",
+    "ratConic_step_real"
+   ],
+   [
+    "theorem",
+    "cosh_dist_ratStep"
+   ],
+   [
+    "def",
+    "ratStepLength"
+   ],
+   [
+    "theorem",
+    "dist_ratStep_eq"
+   ],
+   [
+    "theorem",
+    "ratStep_collinear"
+   ],
+   [
+    "theorem",
+    "dist_base_ratOrbit"
+   ],
+   [
+    "theorem",
+    "radial_ratConic"
+   ],
+   [
+    "theorem",
+    "seedDet_base_eq_zero_ratConic"
+   ],
+   [
+    "theorem",
+    "ratConic_three_two_empty"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Computation/BerggrenSquareDiscriminant.lean",
+  "lines": 313,
+  "imports": [
+   "Computation.BerggrenRationalLines"
+  ],
+  "decls": [
+   [
+    "theorem",
+    "not_dvd_mul_of_pos"
+   ],
+   [
+    "theorem",
+    "factored_conic_no_pos_solution"
+   ],
+   [
+    "theorem",
+    "ratConic_primitive_empty"
+   ],
+   [
+    "theorem",
+    "ratConic_pos_empty_of_isSquare_disc"
+   ],
+   [
+    "theorem",
+    "ratConic_pos_nonempty_iff"
+   ],
+   [
+    "theorem",
+    "ratConic_pos_infinite_iff"
+   ],
+   [
+    "theorem",
+    "ratConic_pos_empty_or_infinite"
+   ],
+   [
+    "theorem",
+    "radialDiscriminant_not_isSquare"
+   ],
+   [
+    "theorem",
+    "node_line_infinite"
+   ],
+   [
+    "theorem",
+    "node_line_collinear"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Computation/BerggrenZetaAbscissa.lean",
+  "lines": 376,
+  "imports": [
+   "Computation.BerggrenZetaSilver"
+  ],
+  "decls": [
+   [
+    "def",
+    "zterm"
+   ],
+   [
+    "def",
+    "seedTerm"
+   ],
+   [
+    "lemma",
+    "zterm_eq_seedTerm"
+   ],
+   [
+    "def",
+    "treeZeta"
+   ],
+   [
+    "lemma",
+    "seedTerm_nonneg"
+   ],
+   [
+    "lemma",
+    "one_le_hyp"
+   ],
+   [
+    "lemma",
+    "summable_majorant"
+   ],
+   [
+    "lemma",
+    "seedTerm_le_majorant"
+   ],
+   [
+    "theorem",
+    "summable_zterm"
+   ],
+   [
+    "def",
+    "PrimeCond"
+   ],
+   [
+    "lemma",
+    "primeCond_isSeed"
+   ],
+   [
+    "lemma",
+    "seedTerm_one"
+   ],
+   [
+    "def",
+    "primeFam"
+   ],
+   [
+    "lemma",
+    "primeFam_nonneg"
+   ],
+   [
+    "lemma",
+    "primeFam_lower"
+   ],
+   [
+    "theorem",
+    "not_summable_zterm_one"
+   ],
+   [
+    "lemma",
+    "zterm_mono"
+   ],
+   [
+    "theorem",
+    "not_summable_zterm"
+   ],
+   [
+    "theorem",
+    "summable_zterm_iff"
+   ],
+   [
+    "def",
+    "zetaAbscissa"
+   ],
+   [
+    "theorem",
+    "zeta_domain"
+   ],
+   [
+    "theorem",
+    "zetaAbscissa_eq_one"
+   ],
+   [
+    "def",
+    "silverPrediction"
+   ],
+   [
+    "theorem",
+    "layer_majorant_summable"
+   ],
+   [
+    "theorem",
+    "silver_prediction_lt_one"
+   ],
+   [
+    "theorem",
+    "zetaAbscissa_gt_silver_prediction"
+   ],
+   [
+    "theorem",
+    "majorant_converges_zeta_diverges"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Computation/BerggrenZetaCounting.lean",
+  "lines": 441,
+  "imports": [
+   "Computation.BerggrenZetaAbscissa"
+  ],
+  "decls": [
+   [
+    "def",
+    "seedsBelow"
+   ],
+   [
+    "def",
+    "N"
+   ],
+   [
+    "lemma",
+    "mem_seedsBelow"
+   ],
+   [
+    "theorem",
+    "mem_seedsBelow_iff_node"
+   ],
+   [
+    "lemma",
+    "seedsBelow_mono"
+   ],
+   [
+    "theorem",
+    "N_mono"
+   ],
+   [
+    "theorem",
+    "N_le"
+   ],
+   [
+    "def",
+    "triSet"
+   ],
+   [
+    "lemma",
+    "mem_triSet"
+   ],
+   [
+    "lemma",
+    "card_triSet"
+   ],
+   [
+    "def",
+    "badSet"
+   ],
+   [
+    "lemma",
+    "card_badSet_le"
+   ],
+   [
+    "def",
+    "copSet"
+   ],
+   [
+    "lemma",
+    "triSet_subset_cop_union_bad"
+   ],
+   [
+    "lemma",
+    "card_triSet_le"
+   ],
+   [
+    "lemma",
+    "sum_inv_sq_le"
+   ],
+   [
+    "lemma",
+    "card_copSet_ge"
+   ],
+   [
+    "def",
+    "oppSet"
+   ],
+   [
+    "lemma",
+    "card_copSet_le_two_mul"
+   ],
+   [
+    "lemma",
+    "oppSet_subset_seedsBelow"
+   ],
+   [
+    "theorem",
+    "N_ge_of_sq"
+   ],
+   [
+    "theorem",
+    "N_ge_of_large"
+   ],
+   [
+    "theorem",
+    "N_theta"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 1
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Computation/BerggrenZetaLegs.lean",
+  "lines": 236,
+  "imports": [
+   "Computation.BerggrenZetaAbscissa"
+  ],
+  "decls": [
+   [
+    "def",
+    "aleg"
+   ],
+   [
+    "def",
+    "bleg"
+   ],
+   [
+    "lemma",
+    "aleg_eq_tri"
+   ],
+   [
+    "lemma",
+    "bleg_eq_tri"
+   ],
+   [
+    "def",
+    "aterm"
+   ],
+   [
+    "def",
+    "bterm"
+   ],
+   [
+    "lemma",
+    "one_le_aleg"
+   ],
+   [
+    "lemma",
+    "one_le_bleg"
+   ],
+   [
+    "lemma",
+    "aleg_le_hyp"
+   ],
+   [
+    "lemma",
+    "bleg_le_hyp"
+   ],
+   [
+    "lemma",
+    "aleg_ge_prod"
+   ],
+   [
+    "lemma",
+    "bleg_ge_prod"
+   ],
+   [
+    "lemma",
+    "summable_prod_majorant"
+   ],
+   [
+    "lemma",
+    "rpow_le_prod_rpow"
+   ],
+   [
+    "theorem",
+    "summable_bterm"
+   ],
+   [
+    "theorem",
+    "summable_aterm"
+   ],
+   [
+    "lemma",
+    "aterm_mono"
+   ],
+   [
+    "lemma",
+    "bterm_mono"
+   ],
+   [
+    "lemma",
+    "zterm_le_aterm_one"
+   ],
+   [
+    "lemma",
+    "zterm_le_bterm_one"
+   ],
+   [
+    "theorem",
+    "not_summable_aterm"
+   ],
+   [
+    "theorem",
+    "not_summable_bterm"
+   ],
+   [
+    "def",
+    "aAbscissa"
+   ],
+   [
+    "def",
+    "bAbscissa"
+   ],
+   [
+    "theorem",
+    "summable_aterm_iff"
+   ],
+   [
+    "theorem",
+    "summable_bterm_iff"
+   ],
+   [
+    "theorem",
+    "aAbscissa_eq_one"
+   ],
+   [
+    "theorem",
+    "bAbscissa_eq_one"
+   ],
+   [
+    "theorem",
+    "abscissae_agree"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Computation/BerggrenZetaSeeds.lean",
+  "lines": 387,
+  "imports": [
+   "Mathlib"
+  ],
+  "decls": [
+   [
+    "def",
+    "step"
+   ],
+   [
+    "def",
+    "node"
+   ],
+   [
+    "structure",
+    "IsSeed"
+   ],
+   [
+    "def",
+    "tri"
+   ],
+   [
+    "def",
+    "hyp"
+   ],
+   [
+    "def",
+    "chyp"
+   ],
+   [
+    "lemma",
+    "node_nil"
+   ],
+   [
+    "lemma",
+    "node_cons"
+   ],
+   [
+    "lemma",
+    "step_zero"
+   ],
+   [
+    "lemma",
+    "step_one"
+   ],
+   [
+    "lemma",
+    "step_two"
+   ],
+   [
+    "lemma",
+    "chyp_def"
+   ],
+   [
+    "theorem",
+    "berggren_step_eq_barning"
+   ],
+   [
+    "lemma",
+    "isSeed_mk"
+   ],
+   [
+    "lemma",
+    "IsSeed.step"
+   ],
+   [
+    "lemma",
+    "isSeed_root"
+   ],
+   [
+    "theorem",
+    "isSeed_node"
+   ],
+   [
+    "lemma",
+    "sq_mod_two"
+   ],
+   [
+    "theorem",
+    "pt_of_seed"
+   ],
+   [
+    "theorem",
+    "step_eq_index"
+   ],
+   [
+    "def",
+    "unstep"
+   ],
+   [
+    "lemma",
+    "unstep_step"
+   ],
+   [
+    "lemma",
+    "step_fst_lt"
+   ],
+   [
+    "lemma",
+    "two_le_node_fst"
+   ],
+   [
+    "theorem",
+    "node_injective"
+   ],
+   [
+    "def",
+    "layer"
+   ],
+   [
+    "theorem",
+    "card_layer"
+   ],
+   [
+    "theorem",
+    "seed_complete"
+   ],
+   [
+    "def",
+    "nodeEquiv"
+   ],
+   [
+    "lemma",
+    "nodeEquiv_apply"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": true,
+  "mtime": 1798597053.300704
+ },
+ {
+  "file": "Computation/BerggrenZetaSilver.lean",
+  "lines": 347,
+  "imports": [
+   "Computation.BerggrenZetaSeeds"
+  ],
+  "decls": [
+   [
+    "def",
+    "silver"
+   ],
+   [
+    "def",
+    "lam"
+   ],
+   [
+    "def",
+    "lam'"
+   ],
+   [
+    "lemma",
+    "sqrt2_sq"
+   ],
+   [
+    "lemma",
+    "sqrt2_pos"
+   ],
+   [
+    "lemma",
+    "sqrt2_lt_two"
+   ],
+   [
+    "lemma",
+    "one_lt_sqrt2"
+   ],
+   [
+    "theorem",
+    "lam_eq_silver_sq"
+   ],
+   [
+    "theorem",
+    "lam_mul_lam'"
+   ],
+   [
+    "theorem",
+    "lam_add_lam'"
+   ],
+   [
+    "lemma",
+    "lam_pos"
+   ],
+   [
+    "lemma",
+    "one_lt_lam"
+   ],
+   [
+    "lemma",
+    "sqrt2_lt_three_halves"
+   ],
+   [
+    "lemma",
+    "lam'_pos"
+   ],
+   [
+    "lemma",
+    "lam'_lt_one"
+   ],
+   [
+    "lemma",
+    "silver_pos"
+   ],
+   [
+    "def",
+    "pot"
+   ],
+   [
+    "lemma",
+    "pot_nonneg"
+   ],
+   [
+    "lemma",
+    "fst_le_pot"
+   ],
+   [
+    "theorem",
+    "pot_step_le"
+   ],
+   [
+    "theorem",
+    "pot_step_one_eq"
+   ],
+   [
+    "lemma",
+    "pot_root"
+   ],
+   [
+    "theorem",
+    "pot_node_le"
+   ],
+   [
+    "theorem",
+    "chyp_le_silver"
+   ],
+   [
+    "def",
+    "pell"
+   ],
+   [
+    "lemma",
+    "pell_zero"
+   ],
+   [
+    "lemma",
+    "pell_one"
+   ],
+   [
+    "lemma",
+    "pell_succ_succ"
+   ],
+   [
+    "def",
+    "spine"
+   ],
+   [
+    "theorem",
+    "spine_eq_pell"
+   ],
+   [
+    "def",
+    "spineHyp"
+   ],
+   [
+    "lemma",
+    "spineHyp_eq"
+   ],
+   [
+    "lemma",
+    "spineHyp_zero"
+   ],
+   [
+    "lemma",
+    "pell_two"
+   ],
+   [
+    "lemma",
+    "spineHyp_one"
+   ],
+   [
+    "theorem",
+    "spine_hyp_rec"
+   ],
+   [
+    "theorem",
+    "spine_hyp_closed"
+   ],
+   [
+    "lemma",
+    "spine_hyp_bounds"
+   ],
+   [
+    "theorem",
+    "spine_hyp_log_growth"
+   ],
+   [
+    "theorem",
+    "log_lam_eq_two_log_silver"
+   ],
+   [
+    "theorem",
+    "layer_max_bounds"
+   ],
+   [
+    "theorem",
+    "layer_max_log_growth"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Computation/BerggrenZetaTauberian.lean",
+  "lines": 175,
+  "imports": [
+   "Computation.BerggrenZetaCounting"
+  ],
+  "decls": [
+   [
+    "def",
+    "hsum"
+   ],
+   [
+    "lemma",
+    "hsum_nonneg"
+   ],
+   [
+    "lemma",
+    "hsum_block"
+   ],
+   [
+    "lemma",
+    "hsum_grow"
+   ],
+   [
+    "theorem",
+    "hsum_unbounded"
+   ],
+   [
+    "lemma",
+    "hsum_le_tsum"
+   ],
+   [
+    "theorem",
+    "not_summable_zterm_one_of_counting"
+   ],
+   [
+    "theorem",
+    "abscissa_ge_one_of_counting"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "MachineLearning/LFunctions/IharaZetaDefs.lean",
+  "lines": 125,
+  "imports": [
+   "Mathlib"
+  ],
+  "decls": [
+   [
+    "structure",
+    "FinGraph"
+   ],
+   [
+    "def",
+    "FinGraph.degree"
+   ],
+   [
+    "def",
+    "FinGraph.adjMat"
+   ],
+   [
+    "def",
+    "FinGraph.IsRegular"
+   ],
+   [
+    "lemma",
+    "FinGraph.adj_nonneg"
+   ],
+   [
+    "def",
+    "iharaMatrixReg"
+   ],
+   [
+    "def",
+    "iharaMatrixGen"
+   ],
+   [
+    "def",
+    "FinGraph.IsEigenvalue"
+   ],
+   [
+    "def",
+    "FinGraph.IsNontrivialEigenvalue"
+   ],
+   [
+    "def",
+    "FinGraph.IsRamanujan"
+   ],
+   [
+    "def",
+    "GraphRH"
+   ],
+   [
+    "def",
+    "FinGraph.closedWalkCount"
+   ],
+   [
+    "def",
+    "FinGraph.edgeCount"
+   ],
+   [
+    "def",
+    "FinGraph.fundamentalRank"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Novelty/DiophantineLatticeShiftedTheta.lean",
+  "lines": 198,
+  "imports": [
+   "Novelty.DiophantineLatticeSpectralGap"
+  ],
+  "decls": [
+   [
+    "def",
+    "deepHole"
+   ],
+   [
+    "lemma",
+    "deepHole_term_ge"
+   ],
+   [
+    "theorem",
+    "deepHole_dist_ge"
+   ],
+   [
+    "theorem",
+    "deepHole_dist_zero"
+   ],
+   [
+    "theorem",
+    "deepHole_isInhomMin"
+   ],
+   [
+    "theorem",
+    "standard_covering_le"
+   ],
+   [
+    "theorem",
+    "standard_covering_radius_least"
+   ],
+   [
+    "theorem",
+    "covering_exceeds_quarter_min"
+   ],
+   [
+    "lemma",
+    "odd_sq_eq_one_add_eight"
+   ],
+   [
+    "lemma",
+    "four_mul_deepHole_form"
+   ],
+   [
+    "theorem",
+    "deepHole_spectrum"
+   ],
+   [
+    "theorem",
+    "deepHole_mem_spectrum"
+   ],
+   [
+    "theorem",
+    "deepHole_gap_two"
+   ],
+   [
+    "theorem",
+    "deepHole_gap_two_attained"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Novelty/EisensteinRepresentation.lean",
+  "lines": 309,
+  "imports": [
+   "Mathlib",
+   "Novelty.RigidCY3Modularity"
+  ],
+  "decls": [
+   [
+    "theorem",
+    "isSquare_neg_three_of_one_mod_three"
+   ],
+   [
+    "theorem",
+    "thue_lemma"
+   ],
+   [
+    "theorem",
+    "prime_ne_sq"
+   ],
+   [
+    "theorem",
+    "prime_eq_sq_add_three_sq"
+   ],
+   [
+    "theorem",
+    "four_mul_prime_eq_sq_add_27_sq"
+   ],
+   [
+    "theorem",
+    "cm_representation_iff"
+   ],
+   [
+    "theorem",
+    "split_prime_cm_package"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 1,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 1
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Novelty/FunctionalEquationPrimitivity.lean",
+  "lines": 163,
+  "imports": [
+   "Mathlib"
+  ],
+  "decls": [
+   [
+    "lemma",
+    "isPrimitive_inv"
+   ],
+   [
+    "theorem",
+    "completedLFunction_central"
+   ],
+   [
+    "theorem",
+    "rootNumber_reciprocity"
+   ],
+   [
+    "theorem",
+    "completedLFunction_self_dual"
+   ],
+   [
+    "theorem",
+    "rootNumber_sq_self_dual"
+   ],
+   [
+    "theorem",
+    "isPrimitive_addChar_of_gaussSum_ne_zero"
+   ],
+   [
+    "theorem",
+    "not_isPrimitive_of_gaussSum_ne_zero"
+   ],
+   [
+    "theorem",
+    "conductor_le_of_gaussSum_ne_zero"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 4
+  },
+  "built": true,
+  "mtime": 1798608118.9177272
+ },
+ {
+  "file": "Novelty/FunctionalEquationPrimitivityDeep.lean",
+  "lines": 159,
+  "imports": [
+   "Mathlib"
+  ],
+  "decls": [
+   [
+    "lemma",
+    "inv_even_iff"
+   ],
+   [
+    "theorem",
+    "gaussSum_mul_gaussSum_inv_stdAddChar"
+   ],
+   [
+    "theorem",
+    "rootNumber_mul_rootNumber_inv"
+   ],
+   [
+    "theorem",
+    "rootNumber_ne_zero"
+   ],
+   [
+    "theorem",
+    "rootNumber_inv_eq_inv"
+   ],
+   [
+    "theorem",
+    "rootNumber_sq_self_dual"
+   ],
+   [
+    "theorem",
+    "completedLFunction_inv_eq"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": true,
+  "mtime": 1798608118.9547284
+ },
+ {
+  "file": "Novelty/GaussianRigidCM.lean",
+  "lines": 297,
+  "imports": [
+   "Mathlib",
+   "Novelty.EisensteinRepresentation"
+  ],
+  "decls": [
+   [
+    "theorem",
+    "isSquare_neg_one_of_one_mod_four"
+   ],
+   [
+    "theorem",
+    "prime_eq_sq_add_sq_of_one_mod_four"
+   ],
+   [
+    "theorem",
+    "prime_eq_sq_add_four_sq"
+   ],
+   [
+    "theorem",
+    "prime_sq_add_four_sq_iff"
+   ],
+   [
+    "theorem",
+    "gaussian_cm_weil_identity"
+   ],
+   [
+    "theorem",
+    "gaussian_cm_ramanujan_bound"
+   ],
+   [
+    "theorem",
+    "gaussian_cm_trace_ne_zero"
+   ],
+   [
+    "theorem",
+    "conjecture_I_shape_refuted"
+   ],
+   [
+    "theorem",
+    "cm_trace_identity_symmetric"
+   ],
+   [
+    "theorem",
+    "cm_trace_identity_eisenstein"
+   ],
+   [
+    "theorem",
+    "cm_trace_identity_gaussian"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 1,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 1
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Novelty/HilbertClassFieldReciprocity.lean",
+  "lines": 105,
+  "imports": [
+   "Mathlib"
+  ],
+  "decls": [
+   [
+    "class",
+    "group"
+   ],
+   [
+    "theorem",
+    "finrank_eq_classNumber"
+   ],
+   [
+    "class",
+    "field"
+   ],
+   [
+    "theorem",
+    "finrank_one_of_classNumber_one"
+   ],
+   [
+    "def",
+    "witnessRat"
+   ],
+   [
+    "theorem",
+    "finrank_rat_eq_classNumber"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 1
+  },
+  "built": true,
+  "mtime": 1798608480.7186904
+ },
+ {
+  "file": "Novelty/IharaZeta.lean",
+  "lines": 213,
+  "imports": [
+   "Mathlib"
+  ],
+  "decls": [
+   [
+    "def",
+    "localFactor"
+   ],
+   [
+    "theorem",
+    "localFactor_funeq"
+   ],
+   [
+    "theorem",
+    "localFactor_factor"
+   ],
+   [
+    "theorem",
+    "det_funeq"
+   ],
+   [
+    "theorem",
+    "ramanujan_normSq"
+   ],
+   [
+    "theorem",
+    "ramanujan_abs"
+   ],
+   [
+    "theorem",
+    "non_ramanujan_real_roots"
+   ],
+   [
+    "theorem",
+    "prod_nthRoots_one_sub_mul"
+   ],
+   [
+    "theorem",
+    "prod_nthRoots_one_sub_inv_mul"
+   ],
+   [
+    "def",
+    "cycleDet"
+   ],
+   [
+    "theorem",
+    "cycle_det_eq_nthRoots"
+   ],
+   [
+    "theorem",
+    "cycle_spectral_det"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 1,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 8
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Novelty/IharaZetaRamanujanRH.lean",
+  "lines": 212,
+  "imports": [
+   "Mathlib"
+  ],
+  "decls": [
+   [
+    "def",
+    "iharaFactor"
+   ],
+   [
+    "lemma",
+    "iharaFactor_conj"
+   ],
+   [
+    "lemma",
+    "root_norm_of_ramanujan"
+   ],
+   [
+    "lemma",
+    "ramanujan_of_root_norm"
+   ],
+   [
+    "theorem",
+    "ihara_RH_iff_ramanujan"
+   ],
+   [
+    "lemma",
+    "trivial_eigenvalue_factor"
+   ],
+   [
+    "theorem",
+    "trivial_eigenvalue_breaks_RH"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 4
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Novelty/ImaginaryQuadraticPrimeZeta.lean",
+  "lines": 147,
+  "imports": [
+   "Mathlib",
+   "Novelty.PrimeZetaAbscissa"
+  ],
+  "decls": [
+   [
+    "def",
+    "gaussTerm"
+   ],
+   [
+    "def",
+    "gaussPrimeZeta"
+   ],
+   [
+    "theorem",
+    "gaussTerm_nonneg"
+   ],
+   [
+    "theorem",
+    "gaussTerm_le"
+   ],
+   [
+    "theorem",
+    "gaussTerm_ge"
+   ],
+   [
+    "theorem",
+    "gaussPrimeZeta_summable"
+   ],
+   [
+    "theorem",
+    "gaussPrimeZeta_not_summable_of_le_half"
+   ],
+   [
+    "theorem",
+    "gaussPrimeZeta_pos"
+   ],
+   [
+    "theorem",
+    "gaussPrimeZeta_le_two_primeZeta"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Novelty/ImaginaryQuadraticPrimeZetaGeneral.lean",
+  "lines": 166,
+  "imports": [
+   "Mathlib",
+   "Novelty.PrimeZetaAbscissa",
+   "Novelty.ImaginaryQuadraticPrimeZeta"
+  ],
+  "decls": [
+   [
+    "def",
+    "primeIdealZetaGTerm"
+   ],
+   [
+    "def",
+    "primeIdealZetaG"
+   ],
+   [
+    "theorem",
+    "primeIdealZetaGTerm_nonneg"
+   ],
+   [
+    "theorem",
+    "primeIdealZetaG_summable"
+   ],
+   [
+    "theorem",
+    "primeIdealZetaG_not_summable_of_le_half"
+   ],
+   [
+    "theorem",
+    "primeIdealZetaG_not_summable_nonpos"
+   ],
+   [
+    "def",
+    "gaussDeg1"
+   ],
+   [
+    "def",
+    "gaussInert"
+   ],
+   [
+    "theorem",
+    "gaussTerm_eq_primeIdealZetaGTerm"
+   ],
+   [
+    "theorem",
+    "gaussPrimeZeta_eq_primeIdealZetaG"
+   ],
+   [
+    "theorem",
+    "gauss_splitting_pos"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Novelty/LFunctions/SelbergClassCensus.lean",
+  "lines": 272,
+  "imports": [
+   "Mathlib"
+  ],
+  "decls": [
+   [
+    "structure",
+    "SelbergDatum"
+   ],
+   [
+    "def",
+    "SelbergDatum.spectralComplexity"
+   ],
+   [
+    "def",
+    "SelbergDatum.coarseComplexity"
+   ],
+   [
+    "def",
+    "SelbergDatum.product"
+   ],
+   [
+    "def",
+    "SelbergDatum.zeta"
+   ],
+   [
+    "def",
+    "SelbergDatum.encode"
+   ],
+   [
+    "theorem",
+    "selbergDatum_encode_injective"
+   ],
+   [
+    "theorem",
+    "product_degree_add"
+   ],
+   [
+    "theorem",
+    "product_numGammaFactors_add"
+   ],
+   [
+    "theorem",
+    "product_conductor_mul"
+   ],
+   [
+    "theorem",
+    "product_spectralShifts"
+   ],
+   [
+    "theorem",
+    "product_coarseComplexity_le"
+   ],
+   [
+    "def",
+    "boundedSelbergData"
+   ],
+   [
+    "def",
+    "SelbergDatum.isPrimitive"
+   ],
+   [
+    "theorem",
+    "zeta_degree"
+   ],
+   [
+    "theorem",
+    "zeta_conductor"
+   ],
+   [
+    "theorem",
+    "factor_degree_lt"
+   ],
+   [
+    "theorem",
+    "factor_conductor_dvd"
+   ],
+   [
+    "def",
+    "countSelbergData"
+   ],
+   [
+    "theorem",
+    "countSelbergData_mono_Q"
+   ],
+   [
+    "theorem",
+    "countSelbergData_le"
+   ],
+   [
+    "def",
+    "SelbergDatum.spectralEntropy"
+   ],
+   [
+    "theorem",
+    "spectralEntropy_nonneg"
+   ],
+   [
+    "theorem",
+    "spectralEntropy_product"
+   ],
+   [
+    "theorem",
+    "zeta_spectralEntropy"
+   ],
+   [
+    "def",
+    "SelbergDatum.isWellFormed"
+   ],
+   [
+    "theorem",
+    "degree_one_single_gamma"
+   ],
+   [
+    "theorem",
+    "primitive_degree_pos"
+   ],
+   [
+    "theorem",
+    "product_wellFormed"
+   ],
+   [
+    "def",
+    "conductorCountPolynomialBound"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 5
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Novelty/QuadraticHecke.lean",
+  "lines": 119,
+  "imports": [
+   "Mathlib",
+   "Novelty.GaloisDuality"
+  ],
+  "decls": [
+   [
+    "theorem",
+    "card_sq_eq_one_congr"
+   ],
+   [
+    "theorem",
+    "card_units_sq_eq_one_prime"
+   ],
+   [
+    "def",
+    "dirichletEquivUnits"
+   ],
+   [
+    "theorem",
+    "card_quadratic_dirichlet_prime"
+   ],
+   [
+    "def",
+    "galoisRepsEquivUnits"
+   ],
+   [
+    "theorem",
+    "card_quadratic_galois_reps_prime"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 4
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Novelty/SiegelWeilE8Theta.lean",
+  "lines": 273,
+  "imports": [
+   "Mathlib"
+  ],
+  "decls": [
+   [
+    "def",
+    "rE8"
+   ],
+   [
+    "theorem",
+    "sigma3_prime_pow"
+   ],
+   [
+    "theorem",
+    "sigma3_prime"
+   ],
+   [
+    "theorem",
+    "sigma3_hecke_prime_pow"
+   ],
+   [
+    "theorem",
+    "sigma3_mul_coprime"
+   ],
+   [
+    "theorem",
+    "rE8_mul_coprime"
+   ],
+   [
+    "def",
+    "heckeRHS"
+   ],
+   [
+    "theorem",
+    "geom_double"
+   ],
+   [
+    "theorem",
+    "heckeRHS_zero_left"
+   ],
+   [
+    "theorem",
+    "heckeRHS_zero_right"
+   ],
+   [
+    "theorem",
+    "heckeRHS_prime_pow"
+   ],
+   [
+    "theorem",
+    "heckeRHS_mul"
+   ],
+   [
+    "theorem",
+    "heckeRHS_coprime"
+   ],
+   [
+    "theorem",
+    "sigma3_hecke_identity"
+   ],
+   [
+    "theorem",
+    "rE8_one"
+   ],
+   [
+    "theorem",
+    "rE8_two"
+   ],
+   [
+    "theorem",
+    "rE8_three"
+   ],
+   [
+    "theorem",
+    "rE8_four"
+   ],
+   [
+    "theorem",
+    "rE8_five"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 18
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Novelty/SiegelWeilE8ThetaDeepening.lean",
+  "lines": 290,
+  "imports": [
+   "Mathlib"
+  ],
+  "decls": [
+   [
+    "def",
+    "rE8"
+   ],
+   [
+    "theorem",
+    "geom_double"
+   ],
+   [
+    "theorem",
+    "sigma_prime_pow"
+   ],
+   [
+    "theorem",
+    "sigma_prime"
+   ],
+   [
+    "theorem",
+    "sigma_hecke_prime_pow"
+   ],
+   [
+    "theorem",
+    "sigma_mul_coprime"
+   ],
+   [
+    "def",
+    "heckeRHSg"
+   ],
+   [
+    "theorem",
+    "heckeRHSg_zero_left"
+   ],
+   [
+    "theorem",
+    "heckeRHSg_zero_right"
+   ],
+   [
+    "theorem",
+    "heckeRHSg_prime_pow"
+   ],
+   [
+    "theorem",
+    "heckeRHSg_mul"
+   ],
+   [
+    "theorem",
+    "heckeRHSg_coprime"
+   ],
+   [
+    "theorem",
+    "sigma_hecke_identity"
+   ],
+   [
+    "theorem",
+    "sigma_hecke_identity_three"
+   ],
+   [
+    "theorem",
+    "sigma_hecke_Tp"
+   ],
+   [
+    "theorem",
+    "sigma_ge_self_pow"
+   ],
+   [
+    "theorem",
+    "rE8_ge"
+   ],
+   [
+    "theorem",
+    "rE8_hecke_Tp"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 20
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Novelty/SiegelWeilE8ThetaMoebius.lean",
+  "lines": 197,
+  "imports": [
+   "Mathlib"
+  ],
+  "decls": [
+   [
+    "def",
+    "rE8"
+   ],
+   [
+    "theorem",
+    "sigma_prime_pow"
+   ],
+   [
+    "theorem",
+    "sigma_prime"
+   ],
+   [
+    "theorem",
+    "sigma_prime_pow_geom"
+   ],
+   [
+    "theorem",
+    "sigma_hecke_correction"
+   ],
+   [
+    "theorem",
+    "sigma_not_completely_multiplicative"
+   ],
+   [
+    "theorem",
+    "sigma_moebius_inversion"
+   ],
+   [
+    "theorem",
+    "rE8_hecke_correction"
+   ],
+   [
+    "theorem",
+    "rE8_not_completely_multiplicative"
+   ],
+   [
+    "theorem",
+    "rE8_moebius_inversion"
+   ],
+   [
+    "theorem",
+    "sigma3_four"
+   ],
+   [
+    "theorem",
+    "sigma3_two_sq"
+   ],
+   [
+    "theorem",
+    "eigenform_defect_two"
+   ],
+   [
+    "theorem",
+    "rE8_one"
+   ],
+   [
+    "theorem",
+    "rE8_two"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 1,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 5
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Novelty/ZetaModularity.lean",
+  "lines": 101,
+  "imports": [
+   "Mathlib",
+   "Novelty.DeligneBoundGL2"
+  ],
+  "decls": [
+   [
+    "def",
+    "eulerFactor"
+   ],
+   [
+    "def",
+    "localZeta"
+   ],
+   [
+    "theorem",
+    "eulerFactor_funeq"
+   ],
+   [
+    "theorem",
+    "localZeta_funeq"
+   ],
+   [
+    "theorem",
+    "eulerFactor_at_one"
+   ],
+   [
+    "theorem",
+    "eulerFactor_factor_C"
+   ],
+   [
+    "theorem",
+    "funeq_permutes_recip_roots"
+   ],
+   [
+    "theorem",
+    "zeta_frobenius_weil"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 1
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "NumberTheory/ClassFieldTransfer.lean",
+  "lines": 128,
+  "imports": [
+   "Catalog.NumberTheory.HilbertClassFieldDescent"
+  ],
+  "decls": [
+   [
+    "theorem",
+    "coe_transfer_id"
+   ],
+   [
+    "theorem",
+    "transfer_id_eq_one_iff"
+   ],
+   [
+    "theorem",
+    "transfer_bot_eq_one"
+   ],
+   [
+    "theorem",
+    "coe_transfer_artinImage"
+   ],
+   [
+    "theorem",
+    "transfer_artinImage_eq_one_iff"
+   ],
+   [
+    "theorem",
+    "artinImage_top"
+   ],
+   [
+    "theorem",
+    "transfer_artinImage_top_eq_one"
+   ],
+   [
+    "theorem",
+    "pow_finrank_eq_one_of_finrank_eq_classNumber"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "NumberTheory/CyclicClassGroupDescent.lean",
+  "lines": 116,
+  "imports": [
+   "Catalog.NumberTheory.HilbertClassFieldDescent"
+  ],
+  "decls": [
+   [
+    "theorem",
+    "Subgroup.eq_of_card_eq_of_isCyclic"
+   ],
+   [
+    "theorem",
+    "Subgroup.exists_card_eq_of_isCyclic"
+   ],
+   [
+    "theorem",
+    "existsUnique_intermediateField_finrank"
+   ],
+   [
+    "theorem",
+    "existsUnique_intermediateField_finrank_rat"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "NumberTheory/ElementaryAbelianClassField.lean",
+  "lines": 304,
+  "imports": [
+   "Mathlib",
+   "Catalog.NumberTheory.HilbertClassFieldDescent",
+   "Catalog.NumberTheory.SubspaceCounting"
+  ],
+  "decls": [
+   [
+    "def",
+    "subgroupSubmoduleOrderIso"
+   ],
+   [
+    "def",
+    "classGroupSubmoduleOrderIso"
+   ],
+   [
+    "theorem",
+    "finrank_le_rank"
+   ],
+   [
+    "theorem",
+    "card_subgroup_eq_pow"
+   ],
+   [
+    "theorem",
+    "card_classGroup_eq_pow"
+   ],
+   [
+    "theorem",
+    "index_eq_pow"
+   ],
+   [
+    "def",
+    "intermediateFieldSubmoduleEquiv"
+   ],
+   [
+    "theorem",
+    "intermediateFieldSubmoduleEquiv_apply"
+   ],
+   [
+    "theorem",
+    "card_intermediateField_eq_sum_gaussBinom"
+   ],
+   [
+    "theorem",
+    "finrank_eq_pow_sub"
+   ],
+   [
+    "theorem",
+    "finrank_eq_pow"
+   ],
+   [
+    "theorem",
+    "finrank_classField_eq_pow"
+   ],
+   [
+    "theorem",
+    "card_intermediateField_finrank_eq_gaussBinom"
+   ],
+   [
+    "theorem",
+    "exists_intermediateField_finrank"
+   ],
+   [
+    "theorem",
+    "exists_intermediateField_finrank_iff"
+   ],
+   [
+    "theorem",
+    "sum_card_intermediateField_finrank"
+   ],
+   [
+    "theorem",
+    "card_intermediateField_kleinFour"
+   ],
+   [
+    "def",
+    "kleinFourMulEquiv"
+   ],
+   [
+    "theorem",
+    "card_intermediateField_of_kleinFour"
+   ],
+   [
+    "theorem",
+    "card_quadratic_intermediateField_of_kleinFour"
+   ],
+   [
+    "theorem",
+    "finrank_eq_one_or_two_or_four"
+   ],
+   [
+    "theorem",
+    "card_intermediateField_elementary_two_three"
+   ],
+   [
+    "theorem",
+    "card_intermediateField_finrank_two_three"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 6
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "NumberTheory/HilbertClassFieldDescent.lean",
+  "lines": 349,
+  "imports": [
+   "Catalog.NumberTheory.HilbertClassFieldIntermediate"
+  ],
+  "decls": [
+   [
+    "theorem",
+    "normal_of_reciprocity"
+   ],
+   [
+    "def",
+    "restrictHom"
+   ],
+   [
+    "theorem",
+    "restrictHom_surjective"
+   ],
+   [
+    "theorem",
+    "restrictHom_ker"
+   ],
+   [
+    "def",
+    "artinImage"
+   ],
+   [
+    "theorem",
+    "mem_artinImage_iff"
+   ],
+   [
+    "def",
+    "galoisEquivQuotient"
+   ],
+   [
+    "theorem",
+    "galoisEquivQuotient_restrictHom"
+   ],
+   [
+    "theorem",
+    "finrank_eq_index"
+   ],
+   [
+    "theorem",
+    "finrank_top_eq_card"
+   ],
+   [
+    "theorem",
+    "character_descent"
+   ],
+   [
+    "theorem",
+    "eq_bot_or_eq_top_of_classNumber_prime"
+   ],
+   [
+    "def",
+    "intermediateFieldOrderIso"
+   ],
+   [
+    "theorem",
+    "ofDual_intermediateFieldOrderIso_apply"
+   ],
+   [
+    "theorem",
+    "artinImage_le_artinImage_iff"
+   ],
+   [
+    "theorem",
+    "artinImage_injective"
+   ],
+   [
+    "def",
+    "classField"
+   ],
+   [
+    "theorem",
+    "artinImage_classField"
+   ],
+   [
+    "theorem",
+    "existsUnique_intermediateField"
+   ],
+   [
+    "theorem",
+    "finrank_classField"
+   ],
+   [
+    "def",
+    "classFieldGaloisEquiv"
+   ],
+   [
+    "class",
+    "field"
+   ],
+   [
+    "theorem",
+    "card_intermediateField_eq_card_subgroup"
+   ],
+   [
+    "theorem",
+    "relIndex_eq_finrank"
+   ],
+   [
+    "def",
+    "classFieldGL1Correspondence"
+   ],
+   [
+    "theorem",
+    "classFieldGL1Correspondence_apply"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "NumberTheory/HilbertClassFieldIntermediate.lean",
+  "lines": 84,
+  "imports": [
+   "Catalog.NumberTheory.HilbertClassFieldLanglands"
+  ],
+  "decls": [
+   [
+    "theorem",
+    "fixingSubgroup_normal"
+   ],
+   [
+    "theorem",
+    "intermediate_isGalois"
+   ],
+   [
+    "theorem",
+    "intermediate_galoisGroup_commutative"
+   ],
+   [
+    "theorem",
+    "intermediate_degree_factorization"
+   ],
+   [
+    "theorem",
+    "intermediate_finrank_dvd_classNumber"
+   ],
+   [
+    "class",
+    "number"
+   ],
+   [
+    "theorem",
+    "top_finrank_dvd_classNumber"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "NumberTheory/HilbertClassFieldLanglands.lean",
+  "lines": 117,
+  "imports": [
+   "Catalog.Novelty.HilbertClassFieldReciprocity",
+   "Catalog.Algebra.IdealClassGroupBridge"
+  ],
+  "decls": [
+   [
+    "abbrev",
+    "IdealClassCharacter"
+   ],
+   [
+    "abbrev",
+    "HilbertGaloisCharacter"
+   ],
+   [
+    "theorem",
+    "galoisGroup_commutative"
+   ],
+   [
+    "def",
+    "classToGalois"
+   ],
+   [
+    "def",
+    "galoisToClass"
+   ],
+   [
+    "theorem",
+    "classToGalois_galoisToClass"
+   ],
+   [
+    "theorem",
+    "galoisToClass_classToGalois"
+   ],
+   [
+    "def",
+    "unramifiedGL1Correspondence"
+   ],
+   [
+    "theorem",
+    "finrank_one_iff_ringOfIntegers_pid"
+   ],
+   [
+    "theorem",
+    "finrank_one_of_all_nonzero_ideals_principal"
+   ],
+   [
+    "theorem",
+    "all_nonzero_ideals_principal_of_finrank_one"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "NumberTheory/KleinFourClassField.lean",
+  "lines": 362,
+  "imports": [
+   "Catalog.NumberTheory.HilbertClassFieldDescent"
+  ],
+  "decls": [
+   [
+    "abbrev",
+    "V"
+   ],
+   [
+    "def",
+    "va"
+   ],
+   [
+    "def",
+    "vb"
+   ],
+   [
+    "def",
+    "vc"
+   ],
+   [
+    "theorem",
+    "V_cases"
+   ],
+   [
+    "theorem",
+    "V_mul_self"
+   ],
+   [
+    "theorem",
+    "card_V"
+   ],
+   [
+    "theorem",
+    "va_ne_one"
+   ],
+   [
+    "theorem",
+    "vb_ne_one"
+   ],
+   [
+    "theorem",
+    "vc_ne_one"
+   ],
+   [
+    "theorem",
+    "va_mul_vb"
+   ],
+   [
+    "theorem",
+    "va_mul_vc"
+   ],
+   [
+    "theorem",
+    "vb_mul_vc"
+   ],
+   [
+    "theorem",
+    "mem_zpowers_iff"
+   ],
+   [
+    "theorem",
+    "card_zpowers"
+   ],
+   [
+    "theorem",
+    "subgroup_cases"
+   ],
+   [
+    "theorem",
+    "zpowers_va_ne_zpowers_vb"
+   ],
+   [
+    "theorem",
+    "zpowers_va_ne_zpowers_vc"
+   ],
+   [
+    "theorem",
+    "zpowers_vb_ne_zpowers_vc"
+   ],
+   [
+    "theorem",
+    "zpowers_ne_bot"
+   ],
+   [
+    "theorem",
+    "zpowers_ne_top"
+   ],
+   [
+    "theorem",
+    "bot_ne_top_V"
+   ],
+   [
+    "theorem",
+    "card_subgroup_V"
+   ],
+   [
+    "theorem",
+    "index_cases"
+   ],
+   [
+    "theorem",
+    "card_intermediateField_of_kleinFour"
+   ],
+   [
+    "theorem",
+    "finrank_eq_one_or_two_or_four"
+   ],
+   [
+    "def",
+    "quadField"
+   ],
+   [
+    "theorem",
+    "index_comap_equiv"
+   ],
+   [
+    "theorem",
+    "finrank_quadField"
+   ],
+   [
+    "theorem",
+    "quadField_injective"
+   ],
+   [
+    "theorem",
+    "exists_three_quadratic_intermediateField"
+   ],
+   [
+    "theorem",
+    "intermediateField_eq_of_kleinFour"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 16
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "NumberTheory/OrientedZeta.lean",
+  "lines": 186,
+  "imports": [
+   "Mathlib",
+   "Catalog.NumberTheory.Zeta"
+  ],
+  "decls": [
+   [
+    "structure",
+    "IsKFoldNorm"
+   ],
+   [
+    "theorem",
+    "IsKFoldNorm.nonempty_fiber_equiv"
+   ],
+   [
+    "def",
+    "fiberEquiv"
+   ],
+   [
+    "theorem",
+    "tsum_fin_prod"
+   ],
+   [
+    "theorem",
+    "tsum_nonzero_nat_cpow"
+   ],
+   [
+    "theorem",
+    "summable_nonzero_nat_cpow"
+   ],
+   [
+    "theorem",
+    "tsum_kFoldNorm"
+   ],
+   [
+    "theorem",
+    "exists_kFoldNorm"
+   ],
+   [
+    "def",
+    "zetaK"
+   ],
+   [
+    "def",
+    "KFoldRiemannHypothesis"
+   ],
+   [
+    "theorem",
+    "kFoldRiemannHypothesis_iff"
+   ],
+   [
+    "theorem",
+    "mobiusRH_iff_kFold"
+   ],
+   [
+    "theorem",
+    "isKFoldNorm_norm"
+   ],
+   [
+    "theorem",
+    "zetaTilde_eq_tsum_of_general"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "NumberTheory/SpectralZeta.lean",
+  "lines": 550,
+  "imports": [
+   "Mathlib",
+   "Catalog.NumberTheory.Zeta",
+   "Catalog.NumberTheory.OrientedDouble"
+  ],
+  "decls": [
+   [
+    "def",
+    "sheets"
+   ],
+   [
+    "theorem",
+    "sheets_odd"
+   ],
+   [
+    "theorem",
+    "sheets_two"
+   ],
+   [
+    "theorem",
+    "sheets_prime"
+   ],
+   [
+    "def",
+    "spectralZeta"
+   ],
+   [
+    "theorem",
+    "one_sub_two_cpow_ne_zero"
+   ],
+   [
+    "theorem",
+    "spectralZeta_eq"
+   ],
+   [
+    "theorem",
+    "spectralZeta_ne_zero"
+   ],
+   [
+    "def",
+    "idealCoeff"
+   ],
+   [
+    "theorem",
+    "idealCoeff_one"
+   ],
+   [
+    "theorem",
+    "idealCoeff_two"
+   ],
+   [
+    "theorem",
+    "idealCoeff_nonneg"
+   ],
+   [
+    "theorem",
+    "idealCoeff_odd_prime"
+   ],
+   [
+    "theorem",
+    "idealCoeff_two_pow"
+   ],
+   [
+    "theorem",
+    "idealCoeff_table"
+   ],
+   [
+    "def",
+    "idealsOfIndex"
+   ],
+   [
+    "theorem",
+    "card_quotient_primeAtPlus"
+   ],
+   [
+    "theorem",
+    "card_quotient_primeAtMinus"
+   ],
+   [
+    "theorem",
+    "comap_eq_of_card_eq_prime"
+   ],
+   [
+    "theorem",
+    "idealsOfIndex_odd_prime"
+   ],
+   [
+    "theorem",
+    "idealsOfIndex_two"
+   ],
+   [
+    "theorem",
+    "card_idealsOfIndex_eq_idealCoeff"
+   ],
+   [
+    "theorem",
+    "lseries_sigma_zero"
+   ],
+   [
+    "theorem",
+    "tsum_sigma_zero"
+   ],
+   [
+    "theorem",
+    "summable_sigma_zero"
+   ],
+   [
+    "theorem",
+    "tsum_halved"
+   ],
+   [
+    "theorem",
+    "summable_halved"
+   ],
+   [
+    "theorem",
+    "spectralZeta_eq_tsum"
+   ],
+   [
+    "theorem",
+    "spectralZeta_two"
+   ],
+   [
+    "theorem",
+    "spectralZeta_two_ne_zetaTilde_two"
+   ],
+   [
+    "def",
+    "periodPoint"
+   ],
+   [
+    "theorem",
+    "periodPoint_re"
+   ],
+   [
+    "theorem",
+    "periodPoint_im"
+   ],
+   [
+    "theorem",
+    "periodPoint_im_ne_zero"
+   ],
+   [
+    "theorem",
+    "one_sub_two_cpow_periodPoint"
+   ],
+   [
+    "theorem",
+    "riemannZeta_periodPoint_ne_zero"
+   ],
+   [
+    "def",
+    "spectralZetaC"
+   ],
+   [
+    "theorem",
+    "spectralZetaC_eq_spectralZeta"
+   ],
+   [
+    "def",
+    "OrientedRiemannHypothesis"
+   ],
+   [
+    "theorem",
+    "not_orientedRiemannHypothesis"
+   ],
+   [
+    "theorem",
+    "orientedRH_strip_iff"
+   ],
+   [
+    "theorem",
+    "riemannHypothesis_imp_orientedRH_strip"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 3
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "NumberTheory/Zeta.lean",
+  "lines": 170,
+  "imports": [
+   "Catalog.NumberTheory.Factorization"
+  ],
+  "decls": [
+   [
+    "theorem",
+    "norm_fiber_card"
+   ],
+   [
+    "theorem",
+    "norm_fiber_zero"
+   ],
+   [
+    "def",
+    "zetaTilde"
+   ],
+   [
+    "theorem",
+    "tsum_int_natAbs_cpow"
+   ],
+   [
+    "theorem",
+    "zetaTilde_eq_tsum"
+   ],
+   [
+    "theorem",
+    "zetaTilde_eulerProduct"
+   ],
+   [
+    "theorem",
+    "zetaTilde_eq_zero_iff"
+   ],
+   [
+    "theorem",
+    "zetaTilde_neg_two_mul_nat_add_one"
+   ],
+   [
+    "theorem",
+    "exists_zero_off_critical_line"
+   ],
+   [
+    "def",
+    "MobiusRiemannHypothesis"
+   ],
+   [
+    "theorem",
+    "mobiusRH_iff_riemannHypothesis"
+   ],
+   [
+    "theorem",
+    "zetaTilde_ne_zeta_sq"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 0
+  },
+  "built": false,
+  "mtime": 0
+ },
+ {
+  "file": "Speculative/NumberTheory/ZetaQuantumGroup.lean",
+  "lines": 72,
+  "imports": [
+   "Mathlib"
+  ],
+  "decls": [
+   [
+    "def",
+    "casimirEigenvalue"
+   ],
+   [
+    "theorem",
+    "casimirEigenvalue_strictMono"
+   ],
+   [
+    "theorem",
+    "casimirEigenvalue_gap"
+   ],
+   [
+    "theorem",
+    "casimirEigenvalue_secondDifference"
+   ],
+   [
+    "theorem",
+    "affine_transform_adjacent_gaps_ne"
+   ],
+   [
+    "theorem",
+    "arbitrary_sequence_has_spectral_map"
+   ],
+   [
+    "theorem",
+    "log_casimirEigenvalue_bounds"
+   ],
+   [
+    "def",
+    "qPhase"
+   ],
+   [
+    "theorem",
+    "norm_qPhase"
+   ],
+   [
+    "theorem",
+    "qPhase_ne_zero"
+   ]
+  ],
+  "flags": {
+   "sorry": 0,
+   "admit": 0,
+   "axiom": 0,
+   "native_decide": 0,
+   "unsafe": 0,
+   "implemented_by": 0,
+   "extern": 0,
+   "opaque": 0,
+   "decide": 1
+  },
+  "built": false,
+  "mtime": 0
+ }
+]

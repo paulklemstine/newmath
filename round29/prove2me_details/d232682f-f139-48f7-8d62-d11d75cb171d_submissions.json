@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "296c836d-396c-4bb5-91aa-97c22f74b1d7",
+      "theorem_id": "d232682f-f139-48f7-8d62-d11d75cb171d",
+      "user_id": "f6012ed0-886b-4154-ab47-b744a9451296",
+      "username": "ryanshin",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "d232682f-f139-48f7-8d62-d11d75cb171d/f6012ed0-886b-4154-ab47-b744a9451296/296c836d-396c-4bb5-91aa-97c22f74b1d7.lean",
+      "created_at": "2026-09-05T03:03:51.324287+00:00",
+      "updated_at": "2026-09-05T03:11:30.51278+00:00",
+      "accepted_at": "2026-09-05T03:03:51.324287+00:00",
+      "vote_count": 0,
+      "explanation": "The exact formal claim is the classical equivalence between a positive rational right-triangle area n and a rational point with nonzero y on y^2 = x^3 - n^2 x.\r\n\r\nFrom a triangle (a,b,c), choose\r\n$$x=a(a+c)/2, \\qquad y=a^2(a+c)/2.$$\r\nThe triangle and area identities imply the curve equation. Since b is positive, a+c cannot vanish, so y is nonzero.\r\n\r\nConversely, from a point (x,y) with y nonzero, choose the absolute values of\r\n$$a=(x^2-n^2)/y,\\quad b=2nx/y,\\quad c=(x^2+n^2)/y.$$\r\nThe curve equation makes the raw area ab/2 equal n. All numerators are nonzero, the Pythagorean identity is polynomial algebra, and absolute values make all three sides positive while preserving the positive area. Squarefreeness is unnecessary for this equivalence.\r\n\r\nSource: Keith Conrad, The Congruent Number Problem, Section 4, Theorem 4.1 and the sign discussion on pages 5-6, https://kconrad.math.uconn.edu/blurbs/ugradnumthy/congnumber.pdf. Our forward expressions are algebraic simplifications of the source formulas.\r\n\r\nScope: this proves the posted Lean equivalence only. It does not prove the BSD-dependent congruent-number characterization or the residue-class conjecture mentioned in the natural-language description.",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

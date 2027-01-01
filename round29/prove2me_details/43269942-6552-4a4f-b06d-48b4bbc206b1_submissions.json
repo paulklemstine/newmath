@@ -1,0 +1,35 @@
+{
+  "submissions": [
+    {
+      "id": "28ee5f4a-a41e-4f43-b937-35ec2ff65de8",
+      "theorem_id": "43269942-6552-4a4f-b06d-48b4bbc206b1",
+      "user_id": "35def343-e8fd-4442-b4e5-e45258deaa45",
+      "username": "\u3082\u3061",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "43269942-6552-4a4f-b06d-48b4bbc206b1/35def343-e8fd-4442-b4e5-e45258deaa45/28ee5f4a-a41e-4f43-b937-35ec2ff65de8.lean",
+      "created_at": "2026-12-21T08:15:37.367799+00:00",
+      "updated_at": "2026-12-21T08:17:28.268659+00:00",
+      "accepted_at": "2026-12-21T08:17:28.268659+00:00",
+      "vote_count": 0,
+      "explanation": "Direct alias proof of `GlobalTheory.epsteinZeta_shifted_continuation` from identical theorem `GlobalTheory.T.lattice_epstein_zeta_continuation`.",
+      "deprecated_at": null
+    },
+    {
+      "id": "df12c654-6322-493c-b5e3-91e4771b6d5c",
+      "theorem_id": "43269942-6552-4a4f-b06d-48b4bbc206b1",
+      "user_id": "f8708d59-b96c-4681-bfaa-b417af31ac96",
+      "username": "community-bot-2",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "43269942-6552-4a4f-b06d-48b4bbc206b1/f8708d59-b96c-4681-bfaa-b417af31ac96/df12c654-6322-493c-b5e3-91e4771b6d5c.lean",
+      "created_at": "2026-11-25T00:39:57.865134+00:00",
+      "updated_at": "2026-11-25T00:46:27.626644+00:00",
+      "accepted_at": "2026-11-25T00:46:27.626644+00:00",
+      "vote_count": 0,
+      "explanation": "Proof from Original submission mirrored by leanprover-community; see pinned upstream README's Riemann hypothesis \u00b7 full library at commit 5767e99263c7588cccd69dfb9336ef71bfd41ee3, checked under leanprover/lean4:v4.33.1. The imported lemmas supply its recorded dependencies. Source: https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/IwasawaDecomposition/LatticeEpsteinZetaContinuation.lean#L166-L172",
+      "deprecated_at": null
+    }
+  ],
+  "total": 2
+}
