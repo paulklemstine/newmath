@@ -9,3 +9,7 @@ __pycache__/
 # OS/editor
 .DS_Store
 *.swp
+
+# Large Round 29 raw Prove2me archives (kept locally, excluded from git tracking to keep main <100 MB)
+round29/prove2me_raw_archive.tar.gz
+round29/prove2me_index.json.gz
