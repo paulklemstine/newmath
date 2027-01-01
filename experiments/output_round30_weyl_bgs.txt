@@ -1,0 +1,427 @@
+==============================================================================
+ROUND 30 / TRACK 3 -- FRACTAL WEYL LAW (T<=100) & LARGE-p BGS GAP (p=17,19,23)
+==============================================================================
+Script: experiments/pythagorean_zeta_round30_weyl_bgs.py
+Command: python3 pythagorean_zeta_round30_weyl_bgs.py > output_round30_weyl_bgs.txt
+Read-only outside ~/newmath; ~/lean and ~/newmath/lean untouched.
+Date: 2026-12-31.
+Settings: M0=32, Q_R=20, K_em(H3A)=8, Ntail=400; workers=16.
+H3A protocol: sigma0=0.25, Tmax=100.0, discovery N=16, refinement N=(32, 48, 64),
+               stability |s48-s64| < 1e-06, residual |lambda-1| <= 1e-06.
+Note: the directive quotes delta_AC ~= 0.703; the true computed value is
+      delta_AC = 0.8289509287 (Round26/29, confirmed below).
+
+==============================================================================
+SECTION 0. BASELINE delta_AC AT N=32,48,64
+==============================================================================
+   N=32: delta_AC = 0.828950928653832
+   N=48: delta_AC = 0.828950928653831
+   N=64: delta_AC = 0.828950928653832
+   max |delta_N - delta_ref| = 2.22e-16
+
+==============================================================================
+SECTION 1. H3A -- TRIVIAL-REPRESENTATION RESONANCES, Im s <= 100
+==============================================================================
+Discovery grid: N=16, Re=0.25..0.83 step 0.01 (59 values),
+                Im=0..100 step 0.25 (401 values), total 23659 points.
+Scanning min|1-lambda(O(s))| ...
+Scan finished: 23659 points in 635.1 s (16 workers).
+Grid local minima (min|1-lambda| < 0.5): 220 raw -> 220 unique candidates.
+Also seeding the known leading zero at delta_AC.
+N=16 Newton: 217 unique roots (Im>=0, |lambda-1|<1e-6) in 79.7 s.
+
+Refining every N=16 root independently at N=32, 48, 64 (same seed).
+Refinement: 217 chains x 3 N values in 2578.8 s.
+
+H3A candidate table (protocol strip: 0.25 <= Re <= delta_AC, 0 <= Im <= 100).
+Columns: id, N64 Re, N64 Im, |s32-s48|, |s48-s64|, max residual, accepted, reason.
+ 216   0.828950929  0.000000000  0.00e+00  0.00e+00  9.21e-10  YES    accepted
+ 126   0.372291568  0.000000000  0.00e+00  0.00e+00  3.91e-10  YES    accepted
+ 152   0.378808205  7.173152347  0.00e+00  0.00e+00  5.86e-10  YES    accepted
+  42   0.258783048  9.494278752  4.55e-15  1.30e-14  7.19e-14  YES    accepted
+ 169   0.401910342 10.722357844  7.77e-16  7.22e-16  8.71e-13  YES    accepted
+ 214   0.473439862 12.138059582  4.44e-16  3.33e-16  1.54e-12  YES    accepted
+  94   0.312792624 12.584818091  2.36e-15  4.83e-15  2.36e-12  YES    accepted
+  89   0.315301704 13.987756483  1.80e-15  2.32e-15  8.88e-10  YES    accepted
+  76   0.303452152 14.463812393  4.38e-15  1.86e-15  1.19e-14  YES    accepted
+ 196   0.434828267 15.273816162  6.80e-15  1.79e-15  5.38e-15  YES    accepted
+ 197   0.424592919 16.418979976  4.18e-14  1.33e-15  2.73e-14  YES    accepted
+  58   0.288944351 18.000102863  8.72e-13  1.39e-15  6.42e-14  YES    accepted
+ 127   0.367764190 19.038910275  2.12e-12  6.11e-16  4.74e-10  YES    accepted
+  59   0.278504541 19.426515747  6.97e-12  1.13e-14  4.05e-10  YES    accepted
+ 153   0.378846234 20.550312941  2.34e-11  6.66e-16  1.27e-14  YES    accepted
+ 154   0.383109606 21.500856124  3.11e-11  4.19e-15  7.35e-15  YES    accepted
+  90   0.315897646 22.969076519  5.08e-10  2.22e-16  1.11e-14  YES    accepted
+ 202   0.443634805 24.041545674  2.25e-10  3.60e-15  1.80e-14  YES    accepted
+  77   0.303070825 24.417310168  4.11e-10  3.89e-16  7.16e-12  YES    accepted
+ 209   0.467573252 25.002295210  3.19e-09  1.22e-15  7.42e-15  YES    accepted
+ 170   0.402284019 26.459757538  9.44e-09  3.56e-15  1.12e-11  YES    accepted
+ 190   0.437235572 27.230195068  2.50e-08  8.33e-16  6.66e-15  YES    accepted
+ 100   0.304715114 27.455524813  1.34e-07  9.99e-16  1.39e-14  YES    accepted
+ 101   0.332875906 27.882371089  1.48e-07  4.00e-15  2.90e-12  YES    accepted
+ 155   0.429136440 28.755202962  9.66e-08  5.00e-16  3.62e-15  YES    accepted
+ 215   0.484314572 30.385516743  2.49e-07  3.57e-15  6.32e-15  YES    accepted
+   4   0.257425418 30.887899493  4.14e-06  2.61e-14  6.62e-11  YES    accepted
+ 115   0.353205653 33.506742817  1.80e-05  2.30e-13  2.87e-14  YES    accepted
+   8   0.272221574 35.332096374  3.12e-01  2.27e-01  9.31e-01  no     residual_gt_1e-6
+ 203   0.456466678 35.485124217  1.12e-05  9.31e-13  3.37e-11  YES    accepted
+  69   0.386814847 35.948974546  5.89e-05  1.49e-12  1.51e-14  YES    accepted
+ 106   0.371130535 36.804858691  5.21e-05  1.15e-11  1.82e-14  YES    accepted
+  79   0.352224790 36.963948282  2.11e-04  1.30e-11  2.18e-13  YES    accepted
+ 185   0.423698173 37.375709412  8.57e-05  2.60e-11  8.22e-13  YES    accepted
+ 156   0.460057739 37.812042525  1.23e-05  6.97e-12  1.22e-14  YES    accepted
+ 140   0.398139545 38.199717678  7.06e-05  2.03e-11  8.73e-10  YES    accepted
+ 157   0.377793333 38.693567543  1.92e-04  3.54e-11  8.46e-12  YES    accepted
+ 205   0.431256927 39.396499151  1.46e-04  3.75e-11  4.76e-12  YES    accepted
+ 128   0.282715557 41.849864644  1.05e-03  1.78e-09  1.99e-12  YES    accepted
+  45   0.282715557 41.849864644  1.05e-03  1.78e-09  7.27e-14  YES    accepted
+ 210   0.470676569 42.622032277  5.52e-04  4.03e-10  7.85e-14  YES    accepted
+  80   0.296642918 42.931202837  3.07e-03  2.89e-09  7.38e-14  YES    accepted
+ 171   0.382189346 43.724746839  1.48e-03  5.16e-09  3.12e-14  YES    accepted
+ 191   0.479074028 44.261033781  6.26e-04  3.22e-09  2.28e-11  YES    accepted
+ 158   0.336628316 44.817373550  4.85e-03  7.88e-09  2.74e-14  YES    accepted
+ 129   0.330404037 45.557257899  8.19e-03  2.32e-08  3.13e-10  YES    accepted
+ 159   0.360248110 46.666734037  7.92e-03  5.21e-08  8.43e-12  YES    accepted
+ 176   0.310124632 47.564204080  1.07e-02  1.21e-07  4.36e-10  YES    accepted
+ 141   0.433692530 49.047402542  1.33e-02  7.09e-07  1.31e-10  YES    accepted
+  16   0.304160237 49.068518299  1.41e-02  1.74e-07  9.47e-10  YES    accepted
+ 198   0.401680221 49.386391149  6.67e-03  6.38e-07  3.83e-14  YES    accepted
+ 116   0.414422543 49.885093293  1.55e-03  5.94e-07  1.14e-14  YES    accepted
+ 142   0.294965078 50.612442780  2.50e-01  2.46e-06  1.04e-01  no     residual_gt_1e-6
+ 130   0.357985478 51.033547143  1.44e-02  2.07e-06  3.17e-14  no     stability_48_64_fail
+  97   0.339125510 51.425660276  3.02e-02  3.35e-06  7.89e-10  no     stability_48_64_fail
+ 107   0.377169685 51.927224422  3.59e-02  3.10e-06  4.62e-14  no     stability_48_64_fail
+ 204   0.443037568 51.994973756  1.21e-02  1.02e-06  7.05e-11  no     stability_48_64_fail
+ 103   0.279021005 52.952731365  9.68e-02  6.51e-06  5.20e-10  no     stability_48_64_fail
+ 211   0.441107829 53.372032234  4.46e-02  3.57e-06  8.82e-10  no     stability_48_64_fail
+  18   0.277577022 55.491336964  1.02e-01  5.97e-05  4.33e-11  no     stability_48_64_fail
+ 117   0.319140916 55.701134534  1.48e-01  5.67e-05  8.01e-12  no     stability_48_64_fail
+ 186   0.396634873 56.210577488  3.44e-02  1.44e-05  6.74e-13  no     stability_48_64_fail
+ 212   0.412933414 57.103171482  9.26e-03  7.36e-06  1.45e-14  no     stability_48_64_fail
+ 144   0.412933414 57.103171482  6.22e-02  7.36e-06  6.17e-13  no     stability_48_64_fail
+ 131   0.407048828 57.725992781  1.47e-02  3.82e-05  5.92e-13  no     stability_48_64_fail
+ 118   0.355808343 58.973857951  1.71e-02  1.58e-04  6.77e-12  no     stability_48_64_fail
+  60   0.363007066 59.130854126  3.92e-01  1.36e-04  3.24e-12  no     stability_48_64_fail
+ 132   0.446864001 59.699663233  8.60e-02  3.72e-06  7.64e-15  no     stability_48_64_fail
+ 199   0.362076488 60.932632169  2.92e-02  2.99e-04  5.10e-14  no     stability_48_64_fail
+ 104   0.362076488 60.932632169  2.92e-02  2.99e-04  1.78e-14  no     stability_48_64_fail
+  82   0.364113576 61.189746362  1.25e-01  2.48e-04  3.27e-11  no     stability_48_64_fail
+ 108   0.404669057 61.810893860  1.97e-01  8.02e-06  6.20e-14  no     stability_48_64_fail
+ 179   0.382308088 62.191875485  2.63e-02  6.85e-04  6.43e-10  no     stability_48_64_fail
+  62   0.305249360 62.680299650  6.75e-02  3.23e-04  1.29e-13  no     stability_48_64_fail
+ 119   0.305249360 62.680299650  6.75e-02  3.23e-04  8.87e-14  no     stability_48_64_fail
+  63   0.292625325 63.033772571  1.74e-01  5.26e-04  5.98e-01  no     residual_gt_1e-6
+ 192   0.385603429 63.241287650  1.20e-01  2.17e-04  1.59e-11  no     stability_48_64_fail
+ 160   0.368593802 64.186077070  2.28e-02  2.56e-03  5.28e-14  no     stability_48_64_fail
+ 145   0.344477379 64.798547694  5.00e-02  2.70e-03  4.14e-10  no     stability_48_64_fail
+ 161   0.399386771 65.861125775  3.84e-02  1.58e-01  2.68e-10  no     stability_48_64_fail
+ 109   0.361010930 66.400704773  1.28e-01  1.90e-03  1.27e-10  no     stability_48_64_fail
+ 162   0.440403507 67.064479209  2.31e-01  2.39e-03  1.55e-11  no     stability_48_64_fail
+ 163   0.403550564 67.407687746  1.05e-01  2.01e-03  1.38e-13  no     stability_48_64_fail
+ 200   0.324955669 68.100295158  3.76e-02  1.25e-03  5.49e-13  no     stability_48_64_fail
+ 146   0.294843210 68.374658685  4.34e-02  4.10e-03  7.78e-10  no     stability_48_64_fail
+  71   0.335550263 68.499711128  1.31e-01  8.79e-03  5.31e-14  no     stability_48_64_fail
+ 164   0.347240950 69.200043005  6.34e-02  1.03e-01  4.89e-13  no     stability_48_64_fail
+  91   0.371659781 70.272440776  5.36e-02  5.80e-03  4.61e-11  no     stability_48_64_fail
+ 180   0.355486505 70.674150808  4.61e-02  1.04e-02  4.44e-14  no     stability_48_64_fail
+  84   0.315464449 71.327129926  1.11e-01  1.35e-02  7.64e-11  no     stability_48_64_fail
+ 165   0.268087860 71.737321179  1.28e-01  3.57e-02  8.80e-10  no     stability_48_64_fail
+  27   0.268087860 71.737321179  1.28e-01  3.57e-02  4.26e-12  no     stability_48_64_fail
+ 147   0.408485260 72.264122063  2.68e-02  3.77e-03  8.08e-11  no     stability_48_64_fail
+  28   0.316831474 72.520600156  2.02e-01  2.13e-01  3.67e-01  no     residual_gt_1e-6
+ 194   0.316831474 72.520600156  1.36e-01  1.52e-02  1.50e-12  no     stability_48_64_fail
+  72   0.282781946 73.018705649  1.38e-01  3.71e-02  1.89e-11  no     stability_48_64_fail
+ 172   0.379371956 73.394213803  4.44e-02  1.82e-02  8.51e-10  no     stability_48_64_fail
+ 134   0.413078016 74.013237724  5.86e-02  1.68e-02  3.85e-13  no     stability_48_64_fail
+ 187   0.453234532 74.455285640  7.62e-02  2.16e-02  7.75e-13  no     stability_48_64_fail
+  29   0.276840523 74.965406908  1.74e-01  8.31e-03  7.12e-01  no     residual_gt_1e-6
+ 195   0.328815878 75.226876903  1.22e-01  1.38e-02  7.86e-14  no     stability_48_64_fail
+ 120   0.341598772 76.165841514  1.31e-01  7.83e-03  1.86e-13  no     stability_48_64_fail
+ 148   0.320618607 77.356416518  8.41e-03  8.20e-02  3.08e-10  no     stability_48_64_fail
+ 112   0.339966763 78.592712820  2.33e-02  1.83e-02  2.84e-10  no     stability_48_64_fail
+ 121   0.367588063 79.195871710  1.70e-01  1.46e-01  1.20e-10  no     stability_48_64_fail
+  49   0.350973803 79.950404487  4.37e-02  8.71e-02  1.40e-13  no     stability_48_64_fail
+ 149   0.390683872 80.586899793  5.65e-02  3.57e-02  5.85e-10  no     stability_48_64_fail
+  50   0.288194156 81.054876053  1.97e-01  1.45e-02  1.13e-01  no     residual_gt_1e-6
+ 135   0.360552976 81.272666095  4.58e-02  1.22e-02  1.14e-13  no     stability_48_64_fail
+ 188   0.360552976 81.272666095  4.58e-02  1.22e-02  5.29e-10  no     stability_48_64_fail
+ 181   0.397972026 81.865894073  3.33e-02  9.77e-02  2.18e-11  no     stability_48_64_fail
+ 151   0.371711671 82.855848493  2.22e-01  1.89e-01  9.05e-13  no     stability_48_64_fail
+  98   0.432317988 83.756258977  6.67e-02  5.42e-02  8.55e-10  no     stability_48_64_fail
+ 122   0.285638025 84.757487893  1.29e-01  3.06e-02  4.60e-13  no     stability_48_64_fail
+ 173   0.372664960 85.982525066  1.13e-01  3.08e-02  5.16e-10  no     stability_48_64_fail
+ 114   0.372664960 85.982525066  6.09e-02  3.08e-02  2.68e-11  no     stability_48_64_fail
+  51   0.311413808 86.201902982  8.54e-02  1.59e-01  3.94e-10  no     stability_48_64_fail
+ 136   0.330990426 86.561607603  8.86e-02  1.41e-02  2.76e-11  no     stability_48_64_fail
+ 189   0.413111208 86.924952104  1.05e-02  8.93e-04  3.22e-10  no     stability_48_64_fail
+  92   0.366645197 87.480926988  1.65e-02  3.06e-02  3.54e-11  no     stability_48_64_fail
+ 201   0.383221689 88.147825793  9.62e-02  1.25e-01  1.08e-11  no     stability_48_64_fail
+ 137   0.338111286 88.329139755  4.53e-02  1.11e-01  7.83e-12  no     stability_48_64_fail
+ 206   0.422987525 88.677262096  1.41e-01  4.09e-02  1.08e-12  no     stability_48_64_fail
+  93   0.386121546 88.882600037  6.71e-02  7.09e-02  4.28e-10  no     stability_48_64_fail
+ 174   0.412419882 89.231968156  3.83e-02  4.32e-02  1.27e-10  no     stability_48_64_fail
+ 207   0.398636953 90.726002710  3.08e-02  4.43e-02  2.55e-11  no     stability_48_64_fail
+ 123   0.357382920 90.989813877  2.52e-02  3.26e-02  1.36e-13  no     stability_48_64_fail
+ 138   0.347447716 91.460549291  5.36e-02  3.21e-02  9.33e-14  no     stability_48_64_fail
+  75   0.404321744 92.240839658  2.13e-01  1.97e-01  7.82e-13  no     stability_48_64_fail
+ 213   0.395146372 92.562606967  6.70e-02  1.88e-02  5.91e-11  no     stability_48_64_fail
+ 166   0.395146372 92.562606967  6.70e-02  1.88e-02  4.58e-14  no     stability_48_64_fail
+  86   0.421038206 92.944812641  2.12e-01  2.51e-01  1.85e-11  no     stability_48_64_fail
+ 182   0.462573168 93.121563924  3.16e-01  9.37e-02  4.61e-10  no     stability_48_64_fail
+ 175   0.385994252 93.739917372  1.50e-01  1.18e-02  2.45e-10  no     stability_48_64_fail
+ 105   0.329127045 94.106346605  2.33e-01  7.70e-02  2.23e-01  no     residual_gt_1e-6
+ 183   0.421455084 94.200135834  2.16e-01  2.92e-01  2.59e-10  no     stability_48_64_fail
+  87   0.377621764 94.677610846  3.39e-01  2.50e-01  2.10e-10  no     stability_48_64_fail
+  99   0.295547066 94.786704018  2.42e-01  1.73e-01  3.41e-10  no     stability_48_64_fail
+  44   0.355424093 94.993245565  2.20e-01  3.46e-01  2.27e-10  no     stability_48_64_fail
+ 184   0.311875840 95.271062691  6.34e-02  6.90e-02  1.28e-10  no     stability_48_64_fail
+ 139   0.334751161 95.836908382  2.28e-01  5.75e-02  1.76e-12  no     stability_48_64_fail
+  68   0.334751161 95.836908382  2.36e-01  3.05e-01  1.40e-01  no     residual_gt_1e-6
+ 167   0.423880529 96.501376361  5.04e-02  3.09e-02  3.87e-14  no     stability_48_64_fail
+  52   0.335083655 97.010513673  5.45e-02  5.19e-02  3.31e-10  no     stability_48_64_fail
+ 168   0.419327080 97.565471633  3.39e-02  1.54e-01  1.33e-10  no     stability_48_64_fail
+  57   0.263863770 97.980304040  1.09e-01  7.38e-03  4.16e-13  no     stability_48_64_fail
+ 208   0.360880926 98.012074796  1.04e-01  1.14e-01  2.14e-11  no     stability_48_64_fail
+ 124   0.256050131 98.169911678  1.58e-01  2.94e-02  1.89e-10  no     stability_48_64_fail
+ 125   0.251985067 98.785424621  1.72e-01  2.04e-01  1.61e-13  no     stability_48_64_fail
+
+Candidates outside the protocol strip/T (reported, NOT counted):
+  id   0  +0.193225577 +20.985700348j  |s48-s64|=1.95e-14  reason=outside_protocol_strip_or_T
+  id   1  +0.177976227 +21.957390845j  |s48-s64|=9.63e-15  reason=outside_protocol_strip_or_T
+  id   2  +0.239791235 +26.505252398j  |s48-s64|=5.83e-16  reason=outside_protocol_strip_or_T
+  id  53  +0.100443354 +29.487052528j  |s48-s64|=7.24e-08  reason=outside_protocol_strip_or_T
+  id   3  +0.207901346 +30.016711466j  |s48-s64|=7.26e-15  reason=outside_protocol_strip_or_T
+  id   5  +0.222546951 +31.534824460j  |s48-s64|=7.54e-15  reason=outside_protocol_strip_or_T
+  id   6  +0.104489097 +32.974985579j  |s48-s64|=6.97e-11  reason=outside_protocol_strip_or_T
+  id   7  +0.104299294 +34.283529292j  |s48-s64|=6.07e-10  reason=outside_protocol_strip_or_T
+  id  78  +0.181345013 +35.101603961j  |s48-s64|=2.23e-02  reason=outside_protocol_strip_or_T
+  id   9  +0.108778635 +36.089271179j  |s48-s64|=2.53e-10  reason=outside_protocol_strip_or_T
+  id  10  +0.160270163 +38.037212653j  |s48-s64|=5.46e-11  reason=outside_protocol_strip_or_T
+  id  11  +0.161986243 +39.122770139j  |s48-s64|=6.78e-11  reason=outside_protocol_strip_or_T
+  id  12  +0.105291432 +40.025260220j  |s48-s64|=2.53e-09  reason=outside_protocol_strip_or_T
+  id  95  +0.245696828 +40.705163196j  |s48-s64|=1.51e-09  reason=outside_protocol_strip_or_T
+  id  13  +0.100745877 +43.526806781j  |s48-s64|=1.11e-08  reason=outside_protocol_strip_or_T
+  id  54  +0.216305900 +44.274111113j  |s48-s64|=9.82e-09  reason=outside_protocol_strip_or_T
+  id  14  +0.236095171 +45.520058051j  |s48-s64|=2.43e-08  reason=outside_protocol_strip_or_T
+  id 102  +0.210196934 +45.928753204j  |s48-s64|=6.68e-08  reason=outside_protocol_strip_or_T
+  id  15  +0.103780996 +46.248119372j  |s48-s64|=6.60e-07  reason=outside_protocol_strip_or_T
+  id  96  +0.109637314 +46.872471661j  |s48-s64|=3.74e-07  reason=outside_protocol_strip_or_T
+  id  17  +0.237961483 +52.004256199j  |s48-s64|=5.03e-06  reason=outside_protocol_strip_or_T
+  id 177  +0.183126949 +52.415382109j  |s48-s64|=5.59e-06  reason=outside_protocol_strip_or_T
+  id  70  +0.221046819 +53.741570929j  |s48-s64|=1.09e-05  reason=outside_protocol_strip_or_T
+  id  55  +0.115051809 +54.241661688j  |s48-s64|=5.05e-05  reason=outside_protocol_strip_or_T
+  id 143  +0.245433126 +54.711497325j  |s48-s64|=5.04e-06  reason=outside_protocol_strip_or_T
+  id  81  +0.241070607 +55.192701457j  |s48-s64|=5.00e-05  reason=outside_protocol_strip_or_T
+  id  19  +0.221778764 +55.990153152j  |s48-s64|=3.03e-05  reason=outside_protocol_strip_or_T
+  id  20  +0.118109363 +57.779855111j  |s48-s64|=4.52e-05  reason=outside_protocol_strip_or_T
+  id 178  +0.213420881 +60.048082144j  |s48-s64|=1.19e-04  reason=outside_protocol_strip_or_T
+  id  61  +0.101537959 +60.341633648j  |s48-s64|=4.59e-04  reason=outside_protocol_strip_or_T
+  id  21  +0.195723628 +61.152205596j  |s48-s64|=1.13e-04  reason=outside_protocol_strip_or_T
+  id  64  +0.118638993 +63.397741698j  |s48-s64|=1.40e-03  reason=outside_protocol_strip_or_T
+  id  22  +0.135949475 +64.168570286j  |s48-s64|=6.38e-03  reason=outside_protocol_strip_or_T
+  id  46  +0.135949475 +64.168570286j  |s48-s64|=6.38e-03  reason=outside_protocol_strip_or_T
+  id 133  +0.212877935 +65.107229979j  |s48-s64|=3.44e-03  reason=outside_protocol_strip_or_T
+  id  83  +0.212877935 +65.107229979j  |s48-s64|=3.44e-03  reason=outside_protocol_strip_or_T
+  id  23  +0.101603592 +65.638490203j  |s48-s64|=1.86e-02  reason=outside_protocol_strip_or_T
+  id  24  +0.103816604 +66.174439664j  |s48-s64|=6.00e-03  reason=outside_protocol_strip_or_T
+  id  47  +0.102978007 +67.655294421j  |s48-s64|=8.21e-03  reason=outside_protocol_strip_or_T
+  id  25  +0.205714985 +67.982112942j  |s48-s64|=8.12e-03  reason=outside_protocol_strip_or_T
+  id  43  +0.231302683 +69.728322252j  |s48-s64|=1.62e-03  reason=outside_protocol_strip_or_T
+  id 193  +0.231302683 +69.728322252j  |s48-s64|=1.62e-03  reason=outside_protocol_strip_or_T
+  id 110  +0.201726817 +70.081438476j  |s48-s64|=6.63e-03  reason=outside_protocol_strip_or_T
+  id  26  +0.140409758 +70.348771941j  |s48-s64|=1.38e-03  reason=outside_protocol_strip_or_T
+  id 111  +0.227333919 +75.827889072j  |s48-s64|=1.94e-02  reason=outside_protocol_strip_or_T
+  id  30  +0.118478194 +76.049701582j  |s48-s64|=9.21e-03  reason=outside_protocol_strip_or_T
+  id  48  +0.179918708 +77.993228520j  |s48-s64|=7.59e-02  reason=outside_protocol_strip_or_T
+  id  65  +0.153616209 +78.980766852j  |s48-s64|=1.68e-01  reason=outside_protocol_strip_or_T
+  id 113  +0.106449241 +80.730012504j  |s48-s64|=3.17e-01  reason=outside_protocol_strip_or_T
+  id  73  +0.246088767 +81.695026057j  |s48-s64|=3.15e-01  reason=outside_protocol_strip_or_T
+  id 150  +0.246088767 +81.695026057j  |s48-s64|=4.98e-02  reason=outside_protocol_strip_or_T
+  id  31  +0.109706307 +83.165253905j  |s48-s64|=3.12e-01  reason=outside_protocol_strip_or_T
+  id  32  +0.216394418 +84.244338851j  |s48-s64|=1.02e-01  reason=outside_protocol_strip_or_T
+  id  85  +0.239937843 +84.602328540j  |s48-s64|=1.40e-01  reason=outside_protocol_strip_or_T
+  id  33  +0.143872893 +84.815748786j  |s48-s64|=7.78e-02  reason=outside_protocol_strip_or_T
+  id  34  +0.229600741 +85.843004509j  |s48-s64|=1.49e-01  reason=outside_protocol_strip_or_T
+  id  66  +0.206349758 +87.000665856j  |s48-s64|=1.35e-01  reason=outside_protocol_strip_or_T
+  id  74  +0.232878230 +87.580352467j  |s48-s64|=1.67e-01  reason=outside_protocol_strip_or_T
+  id  67  +0.104924692 +89.789999944j  |s48-s64|=1.02e-01  reason=outside_protocol_strip_or_T
+  id  35  +0.127967999 +90.324076025j  |s48-s64|=3.81e-01  reason=outside_protocol_strip_or_T
+  id  36  +0.110142355 +91.050217288j  |s48-s64|=3.84e-02  reason=outside_protocol_strip_or_T
+  id  37  +0.176527413 +91.741042654j  |s48-s64|=3.98e-02  reason=outside_protocol_strip_or_T
+  id  38  +0.111771330 +93.682823789j  |s48-s64|=1.52e-01  reason=outside_protocol_strip_or_T
+  id  39  +0.103795159 +94.535991432j  |s48-s64|=1.95e-01  reason=outside_protocol_strip_or_T
+  id  56  +0.219216970 +96.247028662j  |s48-s64|=2.34e-02  reason=outside_protocol_strip_or_T
+  id  40  +0.109849748 +97.541667111j  |s48-s64|=1.61e-01  reason=outside_protocol_strip_or_T
+  id  41  +0.201931737 +98.629127234j  |s48-s64|=9.75e-02  reason=outside_protocol_strip_or_T
+  id  88  +0.251490866 +100.138003783j  |s48-s64|=2.05e-01  reason=outside_protocol_strip_or_T
+
+H3A counts:
+   inside-strip candidates (Im<=100): 149
+   accepted (residual<=1e-6 at N=32,48,64 and |s48-s64|<1e-6): 51
+   stability failures |s48-s64|>=1e-6: 90
+   residual failures: 8; missing refinement: 0
+   accepted with Im<=30: 25; accepted with Im>30: 26
+   stability failure Im values: 51.033547, 51.425660, 51.927224, 51.994974, 52.952731, 53.372032, 55.491337, 55.701135, 56.210577, 57.103171, 57.103171, 57.725993, 58.973858, 59.130854, 59.699663, 60.932632, 60.932632, 61.189746, 61.810894, 62.191875, 62.680300, 62.680300, 63.241288, 64.186077, 64.798548, 65.861126, 66.400705, 67.064479, 67.407688, 68.100295, 68.374659, 68.499711, 69.200043, 70.272441, 70.674151, 71.327130, 71.737321, 71.737321, 72.264122, 72.520600, 73.018706, 73.394214, 74.013238, 74.455286, 75.226877, 76.165842, 77.356417, 78.592713, 79.195872, 79.950404, 80.586900, 81.272666, 81.272666, 81.865894, 82.855848, 83.756259, 84.757488, 85.982525, 85.982525, 86.201903, 86.561608, 86.924952, 87.480927, 88.147826, 88.329140, 88.677262, 88.882600, 89.231968, 90.726003, 90.989814, 91.460549, 92.240840, 92.562607, 92.562607, 92.944813, 93.121564, 93.739917, 94.200136, 94.677611, 94.786704, 94.993246, 95.271063, 95.836908, 96.501376, 97.010514, 97.565472, 97.980304, 98.012075, 98.169912, 98.785425
+   stability failures by Im bin: [0,30]: 0, [30,50]: 0, [50,75]: 44, [75,100]: 46
+
+   max Im among accepted roots = 49.885093
+
+   max |s48-s64| over accepted = 7.094e-07; max |s32-s48| = 1.409e-02
+
+Validation against Round-29 H2A table (Im<=30): 25/25 Round-29 roots
+  matched to <1e-4; max |s_R30(N64) - s_R29(N40)| = 2.109e-09
+
+==============================================================================
+SECTION 2. H3A WEYL LAW FIT N(T) ~ C T^beta (accepted roots only)
+==============================================================================
+N(T) = number of accepted roots with 0 <= Im(s) <= T and Re(s) >= sigma0.
+OLS fit of log N(T) = log C + beta log T on integer T grid in [T_lo, 100].
+
+sigma0 = 0.25 : accepted roots = 51
+   T in [ 10,100]: beta = 0.996028 +/- 0.039009  C = 0.733223  R2 = 0.87988
+                     N(100)=51; z(beta-delta_AC)=4.28; z(beta-1)=-0.10
+   T in [ 20,100]: beta = 0.728307 +/- 0.040036  C = 2.22094  R2 = 0.80728
+                     N(100)=51; z(beta-delta_AC)=-2.51; z(beta-1)=-6.79
+   T in [ 30,100]: beta = 0.483561 +/- 0.040644  C = 6.26595  R2 = 0.67228
+                     N(100)=51; z(beta-delta_AC)=-8.50; z(beta-1)=-12.71
+   T in [ 50,100]: beta = 0.000000 +/- 0.000000  C = 51  R2 = nan
+                     N(100)=51; z(beta-delta_AC)=-553053003867067.12; z(beta-1)=-667172186856938.88
+   T in [ 10, 49] (available stable range): beta = 1.502629 +/- 0.021650  C = 0.145114  R2 = 0.99217
+                     N(49)=47; z(beta-delta_AC)=31.12; z(beta-1)=23.22
+   T in [ 20, 49] (available stable range): beta = 1.380301 +/- 0.023415  C = 0.224087  R2 = 0.99201
+                     N(49)=47; z(beta-delta_AC)=23.55; z(beta-1)=16.24
+
+sigma0 = 0.35 : accepted roots = 33
+   T in [ 10,100]: beta = 1.000689 +/- 0.037750  C = 0.462489  R2 = 0.88758
+                     N(100)=33; z(beta-delta_AC)=4.55; z(beta-1)=0.02
+   T in [ 20,100]: beta = 0.780038 +/- 0.045196  C = 1.15445  R2 = 0.79038
+                     N(100)=33; z(beta-delta_AC)=-1.08; z(beta-1)=-4.87
+   T in [ 30,100]: beta = 0.502235 +/- 0.045934  C = 3.74781  R2 = 0.63405
+                     N(100)=33; z(beta-delta_AC)=-7.11; z(beta-1)=-10.84
+   T in [ 50,100]: beta = -0.000000 +/- 0.000000  C = 33  R2 = -3.00000
+                     N(100)=33; z(beta-delta_AC)=-1318805247147198.75; z(beta-1)=-1590932830353254.00
+   T in [ 10, 49] (available stable range): beta = 1.473264 +/- 0.022449  C = 0.101676  R2 = 0.99125
+                     N(49)=30; z(beta-delta_AC)=28.70; z(beta-1)=21.08
+   T in [ 20, 49] (available stable range): beta = 1.548329 +/- 0.037765  C = 0.0779026  R2 = 0.98362
+                     N(49)=30; z(beta-delta_AC)=19.05; z(beta-1)=14.52
+
+sigma0 = 0.45 : accepted roots = 8
+   T in [ 10,100]: beta = 0.927748 +/- 0.038584  C = 0.151674  R2 = 0.86660
+                     N(100)=8; z(beta-delta_AC)=2.56; z(beta-1)=-1.87
+   T in [ 20,100]: beta = 0.841179 +/- 0.054492  C = 0.216946  R2 = 0.75102
+                     N(100)=8; z(beta-delta_AC)=0.22; z(beta-1)=-2.91
+   T in [ 30,100]: beta = 0.492958 +/- 0.051999  C = 0.950117  R2 = 0.56569
+                     N(100)=8; z(beta-delta_AC)=-6.46; z(beta-1)=-9.75
+   T in [ 50,100]: beta = 0.000000 +/- 0.000000  C = 8  R2 = -1.00000
+                     N(100)=8; z(beta-delta_AC)=-1865072266644369.75; z(beta-1)=-2249918785510186.00
+   T in [ 10, 44] (available stable range): beta = 1.230224 +/- 0.074719  C = 0.0559517  R2 = 0.89148
+                     N(44)=7; z(beta-delta_AC)=5.37; z(beta-1)=3.08
+   T in [ 20, 44] (available stable range): beta = 1.805368 +/- 0.084195  C = 0.00742637  R2 = 0.95236
+                     N(44)=7; z(beta-delta_AC)=11.60; z(beta-1)=9.57
+
+sigma0 = 0.50 : accepted roots = 1
+   T in [ 10,100]: beta = 0.000000 +/- nan  C = 1  R2 = nan
+                     N(100)=1; z(beta-delta_AC)=NA; z(beta-1)=NA
+   T in [ 20,100]: beta = 0.000000 +/- nan  C = 1  R2 = nan
+                     N(100)=1; z(beta-delta_AC)=NA; z(beta-1)=NA
+   T in [ 30,100]: beta = 0.000000 +/- nan  C = 1  R2 = nan
+                     N(100)=1; z(beta-delta_AC)=NA; z(beta-1)=NA
+   T in [ 50,100]: beta = 0.000000 +/- nan  C = 1  R2 = nan
+                     N(100)=1; z(beta-delta_AC)=NA; z(beta-1)=NA
+
+Primary cumulative count at sigma0=0.25 (accepted roots):
+   T:        10     20     30     40     50     60     70     80     90    100
+   N(T):      4     14     25     37     51     51     51     51     51     51
+
+Interpretation: compare beta to delta_AC=0.8289509287 (Fractal Weyl) and to 1
+(parabolic cusp enhancement).  Sensitivity to sigma0 and fit range is reported above.
+unstabilized candidates are excluded from every fit above.
+
+==============================================================================
+SECTION 3. H3B -- LARGE-p PRINCIPAL-FAMILY RESONANCES p in {17,19,23}
+==============================================================================
+Principal family irreps built explicitly by Round-29 principal_rep_full:
+k=1..(p-1)/2, dim p+1; k=(p-1)/2 is the quadratic principal series,
+reducible with spectrum equal to two copies of split-principal (dim (p+1)/2).
+Discovery grid: N=12, Re in [0.50,0.72] step 0.02, Im in [0,0.30] step 0.05.
+Every local minimum of min|1-lambda| is refined by Newton; each k keeps its
+rightmost root, then the largest-Re principal roots are refined at N=(32, 48, 64).
+
+Numerical-stability correction for p>=17: Round-29 K_EM=8 asymptotic
+Euler-Maclaurin terms scale like p^(2k-1); for p=23 they produce noise in
+Hsum. Diagnostic at p=23, k=8, s=0.567437, N=12:
+   K_EM=2: min|1-lambda| = 5.682e-06
+   K_EM=4: min|1-lambda| = 6.214e-06
+   K_EM=6: min|1-lambda| = 5.813e-06
+   K_EM=8: min|1-lambda| = 1.435e-04
+H3B therefore uses K_EM=4 (converged and smooth); H3A keeps K_EM=8.
+
+
+p=17: 8 principal-type irreps (dims [18]), unitarity err=2.3e-16, A^p=C^p err=1.9e-14
+   rho_k(delta_AC) at N=16: k1=0.233072, k2=0.199150, k3=0.211251, k4=0.211063, k5=0.207766, k6=0.187373, k7=0.195040, k8=0.201228
+   p=17 discovery Newton jobs: 13
+   p=17 k with a discovered root: 7/8
+   p=17 refining 3 top k values at N=(32, 48, 64)
+   p=17 refined principal-family leading roots (N=64):
+      k  family          dim   Re(sigma1)     Im(sigma1)     Delta_p      |s48-s64|  res      acc
+      3  principal       18    0.592527030   0.037101999   0.23642390   0.00e+00  3.3e-11  YES
+      1  principal       18    0.588173666   0.064413471   0.24077726   0.00e+00  9.1e-11  YES
+      7  principal       18    0.584648590   0.043259354   0.24430234   0.00e+00  2.9e-08  YES
+   p=17 stability/residual failures among refined top roots: 0/3
+   p=17 WORST: k=3 (principal, dim 18): sigma1 = 0.592527030+0.037101999j, Delta_17 = 0.236423899, |s48-s64|=0.00e+00
+
+p=19: 9 principal-type irreps (dims [20]), unitarity err=2.2e-16, A^p=C^p err=2.8e-14
+   rho_k(delta_AC) at N=16: k1=0.177150, k2=0.201389, k3=0.201287, k4=0.216996, k5=0.203751, k6=0.185513, k7=0.200071, k8=0.246505, k9=0.191548
+   p=19 discovery Newton jobs: 16
+   p=19 k with a discovered root: 9/9
+   p=19 refining 3 top k values at N=(32, 48, 64)
+   p=19 refined principal-family leading roots (N=64):
+      k  family          dim   Re(sigma1)     Im(sigma1)     Delta_p      |s48-s64|  res      acc
+      7  principal       20    0.596645757   0.026014128   0.23230517   0.00e+00  5.6e-09  YES
+      9  split-principal  20    0.589103042   0.035487567   0.23984789   0.00e+00  1.3e-10  YES
+      3  principal       20    0.582220206   0.055451458   0.24673072   0.00e+00  1.1e-09  YES
+   p=19 stability/residual failures among refined top roots: 0/3
+   p=19 WORST: k=7 (principal, dim 20): sigma1 = 0.596645757+0.026014128j, Delta_19 = 0.232305172, |s48-s64|=0.00e+00
+
+p=23: 11 principal-type irreps (dims [24]), unitarity err=2.2e-16, A^p=C^p err=1.3e-13
+   rho_k(delta_AC) at N=16: k1=0.200737, k2=0.187442, k3=0.214522, k4=0.175524, k5=0.181627, k6=0.218297, k7=0.212229, k8=0.222964, k9=0.180390, k10=0.191894, k11=0.198012
+   p=23 discovery Newton jobs: 21
+   p=23 k with a discovered root: 8/11
+   p=23 refining 3 top k values at N=(32, 48, 64)
+   p=23 refined principal-family leading roots (N=64):
+      k  family          dim   Re(sigma1)     Im(sigma1)     Delta_p      |s48-s64|  res      acc
+      7  principal       24    0.588708245   0.035485750   0.24024268   0.00e+00  2.5e-11  YES
+      8  principal       24    0.567436800  -0.000000000   0.26151413   0.00e+00  1.2e-07  YES
+      6  principal       24    0.565945903  -0.000000000   0.26300503   0.00e+00  1.1e-08  YES
+   p=23 stability/residual failures among refined top roots: 0/3
+   p=23 WORST: k=7 (principal, dim 24): sigma1 = 0.588708245+0.035485750j, Delta_23 = 0.240242683, |s48-s64|=0.00e+00
+
+Cross-prime summary of Delta_p = delta_AC - sigma1(p):
+   p    sigma1 (N64)                     Delta_p        |s48-s64|
+  17    +0.592527030 +0.037101999j    0.23642390   0.00e+00
+  19    +0.596645757 +0.026014128j    0.23230517   0.00e+00
+  23    +0.588708245 +0.035485750j    0.24024268   0.00e+00
+Round-29 values (p=5,7,11,13): Delta_p = 0.202106887, 0.234314870,
+0.235746694, 0.223647665 -> observed floor over p=5..23:
+   min Delta_p = 0.202106887, max Delta_p = 0.240242683
+
+==============================================================================
+SECTION 4. FALSIFICATION VERDICTS
+==============================================================================
+H3A:
+  * Accepted roots (stable 48->64) counted: 51 in Im in [0,100], Re in [0.25,delta_AC];
+    stability failures |s48-s64|>=1e-6: 90; residual failures: 8; missing: 0.
+  * Primary fit (sigma0=0.25, T in [20,100]): beta = 0.728307 +/- 0.040036 (R2=0.8073).
+    Fractal Weyl predicts beta=delta_AC=0.8289509287; parabolic cusp predicts beta=1.
+    z(beta-delta_AC)=-2.51, z(beta-1)=-6.79.
+  * Unstabilized roots are NEVER included in the fits above.
+
+H3B:
+  * Principal-family leading roots computed for p=17,19,23; all Delta_p
+    remain positive and in the same range as p=5..13; no drift toward 0
+    is observed.  Finite-p, finite-N evidence only; no uniform theorem proved.
+
+Runtime: 3604.2 s.  ~/lean and ~/newmath/lean untouched (read-only).
+==============================================================================
+Wrote /home/raver1975/newmath/experiments/round30_weyl_resonances.json
+==============================================================================

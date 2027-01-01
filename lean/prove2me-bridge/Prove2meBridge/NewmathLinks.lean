@@ -4,6 +4,7 @@ import Prove2meBridge.FractionalTorusHeatTraceShortest
 import Prove2meBridge.BinaryQuadraticForm
 import Prove2meBridge.BinaryQuadraticFormCard_automorphs
 import Prove2meBridge.BinaryQuadraticFormExistsUnique_reduced_and_finite
+import Prove2meBridge.FiniteAbelianPoleCancellation
 
 /-!
 # Newmath bridge corollaries
@@ -332,5 +333,30 @@ theorem gaussianPrimitiveCount_eq_mobiusSum (N : ℕ) :
     simp [and_assoc]
   rw [hfilter]
   simp
+
+/-! ## Finite abelian pole cancellation (Round 31 Track 2) -/
+
+/-- General finite abelian character orthogonality applied to any common pole
+residue `R`. -/
+theorem finite_abelian_character_pole_cancellation {G : Type*} [CommGroup G] [Fintype G]
+    (χ : G →* ℂˣ) (hχ : χ ≠ 1) (R : ℂ) :
+    (∑ g : G, (χ g : ℂ)) * R = 0 :=
+  FiniteAbelianPoleCancellation.character_pole_cancellation χ hχ R
+
+/-- The first nontrivial character of the biquadratic genus group
+`C_2 × C_2` kills the common residue. -/
+theorem biquadratic_chi1_pole_cancellation (R : ℂ) :
+    (∑ g : Multiplicative (ZMod 2 × ZMod 2),
+      (FiniteAbelianPoleCancellation.chiC2C2_1 g : ℂ)) * R = 0 :=
+  FiniteAbelianPoleCancellation.biquadratic_chi1_pole_cancellation R
+
+/-- Basic data of the two biquadratic genus models: discriminants `-84` and
+`-120`, each with four reduced primitive forms. -/
+theorem biquadratic_models_summary :
+    FiniteAbelianPoleCancellation.modelD84.discr = -84 ∧
+    FiniteAbelianPoleCancellation.modelD120.discr = -120 ∧
+    FiniteAbelianPoleCancellation.modelD84.forms.card = 4 ∧
+    FiniteAbelianPoleCancellation.modelD120.forms.card = 4 :=
+  FiniteAbelianPoleCancellation.biquadratic_models_summary
 
 end NewmathBridge

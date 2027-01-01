@@ -1,0 +1,216 @@
+==============================================================================
+ROUND 31 TRACK 4 (H4A): 3-APERTURE GENERATION-N=2 2D OPEN CAVITY
+vs MATCHED-TOTAL-WIDTH SINGLE APERTURE AND POLLICOTT-RUELLE GAPS
+==============================================================================
+
+[SECTION 0] EXACT GEOMETRY AND POLLICOTT-RUELLE REFERENCES
+------------------------------------------------------------------------------
+Cavity [0,1]^2, Neumann walls, apertures on y=1 into PML chimneys.
+Generation N=2 deleted Berggren B-gaps (exact rationals):
+  (1/5, 1/4) = (0.200000000, 0.250000000), width 1/20 = 0.050000000
+  (1/3, 1/2) = (0.333333333, 0.500000000), width 1/6 = 0.166666667
+  (3/5, 2/3) = (0.600000000, 0.666666667), width 1/15 = 0.066666667
+Total 3-aperture width = 1/20 + 1/6 + 1/15 = 17/60 = 0.283333333333
+Matched-total-width single-aperture control: width 17/60, centred 5/12:
+  [11/40, 67/120] = [0.275000000, 0.558333333]
+Single-aperture baseline (Round 30): w_B=1/6, [1/3,1/2]
+PARITY ASSERTIONS: 3-ap total width == matched single width == 17/60:
+  True
+Discretisation: cell-centred FV, K u = k^2 M u, M=diag(s_y),
+  s_y=1+i*sigma*((y-1)/d_pml)^2 in chimney; production N=48 dN=24 sigma=8.0 nk=30 nshifts=8 kmax=14.0;
+  convergence N=36 dN=18 sigma=6.0; matching tol 2%.
+Observables: G_lead=gamma_(2)-gamma_(1); G_max=max consecutive gamma gap;
+  G_max04=same restricted to gamma<=0.4.
+
+Pollicott-Ruelle references:
+  delta_AC (round29 JSON)              = 0.828950928654
+  rightmost nonleading Re(s) (p=1)    = 0.473439861640
+  Delta_ess (round29 JSON)            = 0.355511067013
+  Delta_ess recomputed                 = 0.355511067013 (diff 0.00e+00)
+  Delta_11 (principal, p=11)              = 0.235746694044
+  Delta_13 (principal, p=13)              = 0.223647665128
+  Delta_5 (principal, p=5)              = 0.202106887404
+  Delta_7 (principal, p=7)              = 0.234314870454
+  delta_AC - 1/2                      = 0.328950928654
+  Delta_AB (Round26 finite window)    = 0.28093411
+  Delta_AC (Round26 finite window)    = 0.45666
+  round31_weyl_resonances.json: NOT PRESENT at run time; Round 29 JSON is the sole PR source.
+  PR gap set for proximity tests (7 values): 0.202107, 0.223648, 0.234315, 0.235747, 0.280934, 0.355511, 0.456660
+  NOTE: a PR gap is a constant independent of cavity geometry, so Pearson/Spearman
+  between G_phys and a PR gap is undefined (zero variance).  We report (i) exact
+  relative proximity to every PR gap and (ii) Pearson/Spearman of G_phys against
+  aperture scale lambda separately for the 3-aperture and matched single-aperture families.
+
+[SECTION 1] SOLVER VALIDATION: CLOSED SQUARE + PASSIVITY
+------------------------------------------------------------------------------
+Closed Neumann square check (N=36): max rel err k^2 vs pi^2(m^2+n^2) = 0.00254
+  first 6 FD k^2: 9.8633 9.8633 19.7267 39.3783 39.3783 49.2416
+  exact      k^2: 9.8696 9.8696 19.7392 39.4784 39.4784 49.3480
+
+Time-domain energy audit (damped wave, N=36, dt=0.008, 2500 steps, sponge in chimney):
+  3-aperture:    E(t=2..20)=1654.6 1247.6 928.9 700.6 573.9 486.9 434.4 379.3 335.8 303.7
+                  monotone_decreasing=True, rate=0.09249, gamma_eff=0.04625
+  matched single: E(t=2..20)=1771.4 1427.4 1165.4 937.6 797.2 707.1 628.4 609.7 558.6 518.4
+                  monotone_decreasing=True, rate=0.06723, gamma_eff=0.03361
+  PASS (energy decreases monotonically in both): True
+
+[SECTION 2] PRIMARY CONFIGURATIONS (N48 production, N36 check)
+------------------------------------------------------------------------------
+
+--- A: 3-aperture Generation N=2 (B-gaps 1/20+1/6+1/15) ---
+  apertures = [0.200000, 0.250000], [0.333333, 0.500000], [0.600000, 0.666667]
+  total width = 0.283333333; aperture overlap N48 = 0.283333333 (N48 top cols=15)
+  N48: unknowns=2664, raw=19, positive-Im=0, 9.6 s
+  N36: unknowns=1494, raw=19, positive-Im=0, 3.8 s
+  matched within 2%: 19/19 N48 resonances; max |dk|/|k| = 2.194e-03
+  N48 converged gammas = 0.01900 0.01934 0.02365 0.03141 0.03933 0.04722 0.08236 0.09134 0.10099 0.18001 0.18181 0.25566 0.26556 0.29155 0.29252 0.30145 0.31929 0.36830 0.37666
+  metrics N48: G_lead=3.421915e-04, G_max=0.07901 between (0.10099,0.18001), G_max04=0.07901
+  metrics N36: G_lead=2.270359e-03, G_max=0.07407, G_max04=0.07407
+  N36/N48 G_max relative difference = 6.253%
+  nearest PR gap to G_max: Delta_5 (R29 principal p=5) = 0.202106887; abs diff = 0.123095; relative deviation = 60.91%
+    Delta_5 (R29 principal p=5)              0.202106887  G_max/PR=0.3909  rel dev=60.91%
+    Delta_13 (R29 principal p=13)            0.223647665  G_max/PR=0.3533  rel dev=64.67%
+    Delta_7 (R29 principal p=7)              0.234314870  G_max/PR=0.3372  rel dev=66.28%
+    Delta_11 (R29 principal p=11)            0.235746694  G_max/PR=0.3352  rel dev=66.48%
+    Delta_AB (R26 finite window)             0.280934110  G_max/PR=0.2812  rel dev=71.88%
+    Delta_ess (R29 H2A)                      0.355511067  G_max/PR=0.2222  rel dev=77.78%
+    Delta_AC (R26 finite window)             0.456660000  G_max/PR=0.1730  rel dev=82.70%
+  PML variation N36 (18,6)->(24,8): matched=19/19, max |dk|/|k|=2.683e-04, G_max 0.07407 -> 0.07407 (0.00%)
+  kmax=18 control N48: raw=34, G_max=0.66811 (x8.46), G_max04=0.06253 (20.9% change), G_lead=1.641037e-02
+  PASSIVITY: N48 resonances with Im k>0 = 0; N36 = 0
+
+--- B: matched single aperture w_tot=17/60 centred 5/12 ---
+  apertures = [0.275000, 0.558333]
+  total width = 0.283333333; aperture overlap N48 = 0.283333333 (N48 top cols=14)
+  N48: unknowns=2640, raw=23, positive-Im=0, 10.3 s
+  N36: unknowns=1512, raw=22, positive-Im=0, 3.1 s
+  matched within 2%: 19/23 N48 resonances; max |dk|/|k| = 1.199e-02
+  N48 converged gammas = 0.00019 0.00021 0.00024 0.00047 0.00146 0.03219 0.03449 0.04547 0.06218 0.09136 0.17692 0.19398 0.21879 0.22154 0.26920 0.28457 0.38142 0.42945 0.43531
+  metrics N48: G_lead=1.790265e-05, G_max=0.09685 between (0.28457,0.38142), G_max04=0.09685
+  metrics N36: G_lead=2.769841e-04, G_max=0.11194, G_max04=0.11194
+  N36/N48 G_max relative difference = 15.586%
+  nearest PR gap to G_max: Delta_5 (R29 principal p=5) = 0.202106887; abs diff = 0.105259; relative deviation = 52.08%
+    Delta_5 (R29 principal p=5)              0.202106887  G_max/PR=0.4792  rel dev=52.08%
+    Delta_13 (R29 principal p=13)            0.223647665  G_max/PR=0.4330  rel dev=56.70%
+    Delta_7 (R29 principal p=7)              0.234314870  G_max/PR=0.4133  rel dev=58.67%
+    Delta_11 (R29 principal p=11)            0.235746694  G_max/PR=0.4108  rel dev=58.92%
+    Delta_AB (R26 finite window)             0.280934110  G_max/PR=0.3447  rel dev=65.53%
+    Delta_ess (R29 H2A)                      0.355511067  G_max/PR=0.2724  rel dev=72.76%
+    Delta_AC (R26 finite window)             0.456660000  G_max/PR=0.2121  rel dev=78.79%
+  PML variation N36 (18,6)->(24,8): matched=19/22, max |dk|/|k|=6.732e-04, G_max 0.11194 -> 0.11164 (0.27%)
+  kmax=18 control N48: raw=34, G_max=1.18802 (x12.27), G_max04=0.09685 (0.0% change), G_lead=1.154092e-04
+  PASSIVITY: N48 resonances with Im k>0 = 0; N36 = 0
+
+--- C: single aperture w_B=1/6 [1/3,1/2] (Round-30 baseline) ---
+  apertures = [0.333333, 0.500000]
+  total width = 0.166666667; aperture overlap N48 = 0.166666667 (N48 top cols=8)
+  N48: unknowns=2496, raw=19, positive-Im=0, 9.1 s
+  N36: unknowns=1404, raw=19, positive-Im=0, 5.0 s
+  matched within 2%: 19/19 N48 resonances; max |dk|/|k| = 2.275e-03
+  N48 converged gammas = 0.00001 0.00003 0.00004 0.00015 0.00019 0.00029 0.00030 0.00817 0.02024 0.06414 0.10486 0.11640 0.11648 0.16195 0.16866 0.19354 0.19432 0.26279 0.30006
+  metrics N48: G_lead=1.845065e-05, G_max=0.06847 between (0.19432,0.26279), G_max04=0.06847
+  metrics N36: G_lead=1.515561e-05, G_max=0.06727, G_max04=0.06727
+  N36/N48 G_max relative difference = 1.748%
+  nearest PR gap to G_max: Delta_5 (R29 principal p=5) = 0.202106887; abs diff = 0.133640; relative deviation = 66.12%
+    Delta_5 (R29 principal p=5)              0.202106887  G_max/PR=0.3388  rel dev=66.12%
+    Delta_13 (R29 principal p=13)            0.223647665  G_max/PR=0.3061  rel dev=69.39%
+    Delta_7 (R29 principal p=7)              0.234314870  G_max/PR=0.2922  rel dev=70.78%
+    Delta_11 (R29 principal p=11)            0.235746694  G_max/PR=0.2904  rel dev=70.96%
+    Delta_AB (R26 finite window)             0.280934110  G_max/PR=0.2437  rel dev=75.63%
+    Delta_ess (R29 H2A)                      0.355511067  G_max/PR=0.1926  rel dev=80.74%
+    Delta_AC (R26 finite window)             0.456660000  G_max/PR=0.1499  rel dev=85.01%
+  PML variation N36 (18,6)->(24,8): matched=19/19, max |dk|/|k|=1.339e-04, G_max 0.06727 -> 0.06727 (0.00%)
+  kmax=18 control N48: raw=34, G_max=0.66598 (x9.73), G_max04=0.06158 (10.1% change), G_lead=9.881029e-06
+  PASSIVITY: N48 resonances with Im k>0 = 0; N36 = 0
+
+[CHECK] Round-30 N=48 single-aperture w_B=1/6 reproduction:
+  n_ref=19, n_got=19, max relative |dk|/|k| = 4.696e-13
+  Round30 G_max=0.06847, Round31 G_max=0.06847
+  PASS (<1e-5): YES
+
+[SECTION 3] SCALE SWEEP (N48 production + N36 convergence check)
+------------------------------------------------------------------------------
+Family S(lambda): 3 B-gaps scaled about their centres by lambda;
+Family C(lambda): single aperture width lambda*17/60 centred 5/12.
+Both families use identical production N=48 dN=24 sigma=8.0 nk=30 nshifts=8 and
+convergence N=36 dN=18 sigma=6.0; resonances accepted only if matched within 2%.
+lambda=0.60 (total width=0.170000):
+  3-ap           G_max=0.03007 G_max04=0.03007 G_lead=3.614e-03 n_matched=19/19 max|dk|/|k|=2.16e-03 N36/N48 diff=10.44%
+  matched single G_max=0.04948 G_max04=0.04948 G_lead=7.009e-05 n_matched=18/21 max|dk|/|k|=2.55e-03 N36/N48 diff=7.18%
+  shift S-C: G_max=-0.01941 (-39.23%)
+lambda=0.80 (total width=0.226667):
+  3-ap           G_max=0.06105 G_max04=0.06105 G_lead=4.300e-03 n_matched=19/19 max|dk|/|k|=2.95e-03 N36/N48 diff=18.32%
+  matched single G_max=0.07662 G_max04=0.07662 G_lead=1.130e-04 n_matched=20/23 max|dk|/|k|=1.17e-02 N36/N48 diff=9.68%
+  shift S-C: G_max=-0.01557 (-20.32%)
+lambda=1.00 (total width=0.283333):
+  3-ap           G_max=0.07901 G_max04=0.07901 G_lead=3.422e-04 n_matched=19/19 max|dk|/|k|=2.19e-03 N36/N48 diff=6.25%
+  matched single G_max=0.09685 G_max04=0.09685 G_lead=1.790e-05 n_matched=19/23 max|dk|/|k|=1.20e-02 N36/N48 diff=15.59%
+  shift S-C: G_max=-0.01784 (-18.42%)
+lambda=1.20 (total width=0.340000):
+  3-ap           G_max=0.08749 G_max04=0.07840 G_lead=3.033e-03 n_matched=19/21 max|dk|/|k|=2.99e-03 N36/N48 diff=11.49%
+  matched single G_max=0.06765 G_max04=0.06765 G_lead=3.474e-04 n_matched=19/22 max|dk|/|k|=4.40e-03 N36/N48 diff=23.84%
+  shift S-C: G_max=+0.01984 (+29.33%)
+lambda=1.40 (total width=0.396667):
+  3-ap           G_max=0.15790 G_max04=0.11475 G_lead=4.601e-03 n_matched=19/23 max|dk|/|k|=1.57e-02 N36/N48 diff=25.52%
+  matched single G_max=0.18750 G_max04=0.18750 G_lead=3.924e-05 n_matched=20/24 max|dk|/|k|=1.34e-02 N36/N48 diff=9.32%
+  shift S-C: G_max=-0.02959 (-15.78%)
+
+[CORRELATION] over 5 sweep scales (N48 converged):
+  G_max    3-ap vs lambda: Pearson r=+0.944026 (p=0.01576), Spearman rho=+1.000000 (p=1.404e-24)
+  G_max    single vs lambda: Pearson r=+0.780235 (p=0.1195), Spearman rho=+0.700000 (p=0.1881)
+  G_max    3-ap vs matched single: Pearson r=+0.939625 (p=0.01765), Spearman rho=+0.700000 (p=0.1881)
+  G_max04  3-ap vs lambda: Pearson r=+0.958602 (p=0.01005), Spearman rho=+0.900000 (p=0.03739)
+  G_max04  single vs lambda: Pearson r=+0.780235 (p=0.1195), Spearman rho=+0.700000 (p=0.1881)
+  G_max04  3-ap vs matched single: Pearson r=+0.885020 (p=0.04599), Spearman rho=+0.900000 (p=0.03739)
+  G_lead   3-ap vs lambda: Pearson r=+0.065764 (p=0.9163), Spearman rho=+0.200000 (p=0.7471)
+  G_lead   single vs lambda: Pearson r=+0.204749 (p=0.7411), Spearman rho=-0.100000 (p=0.8729)
+  G_lead   3-ap vs matched single: Pearson r=+0.123428 (p=0.8432), Spearman rho=+0.100000 (p=0.8729)
+
+Round-30 reference (7 single-aperture widths, N48):
+  G_max vs w_B: Pearson r=+0.959671 (p=0.0006138), Spearman rho=+0.964286 (p=0.0004541)
+  G_max04 vs w_B: Pearson r=+0.951128 (p=0.0009877), Spearman rho=+0.964286 (p=0.0004541)
+
+[SECTION 4] H4A EVALUATION: 3-APERTURE vs MATCHED SINGLE CONTROL
+------------------------------------------------------------------------------
+Primary N48 comparison:
+  geometry                                G_max    G_max04     G_lead  G_max_N36 grid diff%
+  A: 3-aperture Generation N=2 (B-ga    0.07901    0.07901  3.422e-04    0.07407      6.253
+  B: matched single aperture w_tot=1    0.09685    0.09685  1.790e-05    0.11194     15.586
+  C: single aperture w_B=1/6 [1/3,1/    0.06847    0.06847  1.845e-05    0.06727      1.748
+Decay-gap shift A(3-ap) - B(matched single): G_max = -0.01784 (-18.42%), G_max04 = -0.01784, G_lead = +3.243e-04
+Decay-gap shift A(3-ap) - C(single 1/6):     G_max = +0.01054 (+15.40%), G_max04 = +0.01054, G_lead = +3.237e-04
+
+Minimum relative deviation of G_max from any PR gap:
+  A 3-aperture:      60.9061%
+  B matched single:  52.0811%
+  C single w_B=1/6:  66.1232%
+
+Diffraction / finite-size stability metrics (A vs B):
+  N36->N48 G_max rel diff:      A 6.253%  vs  B 15.586%  -> A better: True
+  kmax 14->18 G_max factor:     A x8.46  vs  B x12.27  -> A better: True
+  kmax 14->18 G_max04 rel diff: A 20.9%  vs  B 0.0%  -> A better: False
+  PML (18,6)->(24,8) G_max diff:A 0.00%  vs  B 0.27%  -> A better: True
+  N36 matching rate:            A 19/19  vs  B 19/23
+
+H4A PRE-REGISTERED CRITERIA:
+  (i) multi-scale escape suppresses finite-size 2D diffraction artifacts:
+      requires A better than matched B on N36/N48 G_max diff, kmax drift, PML
+      drift -> SUPPORTED
+  (ii) multi-scale escape improves correspondence to PR spectrum:
+      requires min relative PR deviation(A) < (B) and < (C) -> NOT SUPPORTED
+  (iii) if either fails, H4A is FALSIFIED as stated -> FALSIFIED
+  NOTE: Pearson/Spearman between G_phys and a constant PR gap is undefined;
+  the sweep correlations above test how G_phys scales with aperture size,
+  and the proximity table tests whether it approaches a PR gap.
+
+[SECTION 5] MECHANISM / INTERPRETATION
+------------------------------------------------------------------------------
+At matched total aperture width 17/60, the 3-aperture boundary splits the
+escape into three ports of widths 1/20, 1/6, 1/15 on y=1: 0.050000, 0.166667, 0.066667.
+The two extra ports (1/20 and 1/15) are sub-cell at N36/N48 depending on
+alignment: N48 h=0.020833, so 1/20=2.40 cells, 1/6=8.00 cells, 1/15=3.20 cells;
+N36 h=0.027778: 1.80, 6.00, 2.40 cells.  The top-face flux weighting is exact in
+area but sub-cell aperture placement/field variation is not resolved.
+
+Wrote JSON to /home/raver1975/newmath/experiments/round31_cavity_3aperture_2d.json
+Total runtime: 202.0 s

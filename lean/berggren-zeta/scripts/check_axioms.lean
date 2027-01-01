@@ -129,3 +129,31 @@ import BerggrenZeta
 #print axioms BerggrenZeta.DihedralForestD71.chi7_sq_sum_zero
 #print axioms BerggrenZeta.DihedralForestD71.chi7_pow_seven
 #print axioms BerggrenZeta.DihedralForestD71.symmetricCharacterCombination_diagonal_zero
+
+-- Round 31 Track 2: quaternion norm forms Q0, Q1 for B_{11,infty}
+#print axioms BerggrenZeta.QuaternionX011.four_mul_Q0
+#print axioms BerggrenZeta.QuaternionX011.eight_mul_Q1
+#print axioms BerggrenZeta.QuaternionX011.Q0_eq_zero_iff
+#print axioms BerggrenZeta.QuaternionX011.Q1_eq_zero_iff
+#print axioms BerggrenZeta.QuaternionX011.Q0R_pos
+#print axioms BerggrenZeta.QuaternionX011.Q1R_pos
+#print axioms BerggrenZeta.QuaternionX011.Q0_pos_of_ne_zero
+#print axioms BerggrenZeta.QuaternionX011.Q1_pos_of_ne_zero
+#print axioms BerggrenZeta.QuaternionX011.eleven_mul_Q1_le
+#print axioms BerggrenZeta.QuaternionX011.Q0_coord_bounds_of_le_four
+#print axioms BerggrenZeta.QuaternionX011.Q1_coord_bounds_of_le_four
+#print axioms BerggrenZeta.QuaternionX011.repCount_Q0_1
+#print axioms BerggrenZeta.QuaternionX011.repCount_Q0_2
+#print axioms BerggrenZeta.QuaternionX011.repCount_Q0_3
+#print axioms BerggrenZeta.QuaternionX011.repCount_Q0_4
+#print axioms BerggrenZeta.QuaternionX011.repCount_Q1_1
+#print axioms BerggrenZeta.QuaternionX011.repCount_Q1_2
+#print axioms BerggrenZeta.QuaternionX011.repCount_Q1_3
+#print axioms BerggrenZeta.QuaternionX011.repCount_Q1_4
+#print axioms BerggrenZeta.QuaternionX011.thetaDiff_values
+#print axioms BerggrenZeta.QuaternionX011.normalizedDiff_values
+#print axioms BerggrenZeta.QuaternionX011.normalizedDiff_eq_f11Leading
+#print axioms BerggrenZeta.QuaternionX011.common_eisenstein_cancellation
+#print axioms BerggrenZeta.QuaternionX011.classChar2_sum_zero
+#print axioms BerggrenZeta.QuaternionX011.classResidue_zero
+#print axioms BerggrenZeta.QuaternionX011.shared_pole_residue_cancellation

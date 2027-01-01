@@ -1,0 +1,48 @@
+
+=== ROUND 30 TRACK 2: uint24 codec parity ===
+PASS - output reports exact 85900-byte tables 
+PASS - output reports expected SHA-256 match 
+PASS - independent codec table bytes == 85900 : 85900
+PASS - independent 100-vector codec roundtrip exact 
+PASS - Track2 report H2A per-24D Recall@10 0.3638 present 
+
+=== ROUND 30/31 TRACK 3: Weyl stability ===
+PASS - 51 accepted roots 
+PASS - all accepted have |s48-s64| < 1e-6 : max=7.094e-07
+PASS - 90 stability failures all have |s48-s64| >= 1e-6 : min=1.018e-06
+PASS - no stability failures accepted 
+PASS - 149 inside candidates, 51 accepted, 90 stability failures, 8 residual failures 
+PASS - accepted max Im < 50 
+PASS - Weyl [10,100] beta ≈ 0.996028 : 0.9960282890484266
+PASS - Weyl complete stable [10,49] beta ≈ 1.502629 : 1.5026292873671645
+PASS - Round30 and Round31 H3A accepted root Im values identical 
+PASS - BGS gaps p=17,19,23 positive and in [0.2,0.25] : {'17': 0.23642389854133594, '19': 0.23230517185141708, '23': 0.24024268320348963}
+PASS - BGS gaps equal between round30 and round31 JSON 
+PASS - runtime per prime present 
+
+=== ROUND 30 TRACK 4: S28 / f11 Hecke ===
+PASS - S28 output shows 0 Hecke violations 
+PASS - S28 determinant nonzero present 
+PASS - f11 eta identity exact n<=200 
+PASS - f11 Hecke 601 pairs 0 violations 
+PASS - independent f11 coefficients match printed first 15 : [1, -2, -1, 2, 1, 2, -2, 0, -2, -2, 1, -2, 4, 4, -1] vs [1, -2, -1, 2, 1, 2, -2, 0, -2, -2, 1, -2, 4, 4, -1]
+
+=== ROUND 30 TRACK 5: chirp deconvolution ===
+PASS - H5B two bands recovered <1.5% vs lossy : [0.2088, 0.0974]
+PASS - H5B verdict PASS present 
+PASS - OpenSCAD wall >=2.4mm check present 
+
+=== DUAL LEAN BUILD / AXIOMS ===
+PASS - berggren-zeta/InducedJumpMap.lean no forbidden tokens : []
+PASS - berggren-zeta lake build exit0 : Build completed successfully (8045 jobs).
+PASS - berggren-zeta check_axioms exit0 :  Quot.sound]
+PASS - berggren-zeta check_axioms no sorry/trustCompiler 
+PASS - berggren-zeta check_axioms standard axioms 
+PASS - prove2me-bridge/GenericPoleCancellation.lean no forbidden tokens : []
+PASS - prove2me-bridge lake build exit0 : Build completed successfully (8729 jobs).
+PASS - prove2me-bridge check_axioms exit0 : 'NewmathBridge.biquadratic_models_summary' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS - prove2me-bridge check_axioms no sorry/trustCompiler 
+PASS - prove2me-bridge check_axioms standard axioms 
+PASS - ~/lean git status clean 
+
+SUMMARY: 36 passed, 0 failed

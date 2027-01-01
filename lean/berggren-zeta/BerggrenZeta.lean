@@ -15,6 +15,7 @@ import BerggrenZeta.DihedralForestD71
 import BerggrenZeta.E8HarmonicDelta
 import BerggrenZeta.InducedJumpMap
 import BerggrenZeta.E8HarmonicTower
+import BerggrenZeta.QuaternionX011
 
 /-!
 # The Berggren-tree zeta function
@@ -100,4 +101,14 @@ identity is formalized here.
   `1 + 2 cos(2πj/7) + 2 cos(4πj/7) + 2 cos(6πj/7) = 0` for `j ∈ {1,2,3}`,
   and finite `C_7` character algebra (no analytic `L`-function identification or
   residue theorem claimed).
+-/
+
+/-! ### Round 31 additions
+
+* `BerggrenZeta.QuaternionX011`: explicit integral quaternary norm forms `Q0`,
+  `Q1` for the maximal order in `B_{11,∞}`, exact sum-of-squares positive
+  definiteness, exact representation counts at `n = 1,2,3,4`, the normalized
+  difference `(r_Q0 - r_Q1)/4 = (1,-2,-1,2)` matching the leading coefficients
+  of `f11 = η² η11²`, and the formal common-Eisenstein / `C_2`
+  pole-residue cancellation statement (no analytic Eisenstein theorem claimed).
 -/

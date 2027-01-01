@@ -306,3 +306,43 @@ with the three embeddings of LMFDB orbit `71.1.b.a` (dimension 3 over
 Lean and are stated as an analytic gap in the module docstring.  All Round-30
 declarations depend only on `[propext, Classical.choice, Quot.sound]`; no
 `sorry`, `admit`, `native_decide`, or new `axiom` occurs in the new module.
+
+## Round 31 Track 2 addition: quaternion norm forms `Q0`, `Q1` for `B_{11,∞}`
+
+`BerggrenZeta/QuaternionX011.lean` formalizes the finite/exact part of the
+Round-30 `H4B` calculation for the definite quaternion algebra
+`B = (-1,-11)` ramified at `{11, ∞}` (maximal order class number 2):
+
+- Explicit integral quaternary forms
+  `Q0 x1 x2 x3 x4 = x1²+x2²+3x3²+3x4²+x1x3+x2x4` and
+  `Q1 x1 x2 x3 x4 = 2x1²+4x2²+3x3²+2x4²+4x1x2+2x1x3+x1x4+5x2x3+3x2x4+2x3x4`,
+  with real versions `Q0R`, `Q1R`.
+- Exact sum-of-squares completions:
+  `four_mul_Q0 : 4 Q0 = (2x1+x3)² + (2x2+x4)² + 11x3² + 11x4²`,
+  `eight_mul_Q1 : 8 Q1 = (4x1+4x2+2x3+x4)² + (4x2+3x3+2x4)² + 11x3² + 11x4²`.
+  Positive definiteness follows: `Q0_nonneg`, `Q1_nonneg`, `Q0_eq_zero_iff`,
+  `Q1_eq_zero_iff`, `Q0_pos_of_ne_zero`, `Q1_pos_of_ne_zero`, and the real
+  versions `Q0R_pos`, `Q1R_pos`.
+- Exact representation counts in `{-2,-1,0,1,2}^4`, which contains all integer
+  representations for `n ≤ 4` by `Q0_coord_bounds_of_le_four` and
+  `Q1_coord_bounds_of_le_four` (the latter using the Schur-complement
+  certificate `eleven_mul_Q1_le : 11 x1² ≤ 12 Q1`, proved from
+  `92 (12 Q1 - 11 x1²) = 69A² + 3B² + 44C²`):
+  * `repCount_Q0_1..4 : r_Q0(1..4) = 4, 4, 8, 20`;
+  * `repCount_Q1_1..4 : r_Q1(1..4) = 0, 12, 12, 12`.
+- Normalized difference and `f11 = η²η(11)²`: `thetaDiff_values` gives
+  `r_Q0 - r_Q1 = (4,-8,-4,8)`, `normalizedDiff_values` gives
+  `(r_Q0 - r_Q1)/4 = (1,-2,-1,2)`, and `normalizedDiff_eq_f11Leading` matches
+  `f11Leading` (the first four `f11` coefficients `q - 2q² - q³ + 2q⁴`).
+- Formal common-Eisenstein/class-residue cancellation:
+  `common_eisenstein_cancellation`: `(E n + (8/5) f n) - (E n - (12/5) f n) = 4 f n`;
+  `classChar2`, `classChar2_sum_zero`, `classResidue`, `classResidue_zero`, and
+  `shared_pole_residue_cancellation : 1*R + (-1)*R = 0`.
+
+Honest scope: the analytic/modular statements are not formalized — no proof of
+theta-series modularity, of the Eisenstein decomposition
+`Θ_Q0 = E_2^(11) + (8/5) f11`, `Θ_Q1 = E_2^(11) - (12/5) f11`, of
+`Θ_Q0 - Θ_Q1 = 4 f11` for all `n`, or of a pole residue at `s = 1`. The
+common-term lemma is purely algebraic. `BerggrenZeta.lean` imports the module,
+and `scripts/check_axioms.lean` prints the axioms of all main declarations
+(standard axioms only, no `sorry`/`admit`/`native_decide`).

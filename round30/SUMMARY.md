@@ -1,9 +1,9 @@
-# Round 30 — summary (PART A: baseline, Lean Track 1, Tracks 2, 4, 5; Track 3 in progress)
+# Round 30 — summary (COMPLETE: baseline, Lean Track 1, Tracks 2, 3, 4, 5)
 
-**Date:** 2026-12-31. **Status:** Round 30A interim. The Track-3 agent (Fractal Weyl law
-`T≤100` and large-`p` BGS gap) is still running; its deliverables are not included yet.
-All files under `~/newmath/`; `~/lean` untouched (clean `git status`). Saved directive:
-`round30/directive.md`.
+**Date:** 2026-12-31. **Status:** Round 30 complete (Round 30A + Track 3). All files under
+`~/newmath/`; `~/lean` untouched (clean `git status`). Saved directive:
+`round30/directive.md`. Mandatory audit: `experiments/round30_audit.py` →
+`output_round30_audit.txt`: **36/36 checks pass**.
 
 ## 0. Headline box (completed items)
 
@@ -86,12 +86,46 @@ All files under `~/newmath/`; `~/lean` untouched (clean `git status`). Saved dir
    - OpenSCAD refined: wall 2.4 mm, 18.4 mm outer radius, two 6-hole flange couplers,
      20-vertex non-self-intersecting profile (Round29 had 12); no `openscad` binary so no
      STL render.
-6. **Track 3 (PENDING):** script `experiments/pythagorean_zeta_round30_weyl_bgs.py` is
-   running. At snapshot it had confirmed δ_AC at N=32/48/64, finished the 23,659-point
-   discovery grid for T≤100, found 220 candidates, and was refining at N=32,48,64. No
-   results are claimed here yet.
+6. **Track 3 (COMPLETE, 2026-12-31):** `experiments/pythagorean_zeta_round30_weyl_bgs.py`
+   → `experiments/output_round30_weyl_bgs.txt` (exit 0, runtime `3604.2 s`) and
+   `experiments/round30_weyl_resonances.json`; report
+   `round30/track3-weyl-bgs.md`.
+   - **H3A (T≤100, N=32/48/64):** 23,659-point N=16 discovery grid → 220 local minima
+     → 217 unique roots; 149 inside-strip candidates `Re∈[0.25,δ_AC]`, `0≤Im≤100`.
+     Exactly **51 accepted**; **90 fail `|s48−s64|<1e-6`** (all `Im>50`: 44 in
+     `[50,75]`, 46 in `[75,100]`), 8 fail residual `≤1e-6`, 0 missing. Unstabilized
+     roots were never included in Weyl fits. Accepted max `Im=49.885093`, max
+     `|s48−s64|=7.094e-07`; Round-29 H2A 25/25 roots reproduced to `2.109e-09`.
+   - **H3A Weyl fit:** range-dependent/undecided. `T∈[10,100]`: `β=0.996028±0.039009`
+     (`R²=0.87988`, 95% CI `[0.918518,1.073538]`); `T∈[20,100]`:
+     `β=0.728307±0.040036` (`R²=0.80728`, CI `[0.648618,0.807996]`); complete
+     stabilized range `T∈[10,49]`: `β=1.502629±0.021650` (`R²=0.99217`, CI
+     `[1.458801,1.546458]`). The [10,100] β≈1 is an artifact of the post-T≈50
+     rejection plateau; the complete stable range rejects both 0.829 and 1. H3A
+     fractal-Weyl/parabolic test is **not established** at N≤64.
+   - **H3B (p=17,19,23):** Round-29 `K_EM=8` is numerically unstable for p≥17
+     (Hsum diagnostic at p=23,k=8,N=12: K=2/4/6 give ~5.7–6.2e-6,
+     K=8 gives `1.435e-04`); H3B uses `K_EM=4`. Worst principal-type roots at
+     N=32/48/64: p=17 k=3 `σ1=0.592527030+0.037101999i`, `Δ17=0.236423899`;
+     p=19 k=7 `σ1=0.596645757+0.026014128i`, `Δ19=0.232305172`;
+     p=23 k=7 `σ1=0.588708245+0.035485750i`, `Δ23=0.240242683`. All have
+     `|s48−s64|=0` (residuals `3.3e-11`, `5.6e-09`, `2.5e-11`). Floor over p=5..23
+     remains `0.202106887` (p=5); no drift to 0 observed (finite-p evidence only).
+   - Per-prime H3B wall time: p=17 `67.1 s`, p=19 `81.1 s`, p=23 `150.2 s`.
+   - **Round 31 Track 1 reuses this exact computation** (no duplicate run):
+     `experiments/pythagorean_zeta_round31_weyl_bgs.py`,
+     `experiments/output_round31_weyl_bgs.txt`,
+     `experiments/round31_weyl_resonances.json` (adds 95% CI and per-prime runtime
+     fields), and `round31/weyl-bgs.md`.
 
-## 1. To be completed after Track 3 finishes
+## 1. Mandatory Round-30 audit and final status
 
-- Track-3 report, JSON atlas, mandatory `round30_audit.py`, final `SUMMARY.md`, README
-  update, and second commit/push.
+- `experiments/round30_audit.py` → `experiments/output_round30_audit.txt`: **36/36 PASS**.
+  Independently verifies: reused 85,900-byte uint24 codec parity and an independent
+  100-vector roundtrip; stability of all 51 accepted Weyl roots and exclusion of all 90
+  stability failures; p=17,19,23 BGS gaps and runtimes; S28 determinant/Hecke checks and
+  independent f11 eta-product coefficients; H5B chirp recovery <1.5%; optical TMM energy
+  conservation; dual Lean build (8045 berggren / 8729 bridge jobs) and standard axioms;
+  clean `~/lean`.
+- `round30/SUMMARY.md`, `ERRATA.md` §11, `paper/round30-addendum.md`, and README are
+  updated. Round 31 Track 1 reuses the Track-3 computation; see `round31/SUMMARY.md`.

@@ -22,6 +22,8 @@
 | 13 | `round27-addendum.md` | 100 | Round-27 results ledger | D=23/31/47 identifications and spectral tests, Ruelle/BGS phase diagram, Tunnell verification vs quadruple-shell falsification, 8D E8 P8 identity, Maass corrections, Lean CubicForestD23/19-20 bound. |
 | 14 | `round28-addendum.md` | 100 | Round-28 results ledger | Induced Ruelle, Lean D=47/E8 harmonic, E8 tower, LLM quantization, TMM fractal filter, Application 2/3 audits; see `round28/SUMMARY.md` and `ERRATA.md` §8. |
 | 15 | `round29-addendum.md` | 120 | Round-29 results ledger | Complex Ruelle atlas, D=71, 8D S24, uint24 codec/hybrid falsification, lossy acoustics/OpenSCAD/2D cavity, Prove2me bridge and access audit. |
+| 16 | `round30-addendum.md` | 59 | Round-30 completion ledger | Track 3 Weyl/BGS results, audit 36/36, full Round-30 status. |
+| 17 | `round31-addendum.md` | 85 | Round-31 results ledger | Weyl/BGS, Lean finite-abelian and X0(11), finite-energy GKP, 3-aperture cavity, audit 58/58. |
 | — | `short-paper.md` | 407 | Historical early draft (kept unchanged) | Early Round-2/3 short paper on Pythagorean tree zetas, imaginary quadratic class-group characters, and initial \(B_2\) observations. |
 | — | `quarter-scaled-zeros-paper.md` | 714 | Historical draft (kept unchanged) | Earlier standalone quarter-scaled-zeros paper; source draft for the main Round-17 synthesis. |
 | — | `explicit-formula-note.md` | 132 | Historical research note (kept unchanged) | Early explicit-formula note for primitive Pythagorean triangles by hypotenuse (\(\rho/2\) poles). |

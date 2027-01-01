@@ -1,0 +1,68 @@
+PASS - exists round31/weyl-bgs.md 
+PASS - exists round31/track3-gkp-loss.md 
+PASS - exists round31/track4-3aperture.md 
+PASS - exists round31/baseline-audit.md 
+PASS - exists round31/lean-track2.md 
+PASS - exists experiments/pythagorean_zeta_round31_weyl_bgs.py 
+PASS - exists experiments/output_round31_weyl_bgs.txt 
+PASS - exists experiments/round31_weyl_resonances.json 
+PASS - exists experiments/pythagorean_zeta_round31_gkp_lossy.py 
+PASS - exists experiments/output_round31_gkp_lossy.txt 
+PASS - exists experiments/round31_cavity_3aperture_2d.py 
+PASS - exists experiments/output_round31_cavity_3aperture_2d.txt 
+PASS - exists lean/prove2me-bridge/Prove2meBridge/FiniteAbelianPoleCancellation.lean 
+PASS - exists lean/berggren-zeta/BerggrenZeta/QuaternionX011.lean 
+
+=== TRACK 1: Weyl stability & p=17,19,23 BGS gaps ===
+PASS - delta_AC = 0.828950928653832 : 0.8289509286538317
+PASS - 51 accepted roots 
+PASS - all accepted |s48-s64| < 1e-6 : max=7.094e-07
+PASS - 90 stability failures all >= 1e-6 and excluded : min=1.018e-06
+PASS - 149 inside candidates / 8 residual failures 
+PASS - all stability failures have Im>50 
+PASS - Weyl [10,100] beta 0.996028 
+PASS - Weyl complete stable [10,49] beta 1.502629 : 1.5026292873671645
+PASS - Weyl CI fields present 
+PASS - p=17,19,23 gaps match reported values : {'17': 0.23642389854133594, '19': 0.23230517185141708, '23': 0.24024268320348963}
+PASS - p=17,19,23 gaps in [0.2,0.25] 
+PASS - runtime per prime p=17,19,23 present 
+PASS - Track1 output reports 51 accepted / 90 stability failures 
+
+=== TRACK 3: GKP CIs & f14/f15 ===
+PASS - 75 direct-MC rows parsed with N=200000 each : 75
+PASS - every direct-MC p lies in its Wilson CI and SE>=0 : []
+PASS - 75 IS rows with N_IS=200000 and CI : 75
+PASS - every IS p in CI, NIS=200000, ESS>0 
+PASS - threshold gamma_10 = 0.025019 with 4-batch CI [0.024506,0.025553] 
+PASS - E8 never reaches 10x advantage (max 1.6421) 
+PASS - H3A verdict falsified for E8 reported 
+PASS - f14 exact identity 6*f14 n<=30 
+PASS - f15 exact identity 4*f15 n<=30 
+PASS - f14/f15 Hecke 59 pairs 0 violations 
+PASS - independent f14 eta product matches printed 30 coefficients 
+PASS - independent f15 eta product matches printed 30 coefficients 
+PASS - independent Hecke multiplicativity f14 through n=30 
+PASS - independent Hecke multiplicativity f15 through n=30 
+
+=== TRACK 4: 3-aperture cavity ===
+PASS - parity assertions true 
+PASS - monotone energy decreasing both geometries 
+PASS - passivity: zero resonances with Im k>0 
+PASS - matched-width controls both 17/60 
+PASS - H4A falsification reported 
+PASS - Round30 w_B=1/6 reproduction <1e-5 
+
+=== LEAN DUAL BUILD / AXIOMS ===
+PASS - lean/prove2me-bridge/Prove2meBridge/FiniteAbelianPoleCancellation.lean no forbidden tokens : []
+PASS - lean/berggren-zeta/BerggrenZeta/QuaternionX011.lean no forbidden tokens : []
+PASS - berggren-zeta lake build exit0 : Build completed successfully (8045 jobs).
+PASS - berggren-zeta check_axioms exit0 :  Quot.sound]
+PASS - berggren-zeta check_axioms no sorryAx/trustCompiler 
+PASS - berggren-zeta check_axioms mentions standard axioms 
+PASS - prove2me-bridge lake build exit0 : Build completed successfully (8729 jobs).
+PASS - prove2me-bridge check_axioms exit0 : 'NewmathBridge.biquadratic_models_summary' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS - prove2me-bridge check_axioms no sorryAx/trustCompiler 
+PASS - prove2me-bridge check_axioms mentions standard axioms 
+PASS - ~/lean git status clean 
+
+SUMMARY: 58 passed, 0 failed
