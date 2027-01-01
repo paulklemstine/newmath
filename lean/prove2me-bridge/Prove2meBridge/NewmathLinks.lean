@@ -11,6 +11,8 @@ import Prove2meBridge.AffineCoboundaryInvariance
 import Prove2meBridge.MacWilliamsDualCertificate
 import Prove2meBridge.MacWilliams24DCertificate
 import Prove2meBridge.BottIndexUnitaryInvariance
+import Prove2meBridge.ArtinTraceFactorization
+import Prove2meBridge.FloquetUnitarySpectrum
 
 /-!
 # Newmath bridge corollaries
@@ -629,5 +631,25 @@ theorem bott_commutator_trace_invariant {n : Type*} [Fintype n] [DecidableEq n]
     Matrix.trace (BottIndexUnitaryInvariance.bottCommutator (W * UX * Wᴴ) (W * UY * Wᴴ)) =
       Matrix.trace (BottIndexUnitaryInvariance.bottCommutator UX UY) :=
   BottIndexUnitaryInvariance.bottCommutator_trace_conj_unitary W UX UY hW
+
+/-- Round 37: Artin residue concentration for `S₃` and `D₅`. -/
+theorem artin_S3_residue_concentration (R : ℂ) :
+    (∀ i : Fin 2, ArtinTraceFactorization.dimS3 i *
+      (∑ g : Fin 6, ArtinTraceFactorization.nontrivialS3 i g * R) = 0) ∧
+    (∑ g : Fin 6, ArtinTraceFactorization.chiRegS3 g * R) = (6 : ℂ) * R :=
+  ArtinTraceFactorization.S3_artin_residue_concentration R
+
+theorem artin_D5_residue_concentration (R : ℂ) :
+    (∀ i : Fin 3, ArtinTraceFactorization.dimD5 i *
+      (∑ g : Fin 10, ArtinTraceFactorization.nontrivialD5 i g * R) = 0) ∧
+    (∑ g : Fin 10, ArtinTraceFactorization.chiRegD5 g * R) = (10 : ℂ) * R :=
+  ArtinTraceFactorization.D5_artin_residue_concentration R
+
+/-- Round 37: Unitary Floquet eigenvalues lie on the unit circle (`‖λ‖ = 1`). -/
+theorem floquet_unitary_eigenvalue_unit_circle {n : Type*} [Fintype n] [DecidableEq n]
+    (UF : Matrix n n ℂ) (hUF : BottIndexUnitaryInvariance.IsUnitary UF)
+    {v : n → ℂ} (hv : v ≠ 0) {lam : ℂ} (heig : UF *ᵥ v = lam • v) :
+    ‖lam‖ = 1 :=
+  FloquetUnitarySpectrum.floquet_isUnitary_eigenvalue_norm_eq_one UF hUF hv heig
 
 end NewmathBridge

@@ -1,6 +1,13 @@
-# `newmath` Intermission Project: The Crown Jewels Compendium (Rounds 1–35)
+# `newmath` Intermission Project: The Crown Jewels Compendium (Rounds 1–37)
 
-**Date:** 2027-01-01 | **Verified Baseline:** Round 36 (`experiments/output_round36_audit.txt`: 49/49 PASS; `intermission/output_lean_inventory.txt`: **44 core Lean 4 modules, 0 sorrys, standard axioms only**).
+**Date:** 2027-01-01 | **Verified Baseline:** Round 37 (`experiments/output_round37_audit.txt`: 43/43 PASS; `intermission/output_lean_inventory.txt`: **47 core Lean 4 modules, 16,884 lines, 1,049 theorems/lemmas, 0 sorrys, standard axioms only** — **ALL 4 INTERMISSION CROSS-ERA BRIDGES COMPLETE!**).
+
+> **Round 37 Milestone Update (`round37/SUMMARY.md`):**
+> - **Intermission Bridge 4 Complete (`ArtinTraceFactorization.lean`):** Machine-verified regular-representation character decomposition and 100% trivial-representation residue concentration on $S_3$ and $D_5$, alongside `B2C2SpinorEulerFactor.lean` (rank-2 palindromic self-duality & explicit Lean refutation of the false $\tau(p)$ substitution) and `FloquetUnitarySpectrum.lean` ($U^\dagger U = I \implies |\lambda|=1$).
+> - **`[[72, 12, 6]]` Bivariate-Bicycle qLDPC + $E_8/\Lambda_{24}$ GKP:** Exact CSS orthogonality, `4.17×` bosonic mode-overhead reduction vs $d=5$ surface code at higher distance ($d=6>5$), `38/39` soft$\le$hard BP+OSD-0, all single-block fidelities beneath Lean-certified 8D/24D MacWilliams ceilings.
+> - **Higher-Genus Brandt–Ihara Graph RH ($N \in \{23, 29, 37\}$) & Mixed-Shell Genus-4 $J_8$:** Exact $3\times 3$ commuting Brandt matrices over $\mathbb{Q}(\sqrt{5})$, $\mathbb{Q}(\sqrt{2})$, and $\mathbb{Q}\times\mathbb{Q}$ (`max ||u|-p^{-1/2}| = 1.11e-16`), plus 9/9 exact $c_0 = 5{,}160{,}960$ divisibilities up to $\det(2T_4)=32$.
+> - **6-Prime $\mathrm{SL}_2\times\mathrm{SL}_2$ Super-Approximation ($p \le 19$) & Classical Lyapunov $\chi_{\mathrm{cl}}$:** Uniform floor $\Delta_p^{\mathrm{prod}} \in [0.1383, 0.1810]$ through $p = 17, 19$ (`diag_null = 4.44e-16`) and exact thermodynamic $\chi_{\mathrm{cl}}(\mathcal{W}_{\mathrm{no\text{-}run}}) = 1.69612602$ (`|FD-HF| = 5.82e-11`).
+> - **Open Dissipative Lindblad Floquet QED & EP Dimer:** Exact CPTP Lindblad evolution (`|tr rho - 1| <= 3.56e-15`), full-lattice physical EP negative ($\alpha=0.886$), tuned 2-mode Berggren EP dimer $\alpha = 0.500077$ (`377.55×` at $\epsilon=10^{-6}$).
 
 > **Round 36 Breakthrough Update (`round36/SUMMARY.md`):**
 > - **Cross-Era SQIsign Graph-RH Bridge (`BrandtIharaRamanujanBridge.lean` + `BrandtLevel15Commutativity.lean`):** Machine-certified Ihara Graph Riemann Hypothesis (`normSq u = p⁻¹`) for all **7** cuspidal Brandt eigenvalues across levels `11`, `14`, and `15`.

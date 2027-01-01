@@ -211,3 +211,21 @@ import Prove2meBridge.FiniteAbelianPoleCancellation
 #print axioms BottIndexUnitaryInvariance.bottCommutator_det_eq_one
 #print axioms NewmathBridge.macwilliams_24d_leech_fidelity_lt_three_tenths
 #print axioms NewmathBridge.bott_commutator_trace_invariant
+
+-- Round 37 Track 1: Artin trace factorization (S3, D5) & Floquet unitary spectrum
+#print axioms ArtinTraceFactorization.artin_residue_concentration
+#print axioms ArtinTraceFactorization.S3_regular_character_decomp
+#print axioms ArtinTraceFactorization.S3_nontrivial_orth
+#print axioms ArtinTraceFactorization.S3_artin_residue_concentration
+#print axioms ArtinTraceFactorization.phiC_sq_eq
+#print axioms ArtinTraceFactorization.D5_regular_character_decomp
+#print axioms ArtinTraceFactorization.D5_nontrivial_orth
+#print axioms ArtinTraceFactorization.D5_artin_residue_concentration
+#print axioms FloquetUnitarySpectrum.inner_mulVec_unitary
+#print axioms FloquetUnitarySpectrum.star_dotProduct_self_ne_zero
+#print axioms FloquetUnitarySpectrum.unitary_eigenvalue_normSq_eq_one
+#print axioms FloquetUnitarySpectrum.unitary_eigenvalue_norm_eq_one
+#print axioms FloquetUnitarySpectrum.floquet_isUnitary_eigenvalue_norm_eq_one
+#print axioms NewmathBridge.artin_S3_residue_concentration
+#print axioms NewmathBridge.artin_D5_residue_concentration
+#print axioms NewmathBridge.floquet_unitary_eigenvalue_unit_circle

@@ -393,3 +393,14 @@ import BerggrenZeta
 #print axioms BerggrenZeta.BrandtIharaRamanujanBridge.trivial_eisenstein_factor
 #print axioms BerggrenZeta.BrandtIharaRamanujanBridge.trivial_eisenstein_breaks_RH
 #print axioms BerggrenZeta.BrandtIharaRamanujanBridge.brandt_trilogy_graph_RH
+
+-- Round 37 Track 1: B2 ~= C2 Saito-Kurokawa spinor Euler factor & palindromic symmetry
+#print axioms BerggrenZeta.B2C2SpinorEulerFactor.spinorEuler_expand
+#print axioms BerggrenZeta.B2C2SpinorEulerFactor.spinorEuler_palindromic
+#print axioms BerggrenZeta.B2C2SpinorEulerFactor.spinorEuler_zero
+#print axioms BerggrenZeta.B2C2SpinorEulerFactor.chi12_hecke_2
+#print axioms BerggrenZeta.B2C2SpinorEulerFactor.chi12_hecke_3
+#print axioms BerggrenZeta.B2C2SpinorEulerFactor.chi12_hecke_5
+#print axioms BerggrenZeta.B2C2SpinorEulerFactor.f22_ramanujan_2_3_5
+#print axioms BerggrenZeta.B2C2SpinorEulerFactor.tau_substitution_values
+#print axioms BerggrenZeta.B2C2SpinorEulerFactor.chi12_hecke_ne_tau_substitution
