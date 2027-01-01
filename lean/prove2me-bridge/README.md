@@ -119,7 +119,7 @@ lake build
 lake env lean scripts/check_axioms.lean
 ```
 
-All 93 checked declarations (including the Round 32 additions) depend only on
+All 117 checked declarations (including the Round 33 additions) depend only on
 the standard axioms `[propext, Classical.choice, Quot.sound]` (or a subset).
 
 ## Round 32 Track 2 addition: non-abelian trace cancellation
@@ -153,3 +153,43 @@ finite-abelian character orthogonality to arbitrary finite non-abelian groups:
 All checked declarations in both projects depend only on the standard axioms
 `[propext, Classical.choice, Quot.sound]` (or a subset); no `sorry`, `admit`,
 `native_decide` or new `axiom` occurs in any Round 32 module.
+
+## Round 33 Track 2 addition: Siegel Gram invariance and even-lattice diagonals
+
+`Prove2meBridge/SiegelGramInvariance.lean` defines, for `v1 v2 : Fin d → ℝ`,
+the real inner product `dotR`, squared norm `normSqR`, explicit entries
+`gram11`, `gram12`, `gram21`, `gram22`, and the `2 × 2` Gram matrix
+`gramMatrix v1 v2 = [[v1·v1, v1·v2], [v2·v1, v2·v2]]`.  It proves:
+
+- **Cauchy–Schwarz and PSD**
+  * `cauchy_schwarz_sq : (dotR v w)^2 ≤ normSqR v * normSqR w`;
+  * `det_gramMatrix_eq : (gramMatrix v1 v2).det = normSqR v1 * normSqR v2 - (dotR v1 v2)^2`;
+  * `gram11_mul_gram22_sub_gram12_sq_nonneg : 0 ≤ gram11 * gram22 - gram12²`;
+  * `det_gramMatrix_nonneg : 0 ≤ (gramMatrix v1 v2).det`;
+  * `dotProduct_gramMatrix_mulVec : star x ⬝ᵥ (gramMatrix v1 v2 *ᵥ x) = ∑ i, (x 0 * v1 i + x 1 * v2 i)^2`;
+  * `gramMatrix_isHermitian`, `gramMatrix_posSemidef`.
+- **Unimodular `GL₂(ℤ)` invariance**
+  * `liftInt2` (entrywise real lift), `det_liftInt2 : (liftInt2 U).det = (U.det : ℝ)`;
+  * `det_conj_transpose_mul : det (Uᵀ T U) = det T * (det U)²`;
+  * `det_conj_transpose_mul_eq_of_det_pm_one : det U = ±1 → det (Uᵀ T U) = det T`.
+- **Even-lattice Gram diagonals**
+  * `even_sq_sub_self`, `dotInt_self_parity : Even (dotInt v v) ↔ Even (∑ i, v i)`;
+  * `gramInt`, `IsEvenLattice L := ∀ v ∈ L, Even (dotInt v v)`;
+  * `evenLattice_gramInt_diag_even`: both diagonal entries of `gramInt v1 v2`
+    are even when `v1, v2 ∈ L` for an even lattice `L`;
+  * `qformInt`, `even_qform_gram_diag_even`: if `qformInt G v` is even for every
+    `v : Fin n → ℤ`, then every diagonal entry `G i i` is even;
+  * `toRealVec`, `dotR_toRealVec`, `gramMatrix_toRealVec_eq_map_gramInt`,
+    `evenLattice_realGram_diagonal_even`: for an even integer lattice, the real
+    Gram diagonals are `2 m` for integers `m`.
+
+`Prove2meBridge/NewmathLinks.lean` re-exports `siegel_cauchy_schwarz_sq`,
+`siegel_gram_posSemidef`, `siegel_gram_det_nonneg`, `siegel_gram_det_conj`,
+`siegel_gram_det_unimodular`, `siegel_evenLattice_gramInt_diag_even`,
+`siegel_even_qform_gram_diag_even`, and
+`siegel_evenLattice_realGram_diagonal_even`.
+
+Honest scope: finite-dimensional linear algebra over `ℝ`/`ℤ` only; the even
+lattice condition is the defining predicate `∀ v ∈ L, Even (dotInt v v)` (or
+`∀ v, Even (qformInt G v)` for the Gram-form version), and no classification
+of even lattices or root systems is claimed.

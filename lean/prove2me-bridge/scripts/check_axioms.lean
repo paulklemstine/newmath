@@ -99,3 +99,29 @@ import Prove2meBridge.FiniteAbelianPoleCancellation
 #print axioms NewmathBridge.s3_group_average_eq_zero
 #print axioms NewmathBridge.s3_trace_sum_zero
 #print axioms NewmathBridge.s3_trace_mul_residue_zero
+
+-- Round 33 Track 2: Siegel Gram matrix invariance and even-lattice diagonals
+#print axioms SiegelGramInvariance.cauchy_schwarz_sq
+#print axioms SiegelGramInvariance.gramMatrix_symm
+#print axioms SiegelGramInvariance.det_gramMatrix_eq
+#print axioms SiegelGramInvariance.gram11_mul_gram22_sub_gram12_sq_nonneg
+#print axioms SiegelGramInvariance.det_gramMatrix_nonneg
+#print axioms SiegelGramInvariance.gramMatrix_isHermitian
+#print axioms SiegelGramInvariance.dotProduct_gramMatrix_mulVec
+#print axioms SiegelGramInvariance.gramMatrix_posSemidef
+#print axioms SiegelGramInvariance.det_liftInt2
+#print axioms SiegelGramInvariance.det_conj_transpose_mul
+#print axioms SiegelGramInvariance.det_conj_transpose_mul_eq_of_det_pm_one
+#print axioms SiegelGramInvariance.even_sq_sub_self
+#print axioms SiegelGramInvariance.dotInt_self_parity
+#print axioms SiegelGramInvariance.evenLattice_gramInt_diag_even
+#print axioms SiegelGramInvariance.even_qform_gram_diag_even
+#print axioms SiegelGramInvariance.evenLattice_realGram_diagonal_even
+#print axioms NewmathBridge.siegel_cauchy_schwarz_sq
+#print axioms NewmathBridge.siegel_gram_posSemidef
+#print axioms NewmathBridge.siegel_gram_det_nonneg
+#print axioms NewmathBridge.siegel_gram_det_conj
+#print axioms NewmathBridge.siegel_gram_det_unimodular
+#print axioms NewmathBridge.siegel_evenLattice_gramInt_diag_even
+#print axioms NewmathBridge.siegel_even_qform_gram_diag_even
+#print axioms NewmathBridge.siegel_evenLattice_realGram_diagonal_even

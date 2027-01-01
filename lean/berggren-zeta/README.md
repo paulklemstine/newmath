@@ -419,3 +419,79 @@ ladder:
   Links to `E8HarmonicDelta.lean` and to `FractionalTorusHeatTraceShortest.lean`
   / `NewmathLinks.E8Lattice` in the separate `prove2me-bridge` project are
   documented in the module docstring.
+
+## Round 33 Track 2 additions: `QuaternionX015` and `QuaternionNormBounds`
+
+`BerggrenZeta/QuaternionX015.lean` formalizes the finite/exact part of the
+level-15 Eichler-order calculation (`B = (-1,-3)` ramified at `{3, ∞}`,
+`O_15` of level `5`, reduced discriminant `15`, class number `2`):
+
+- Exact LLL-reduced integral quaternary forms from
+  `experiments/output_round31_gkp_lossy.txt` lines 303–320:
+  * `Q15_0 = Q0 x1 x2 x3 x4 := x1² + x2² + 4x3² + 4x4² + x1*x4 - x2*x3`
+    (principal class);
+  * `Q15_1 = Q1 x1 x2 x3 x4 := 2x1² + 2x2² + 2x3² + 2x4² - x1*x2 + x3*x4`
+    (nonprincipal class).
+  Real versions `Q0R`, `Q1R` have the same formulas over `ℝ`.
+- Exact sum-of-squares completions:
+  * `four_mul_Q0 : 4 Q0 = (2x1+x4)² + (2x2-x3)² + 15x3² + 15x4²`;
+  * `eight_mul_Q1 : 8 Q1 = (4x1-x2)² + 15x2² + (4x3+x4)² + 15x4²`.
+  Positive definiteness follows: `Q0_nonneg`, `Q1_nonneg`, `Q0R_nonneg`,
+  `Q1R_nonneg`, `Q0_eq_zero_iff`, `Q1_eq_zero_iff`, `Q0R_pos`, `Q1R_pos`,
+  `Q0_pos_of_ne_zero`, `Q1_pos_of_ne_zero`.
+- Completeness of the box `{-2,-1,0,1,2}^4` for `n ≤ 4`:
+  `Q0_coord_bounds_of_le_four`, `Q1_coord_bounds_of_le_four`; exact counts
+  in that box:
+  * `repCount_Q0_1..4 : r_Q0(1..4) = 4, 4, 0, 12`;
+  * `repCount_Q1_1..4 : r_Q1(1..4) = 0, 8, 4, 16`.
+- Difference and `f15 = η(τ)η(3τ)η(5τ)η(15τ)`:
+  * `thetaDiff_values : (r_Q0 - r_Q1)(1..4) = (4,-4,-4,-4)`;
+  * `thetaDiff_eq_four_mul_f15Leading` with `f15Leading = (1,-1,-1,-1,0,...)`;
+  * `normalizedDiff_values : ((r_Q0 - r_Q1)/4)(1..4) = (1,-1,-1,-1)`;
+  * `normalizedDiff_eq_f15Leading`.
+- Formal common-Eisenstein / `C_2` residue cancellation:
+  `common_eisenstein_cancellation : (E n + 2 f n) - (E n - 2 f n) = 4 f n`,
+  `classChar2`, `classChar2_sum_zero`, `classResidue`, `classResidue_zero`,
+  `shared_pole_residue_cancellation : 1*R + (-1)*R = 0`.
+
+Honest scope: analytic modularity, the all-`n` identity
+`Θ(Q15_0) - Θ(Q15_1) = 4 f15`, the Eisenstein decomposition
+`Θ(Q15_0) = E15 + 2 f15`, `Θ(Q15_1) = E15 - 2 f15`, and pole residues are
+not formalized; only the finite algebra/enumeration is proved.
+
+`BerggrenZeta/QuaternionNormBounds.lean` adds exact integer lattice reduction
+and Cauchy–Schwarz bounds:
+
+- `cauchy_schwarz_sq : (dotZ x y)^2 ≤ sqNormZ x * sqNormZ y` for
+  `x y : Fin n → ℤ` (via `Finset.sum_mul_sq_le_sq_mul_sq`).
+- Symmetric Gram forms `bilin G x y = x ⬝ᵥ (G *ᵥ y)`,
+  `qform G x = bilin G x x`, `normSq_eq_qform` (agreement with
+  `SymplecticHermiteLadder.normSq`), `bilin_swap`, `qform_add`, `qform_sub`,
+  and the reduction-step inequalities:
+  * `reduction_step_le : qform G y ≤ 2 * bilin G x y → qform G (x - y) ≤ qform G x`;
+  * `qform_subScaled` and `reduction_step_mul_le` for `x - k y`.
+  * `gramD4_symmetric`, `gramD4_reduction_step` instantiate these on
+    `SymplecticHermiteLadder.gramD4`.
+- Integral Gram matrices `gram4Q0`, `gram8Q1` with
+  `qform_gram4Q0 : qform gram4Q0 x = 4 * Q15_0 x` and
+  `qform_gram8Q1 : qform gram8Q1 x = 8 * Q15_1 x`, symmetry lemmas
+  `gram4Q0_symmetric`, `gram8Q1_symmetric`, reduction steps
+  `gram4Q0_reduction_step`, `gram8Q1_reduction_step`, and nonnegativity
+  `qform_gram4Q0_nonneg`, `qform_gram8Q1_nonneg`.
+- Explicit division-free coordinate bounds:
+  * `Q15_0_coord_sq_bounds : 15 x1², 15 x2² ≤ 16 Q15_0` and
+    `15 x3², 15 x4² ≤ 4 Q15_0`;
+  * `Q15_1_coord_sq_bounds : 15 xi² ≤ 8 Q15_1` for all `i`;
+  * `Q15_0_coord_sq_le_of_le`, `Q15_1_coord_sq_le_of_le` for arbitrary
+    `N` with `Q ≤ N`;
+  * `Q15_0_coord_abs_le_of_le_four : |x1|,|x2| ≤ 2, |x3|,|x4| ≤ 1`;
+  * `Q15_1_coord_abs_le_of_le_four : |xi| ≤ 1` for all four coordinates;
+  * division-free helpers `abs_le_two_of_fifteen_mul_sq_le_sixtyfour`,
+    `abs_le_one_of_fifteen_mul_sq_le_thirtytwo`,
+    `abs_le_one_of_fifteen_mul_sq_le_sixteen`.
+
+Honest scope / SQIsign relevance: the module proves exact integer norm
+reduction and coordinate-box bounds relevant to quaternion-order lattice
+arithmetic in isogeny-based cryptography (SQIsign); it does not formalize
+SQIsign or any cryptographic security claim. `BerggrenZeta.lean` imports both
+modules and `scripts/check_axioms.lean` checks all new declarations.

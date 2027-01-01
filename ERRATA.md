@@ -408,3 +408,84 @@ This file records known corrections that override earlier drafts in this reposit
   75.82–98.19%; no stabilization/convergence. Closed-cavity residual 6.16e-15; Round31
   FD-PML 19/19 seeds (median rel diff 1.805e-3).
 - **Mandatory audit round32_audit.py:** 71/71 PASS (output_round32_audit.txt).
+
+
+## 16. Round 33 corrections, falsifications and new results
+
+- **Track 5 (H5A falsified — cavity-QED null result):** reduced non-Hermitian
+  Hamiltonian `H_tot(g)=[[H_AA, gB],[gB^T, diag(omega_m-300-i gamma_m/2)]]` on
+  periodic Aubry-Andre chains `L_e=64,128` (`lambda=0.5`, `alpha=(sqrt5-1)/2`),
+  `M=8` top longest-lived modes from `round32_semiclassical_poles.json` band
+  `k_center=300` (3ap `n_found=29`, single `n_found=27`; top-8 mean gamma
+  `0.071025697016` vs `0.054456587864`, ratio `1.304263`; mean omega difference
+  `-0.052229996571`). A delocalized-to-multifractal crossover exists with `g`
+  (`IPR_128` `0.018536830 -> 0.092087`, `D2_scale` `1.186420775 -> 0.451463`,
+  `IPR_64` `0.042187492 -> 0.125923`), but the 3-aperture cavity does **not**
+  shift it cleanly: vs matched 17/60 single max |shift| is `IPR64=3.377%`,
+  `IPR128=5.317%` (only point >=5%, at `g=0.50`), `D2_scale=4.169%`,
+  `D2box64=1.553%`, `D2box128=1.067%`; all `D2_scale` shifts are positive
+  (3-aperture is slightly *less* multifractal), while `IPR128` shifts are negative.
+  Vs uniform decay-rate null (same mean) max |shift| is `0.527% / 0.492% /
+  1.247% / 0.082% / 0.053%`; vs permuted-gamma null `0.454% / 0.518% / 0.998% /
+  0.125% / 0.018%`. Crossover location `g_half(D2_scale)`: 3ap `0.451617`, single
+  `0.433259` (+4.237%), 3ap uniform null `0.452902` (-0.284%). Literal
+  "all points <5% vs both controls" fails at the single point `IPR128(g=0.50) =
+  -5.317%`; no systematic/clean shift exists and the randomized-decay null is
+  <1.25% everywhere, so H5A is reported NEGATIVE rather than as a cavity-induced
+  multifractal switch.
+- **Track 5 mandatory audit:** exact Hermiticity residuals `0.000e+00` (H_AA,
+  `H_tot(gamma=0)`, and anti-Hermitian part matches `-i diag(0,gamma)`); Lindblad
+  trace preservation max `1.110e-16` over the operator basis, random-state trace
+  change `2.781e-17`, `gamma=0` Hermiticity-preservation residual `0.000e+00`,
+  explicit `M=8` identity residuals `6.939e-18` (3ap) and `1.505e-36` (single);
+  null-control mean gamma preserved to `0.000e+00`. Full details in
+  `round33/track5-cavity-qed.md`, script
+  `experiments/round33_cavity_qed_berggren.py`, output
+  `experiments/output_round33_cavity_qed_berggren.txt`, atlas
+  `experiments/round33_cavity_qed_berggren.json`.
+- **Round 33 baseline audit (`round33/baseline-audit.md`, 95/95 checks):** confirms
+  `Z_T(2)=0.056840309066158...`; `D=5` difference not entire; `δ_AC=0.8289509287±2e-9`
+  (not 0.703; Lean only upper bound ≤19/20); `W_no-run` zero cusp only for SFT limit set;
+  **Saito–Kurokawa error:** `χ12` is SK lift of weight-22 `f22=E4*E6*Δ`
+  (`a2=-288,a3=-128844`), so `λ_χ12(T(p))=a_p(f22)+p^10+p^11` → `2784,107352`; directive
+  `τ(p)+p^10+p^11` gives `3048,236448` and is false. `SK(Δ)` would have odd weight 7.
+  Niemeier `E8^3,D24+,D12^2,Λ24` root counts `720,1104,528,0`: no pairwise genus1
+  isospectral pair. `P8` zonal root value `103680` vs theta shell coefficient `24,883,200`.
+  `M_B` determinant −1, so use `GL2⋉Z²` or omit B. Track5 top-8 modes span few of 11 bands,
+  mean γ≈0.0138 vs global 0.3188.
+- **Track 1 (MacWilliams LP, `round33/track1-macwilliams-gkp.md`):**
+  kernel `K=exp(-Δ²r²)exp(-r²/(2σ²))` expanded in 8D radial Laguerre `L_k^{(3)}`
+  (error 2.22e-16; Fourier vs Bessel 1.27e-14); LP primal-dual gap ≤2.723e-9 (<1e-8),
+  continuous dual violation 5.55e-17; across 20 grid points Δ∈{.15,.20,.25,.30},
+  σ∈{.15,...,.35}, F_LP≥F_E8 everywhere; min gap 1.0889256e-3 at (.15,.15), relative gap
+  0.11% low noise to 25.4% at (.30,.35), larger-Δ gap dominated by literal-kernel vs
+  Round31 envelope difference. Scope: GKP lattice codes/volume-1 fundamental domains,
+  not full non-lattice MacWilliams LP.
+- **Track 2 Lean:** `QuaternionX015.lean` counts Q15_0=(4,4,0,12),
+  Q15_1=(0,8,4,16), thetaDiff=(4,-4,-4,-4)=4f15, normalized=(1,-1,-1,-1);
+  `QuaternionNormBounds.lean` Cauchy–Schwarz/reduction/box bounds;
+  `SiegelGramInvariance.lean` 2x2 Gram PSD/det GL2(Z)-invariance/even diagonal.
+  Builds 8049/8731 jobs; axioms 246/117 declarations standard only.
+- **Track 3 (affine/Faure, `round33/track3-affine-faure.md`):**
+  affine gaps Δ5=0.105806179622, Δ7=0.131128591636, Δ11=0.171061377515,
+  Δ13=0.172104979129 (all winners N=24/32/40 stable, max |s32−s40|=7.775e-15).
+  Coboundary null control passes exactly (Δ_null=0 in 12/12, residual ≤7.33e-15).
+  Literal fixed-ξ scalar twist fails null control (Δ_lit=0.0044–0.0213); gauge-covariant
+  block operator required. **H3B falsified:** W_AC has cleaner vertical band gap
+  (max empty Re strip 0.344636357 vs 0.024150428 for W_no_run; normalized 0.415750 vs
+  0.060668).
+- **Track 4 (genus-2 Narain, `round33/track4-genus2-narain.md`):**
+  exact genus2 coefficients for 29 PSD T with 0≤a,c≤2 across E8^3,D24+,D12^2,Λ24,D16++E8;
+  root counts 720,1104,528,0,720; no pairwise isospectral pair among four named lattices;
+  extended pair E8^3/D16++E8 isospectral and genus2 difference 0. Nonzero χ12 extractions:
+  `15Θ_D24+−23Θ_E8^3+8Θ_Λ24=529920χ12`, `11Θ_E8^3−15Θ_D12^2+4Θ_Λ24=126720χ12`.
+  SK audit: λχ12(T2)=2784, T3=107352; correct formula `a_p(E4E6Δ)+p^11+p^10`. H4B:
+  Leech min det(2T)=12 at T=(2,±2,2), r=904,176,000; rootful min3 at T=(1,±1,1);
+  bound `det(2T)≥3(μ/2)^2`; not det16 at T=2I.
+- **Track 5 (Cavity QED):** see prior bullet.
+- **Mandatory Round-33 audit (`experiments/round33_audit.py` →
+  `experiments/output_round33_audit.txt`): 70/70 checks PASS.**
+- **Lean dual build/axiom audit:** `lean/berggren-zeta` 22 modules (8049 jobs),
+  `lean/prove2me-bridge` 12 modules (8731 jobs); both `check_axioms.lean` exit0,
+  standard axioms only (`[propext, Classical.choice, Quot.sound]`); no `sorry`/`admit`/
+  `native_decide` in new files; `~/lean` git status clean.

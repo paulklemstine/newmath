@@ -1,0 +1,275 @@
+==============================================================================
+ROUND 33 / TRACK 3 -- AFFINE SL2(Z) semidirect Z^2 SUPER-APPROXIMATION
+                      & FAURE VERTICAL BAND SEPARATION
+==============================================================================
+Script: experiments/pythagorean_zeta_round33_affine_faure.py
+Command: python3 pythagorean_zeta_round33_affine_faure.py > output_round33_affine_faure.txt
+Read-only outside ~/newmath; ~/lean and ~/newmath/lean untouched.
+Date: 2026-12-31. Python 3.12.3, numpy 2.5.2, workers=8 (BLAS threads=1).
+
+==============================================================================
+SECTION 0. EXACT AFFINE LIFT SETUP AND DEFINITIONS
+==============================================================================
+Generators (column vectors, M v):
+  M_A = [[2,-1],[1,0]]  det=+1  F_A(u)=1/(2-u)
+  M_B = [[2,1],[1,0]]   det=-1  F_B(u)=1/(2+u)
+  M_C = [[1,2],[0,1]]   det=+1  F_C(u)=u/(1+2u)
+Affine action (M,t): v -> M v + t on Z^2; composition law
+  (M1,t1)(M2,t2) = (M1 M2, t1 + M1 t2).
+Non-degenerate translation choice: t_A=(1, 0), t_C=(0, 1) (t_B=(1, 1)).
+W_no_run blocks (m,n) in {1,2}^2 are w=A^n C^m with F_w=F_{A^n} o F_{C^m},
+  M_w=M_A^n M_C^m,  t_w=t_{A^n}+M_A^n t_{C^m}.
+Coboundary null control: v0=(1, 2), t_g^null=(M_g-I)v0.
+  t_A^null=(-1, -1), t_C^null=(4, 0), t_B^null=(3, -1).
+
+Block table (exact integer M_w, t_w for main translations):
+  (m,n)   M_w                         t_w        M_w^null                    t_w^null   check t_w=(M-I)v0
+  (1,1)  [[2, 3], [1, 2]]           [0, 0]     [[2, 3], [1, 2]]           [7, 3]       True
+  (1,2)  [[3, 4], [2, 3]]           [1, 0]     [[3, 4], [2, 3]]           [10, 6]      True
+  (2,1)  [[2, 7], [1, 4]]           [3, 2]     [[2, 7], [1, 4]]           [15, 7]      True
+  (2,2)  [[3, 10], [2, 7]]          [5, 3]     [[3, 10], [2, 7]]          [22, 14]     True
+
+Common fixed point test mod p (exhaustive search over F_p^2):
+  p    main(A,C)   main(A,B,C)   null coboundary(A,C)   -v0 mod p
+   5   []          []            [(4, 3)]                (4, 3)
+   7   []          []            [(6, 5)]                (6, 5)
+  11   []          []            [(10, 9)]               (10, 9)
+  13   []          []            [(12, 11)]              (12, 11)
+  => main translations: NO common fixed point mod p for p in {5,7,11,13}.
+  => coboundary null control: common fixed point -v0=(-1,-2) mod p, as expected.
+
+Dual character orbit V_p\{0} under xi -> M_w^{-T} xi:
+  p= 5: orbit size reachable=24/24 single_orbit=True; span(t_w main)=F_p^2? True; span(t_w null)=F_p^2? True
+  p= 7: orbit size reachable=48/48 single_orbit=True; span(t_w main)=F_p^2? True; span(t_w null)=F_p^2? True
+  p=11: orbit size reachable=120/120 single_orbit=True; span(t_w main)=F_p^2? True; span(t_w null)=F_p^2? True
+  p=13: orbit size reachable=168/168 single_orbit=True; span(t_w main)=F_p^2? True; span(t_w null)=F_p^2? True
+  Branch weights are exp(2*pi*i*(xi_in . t_w)/p) with xi_in=M_w^{-T} xi_out;
+  since V_p\{0} is a single orbit, sigma1^aff(p,xi) is independent of xi!=0.
+
+==============================================================================
+SECTION 1. H3A -- AFFINE SUPER-APPROXIMATION GAPS p in {5,7,11,13}
+==============================================================================
+Operator: gauge-covariant affine-twisted transfer operator on V_p\{0}
+  (hat L_{s,xi} hat f)(x,xi_out) = sum_{m,n in {1,2}} D_{n,m}(x)^{-2s}
+      * exp(2*pi*i*(xi_in . t_w)/p) * hat f(F_{A^n C^m}(x), xi_in),
+      xi_in = M_w^{-T} xi_out.
+Discovery: N=8, Re in [0.00, 0.40] step 0.01, Im in [0.00, 10.00] step 0.05,
+      min|1-lambda| over top k=4 eigenvalues; local minima < 0.30 are Newton-refined.
+Refinement: top 4 roots per p independently at N in {24,32,40}; accepted iff
+      residual |lambda-1|<=1e-06 at all N and |s32-s40|<1e-06.
+Delta_p^aff = delta(W_no_run) - max_{xi!=0} Re sigma1^aff(p,xi), with
+      delta(W_no_run) = 0.398073004662983.
+
+p=5: 8241 scan points, 0 NaN, 28 local minima, 28 seeds, 24 unique N=8 roots.
+   Top N=8 roots by Re:
+     N8#1  Re=0.291967716  Im=9.658188894
+     N8#2  Re=0.274149710  Im=1.688565756
+     N8#3  Re=0.271788821  Im=2.579087513
+     N8#4  Re=0.255666561  Im=8.800828419
+     N8#5  Re=0.251724618  Im=7.953242567
+     N8#6  Re=0.247774636  Im=0.850241571
+   rank Re(sigma1)       Im(sigma1)       Delta_p_aff    |s32-s40|   max res     acc 
+   1    +0.292266825041 +9.657515828925    0.105806180   2.220e-16   4.648e-12 YES 
+   2    +0.274149725451 +1.688565758579    0.123923279   6.497e-16   3.140e-15 YES 
+   3    +0.271788711203 +2.579087601825    0.126284293   1.665e-16   1.109e-13 YES 
+   4    +0.256005264614 +8.800822182134    0.142067740   2.220e-16   9.136e-14 YES 
+   WINNER p= 5: sigma1^aff=0.292266825041+9.657515828925j  Delta_5^aff=0.105806179622  Delta/delta=0.265795918
+              |s32-s40|=2.220e-16  max residual=4.648e-12  (accepted at N=24,32,40)
+   candidates with Re>winner rejected: 0; runtime 9.9s
+
+p=7: 8241 scan points, 0 NaN, 24 local minima, 24 seeds, 22 unique N=8 roots.
+   Top N=8 roots by Re:
+     N8#1  Re=0.267009900  Im=8.263047723
+     N8#2  Re=0.265226487  Im=8.852945240
+     N8#3  Re=0.264238632  Im=1.137192281
+     N8#4  Re=0.262006534  Im=5.937159055
+     N8#5  Re=0.250904075  Im=2.947411445
+     N8#6  Re=0.250471094  Im=1.770448718
+   rank Re(sigma1)       Im(sigma1)       Delta_p_aff    |s32-s40|   max res     acc 
+   1    +0.266944413027 +8.262808842995    0.131128592   1.443e-15   7.713e-14 YES 
+   2    +0.265240356268 +8.852755662613    0.132832648   1.055e-15   2.423e-14 YES 
+   3    +0.264238633823 +1.137192273764    0.133834371   3.331e-16   2.906e-15 YES 
+   4    +0.261978639923 +5.937152439984    0.136094365   7.772e-16   5.828e-15 YES 
+   WINNER p= 7: sigma1^aff=0.266944413027+8.262808842995j  Delta_7^aff=0.131128591636  Delta/delta=0.329408400
+              |s32-s40|=1.443e-15  max residual=7.713e-14  (accepted at N=24,32,40)
+   candidates with Re>winner rejected: 0; runtime 20.4s
+
+p=11: 8241 scan points, 0 NaN, 47 local minima, 47 seeds, 29 unique N=8 roots.
+   Top N=8 roots by Re:
+     N8#1  Re=0.227011628  Im=0.483890501
+     N8#2  Re=0.226665953  Im=6.927290118
+     N8#3  Re=0.224452991  Im=5.599123105
+     N8#4  Re=0.222920935  Im=1.338420910
+     N8#5  Re=0.215360358  Im=0.953898589
+     N8#6  Re=0.213345065  Im=6.078447121
+   rank Re(sigma1)       Im(sigma1)       Delta_p_aff    |s32-s40|   max res     acc 
+   1    +0.227011627148 +0.483890500504    0.171061378   7.216e-16   3.142e-15 YES 
+   2    +0.226657438721 +6.927171062160    0.171415566   1.443e-15   5.800e-15 YES 
+   3    +0.224442513527 +5.599110294347    0.173630491   2.111e-15   4.726e-15 YES 
+   4    +0.222920945501 +1.338420905887    0.175152059   1.845e-15   3.775e-15 YES 
+   WINNER p=11: sigma1^aff=0.227011627148+0.483890500504j  Delta_11^aff=0.171061377515  Delta/delta=0.429723632
+              |s32-s40|=7.216e-16  max residual=3.142e-15  (accepted at N=24,32,40)
+   candidates with Re>winner rejected: 0; runtime 109.0s
+
+p=13: 8241 scan points, 0 NaN, 79 local minima, 79 seeds, 27 unique N=8 roots.
+   Top N=8 roots by Re:
+     N8#1  Re=0.224377515  Im=9.825459714
+     N8#2  Re=0.223671949  Im=1.829341766
+     N8#3  Re=0.217224052  Im=0.627375854
+     N8#4  Re=0.214189301  Im=3.282403518
+     N8#5  Re=0.210918365  Im=4.068521106
+     N8#6  Re=0.210410179  Im=2.804533807
+   rank Re(sigma1)       Im(sigma1)       Delta_p_aff    |s32-s40|   max res     acc 
+   1    +0.225968025534 +9.824461678133    0.172104979   8.327e-16   8.358e-15 YES 
+   2    +0.223671965428 +1.829341792979    0.174401039   7.775e-15   1.154e-14 YES 
+   3    +0.217224050814 +0.627375852682    0.180848954   1.247e-15   1.223e-14 YES 
+   4    +0.214188667734 +3.282403827268    0.183884337   2.333e-15   3.165e-12 YES 
+   WINNER p=13: sigma1^aff=0.225968025534+9.824461678133j  Delta_13^aff=0.172104979129  Delta/delta=0.432345266
+              |s32-s40|=8.327e-16  max residual=8.358e-15  (accepted at N=24,32,40)
+   candidates with Re>winner rejected: 0; runtime 329.7s
+
+H3A SUMMARY (winner per p; Delta_p^aff = 0.398073004662983 - Re sigma1):
+  p   Re(sigma1)       Im(sigma1)       Delta_p_aff    Delta/delta  |s32-s40|   
+  5   +0.292266825041 +9.657515828925 0.105806179622  0.265795918    2.220e-16
+  7   +0.266944413027 +8.262808842995 0.131128591636  0.329408400    1.443e-15
+  11  +0.227011627148 +0.483890500504 0.171061377515  0.429723632    7.216e-16
+  13  +0.225968025534 +9.824461678133 0.172104979129  0.432345266    8.327e-16
+  min Delta_p^aff = 0.105806179622 (p=5); max = 0.172104979129 (p=13).
+  all Delta_p^aff > 0: True; no decay to 0 over p=5..13.
+
+==============================================================================
+SECTION 2. FALSIFICATION CONTROLS -- COBOUNDARY NULL CONTROL & LITERAL TWIST
+==============================================================================
+2A. Coboundary null control: t_g=(M_g-I)v0, v0=(1, 2).
+    Then t_w=(M_w-I)v0 and the gauge transformation G_xi=exp(2*pi*i*xi.v0/p)
+    conjugates tilde L_{s,xi} to the linear lift t=0.  The affine action has
+    common fixed point -v0=(-1,-2) mod p, so the delta function there is invariant,
+    eigenvalue 1 occurs at s=delta(W_no_run), and Delta_p^aff MUST be 0.
+
+    delta(W_no_run, N=24) = 0.398073004662983
+    delta(W_no_run, N=32) = 0.398073004662983
+    delta(W_no_run, N=40) = 0.398073004662983
+
+    p   N   s_null Re        s_null Im        |s_null-delta| |lam-1| at delta Delta_null  
+    5   24  +0.398073004663 +0.000000000000    0.000e+00    3.331e-15    0.000e+00
+    5   32  +0.398073004663 +0.000000000000    0.000e+00    6.662e-15    0.000e+00
+    5   40  +0.398073004663 +0.000000000000    0.000e+00    7.333e-15    0.000e+00
+    7   24  +0.398073004663 +0.000000000000    0.000e+00    3.997e-15    0.000e+00
+    7   32  +0.398073004663 +0.000000000000    0.000e+00    5.107e-15    0.000e+00
+    7   40  +0.398073004663 +0.000000000000    0.000e+00    3.556e-15    0.000e+00
+    11  24  +0.398073004663 +0.000000000000    0.000e+00    2.674e-15    0.000e+00
+    11  32  +0.398073004663 +0.000000000000    0.000e+00    1.831e-15    0.000e+00
+    11  40  +0.398073004663 +0.000000000000    0.000e+00    2.391e-15    0.000e+00
+    13  24  +0.398073004663 +0.000000000000    0.000e+00    5.108e-15    0.000e+00
+    13  32  +0.398073004663 +0.000000000000    0.000e+00    4.887e-15    0.000e+00
+    13  40  +0.398073004663 +0.000000000000    0.000e+00    4.443e-15    0.000e+00
+
+    Linear lift t=0 sanity check (common fixed point (0,0)):
+      p= 5 N=40: min|1-lambda| at delta_N = 5.554e-15
+      p= 7 N=40: min|1-lambda| at delta_N = 4.886e-15
+      p=11 N=40: min|1-lambda| at delta_N = 2.232e-15
+      p=13 N=40: min|1-lambda| at delta_N = 3.997e-15
+    => null control: max |Delta_null| = 0.000e+00, max |lambda-1| at delta = 7.333e-15.
+       PASS: Delta_p^aff = 0 to machine precision for every p and N.
+
+2B. Literal fixed-xi scalar twist (diagnostic).
+    If the directive weight exp(2*pi*i*(xi.t_w)/p) is used on a single fixed xi
+    WITHOUT the dual action xi -> M_w^{-T} xi, the operator
+      (L^{lit}_{s,xi} f)(x) = sum_w |F_w'(x)|^s exp(2*pi*i*(xi.t_w)/p) f(F_w x)
+    is NOT gauge invariant: replacing t_g by t_g+(M_g-I)v0 multiplies the weight
+    by exp(2*pi*i*xi.(M_w-I)v0/p), which is not 1.  We verify numerically that
+    the coboundary null control then FAILS (Delta_lit > 0), so the literal
+    formula and the zero-gap null requirement cannot both hold.
+    Scan: N=8, Re in [0.00,0.40] step 0.02, Im in [0.00,8.00] step 0.20, all xi!=0.
+
+    p= 5: null   max_xi Re=0.376812453352 at xi=(1, 0) s=0.376812453+3.434784242j Delta_lit=0.021260551; N24 refine Re=0.376811609421 Delta=0.021261395 (res 5.7e-12)
+          p= 5 main   max_xi Re=0.395641309121 at xi=(2, 3) s=0.395641309+2.453311717j Delta_lit=0.002431696; N24 refine Re=0.395641330607 Delta=0.002431674 (res 1.5e-13), 5.2s
+
+    p= 7: null   max_xi Re=0.393691099013 at xi=(3, 6) s=0.393691099+6.093960441j Delta_lit=0.004381906; N24 refine Re=0.393664489881 Delta=0.004408515 (res 2.0e-15)
+          p= 7 main   max_xi Re=0.394821444710 at xi=(5, 2) s=0.394821445+4.777742799j Delta_lit=0.003251560; N24 refine Re=0.394814017992 Delta=0.003258987 (res 9.8e-16), 10.6s
+
+    p=11: null   max_xi Re=0.393060113384 at xi=(9, 10) s=0.393060113+1.088060067j Delta_lit=0.005012891; N24 refine Re=0.393060113712 Delta=0.005012891 (res 3.2e-16)
+          p=11 main   max_xi Re=0.397399755812 at xi=(4, 7) s=0.397399756+2.398566058j Delta_lit=0.000673249; N24 refine Re=0.397399807926 Delta=0.000673197 (res 1.2e-13), 22.0s
+
+    p=13: null   max_xi Re=0.393653960603 at xi=(10, 3) s=0.393653961+0.200214344j Delta_lit=0.004419044; N24 refine Re=0.393653960792 Delta=0.004419044 (res 1.3e-15)
+          p=13 main   max_xi Re=0.396915423788 at xi=(5, 8) s=0.396915424+2.430100269j Delta_lit=0.001157581; N24 refine Re=0.396915459506 Delta=0.001157545 (res 1.3e-13), 33.3s
+
+    => literal twist null-control: Delta_lit in [0.004409, 0.021261] > 0 for all p;
+       the directive's literal fixed-xi weight VIOLATES the required zero gap.
+       The gauge-covariant block operator in Section 1 is the correct definition;
+       it satisfies the null control exactly (Section 2A).
+
+==============================================================================
+SECTION 3. H3B -- FAURE VERTICAL BAND SEPARATION (round32_phase_weyl.json)
+==============================================================================
+Data: H1A.accepted_unique_roots from round32_phase_weyl.json (stabilized:
+|s48-s64|<1e-6, residual<=1e-6), all with Im in [0,100].
+Criterion (operational Faure band gap): largest open vertical strip in Re,
+(a,b) with no resonance in the Im window [0,100]; also the top gap
+delta - max_{nonleading} Re(s), which separates the leading resonance at
+Re=delta from the rest.  Cleaner = larger gap (absolute and /delta).
+
+W_no_run: n=17, Im range [-0.000000, 64.132461], delta=0.398073004662983
+  leading resonance: Re=0.398073004662 Im=-0.000000000000
+  nonleading: n=16, Re in [0.252538193, 0.375432853], span=0.122894660, mean spacing=0.008192977
+  top gap delta - max nonleading Re = 0.022640151355 (normalized 0.056874370)
+  max empty vertical strip in Re    = 0.024150428455 on [0.351282425, 0.375432853] (normalized 0.060668340)
+  max empty gap / mean spacing      = 2.947699
+  Im-bin counts (10-wide, 0..100)   = [2, 3, 1, 1, 4, 4, 1, 0, 0, 0]
+  Re-bin counts: [0.25,0.30):8, [0.30,0.35):5, [0.35,0.40):4, [0.40,0.45):0, [0.45,0.50):0, [0.50,0.80):0, [0.80,0.85):0
+  windows:
+    Im<=  30.0000: n= 7, max gap=0.034596714101, top gap=0.022640151355, min Re=0.277163801
+    Im<=  40.0000: n= 8, max gap=0.034596714101, top gap=0.022640151355, min Re=0.261208734
+    Im<=  49.8851: n=11, max gap=0.034596714101, top gap=0.022640151355, min Re=0.252538193
+    Im<= 100.0000: n=17, max gap=0.024150428455, top gap=0.022640151355, min Re=0.252538193
+
+W_AC: n=50, Im range [0.000000, 49.885093], delta=0.828950928653832
+  leading resonance: Re=0.828950928525 Im=0.000000000000
+  nonleading: n=49, Re in [0.257425418, 0.484314572], span=0.226889153, mean spacing=0.004726857
+  top gap delta - max nonleading Re = 0.344636357050 (normalized 0.415750010)
+  max empty vertical strip in Re    = 0.344636356921 on [0.484314572, 0.828950929] (normalized 0.415750010)
+  max empty gap / mean spacing      = 72.910251
+  Im-bin counts (10-wide, 0..100)   = [4, 10, 11, 12, 13, 0, 0, 0, 0, 0]
+  Re-bin counts: [0.25,0.30):6, [0.30,0.35):11, [0.35,0.40):13, [0.40,0.45):12, [0.45,0.50):7, [0.50,0.80):0, [0.80,0.85):1
+  windows:
+    Im<=  30.0000: n=25, max gap=0.355511066885, top gap=0.355511067013, min Re=0.258783048
+    Im<=  40.0000: n=37, max gap=0.344636356921, top gap=0.344636357050, min Re=0.257425418
+    Im<=  49.8851: n=50, max gap=0.344636356921, top gap=0.344636357050, min Re=0.257425418
+    Im<= 100.0000: n=50, max gap=0.344636356921, top gap=0.344636357050, min Re=0.257425418
+
+H3B VERDICT: W_no_run max empty Re gap=0.024150428455 vs W_AC=0.344636356921;
+   W_no_run top gap=0.022640151355 vs W_AC=0.344636357050.
+   Hypothesis "W_no_run exhibits a cleaner vertical resonance band gap than
+   parabolic W_AC" is FALSIFIED.
+   W_AC: 49 nonleading resonances in Re<=0.484315 and the isolated leading resonance
+   at Re=0.828951 (top gap 0.344636 = 0.415750*delta).  W_no_run: 16 nonleading resonances
+   densely filling Re in [0.252538,0.375433]; leading resonance at 0.398073 separated by only
+   0.022640 (0.056874*delta); largest empty strip 0.024150 (0.060668*delta).
+
+==============================================================================
+SECTION 4. FALSIFICATION VERDICTS
+==============================================================================
+H3A main gap:
+  p= 5: sigma1^aff=0.292266825041+9.657515828925j, Delta_p^aff=0.105806179622 > 0, |s32-s40|=2.22e-16 < 1e-6, residual max=4.65e-12 <= 1e-6
+  p= 7: sigma1^aff=0.266944413027+8.262808842995j, Delta_p^aff=0.131128591636 > 0, |s32-s40|=1.44e-15 < 1e-6, residual max=7.71e-14 <= 1e-6
+  p=11: sigma1^aff=0.227011627148+0.483890500504j, Delta_p^aff=0.171061377515 > 0, |s32-s40|=7.22e-16 < 1e-6, residual max=3.14e-15 <= 1e-6
+  p=13: sigma1^aff=0.225968025534+9.824461678133j, Delta_p^aff=0.172104979129 > 0, |s32-s40|=8.33e-16 < 1e-6, residual max=8.36e-15 <= 1e-6
+  => all four gaps strictly positive; min=0.105806179622 at p=5; no decay with p.
+  => caveat: finite p set {5,7,11,13}, finite N<=40, scanned box
+     Re in [0,0.40], Im in [0,10]; no theorem inf_p Delta_p^aff > 0.
+Falsification -- N cross-validation:
+  every reported winner accepted at N=24,32,40 with |s32-s40|<1e-6: True
+Falsification -- coboundary null control:
+  max |Delta_null| = 0.000e+00; max |lambda-1| at delta_N = 7.333e-15; PASS
+Literal fixed-xi scalar twist:
+  FAILS the coboundary null control (Delta_lit>0 for all p); the gauge-
+  covariant block operator is required.  Max literal Delta_lit at N=8/24:
+    p= 5 xi=(1, 0) Delta_lit(N24)=0.021261395
+    p= 7 xi=(3, 6) Delta_lit(N24)=0.004408515
+    p=11 xi=(9, 10) Delta_lit(N24)=0.005012891
+    p=13 xi=(10, 3) Delta_lit(N24)=0.004419044
+H3B Faure band separation:
+  W_no_run cleaner: False (FALSIFIED; W_AC is cleaner).
+
+Total runtime: 541.4 s.
+Wrote /home/raver1975/newmath/experiments/round33_affine_faure.json

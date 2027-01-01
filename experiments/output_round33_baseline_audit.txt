@@ -1,0 +1,141 @@
+
+=== A. LEAN INVENTORY (read-only) ===
+  observed BerggrenZeta .lean files: ['BoundaryCorrection', 'ClosedForm', 'CubicForestD23', 'Defs', 'DihedralForestD47', 'DihedralForestD71', 'E8HarmonicDelta', 'E8HarmonicTower', 'EulerProduct', 'FiniteProduct', 'InducedJumpMap', 'OrientedArea', 'ParabolicSubmonoid', 'PerronKernel', 'QuaternionNormBounds', 'QuaternionX011', 'QuaternionX014', 'QuaternionX015', 'Summability', 'SymplecticHermiteLadder', 'TreeZeta', 'TwinForestD5']
+  observed Prove2meBridge .lean files: ['Basic', 'BinaryQuadraticForm', 'BinaryQuadraticFormCard_automorphs', 'BinaryQuadraticFormExistsUnique_reduced_and_finite', 'FiniteAbelianPoleCancellation', 'FractionalTorusHeatTrace', 'FractionalTorusHeatTraceShortest', 'GenericPoleCancellation', 'NewmathLinks', 'NonAbelianTraceCancellation', 'RationalLargeSieve']
+PASS - all 20 baseline BerggrenZeta modules present : 22
+PASS - all 11 baseline Prove2meBridge modules present : 11
+  post-snapshot extra BerggrenZeta modules: ['QuaternionNormBounds', 'QuaternionX015']
+  post-snapshot extra Prove2meBridge modules: []
+PASS - baseline Lean inventory at audit snapshot was 20+11=31 (extras are concurrent Round33 writes) 
+PASS - no forbidden tactic/declaration lines in current modules (comment-stripped) 
+PASS - BerggrenZeta.lean imports all 20 modules 
+PASS - ParabolicSubmonoid proves Summable height^-(19/20) 
+PASS - ParabolicSubmonoid also has 49/50 theorem 
+PASS - ParabolicSubmonoid has no lower-bound/bracket theorem name 
+PASS - GenericPoleCancellation.character_sum_zero is general finite Group 
+PASS - NonAbelianTraceCancellation has group_average_eq_zero and trace_mul_residue_zero 
+
+=== B. PART I.1: matrices, Z_T(2), Perron, rational scale ===
+PASS - det A=+1, det C=+1, det B=-1 : (1, 1, -1)
+PASS - N_A^2=N_C^2=0 
+PASS - Res_{s=1} 4 zeta(s) L(s,chi_-4) = pi : 3.14159265358979323846264338328
+PASS - Z_T(2) = 6G/pi^2 - 1/2 = 0.056840309066158... : 0.0568403090661582444309459705992
+PASS - Z_T(2) differs from printed 0.05684015 by 1.59066e-7 : 1.590661582e-7
+PASS - Z_T(2) formula evaluation matches 6G/pi^2-1/2 
+PASS - Perron leakage |M(t;X)| <= pi X^(1/2)/sqrt(1/4+t^2) : 1.0
+
+=== C. PART I.2: pole-cancellation hierarchy and D=5 ===
+PASS - D=5 class-labelled difference at s=1 = 0.685017105054... : 0.68501710505369
+PASS - D=5 denominator vanishes at 2*pi*i/log2 (not entire) 
+PASS - TwinForestD5 is finite ZMod 2 model 
+PASS - D=31 Lean coverage only finite model in GenericPoleCancellation 
+
+=== D. PART I.3: IFS, dimensions, Weyl/BGS, Selberg, W_no-run ===
+PASS - IFS images g_C([0,1])=[0,1/3], g_B=[1/3,1/2], g_A=[1/2,1] 
+PASS - full W_no-run limit-set lower endpoint = 3-2*sqrt(2) : 0.1715728752538099
+PASS - full W_no-run limit-set upper endpoint = 1/sqrt(2) : 0.7071067811865476
+PASS - block-boundary maps C^m A^n on [1/2,1] lie in [6/11,5/7] : [('CA', 0.5714285714285714, 0.6), ('CAA', 0.7, 0.7142857142857143), ('CCA', 0.5454545454545455, 0.5555555555555556), ('CCAA', 0.6875, 0.6923076923076923)]
+PASS - full limit set has 0.17157 outside [6/11,5/7] (section-only interval) : (0.1715728752538099, 0.5454545454545454)
+PASS - delta_AC = 0.8289509286538316 (directive 0.828950928653832) : 0.8289509286538316
+PASS - delta_AC N=32/48/64 agree to <=3.3e-16 : {'32': 0.8289509286538317, '48': 0.8289509286538315, '64': 0.8289509286538316}
+PASS - delta_AB = 0.7194980248366437 : 0.7194980248366437
+PASS - delta_no_run = 0.3980730046629834 : 0.3980730046629834
+PASS - H1A unique accepted counts AC/AB/no_run = 50/94/17 
+PASS - no_run beta [10,100] ~ 0.825752 not delta 0.398073 : 0.8257517627068688
+PASS - W_no_run BGS gaps all smaller than W_AC gaps : {5: (0.126680966, 0.202106887), 7: (0.099447425, 0.23431487), 11: (0.073074301, 0.235746694), 13: (0.082270579, 0.223647665), 17: (0.113342675, 0.236423899)}
+PASS - Selberg B = 2asinh(1) = 1.7627471740 
+PASS - Selberg AB = 2asinh(2) = 2.8872709504 
+PASS - Selberg AC = 2arccosh(2) = 2.6339157938 
+PASS - Selberg A,C parabolic (tr=2) length 0 
+
+=== E. PART I.4: E8 tower, Hermite, quaternion forms, genus-2 chi10/chi12, SK ===
+PASS - C_8^(3)(t) exact polynomial : 11520*t**8 - 16128*t**6 + 6720*t**4 - 840*t**2 + 15
+PASS - C_8^(3)(1)=1287; E8 root value P8(e1+e2)=103680; theta shell coeff=240*103680=24883200 
+PASS - theta_24 = E4^3 + (r-720)Delta; Leech q1..3 = 0,196560,16773120 : [1, 0, 196560, 16773120]
+PASS - D12^2 root count 528 != E8^3 720 != D24+ 1104 != Leech 0; no isospectral pair among the four 
+PASS - D24+ theta q1..3 = 1104,170064,? : [1, 1104, 170064, 17051328]
+PASS - Leech n=3 = 99.975586% of 2^24 : 99.9755859375
+PASS - S24 Hecke field Q(sqrt(144169)), T2 matrix [[696,1],[20736000,384]] 
+PASS - S28 Hecke field Q(sqrt(18209)), a2=-4140+-108sqrt(18209) 
+PASS - 15 theta_D12^2 - 11 theta_E8^3 - 4 theta_Leech = 0 (genus 1) : [0, 0, 0, 0]
+PASS - 15 theta_D24+ - 23 theta_E8^3 + 8 theta_Leech = 0 (genus 1) : [0, 0, 0, 0]
+PASS - Q11 counts Q0=(4,4,8,20), Q1=(0,12,12,12), diff=4*(1,-2,-1,2) 
+PASS - Q14 counts Q0=(6,0,6,6), Q1=(0,6,18,0), diff=6*(1,-1,-2,1) 
+PASS - Q15 counts Q0=(4,4,0,12), Q1=(0,8,4,16), diff=4*(1,-1,-1,-1) 
+PASS - Round31 output Q15 counts and 4*f15 identity present 
+PASS - f11 leading (1,-2,-1,2) : [1, -2, -1, 2]
+PASS - f14 leading (1,-1,-2,1) : [1, -1, -2, 1]
+PASS - f15 leading (1,-1,-1,-1) : [1, -1, -1, -1]
+PASS - Hermite invariants 1,2/sqrt3,sqrt2,2,4 : {'Z2': 1.0, 'A2': 1.1547005383792517, 'D4': 1.414213562373095, 'E8': 2.0, 'Leech': 4.0}
+PASS - SymplecticHermiteLadder uses ordinary Hermite gamma=minNormSq/detGram^(1/rank) 
+PASS - SymplecticHermiteLadder encodes Leech data (no Leech construction) 
+PASS - Round32 H3B weight8 mismatches 0 
+PASS - Round32 H3B weight10 Theta=-80640 chi10 
+PASS - Round32 H3B weight12 F=529920 chi12 
+PASS - Round32 chi10 Hecke T2=240, T3=21960 and chi12 T2=2784, T3=107352 
+PASS - Round32 threshold hard ANY Delta=.20 E8 .08629 vs A2 .09415 shift -.00786 
+PASS - Round32 threshold soft ANY Delta=.20 E8 .10267 vs A2 .12435 shift -.02168 
+PASS - PARI level-1 newforms: tau(2,3)=(-24,252), a2(a3) weight18=(-528,-4284), weight22=(-288,-128844) : ([0, 1, -24, 252], [0, 1, -528, -4284], [0, 1, -288, -128844])
+PASS - SK weight12 = a_p(f22)+p^11+p^10 gives p2=2784,p3=107352 
+PASS - directive tau(p)+p^11+p^10 gives p2=3048,p3=236448 (contradicts Round32) 
+PASS - SK weight10 = a_p(f18)+p^9+p^8 gives p2=240,p3=21960 
+PASS - SK lift of Delta weight12 lands in weight 7 (odd) not weight12: 2k-2=12 => k=7 
+
+=== F. PART I.5: high-k scattering JSON/output ===
+PASS - unitarity max norm = 2.396e-14 < 1e-10 : 2.3955066055863477e-14
+PASS - 44 unitarity rows all pass 
+PASS - reciprocity max norm = 2.308e-14 
+PASS - pole stability M-only 6.487e-5, combined 7.719e-5 
+PASS - H4A falsified, no stabilization, no PR convergence 
+PASS - 3ap gamma_min range ~ [0.00485,0.04886] : (0.00484644311297416, 0.04886280614853347)
+PASS - single gamma_min range ~ [0.00366,0.03036] : (0.0036588591915314526, 0.030358799717985635)
+PASS - aperture widths exact 1/20+1/6+1/15=17/60 and matched single 67/120-11/40=17/60 
+PASS - 668 production poles : 668
+
+=== G. TRACK 3: affine group and M_B determinant ===
+PASS - M_B has det -1 (not in SL2(Z)); use GL2(Z) or omit B 
+PASS - M_A, M_C have det +1 
+PASS - example t_A=(1,0), t_C=(0,1): no common fixed point mod p for p=5,7,11,13 
+PASS - coboundary t_g=(M_g-I)v0 has common fixed point -v0 mod p (null control) 
+
+=== H. TRACK 4: Niemeier theta and SK formula ===
+PASS - pairwise root counts among E8^3,D24+,D12^2,Leech: 720,1104,528,0 all distinct 
+PASS - D12^2 theta q1..3 = 528,169488,? : [1, 528, 183888, 16906176]
+PASS - D24+ theta q1..3 = 1104,170064,? : [1, 1104, 170064, 17051328]
+PASS - pairwise E8^3-D24+ genus1 difference = -384 Delta (not cusp as genus2 theta) 
+PASS - only Leech among the four has 0 roots; minimal det(2T) for Leech >= 12 vs <=3 for root lattices 
+
+=== I. TRACK 5: top M=8 longest-lived modes from Round32 JSON ===
+  3ap: n_poles=349, n_bands=11, top8 mean gamma=0.013807737279, median=0.016241322138
+    1: k=50.282807764-0.002423222i gamma=0.004846443 band=50.0
+    2: k=72.271989795-0.002740638i gamma=0.005481277 band=75.0
+    3: k=100.542269422-0.003087304i gamma=0.006174609 band=100.0
+    4: k=275.409679544-0.007920555i gamma=0.015841109 band=275.0
+    5: k=50.712078808-0.008120661i gamma=0.016241322 band=50.0
+    6: k=199.698400233-0.009663343i gamma=0.019326686 band=200.0
+    7: k=47.899089282-0.010282291i gamma=0.020564582 band=50.0
+    8: k=224.918357805-0.010992935i gamma=0.021985870 band=225.0
+  single: n_poles=319, n_bands=11, top8 mean gamma=0.010324112864, median=0.012267712076
+    1: k=72.269102196-0.001829430i gamma=0.003658859 band=75.0
+    2: k=50.283005227-0.002769853i gamma=0.005539706 band=50.0
+    3: k=199.697308274-0.005033995i gamma=0.010067991 band=200.0
+    4: k=100.539342729-0.005314553i gamma=0.010629105 band=100.0
+    5: k=224.840179316-0.006133856i gamma=0.012267712 band=225.0
+    6: k=50.675667068-0.006172319i gamma=0.012344638 band=50.0
+    7: k=72.926954209-0.006889767i gamma=0.013779533 band=75.0
+    8: k=275.405335442-0.007152679i gamma=0.014305358 band=275.0
+PASS - top8 k = Re k - i gamma/2 convention holds (Im k < 0, gamma=-2 Im k) 
+PASS - 3ap top8 mean gamma = 0.013807737279 : 0.013807737279465453
+PASS - 3ap global mean gamma ~0.319 vs top8 ~0.0138 : 0.318811899336356
+PASS - single top8 mean gamma = 0.010324112864 : 0.010324112863775922
+PASS - single global mean gamma ~0.319 vs top8 ~0.0103 : 0.3024639742181105
+
+=== J. TRACK 1: radial Gegenbauer dimension/normalization ===
+PASS - 4-mode GKP phase space: symplectic n=4, real d=2n=8, lambda=(d-2)/2=3 
+PASS - C_k^(3)(1) = binomial(k+5,5) 
+PASS - damped Gaussian K = exp(-r^2/(2 sigma_eff^2)) with sigma_eff = 1/sqrt(2(D^2+1/(2 sig^2))) : 0.24937733402690823
+PASS - Round31 finite-energy envelope variance at Delta=0.2 is sinh(0.08)/4 = 0.02002134, not 0.0625 : 0.020021340161040346
+
+======================================================================
+TOTAL: 95 checks, 95 passed, 0 failed
+======================================================================

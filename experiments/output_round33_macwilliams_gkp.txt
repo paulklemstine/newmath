@@ -1,0 +1,172 @@
+
+==============================================================================
+SECTION 1 - 8D radial Fourier transform, Gegenbauer and Laguerre bases
+==============================================================================
+Gegenbauer C_k^(3), k=0..20: Lean c(k,m) formula vs recurrence: True; vs scipy: True
+C_8^(3)  == 11520 t^8 -16128 t^6 +6720 t^4 -840 t^2 +15 : True
+C_12^(3) == 372736 t^12 -878592 t^10 +760320 t^8 -295680 t^6 +50400 t^4 -3024 t^2 +28 : True
+C_14^(3) == 1966080 t^14 -5591040 t^12 +6150144 t^10 -3294720 t^8 +887040 t^6 -110880 t^4 +5040 t^2 -36 : True
+C_k^(3)(1) = C(k+5,k): k=8 -> 1287, k=12 -> 6188, k=14 -> 11628 (expected 1287, 6188, 11628)
+Gaussian radial Fourier pair f(r)=e^{-a r^2} -> f_hat(y)=e^{-y^2/(4a)}/(16 a^4):
+  a=0.50 y=0.70  Bessel=7.827045382418808e-01  analytic=7.827045382418681e-01  |diff|=1.27e-14
+  a=1.00 y=2.00  Bessel=2.299246507321515e-02  analytic=2.299246507321515e-02  |diff|=0.00e+00
+  a=3.00 y=0.40  Bessel=7.613851557216470e-04  analytic=7.613851557154288e-04  |diff|=6.22e-15
+max |Bessel - analytic| = 1.266e-14
+Radial Fourier eigenbasis psi_{k,s}, k=0..3 (s=1.30,y=0.80): max |Bessel - (-1)^k s^8 psi_k(s y)| = 1.421e-14
+Angular Gegenbauer expansion of a radial kernel has only k=0 (C_0^(3)=1); the radial Laguerre
+functions psi_{k,s} diagonalize the 8D Fourier transform with eigenvalue (-1)^k.
+Kernel check: Laguerre expansion K = (16/81) sum 3^-k psi_k, M=80, alpha in {4,5.6,12,22.3}:
+  max |K_Laguerre(r) - exp(-alpha r^2)| = 2.220e-16
+  max |K_hat_Laguerre(y) - exp(-y^2/(4alpha))/(16 alpha^4)| = 2.711e-19
+
+==============================================================================
+SECTION 2 - E8 Voronoi cell, exact decoder, empirical finite-energy fidelity
+==============================================================================
+E8 roots: count=240, all |r|^2=2: True
+Decoder validation sigma=0.17 N=200000: nearest-vector vs facet mismatches = 0
+Decoder validation sigma=0.23 N=200000: nearest-vector vs facet mismatches = 0
+Directional radial-extent MC: N=2000000 unit directions, R(theta) min=0.708525 max=0.968482 mean=0.833965
+Direct-vs-radial sigma=0.20: direct F=0.970422 [0.970150,0.970686] (events 388169/400000); radial F=0.970282 +- 2.34e-05
+Direct-vs-radial sigma=0.25: direct F=0.800658 [0.800023,0.801286] (events 320263/400000); radial F=0.800636 +- 7.75e-05
+Round31 cross-check ideal                sigma_eff=0.141047: radial P_L=6.019373e-05 +- 1.38e-07; Round31 13/200000=6.500000e-05 [5.59e-05,9.33e-05] inside=True
+Round31 cross-check Delta=0.20 envelope  sigma_eff=0.162072: radial P_L=1.294898e-03 +- 1.94e-06; Round31 265/200000=1.325000e-03 [1.25e-03,1.42e-03] inside=True
+Round31 cross-check Delta=0.30 envelope  sigma_eff=0.185191: radial P_L=1.130411e-02 +- 1.13e-05; Round31 2224/200000=1.112000e-02 [1.09e-02,1.14e-02] inside=True
+
+==============================================================================
+SECTION 3 - Finite-energy kernel and convex LP bound F_LP
+==============================================================================
+MacWilliams/GKP covolume relations (N=4, K=2):
+  covol(stabilizer L)      = K (2 pi)^N   = 3117.090913088077 = 32.000000 pi^4
+  covol(logical L^perp)    = (2pi)^(2N)/covol(L) = 779.272728272019 = 8.000000 pi^4
+  [L^perp : L] = K^2       = 4.000000000000 (K^2 = 4)
+  Round31 reference sqrt(pi)*E8 covol = pi^4; ratio covol(L^perp)/pi^4 = 8.000000000000 (= 2^3 = 8)
+  => in Round31 unit-covolume coordinates the K=2 logical cell has volume 1 in the equal-covolume
+     comparison convention, or volume 8 if the reference lattice is sqrt(pi)*E8.
+LP self-test alpha=5.6 volume=1 m=4000: status=0 primal_disc=0.5569581207 dual_disc=0.5569581167 continuous_dual=0.5557912864 closed=0.5557905917 gap=3.93e-10 feas=(2.0e-08,0.0e+00) dualfeas=0.0e+00 contviol=1.4e-17
+
+==============================================================================
+SECTION 4 - H1AB grid: F_LP vs empirical F_E8 and falsification checks
+==============================================================================
+Grid: Delta_env in [0.15, 0.2, 0.25, 0.3], sigma in [0.15, 0.2, 0.25, 0.3, 0.35]; N_DIR=2000000 directions.
+Definitions:
+  alpha       = Delta^2 + 1/(2 sigma^2)
+  sigma_prime = 1/sqrt(2 alpha)   [literal kernel Gaussian width]
+  sigma_eff   = sqrt(sigma^2 + sinh(2 Delta^2)/(4 pi))  [Round31/32 envelope in unit-covolume coords]
+  F_LP        = certified LP dual upper bound (volume=1 in Round31 unit-covolume convention)
+  F_E8        = Gaussian mass of Vor(E8) at sigma_eff (Round31/32 convention G)
+  F_LP_K2     = same LP with volume=8 (Burchards K=2 MacWilliams logical covolume)
+  F_E8_K2     = Vor(E8) mass at sigma_eff/2^(3/8) (same K=2 covolume convention)
+
+Delta  sigma  alpha    s_prime  s_eff    F_LP         F_E8(R31)    eps_gap      eps_gap_lit  rel_gap   F_LP_K2      F_E8_K2
+---------------------------------------------------------------------------------------------------------------------------
+0.15   0.15   22.24472 0.1499241 0.1614998 0.9998780096 0.9987890840 0.0010889256 0.0001377892 0.001089 0.9999999881 0.9999983989
+0.15   0.20   12.52250 0.1998202 0.2087635 0.9759495268 0.9528460339 0.0231034928 0.0053644142 0.023673 0.9997588020 0.9988616004
+0.15   0.25    8.02250 0.2496492 0.2570646 0.8149528491 0.7654817708 0.0494710783 0.0126180458 0.060704 0.9852014662 0.9731821366
+0.15   0.30    5.57806 0.2993943 0.3059121 0.5527238613 0.5086609574 0.0440629040 0.0110830985 0.079720 0.8954564848 0.8644887450
+0.15   0.35    4.10413 0.3490393 0.3550805 0.3284775444 0.3005652534 0.0279122910 0.0066353392 0.084975 0.7152015214 0.6773991701
+0.20   0.15   22.26222 0.1498652 0.1699205 0.9998792390 0.9969803762 0.0028988628 0.0001367368 0.002899 0.9999999884 0.9999921259
+0.20   0.20   12.54000 0.1996808 0.2153439 0.9761566434 0.9361701372 0.0399865061 0.0053380005 0.040963 0.9997628306 0.9979775418
+0.20   0.25    8.04000 0.2493773 0.2624366 0.8162514013 0.7377623968 0.0784890044 0.0126034460 0.096158 0.9854208548 0.9660949174
+0.20   0.30    5.59556 0.2989258 0.3104400 0.5551704122 0.4863636548 0.0688067574 0.0111225006 0.123938 0.8967935736 0.8496308111
+0.20   0.35    4.12163 0.3482975 0.3589888 0.3312348529 0.2874425375 0.0437923155 0.0066961917 0.132209 0.7182605374 0.6612067116
+0.25   0.15   22.28472 0.1497895 0.1802030 0.9998808016 0.9923449766 0.0075358250 0.0001353951 0.007537 0.9999999888 0.9999591474
+0.25   0.20   12.56250 0.1995019 0.2235467 0.9764204756 0.9110092932 0.0654111824 0.0053041651 0.066991 0.9997679126 0.9961637571
+0.25   0.25    8.06250 0.2490291 0.2692083 0.8179098013 0.7019945481 0.1159152532 0.0125841344 0.141721 0.9856982991 0.9554966488
+0.25   0.30    5.61806 0.2983266 0.3161852 0.5583056928 0.4588828196 0.0994228732 0.0111728716 0.178080 0.8984907684 0.8298367460
+0.25   0.35    4.14413 0.3473507 0.3639686 0.3347816207 0.2714396154 0.0633420054 0.0067743814 0.189204 0.7221579613 0.6405637042
+0.30   0.15   22.31222 0.1496972 0.1920974 0.9998826845 0.9816701413 0.0182125432 0.0001337723 0.018215 0.9999999892 0.9998024705
+0.30   0.20   12.59000 0.1992839 0.2332411 0.9767392112 0.8752906728 0.1014485385 0.0052629998 0.103865 0.9997739793 0.9925616032
+0.30   0.25    8.09000 0.2486055 0.2773111 0.8199204060 0.6585569300 0.1613634760 0.0125603712 0.196804 0.9860306358 0.9402681693
+0.30   0.30    5.64556 0.2975991 0.3231121 0.5621212285 0.4270579749 0.1350632536 0.0112333720 0.240274 0.9005313943 0.8047270760
+0.30   0.35    4.17163 0.3462039 0.3700019 0.3391189417 0.2531023285 0.0860166133 0.0068701314 0.253647 0.7268666216 0.6156250111
+
+Per-point LP certificates (solver status, primal/dual gap, feasibility):
+(primal_disc/dual_disc are the discrete shell-LP values with left-endpoint K; the O(Delta r)
+ mesh excess is visible at low noise.  dual_cont is the exact continuous dual at the LP
+ multiplier y, is a rigorous upper bound, and equals the reported F_LP.)
+Delta sigma m     status nit primal_disc  dual_disc    dual_cont    y_LP       F_ball       gap         feas_vol  feas_bounds dual_feas cont_viol scipy_vs_analytic
+0.15  0.15  10000 0        1 1.0009732764 1.0009732764 0.9998780096 0.00000016 0.9998780096 1.717e-14 1.2e-07 0.0e+00   0.0e+00   2.3e-17   0.0e+00
+0.15  0.20  10000 0        1 0.9769354122 0.9769354088 0.9759495268 0.00014751 0.9759495194 1.360e-11 9.2e-08 0.0e+00   0.0e+00   2.1e-17   0.0e+00
+0.15  0.25  10000 0        1 0.8157168351 0.8157168243 0.8149528491 0.00351802 0.8149525746 2.532e-10 7.2e-08 0.0e+00   0.0e+00   4.5e-17   0.0e+00
+0.15  0.30  10000 0        2 0.5531873263 0.5531873149 0.5527238613 0.01966127 0.5527237922 1.146e-09 5.8e-08 0.0e+00   0.0e+00   6.9e-18   0.0e+00
+0.15  0.35  10000 0        2 0.3287222526 0.3287222447 0.3284775444 0.05554603 0.3284774405 2.723e-09 4.9e-08 0.0e+00   0.0e+00   5.6e-17   1.4e-17
+0.20  0.15  10000 0        1 1.0009749396 1.0009749395 0.9998792390 0.00000015 0.9998792390 1.694e-14 1.2e-07 0.0e+00   0.0e+00   2.2e-17   0.0e+00
+0.20  0.20  10000 0        1 0.9771428614 0.9771428580 0.9761566434 0.00014567 0.9761566395 1.350e-11 9.3e-08 0.0e+00   0.0e+00   2.9e-17   0.0e+00
+0.20  0.25  10000 0        1 0.8170170581 0.8170170473 0.8162514013 0.00347402 0.8162511860 2.513e-10 7.2e-08 0.0e+00   0.0e+00   1.9e-17   0.0e+00
+0.20  0.30  10000 0        1 0.5556365032 0.5556364917 0.5551704122 0.01941516 0.5551703803 1.137e-09 5.9e-08 0.0e+00   0.0e+00   3.5e-18   0.0e+00
+0.20  0.35  10000 0        2 0.3314821023 0.3314820943 0.3312348529 0.05485006 0.3312348005 2.698e-09 4.9e-08 0.0e+00   0.0e+00   2.1e-17   0.0e+00
+0.25  0.15  10000 0        1 1.0009770597 1.0009770596 0.9998808016 0.00000015 0.9998808016 1.665e-14 1.2e-07 0.0e+00   0.0e+00   4.7e-17   1.1e-19
+0.25  0.20  10000 0        1 0.9774071061 0.9774071027 0.9764204756 0.00014339 0.9764204703 1.334e-11 9.3e-08 0.0e+00   0.0e+00   3.1e-17   0.0e+00
+0.25  0.25  10000 0        1 0.8186777869 0.8186777761 0.8179098013 0.00341327 0.8179097984 2.476e-10 7.3e-08 0.0e+00   0.0e+00   9.5e-18   0.0e+00
+0.25  0.30  10000 0        1 0.5587748480 0.5587748365 0.5583056928 0.01913143 0.5583054082 1.122e-09 5.9e-08 0.0e+00   0.0e+00   2.1e-17   0.0e+00
+0.25  0.35  10000 0        2 0.3350321550 0.3350321470 0.3347816207 0.05396587 0.3347816116 2.651e-09 4.9e-08 0.0e+00   0.0e+00   0.0e+00   0.0e+00
+0.30  0.15  10000 0        1 1.0009796234 1.0009796234 0.9998826845 0.00000015 0.9998826845 1.629e-14 1.2e-07 0.0e+00   0.0e+00   6.7e-18   1.1e-19
+0.30  0.20  10000 0        1 0.9777263321 0.9777263287 0.9767392112 0.00014071 0.9767391979 1.312e-11 9.3e-08 0.0e+00   0.0e+00   8.3e-18   0.0e+00
+0.30  0.25  10000 0        1 0.8206907082 0.8206906975 0.8199204060 0.00335349 0.8199202116 2.433e-10 7.3e-08 0.0e+00   0.0e+00   3.3e-17   0.0e+00
+0.30  0.30  10000 0        1 0.5625943242 0.5625943127 0.5621212285 0.01877197 0.5621207933 1.098e-09 5.8e-08 0.0e+00   0.0e+00   3.5e-17   0.0e+00
+0.30  0.35  10000 0        2 0.3393731494 0.3393731412 0.3391189417 0.05299732 0.3391186727 2.640e-09 5.0e-08 0.0e+00   0.0e+00   1.4e-17   0.0e+00
+
+FALSIFICATION AND AGGREGATE CHECKS
+  min LP solver status (0 = optimal): 0 (volume=1), 0 (volume=8)
+  max primal-dual gap (volume=1): 2.723e-09  < 1e-8 : True
+  max primal-dual gap (volume=8): 3.793e-10  < 1e-8 : True
+  max discrete dual feasibility residual: 0.000e+00
+  max primal volume residual: 1.196e-07
+  max primal bound residual: 0.000e+00
+  max |scipy dual - analytic sorted dual|: 1.388e-17
+  max continuous dual feasibility violation: 5.551e-17 (volume=1), 4.250e-17 (volume=8)
+  max (F_LP - closed-form ball) [mesh/dual overestimate]: 4.353e-07 (volume=1), 1.959e-07 (volume=8)
+  min (F_LP - F_E8_Round31) over grid: 0.0010889256  >= 0 : True
+  min (F_LP - F_E8_literal) over grid: 0.0001337723  >= 0 : True
+  min (F_LP_K2 - F_E8_K2) over grid:   0.0000015892  >= 0 : True
+  max F_E8 Monte Carlo standard error over grid: 4.775e-05 (F_E8_K2: 4.832e-05)
+  max relative gap eps_gap/F_LP over grid: 0.253647
+  min relative gap eps_gap/F_LP over grid: 0.001089
+
+Low-noise tightness test (sigma=0.15 vs sigma=0.35):
+  sigma=0.15 Delta=0.15: F_LP=0.9998780096 F_E8=0.9987890840 eps_gap=1.089e-03 eps_gap_lit=1.378e-04 rel_gap=0.001089
+  sigma=0.15 Delta=0.20: F_LP=0.9998792390 F_E8=0.9969803762 eps_gap=2.899e-03 eps_gap_lit=1.367e-04 rel_gap=0.002899
+  sigma=0.15 Delta=0.25: F_LP=0.9998808016 F_E8=0.9923449766 eps_gap=7.536e-03 eps_gap_lit=1.354e-04 rel_gap=0.007537
+  sigma=0.15 Delta=0.30: F_LP=0.9998826845 F_E8=0.9816701413 eps_gap=1.821e-02 eps_gap_lit=1.338e-04 rel_gap=0.018215
+  sigma=0.35 Delta=0.15: F_LP=0.3284775444 F_E8=0.3005652534 eps_gap=2.791e-02 eps_gap_lit=6.635e-03 rel_gap=0.084975
+  sigma=0.35 Delta=0.20: F_LP=0.3312348529 F_E8=0.2874425375 eps_gap=4.379e-02 eps_gap_lit=6.696e-03 rel_gap=0.132209
+  sigma=0.35 Delta=0.25: F_LP=0.3347816207 F_E8=0.2714396154 eps_gap=6.334e-02 eps_gap_lit=6.774e-03 rel_gap=0.189204
+  sigma=0.35 Delta=0.30: F_LP=0.3391189417 F_E8=0.2531023285 eps_gap=8.602e-02 eps_gap_lit=6.870e-03 rel_gap=0.253647
+  eps_gap at sigma=0.15 strictly smaller than at sigma=0.35 for every Delta: True
+  the minimum gap over the sigma grid occurs at sigma=0.15 for every Delta (gap is not monotone in sigma between 0.15 and 0.35):
+    Delta=0.15 gaps at sigma=[0.15, 0.2, 0.25, 0.3, 0.35]: ['1.089e-03', '2.310e-02', '4.947e-02', '4.406e-02', '2.791e-02']; min at sigma=0.15
+    Delta=0.20 gaps at sigma=[0.15, 0.2, 0.25, 0.3, 0.35]: ['2.899e-03', '3.999e-02', '7.849e-02', '6.881e-02', '4.379e-02']; min at sigma=0.15
+    Delta=0.25 gaps at sigma=[0.15, 0.2, 0.25, 0.3, 0.35]: ['7.536e-03', '6.541e-02', '1.159e-01', '9.942e-02', '6.334e-02']; min at sigma=0.15
+    Delta=0.30 gaps at sigma=[0.15, 0.2, 0.25, 0.3, 0.35]: ['1.821e-02', '1.014e-01', '1.614e-01', '1.351e-01', '8.602e-02']; min at sigma=0.15
+
+==============================================================================
+SECTION 5 - MacWilliams theta-series / Poisson normalization check
+==============================================================================
+E8 theta series: Theta_E8(alpha) = sum_{l in E8} exp(-alpha |l|^2) = 1 + 240 sum sigma_3(n) e^{-2 alpha n}
+Poisson/MacWilliams (Burchards Eq. (6),(21),(40)): Theta_L(alpha) = (pi/alpha)^4 Theta_{L*}(pi^2/alpha) for det L=1.
+  alpha=0.5: LHS=1558.545456544042 RHS=1558.545456544041 |diff|=4.55e-13
+  alpha=1.0: LHS=97.409153577373 RHS=97.409153577373 |diff|=1.42e-14
+  alpha=2.0: LHS=6.163678004235 RHS=6.163678004235 |diff|=8.88e-16
+  alpha=3.0: LHS=1.608275030794 RHS=1.608275030794 |diff|=8.88e-16
+  max |Theta_L(alpha) - (pi/alpha)^4 Theta_{L*}(pi^2/alpha)| = 4.547e-13
+  max |Bessel radial FT - analytic Gaussian FT| over grid at y=1: 1.294e-14
+
+==============================================================================
+SECTION 6 - Summary of normalization and interpretation
+==============================================================================
+1. Empirical F_E8 follows Rounds 31-32 exactly: x ~ N(0, sigma_eff^2 I_8) in unit-covolume
+   coordinates; P_L = P(nearest point of E8 to x is nonzero) = P(x not in Vor(E8));
+   F_E8 = 1 - P_L.  Envelope: sigma_eff^2 = sigma^2 + sinh(2 Delta^2)/(4 pi).
+2. The directive's literal kernel K = exp(-Delta^2 r^2) exp(-r^2/(2 sigma^2)) = exp(-alpha r^2)
+   has alpha = Delta^2 + 1/(2 sigma^2), i.e. Gaussian width sigma_prime = sigma/sqrt(1+2 Delta^2 sigma^2).
+   It is expanded in the 8D Laguerre eigenbasis psi_{k,s}(r)=L_k^(3)(r^2/s^2)e^{-r^2/(2s^2)},
+   s^2=1/alpha: K=(16/81) sum_k 3^{-k} psi_{k,s}; verified error 2.22e-16.
+3. F_LP is the certified LP dual upper bound over all measurable regions of volume 1 in R^8
+   (equal-covolume convention of Rounds 30-32).  The only MacWilliams input is the covolume relation
+   covol(L) covol(L^perp)=(2 pi)^(2N), [L^perp:L]=K^2, which fixes the unit-covolume normalization.
+4. Scope caveat: this is a rigorous upper bound for GKP lattice codes (and for any decoding
+   region that is a fundamental domain of volume 1); it is a relaxation of the full
+   MacWilliams LP for non-lattice bosonic codes, which remains open in the literature
+   (Burchards arXiv:2502.09514 Sec. 7; Xiao arXiv:2607.14920 Sec. 7).
+
+Total runtime: 13.66 s

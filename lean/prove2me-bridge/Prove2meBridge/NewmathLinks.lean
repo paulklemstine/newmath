@@ -6,6 +6,7 @@ import Prove2meBridge.BinaryQuadraticFormCard_automorphs
 import Prove2meBridge.BinaryQuadraticFormExistsUnique_reduced_and_finite
 import Prove2meBridge.FiniteAbelianPoleCancellation
 import Prove2meBridge.NonAbelianTraceCancellation
+import Prove2meBridge.SiegelGramInvariance
 
 /-!
 # Newmath bridge corollaries
@@ -408,5 +409,64 @@ common residue `R` is zero. -/
 theorem s3_trace_mul_residue_zero (R : ℂ) :
     (∑ g : Equiv.Perm (Fin 3), Matrix.trace (NonAbelianTraceCancellation.rhoS3 g)) * R = 0 :=
   NonAbelianTraceCancellation.s3_trace_mul_residue_zero R
+
+/-! ## Siegel Gram invariance (Round 33 Track 2) -/
+
+/-- Cauchy–Schwarz for the standard real inner product on `ℝ^d`. -/
+theorem siegel_cauchy_schwarz_sq {d : ℕ} (v w : Fin d → ℝ) :
+    (SiegelGramInvariance.dotR v w) ^ 2 ≤
+      SiegelGramInvariance.normSqR v * SiegelGramInvariance.normSqR w :=
+  SiegelGramInvariance.cauchy_schwarz_sq v w
+
+/-- The `2 × 2` Gram matrix of a pair of real vectors is positive semidefinite. -/
+theorem siegel_gram_posSemidef {d : ℕ} (v1 v2 : Fin d → ℝ) :
+    (SiegelGramInvariance.gramMatrix v1 v2).PosSemidef :=
+  SiegelGramInvariance.gramMatrix_posSemidef v1 v2
+
+/-- The determinant of the `2 × 2` Gram matrix is nonnegative. -/
+theorem siegel_gram_det_nonneg {d : ℕ} (v1 v2 : Fin d → ℝ) :
+    0 ≤ (SiegelGramInvariance.gramMatrix v1 v2).det :=
+  SiegelGramInvariance.det_gramMatrix_nonneg v1 v2
+
+/-- `det (Uᵀ T U) = det T * (det U)²` for real `T` and integer `U`. -/
+theorem siegel_gram_det_conj (T : Matrix (Fin 2) (Fin 2) ℝ)
+    (U : Matrix (Fin 2) (Fin 2) ℤ) :
+    (Matrix.transpose (SiegelGramInvariance.liftInt2 U) * T * SiegelGramInvariance.liftInt2 U).det =
+      T.det * ((U.det : ℝ) ^ 2) :=
+  SiegelGramInvariance.det_conj_transpose_mul T U
+
+/-- Unimodular invariance `det (Uᵀ T U) = det T` for `det U = ±1`. -/
+theorem siegel_gram_det_unimodular (T : Matrix (Fin 2) (Fin 2) ℝ)
+    (U : Matrix (Fin 2) (Fin 2) ℤ) (hU : U.det = 1 ∨ U.det = -1) :
+    (Matrix.transpose (SiegelGramInvariance.liftInt2 U) * T * SiegelGramInvariance.liftInt2 U).det =
+      T.det :=
+  SiegelGramInvariance.det_conj_transpose_mul_eq_of_det_pm_one T U hU
+
+/-- Even-lattice integer Gram matrices have even diagonal entries. -/
+theorem siegel_evenLattice_gramInt_diag_even {d : ℕ} {L : Submodule ℤ (Fin d → ℤ)}
+    (hL : SiegelGramInvariance.IsEvenLattice L) {v1 v2 : Fin d → ℤ}
+    (h1 : v1 ∈ L) (h2 : v2 ∈ L) :
+    Even (SiegelGramInvariance.gramInt v1 v2 0 0) ∧
+      Even (SiegelGramInvariance.gramInt v1 v2 1 1) :=
+  SiegelGramInvariance.evenLattice_gramInt_diag_even hL h1 h2
+
+/-- An integral quadratic form even on all of `ℤ^n` has even Gram diagonal. -/
+theorem siegel_even_qform_gram_diag_even {n : ℕ}
+    (G : Matrix (Fin n) (Fin n) ℤ)
+    (hG : ∀ v : Fin n → ℤ, Even (SiegelGramInvariance.qformInt G v)) (i : Fin n) :
+    Even (G i i) :=
+  SiegelGramInvariance.even_qform_gram_diag_even G hG i
+
+/-- Even-lattice real Gram diagonals are even integers. -/
+theorem siegel_evenLattice_realGram_diagonal_even {d : ℕ}
+    {L : Submodule ℤ (Fin d → ℤ)} (hL : SiegelGramInvariance.IsEvenLattice L)
+    {v1 v2 : Fin d → ℤ} (h1 : v1 ∈ L) (h2 : v2 ∈ L) :
+    (∃ m : ℤ, SiegelGramInvariance.gramMatrix
+        (SiegelGramInvariance.toRealVec v1) (SiegelGramInvariance.toRealVec v2) 0 0 =
+          (2 * (m : ℝ))) ∧
+    (∃ m : ℤ, SiegelGramInvariance.gramMatrix
+        (SiegelGramInvariance.toRealVec v1) (SiegelGramInvariance.toRealVec v2) 1 1 =
+          (2 * (m : ℝ))) :=
+  SiegelGramInvariance.evenLattice_realGram_diagonal_even hL h1 h2
 
 end NewmathBridge

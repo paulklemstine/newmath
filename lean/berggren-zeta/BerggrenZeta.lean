@@ -18,6 +18,8 @@ import BerggrenZeta.E8HarmonicTower
 import BerggrenZeta.QuaternionX011
 import BerggrenZeta.QuaternionX014
 import BerggrenZeta.SymplecticHermiteLadder
+import BerggrenZeta.QuaternionX015
+import BerggrenZeta.QuaternionNormBounds
 
 /-!
 # The Berggren-tree zeta function
@@ -128,4 +130,25 @@ identity is formalized here.
   `Z², A₂, D₄`, the E₈ Bourbaki-root sum-of-squares certificate, minimal
   norm-squared certificates for `Z², A₂, D₄, E₈`, Hermite invariants
   `1, 2/√3, √2, 2, 4`, and encoded (cited) E₈ determinant/Leech data.
+-/
+
+/-! ### Round 33 additions
+
+* `BerggrenZeta.QuaternionX015`: explicit level-15 Eichler-order norm forms
+  `Q15_0`, `Q15_1` for `B = (-1,-3)` with `O_15` of level `5`, exact
+  sum-of-squares completions `4 Q15_0 = (2x1+x4)² + (2x2−x3)² + 15x3² + 15x4²`
+  and `8 Q15_1 = (4x1−x2)² + 15x2² + (4x3+x4)² + 15x4²`, exact representation
+  counts at `n = 1,2,3,4` giving `Θ(Q15_0) − Θ(Q15_1) = (4,-4,-4,-4) = 4 f15`
+  with normalized difference `(1,-1,-1,-1)` matching
+  `f15 = η(τ)η(3τ)η(5τ)η(15τ)`, and formal common-Eisenstein / `C_2` residue
+  cancellation (no analytic Eisenstein theorem claimed).
+* `BerggrenZeta.QuaternionNormBounds`: Cauchy–Schwarz
+  `(x·y)² ≤ (x·x)(y·y)` on `ℤ^n`, symmetric Gram bilinear/quadratic forms with
+  exact reduction identities `qform G (x ± y)` and the reduction-step inequality
+  `qform G y ≤ 2 bilin G x y → qform G (x − y) ≤ qform G x` (and the scaled
+  `x − k y` version), integral Gram matrices `gram4Q0`, `gram8Q1` for
+  `4 Q15_0`, `8 Q15_1`, and explicit division-free coordinate bounds:
+  `15 xi² ≤ 16 Q15_0` (`x1,x2`), `15 xi² ≤ 4 Q15_0` (`x3,x4`), `15 xi² ≤ 8 Q15_1`,
+  with `Q ≤ 4` giving `|x1|,|x2| ≤ 2`, `|x3|,|x4| ≤ 1` for `Q15_0` and
+  `|xi| ≤ 1` for `Q15_1`.
 -/
