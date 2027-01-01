@@ -1,0 +1,39 @@
+================================================================================================
+ROUND 39 / TRACK 4 — PRIME-CHORD PSLR LAW & TRIPLE-PRODUCT SL2(F_11)^3
+================================================================================================
+================================================================================================
+H4A: PRIME-CHORD APERIODIC PSLR SCALING LAW (|P| = 8..128) vs INTEGER & CHIRP NULLS
+================================================================================================
+   |P| | PSLR_unif(dB) PSLR_p^-1/2(dB) XCORR_enemy(dB) | IntComb(dB) LFMChirp(dB)
+     8 |         7.006           7.111          25.811 |       1.468       13.634
+    16 |        10.077           9.032          21.637 |       1.860       13.419
+    32 |        13.509          11.753          18.698 |       3.095       13.394
+    64 |        11.866          13.482          14.249 |       4.437       14.013
+   128 |        11.552          13.900          11.592 |      14.184       14.422
+
+  PSLR Scaling Fit (theory O(|P|^-1/2) = +3.010 dB / doubling):
+    Uniform-weight Prime Chords : +1.088 dB / doubling (R^2 = 0.49429)
+    p^(-1/2)-weight Prime Chords: +1.803 dB / doubling (R^2 = 0.95260)
+    Integer-comb null control   : grating lobes collapse PSLR to ~14.18 dB at |P|=128!
+    Enemy wrong-window isolation: 11.59 dB at |P|=128
+
+================================================================================================
+H4B: TRIPLE-PRODUCT SL2(F_11)^3 AT p = 11 (dim = 1331) & MSS SATURATION RATIO
+================================================================================================
+  p=11 (dim=1331, Hall/Goursat=True, invs=[(2, 4), (4, 5), (4, 2)]):
+    s_tri(N=24)=0.21305248, N=32=0.21305248, N=40=0.21305249 (|s32-s40|=9.26e-09)
+    Delta_triple(11) = 0.18502052 | pairwise-diag nulls = (6.66e-16, 2.22e-16, 4.44e-16) (28.2s)
+    3-Prime SL2^3 Series: p=5 -> 0.169433, p=7 -> 0.179726, p=11 -> 0.185021 (uniform floor > 0.169!)
+
+  MSS Saturation Ratios (from R36-R38):
+    lambda_L / (2*pi / beta_unf)  = -2.430021e-05 (far below 1; universal dephasing)
+    lambda_L / (2*pi / beta_unit) = -6.360485e-04
+    chi_cl   / (2*pi / beta_unit) = 0.269947 (classical Lyapunov is 27.0% of unit-spacing MSS ceiling)
+  H4B PASS (SL2(F_11)^3 + 3x pairwise-diag nulls < 1e-10): True
+
+================================================================================================
+ROUND 39 / TRACK 4 SUMMARY
+================================================================================================
+  H4A (Prime-Chord PSLR O(|P|^-1/2) law vs comb/chirp) : FAIL (+1.088 dB/doubling)
+  H4B (Triple-product SL2(F_11)^3 & nulls < 1e-10)     : PASS (Delta_11=0.185021)
+  Wrote experiments/round39_primechord_product.json; total runtime: 28.30 s

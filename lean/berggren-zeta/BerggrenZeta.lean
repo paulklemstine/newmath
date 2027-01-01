@@ -29,6 +29,8 @@ import BerggrenZeta.BrandtIharaRamanujanBridge
 import BerggrenZeta.B2C2SpinorEulerFactor
 import BerggrenZeta.BrandtGenus2D23
 import BerggrenZeta.CSSOrthogonalityQLDPC
+import BerggrenZeta.NahmRogersRamanujanBridge
+import BerggrenZeta.PrimeChordIncommensurability
 
 /-!
 # The Berggren-tree zeta function

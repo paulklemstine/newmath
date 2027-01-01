@@ -423,3 +423,13 @@ import BerggrenZeta
 #print axioms BerggrenZeta.CSSOrthogonalityQLDPC.bivariate_bicycle_css_orthogonal
 #print axioms BerggrenZeta.CSSOrthogonalityQLDPC.grossCode_144_12_12_css_orthogonal
 #print axioms BerggrenZeta.CSSOrthogonalityQLDPC.bb72_12_6_css_orthogonal
+
+-- Round 39 (Modules #51 and #52): Nahm Rogers-Ramanujan & Prime-Chord Incommensurability
+#print axioms BerggrenZeta.NahmRogersRamanujanBridge.rrRoot_nahm_eq
+#print axioms BerggrenZeta.NahmRogersRamanujanBridge.rrRoot_unique_pos
+#print axioms BerggrenZeta.NahmRogersRamanujanBridge.fibTau_fusion
+#print axioms BerggrenZeta.NahmRogersRamanujanBridge.rrRoot_eq_a23_2_plus
+#print axioms BerggrenZeta.NahmRogersRamanujanBridge.rrProd10_mul_denom
+#print axioms BerggrenZeta.NahmRogersRamanujanBridge.rogers_ramanujan_mod_q10
+#print axioms BerggrenZeta.PrimeChordIncommensurability.prime_log_linear_independent_int
+#print axioms BerggrenZeta.PrimeChordIncommensurability.prime_log_linear_independent_rat

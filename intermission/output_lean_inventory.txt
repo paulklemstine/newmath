@@ -2,7 +2,7 @@
 NEWMATH INTERMISSION — LIVE 40-MODULE LEAN 4 SCORECARD
 ======================================================================================
 
-[berggren-zeta] (31 modules)
+[berggren-zeta] (33 modules)
   Module                                                Lines  Decls   Thms  Clean
   ---------------------------------------------------- ------ ------ ------ ------
   B2C2SpinorEulerFactor.lean                              110     14      9    YES
@@ -24,9 +24,11 @@ NEWMATH INTERMISSION — LIVE 40-MODULE LEAN 4 SCORECARD
   FiniteProduct.lean                                      140      8      8    YES
   Gegenbauer24DTower.lean                                 691     28     27    YES
   InducedJumpMap.lean                                     357     36     31    YES
+  NahmRogersRamanujanBridge.lean                          128     26     13    YES
   OrientedArea.lean                                       165      5      5    YES
   ParabolicSubmonoid.lean                                2773    124     94    YES
   PerronKernel.lean                                        91      4      4    YES
+  PrimeChordIncommensurability.lean                       192      5      5    YES
   QuaternionNormBounds.lean                               405     39     32    YES
   QuaternionX011.lean                                     627     45     34    YES
   QuaternionX014.lean                                     580     46     35    YES
@@ -36,9 +38,9 @@ NEWMATH INTERMISSION — LIVE 40-MODULE LEAN 4 SCORECARD
   SymplecticHermiteLadder.lean                            552     54     43    YES
   TreeZeta.lean                                            35      2      2    YES
   TwinForestD5.lean                                       112     13     10    YES
-  SUBTOTAL                                              12859   1005    804   PASS
+  SUBTOTAL                                              13179   1036    822   PASS
 
-[prove2me-bridge] (19 modules)
+[prove2me-bridge] (20 modules)
   Module                                                Lines  Decls   Thms  Clean
   ---------------------------------------------------- ------ ------ ------ ------
   AffineCoboundaryInvariance.lean                         362     42     32    YES
@@ -56,12 +58,13 @@ NEWMATH INTERMISSION — LIVE 40-MODULE LEAN 4 SCORECARD
   GenericPoleCancellation.lean                            457     40     34    YES
   MacWilliams24DCertificate.lean                          205     34     16    YES
   MacWilliamsDualCertificate.lean                         291     28     17    YES
-  NewmathLinks.lean                                       665     64     60    YES
+  MittagLefflerMemoryBound.lean                            76      6      6    YES
+  NewmathLinks.lean                                       673     66     62    YES
   NonAbelianTraceCancellation.lean                        209     18     15    YES
   RationalLargeSieve.lean                                 283     17     17    YES
   SiegelGramInvariance.lean                               307     37     24    YES
-  SUBTOTAL                                               4509    372    295   PASS
+  SUBTOTAL                                               4593    380    303   PASS
 
 ======================================================================================
-TOTAL CORE LEAN 4: 50 modules | 17,368 lines | 1,377 declarations (1,099 theorems/lemmas) | forbidden tokens: 0
+TOTAL CORE LEAN 4: 53 modules | 17,772 lines | 1,416 declarations (1,125 theorems/lemmas) | forbidden tokens: 0
 ======================================================================================

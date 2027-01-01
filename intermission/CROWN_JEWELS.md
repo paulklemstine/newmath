@@ -1,6 +1,13 @@
-# `newmath` Intermission Project: The Crown Jewels Compendium (Rounds 1–38 — 50-Module Golden Jubilee)
+# `newmath` Intermission Project: The Crown Jewels Compendium (Rounds 1–39 — 53-Module Hidden-Gems Fusion)
 
-**Date:** 2027-01-01 | **Verified Baseline:** Round 38 (`experiments/output_round38_audit.txt`: PASS; `intermission/output_lean_inventory.txt`: **50 core Lean 4 modules — GOLDEN JUBILEE! — 17,368 lines, 1,099 theorems/lemmas, 0 sorrys, standard axioms only**).
+**Date:** 2027-01-01 | **Verified Baseline:** Round 39 (`experiments/output_round39_audit.txt`: PASS; `intermission/output_lean_inventory.txt`: **53 core Lean 4 modules — 17,772 lines, 1,125 theorems/lemmas, 0 sorrys, standard axioms only**).
+
+> **Round 39 Hidden-Gems Fusion Update (`round39/SUMMARY.md`):**
+> - **53-Module Lean 4 Fusion (`33 berggren-zeta` + `20 prove2me-bridge`):** `NahmRogersRamanujanBridge.lean` (#51, Nahm $1-x=x^2 \leftrightarrow$ Fibonacci anyons $\leftrightarrow a_{23,2}^+$ & exact Rogers–Ramanujan mod $q^{10}$), `PrimeChordIncommensurability.lean` (#52, $\mathbb{Q}$-linear independence of $\{\ln p\}$ from `Nat.factorization`), and `MittagLefflerMemoryBound.lean` (#53, $E_\alpha(0)=1$ & exact Markovian reduction $E_1(x)=\exp(x)$).
+> - **Gross Code `[[144, 12, 12]]` Logical Gates + Soft GKP:** Exact binary symplectic preservation of transversal 2-block CNOT & fold-transversal Hadamard+Swap (`21/21` soft$\le$hard, `2.08×` fewer modes than $d=5$ / `10.08×` fewer than $d=11$ surface lattice surgery).
+> - **$p$-Adic AdS/CFT Holography on SQIsign Brandt Graphs ($N \le 71$):** All 9 prime levels $N \in \{11..71\}$ pass Brandt–Ihara Graph RH (`1.11e-16`) and are strictly tachyon-free (`min_eig(L_Delta) = +0.2361 > 0`), vs tachyonic instability on non-Ramanujan controls for all $p \in \{2, 3, 5\}$.
+> - **Prime-Chord PSLR & Triple-Product $\mathrm{SL}_2(\mathbb{F}_{11})^3$:** $\Delta_{11}^{\mathrm{tri}} = 0.185021$ (`|s32-s40|=9.26e-09`, nulls `<= 6.66e-16`); Prime-Chord rectangular-window `~13.5 dB` sidelobe ceiling documented honestly.
+> - **Non-Markovian Fractional Mittag–Leffler EP Encircling:** Exact $\alpha = 1.0$ parity vs Round 38 (`< 1e-14`), exact CPTP Lindblad (`1.55e-15`), and $4.3\times 10^7\times$ survival boost trading off against chiral asymmetry (`0.7095 → 0.0692`).
 
 > **Round 38 Golden Jubilee Update (`round38/SUMMARY.md`):**
 > - **50-Module Lean 4 Golden Jubilee (`31 berggren-zeta` + `19 prove2me-bridge`):** `BrandtGenus2D23.lean` (#48, genus-2 irrational $\mathbb{Q}(\sqrt{5})$ Graph RH), `CSSOrthogonalityQLDPC.lean` (#49, universal Bivariate-Bicycle qLDPC CSS orthogonality instantiated on IBM's `[[144, 12, 12]]` Gross Code and `[[72, 12, 6]]`), and `ExceptionalPointJordanBlock.lean` (#50, defective EP coalescence & $2\sqrt{\epsilon} > 2\epsilon$ sensor enhancement).

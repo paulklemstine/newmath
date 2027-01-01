@@ -241,3 +241,13 @@ import Prove2meBridge.FiniteAbelianPoleCancellation
 #print axioms ExceptionalPointJordanBlock.ep_splitting_gt_hermitian
 #print axioms NewmathBridge.ep_jordan_sqrt_splitting
 #print axioms NewmathBridge.ep_beats_hermitian_sensor
+
+-- Round 39 (Module #53): Mittag-Leffler Non-Markovian Memory Kernel Bounds
+#print axioms MittagLefflerMemoryBound.gamma_alpha_pos
+#print axioms MittagLefflerMemoryBound.mittagLefflerOne_zero
+#print axioms MittagLefflerMemoryBound.mittagLefflerOne_one_eq_exp
+#print axioms MittagLefflerMemoryBound.mittagLeffler_term_nonneg
+#print axioms MittagLefflerMemoryBound.gamma_nat_mono
+#print axioms MittagLefflerMemoryBound.mittagLeffler_zero
+#print axioms NewmathBridge.mittagLeffler_init_one
+#print axioms NewmathBridge.mittagLeffler_markovian_exp

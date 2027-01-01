@@ -14,6 +14,7 @@ import Prove2meBridge.BottIndexUnitaryInvariance
 import Prove2meBridge.ArtinTraceFactorization
 import Prove2meBridge.FloquetUnitarySpectrum
 import Prove2meBridge.ExceptionalPointJordanBlock
+import Prove2meBridge.MittagLefflerMemoryBound
 
 /-!
 # Newmath bridge corollaries
@@ -661,5 +662,12 @@ theorem ep_jordan_sqrt_splitting (lam0 : ℂ) {eps : ℝ} (heps : 0 ≤ eps) :
 theorem ep_beats_hermitian_sensor {eps : ℝ} (hpos : 0 < eps) (hlt : eps < 1) :
     2 * eps < 2 * Real.sqrt eps :=
   ExceptionalPointJordanBlock.ep_splitting_gt_hermitian hpos hlt
+
+/-- Round 39 (Module #53): Mittag–Leffler `E_α(0) = 1` and exact Markovian reduction `E_1(x) = exp(x)`. -/
+theorem mittagLeffler_init_one (α : ℝ) : FractionalCalc.mittagLefflerOne α 0 = 1 :=
+  MittagLefflerMemoryBound.mittagLefflerOne_zero α
+
+theorem mittagLeffler_markovian_exp (x : ℝ) : FractionalCalc.mittagLefflerOne 1 x = Real.exp x :=
+  MittagLefflerMemoryBound.mittagLefflerOne_one_eq_exp x
 
 end NewmathBridge

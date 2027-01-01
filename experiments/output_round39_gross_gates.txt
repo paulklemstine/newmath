@@ -1,0 +1,53 @@
+================================================================================================
+ROUND 39 / TRACK 2 — LOGICAL GATES ON IBM GROSS CODE [[144,12,12]] + SOFT GKP
+================================================================================================
+  Symplectic Stabilizer Preservation Audit on [[144, 12, 12]]:
+    Transversal 2-block CNOT stabilizer preservation : True (logical commutes: True)
+    Fold-Transversal P_fold involution (P^2 = I)     : True
+    Fold-Transversal H_X P_fold^T == P_tau H_Z       : True
+    Fold-Transversal H_Z P_fold^T == P_tau H_X       : True
+    ALL SYMPLECTIC GATE CHECKS PASS                  : True
+
+================================================================================================
+H2A: TRANSVERSAL LOGICAL CNOT ON 2x[[144,12,12]] + SOFT GKP (Delta_env = 0.22)
+================================================================================================
+  N_SHOTS=300 per point (288 inner GKP blocks/shot = 86,400 blocks/pt, 12 parallel logical CNOTs).
+  gamma  nbar   p_g   p_m     sig      lat |     F_v    F_LP |       hard_P_CNOT [95% CI] |       soft_P_CNOT [95% CI] | soft<=hard
+   0.04  0.00 0.002 0.000  0.1851       A2 |  0.9897     n/a | 0.00e+00 [8.7e-19,1.3e-02] | 0.00e+00 [8.7e-19,1.3e-02] |       True
+   0.04  0.00 0.002 0.000  0.1851       E8 |  0.9890  0.9916 | 0.00e+00 [8.7e-19,1.3e-02] | 0.00e+00 [8.7e-19,1.3e-02] |       True
+   0.04  0.00 0.002 0.000  0.1851 Lambda24 |  0.9971  0.9982 | 0.00e+00 [8.7e-19,1.3e-02] | 0.00e+00 [8.7e-19,1.3e-02] |       True
+   0.08  0.00 0.002 0.000  0.2037       A2 |  0.9777     n/a | 3.00e-02 [1.6e-02,5.6e-02] | 0.00e+00 [8.7e-19,1.3e-02] |       True
+   0.08  0.00 0.002 0.000  0.2037       E8 |  0.9633  0.9697 | 1.33e-02 [5.2e-03,3.4e-02] | 0.00e+00 [8.7e-19,1.3e-02] |       True
+   0.08  0.00 0.002 0.000  0.2037 Lambda24 |  0.9745  0.9815 | 1.67e-02 [7.1e-03,3.8e-02] | 0.00e+00 [8.7e-19,1.3e-02] |       True
+   0.12  0.00 0.002 0.000  0.2222       A2 |  0.9572     n/a | 1.57e-01 [1.2e-01,2.0e-01] | 0.00e+00 [8.7e-19,1.3e-02] |       True
+   0.12  0.00 0.002 0.000  0.2222       E8 |  0.9152  0.9251 | 3.47e-01 [3.0e-01,4.0e-01] | 2.67e-02 [1.4e-02,5.2e-02] |       True
+   0.12  0.00 0.002 0.000  0.2222 Lambda24 |  0.9027  0.9172 | 5.43e-01 [4.9e-01,6.0e-01] | 6.00e-02 [3.8e-02,9.3e-02] |       True
+   0.04  0.02 0.002 0.000  0.1858       A2 |  0.9893     n/a | 1.33e-02 [5.2e-03,3.4e-02] | 0.00e+00 [8.7e-19,1.3e-02] |       True
+   0.04  0.02 0.002 0.000  0.1858       E8 |  0.9885  0.9911 | 0.00e+00 [8.7e-19,1.3e-02] | 0.00e+00 [8.7e-19,1.3e-02] |       True
+   0.04  0.02 0.002 0.000  0.1858 Lambda24 |  0.9965  0.9980 | 0.00e+00 [8.7e-19,1.3e-02] | 0.00e+00 [8.7e-19,1.3e-02] |       True
+   0.08  0.02 0.002 0.000  0.2050       A2 |  0.9766     n/a | 1.00e-02 [3.4e-03,2.9e-02] | 0.00e+00 [8.7e-19,1.3e-02] |       True
+   0.08  0.02 0.002 0.000  0.2050       E8 |  0.9604  0.9673 | 3.33e-02 [1.8e-02,6.0e-02] | 0.00e+00 [8.7e-19,1.3e-02] |       True
+   0.08  0.02 0.002 0.000  0.2050 Lambda24 |  0.9709  0.9789 | 1.33e-02 [5.2e-03,3.4e-02] | 0.00e+00 [8.7e-19,1.3e-02] |       True
+   0.04  0.00 0.002 0.005  0.1851       A2 |  0.9896     n/a | 4.70e-01 [4.1e-01,5.3e-01] | 4.70e-01 [4.1e-01,5.3e-01] |       True
+   0.04  0.00 0.002 0.005  0.1851       E8 |  0.9886  0.9916 | 5.37e-01 [4.8e-01,5.9e-01] | 5.33e-01 [4.8e-01,5.9e-01] |       True
+   0.04  0.00 0.002 0.005  0.1851 Lambda24 |  0.9969  0.9982 | 4.87e-01 [4.3e-01,5.4e-01] | 4.73e-01 [4.2e-01,5.3e-01] |       True
+   0.08  0.00 0.002 0.005  0.2037       A2 |  0.9771     n/a | 4.50e-01 [3.9e-01,5.1e-01] | 4.40e-01 [3.8e-01,5.0e-01] |       True
+   0.08  0.00 0.002 0.005  0.2037       E8 |  0.9644  0.9697 | 5.33e-01 [4.8e-01,5.9e-01] | 5.13e-01 [4.6e-01,5.7e-01] |       True
+   0.08  0.00 0.002 0.005  0.2037 Lambda24 |  0.9747  0.9815 | 4.60e-01 [4.0e-01,5.2e-01] | 4.60e-01 [4.0e-01,5.2e-01] |       True
+================================================================================================
+H2B: BOSONIC MODE OVERHEAD PER LOGICAL CNOT PAIR (GROSS vs SURFACE LATTICE SURGERY)
+================================================================================================
+  Transversal Gross CNOT (2 blocks = 288 inner blocks for 12 parallel logical CNOTs):
+    Gross [[144,12,12]] (d=12): 24.0 blocks / logical CNOT pair  (1 transversal round!)
+    Surface d=5 lattice surg. : 50.0 blocks / logical CNOT pair  (2.08x more modes, d=5 < 12, +d rounds)
+    Surface d=11 lattice surg.:242.0 blocks / logical CNOT pair (10.08x more modes, d=11 < 12)
+          A2 ( 1 modes/blk): Gross CNOT= 24 modes/pair (soft P_CNOT@0.08,pg=0.002: 0.00e+00) | Surf(d=5)= 50 | Surf(d=11)= 242
+          E8 ( 4 modes/blk): Gross CNOT= 96 modes/pair (soft P_CNOT@0.08,pg=0.002: 0.00e+00) | Surf(d=5)=200 | Surf(d=11)= 968
+    Lambda24 (12 modes/blk): Gross CNOT=288 modes/pair (soft P_CNOT@0.08,pg=0.002: 0.00e+00) | Surf(d=5)=600 | Surf(d=11)=2904
+================================================================================================
+ROUND 39 / TRACK 2 SUMMARY
+================================================================================================
+  Symplectic stabilizer preservation (CNOT + Fold-Hadamard): True
+  Soft<=Hard BP+OSD-0 on transversal CNOT                  : 21/21
+  Single-block Voronoi <= MacWilliams LP ceiling           : E8=True, Lambda24=True
+  Total runtime: 310.45 s

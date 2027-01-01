@@ -1,0 +1,87 @@
+{
+  "script": "pythagorean_zeta_round39_primechord_product.py",
+  "H4A_primechord": {
+    "sizes": [
+      8,
+      16,
+      32,
+      64,
+      128
+    ],
+    "rows": {
+      "8": {
+        "pslr_unif_db": 7.006456295897098,
+        "pslr_pinv_db": 7.111408523729118,
+        "xcorr_enemy_db": 25.81107155275245,
+        "pslr_int_comb_db": 1.4678502540314162,
+        "pslr_lfm_chirp_db": 13.633615654719058
+      },
+      "16": {
+        "pslr_unif_db": 10.076517170121635,
+        "pslr_pinv_db": 9.03193123431201,
+        "xcorr_enemy_db": 21.637073228533822,
+        "pslr_int_comb_db": 1.8604790705667584,
+        "pslr_lfm_chirp_db": 13.41933183472454
+      },
+      "32": {
+        "pslr_unif_db": 13.508530305992526,
+        "pslr_pinv_db": 11.752934627997398,
+        "xcorr_enemy_db": 18.69770068912951,
+        "pslr_int_comb_db": 3.095000226310857,
+        "pslr_lfm_chirp_db": 13.394150517488141
+      },
+      "64": {
+        "pslr_unif_db": 11.866183249153174,
+        "pslr_pinv_db": 13.48189633669634,
+        "xcorr_enemy_db": 14.248615521383453,
+        "pslr_int_comb_db": 4.437168519647039,
+        "pslr_lfm_chirp_db": 14.013304709273001
+      },
+      "128": {
+        "pslr_unif_db": 11.552154461218947,
+        "pslr_pinv_db": 13.900496895800442,
+        "xcorr_enemy_db": 11.591613312313092,
+        "pslr_int_comb_db": 14.18374349351778,
+        "pslr_lfm_chirp_db": 14.422168355764121
+      }
+    },
+    "slope_unif_db_per_doubling": 1.0881062409675226,
+    "r2_unif": 0.4942909553307021,
+    "slope_pinv_db_per_doubling": 1.8028141846526982,
+    "r2_pinv": 0.9526028653264755,
+    "pass": false
+  },
+  "H4B_sl2_triple_11": {
+    "p": 11,
+    "goursat_ok": true,
+    "trace_invs": [
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        4,
+        2
+      ]
+    ],
+    "rep_dim": 1331,
+    "s_tri_N24": 0.21305247736964728,
+    "s_tri_N32": 0.21305247736792962,
+    "s_tri_N40": 0.2130524866292232,
+    "d32_40": 9.26129356537686e-09,
+    "Delta_triple": 0.1850205180337616,
+    "null_12_err": 6.661338147750939e-16,
+    "null_13_err": 2.220446049250313e-16,
+    "null_23_err": 4.440892098500626e-16,
+    "max_pairwise_diag_null_err": 6.661338147750939e-16,
+    "mss_sat_ratio_unf": -2.4300210368977674e-05,
+    "mss_sat_ratio_unit": -0.0006360485299955855,
+    "chi_cl_over_mss_unit": 0.2699468395292338,
+    "pass": true
+  },
+  "runtime_seconds": 28.299424648284912
+}
