@@ -1,6 +1,13 @@
-# `newmath` Intermission Project: The Crown Jewels Compendium (Rounds 1–37)
+# `newmath` Intermission Project: The Crown Jewels Compendium (Rounds 1–38 — 50-Module Golden Jubilee)
 
-**Date:** 2027-01-01 | **Verified Baseline:** Round 37 (`experiments/output_round37_audit.txt`: 43/43 PASS; `intermission/output_lean_inventory.txt`: **47 core Lean 4 modules, 16,884 lines, 1,049 theorems/lemmas, 0 sorrys, standard axioms only** — **ALL 4 INTERMISSION CROSS-ERA BRIDGES COMPLETE!**).
+**Date:** 2027-01-01 | **Verified Baseline:** Round 38 (`experiments/output_round38_audit.txt`: PASS; `intermission/output_lean_inventory.txt`: **50 core Lean 4 modules — GOLDEN JUBILEE! — 17,368 lines, 1,099 theorems/lemmas, 0 sorrys, standard axioms only**).
+
+> **Round 38 Golden Jubilee Update (`round38/SUMMARY.md`):**
+> - **50-Module Lean 4 Golden Jubilee (`31 berggren-zeta` + `19 prove2me-bridge`):** `BrandtGenus2D23.lean` (#48, genus-2 irrational $\mathbb{Q}(\sqrt{5})$ Graph RH), `CSSOrthogonalityQLDPC.lean` (#49, universal Bivariate-Bicycle qLDPC CSS orthogonality instantiated on IBM's `[[144, 12, 12]]` Gross Code and `[[72, 12, 6]]`), and `ExceptionalPointJordanBlock.lean` (#50, defective EP coalescence & $2\sqrt{\epsilon} > 2\epsilon$ sensor enhancement).
+> - **IBM Gross Code `[[144, 12, 12]]` + Soft GKP:** `10.08×` bosonic mode-overhead reduction vs $d = 11$ surface code at higher distance ($d = 12 > 11$), `30/30` `soft <= hard` at $p_{\mathrm{meas}} = 0$ (`0.00e+00` up to $\gamma = 0.12$), all single-block fidelities beneath Lean-certified 8D/24D MacWilliams ceilings, and exact characterization of the single-round `p_meas = 0.005` wall.
+> - **First-Principles Higher-Genus Brandt–Ihara ($N = 11..61$) & 24D Genus-4 Ikeda:** Exact $\Phi_2, \Phi_3, \Phi_5$ Brandt matrices across all 7 prime levels up to genus 4 (`max ||u|-p^{-1/2}| = 1.11e-16`, Alon–Boppana ratio `0.9279` at $N=53, p=3$), plus exact genus-4 Niemeier GCD `46,632,960` matching Round 35's $F_{12}$ normalization.
+> - **Unified $p = 23$ Product Gap & Triple-Product $\mathrm{SL}_2^3$:** $\Delta_{23}^{\mathrm{prod}} = 0.186799$ (`diag_null = 7.77e-16`) unifying $p = 23$ across linear, affine, and product groups, plus triple-product $\mathrm{SL}_2(\mathbb{F}_p)^3$ at $p = 5, 7$ (`nulls <= 2.22e-16`).
+> - **Chiral EP Encircling + Exact CPTP Lindblad:** Asymmetric CW/CCW mode switching around the Round-37 Berggren EP (`asym = 0.7095` vs `1.11e-16` Hermitian null, `|tr rho - 1| <= 2.00e-15`; smooth-drive $2T$ DTC honest negative).
 
 > **Round 37 Milestone Update (`round37/SUMMARY.md`):**
 > - **Intermission Bridge 4 Complete (`ArtinTraceFactorization.lean`):** Machine-verified regular-representation character decomposition and 100% trivial-representation residue concentration on $S_3$ and $D_5$, alongside `B2C2SpinorEulerFactor.lean` (rank-2 palindromic self-duality & explicit Lean refutation of the false $\tau(p)$ substitution) and `FloquetUnitarySpectrum.lean` ($U^\dagger U = I \implies |\lambda|=1$).

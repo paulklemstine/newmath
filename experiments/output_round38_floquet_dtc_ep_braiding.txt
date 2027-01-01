@@ -1,0 +1,44 @@
+================================================================================================
+ROUND 38 / TRACK 5 — DRIVEN-DISSIPATIVE FLOQUET DTC & CHIRAL EP ENCIRCLING
+================================================================================================
+================================================================================================
+H5A: HUBBARD-U (U=0,2,4) + OPEN FLOQUET BRANCH-B DRIVING — 2T DTC TEST
+================================================================================================
+  Lattice 12x12, nocc=36, Omega=2.5, n_periods=40, U in {0, 2, 4}:
+    U cfg     |     C(1T)    C(10T)    C(40T) | |C_tilde(Om/2)|    mean_bg   SNR_2T
+    0 3ap     |  +0.82462  +0.44102  +0.52424 |        0.004016   0.011609    0.346
+    0 single  |  +0.80788  +0.37093  +0.33766 |        0.006524   0.013873    0.470
+    0 flat    |  +0.79817  +0.43625  +0.44690 |        0.004868   0.012927    0.377
+    2 3ap     |  +0.94528  +0.90732  +0.49576 |        0.013771   0.092942    0.148
+    2 single  |  +0.92775  +0.90411  +0.64823 |        0.004609   0.093478    0.049
+    2 flat    |  +0.91483  +0.94321  -0.03666 |        0.029898   0.104395    0.286
+    4 3ap     |  +0.52805  +0.74808  +0.87423 |        0.046065   0.108466    0.425
+    4 single  |  +0.50028  +0.75585  +0.90618 |        0.046720   0.107145    0.436
+    4 flat    |  +0.49168  +0.67641  +0.86210 |        0.079743   0.110137    0.724
+
+  H5A Honest Verdict: max 2T subharmonic SNR(3ap) = 0.425; genuine 2T DTC order = False.
+  (Without an explicit period-doubling pi-flip Ising drive, smooth harmonic g_LM(t) modulation melts
+   checkerboard order into aperiodic oscillations rather than locking a 2T subharmonic DTC!)
+
+================================================================================================
+H5B: ADIABATIC CHIRAL MODE-SWITCHING AROUND ROUND-37 BERGGREN EP (CW vs CCW)
+================================================================================================
+  Round-32 3ap pole decay contrast: gamma_min=0.004846, gamma_max=0.076120, kappa_EP=0.035637
+  Encircling loop: delta(t) = R cos(s*theta), kappa(t) = kappa_EP + R sin(s*theta), R=0.025, T=300.0
+
+  EP Encircling (Round-32 3ap decay contrast):
+    CCW loop: F(|psi_+>) = 0.995442, F(|psi_->) = 0.283812 | Lindblad cond diff = 4.44e-16
+    CW  loop: F(|psi_+>) = 0.285924, F(|psi_->) = 0.995745 | Lindblad cond diff = 9.55e-15
+    Chiral asymmetry |F+(CCW) - F+(CW)| = 0.709518
+  Hermitian Null Control (gamma_1 = gamma_2 = 0):
+    CCW loop: F(|psi_+>) = 0.504078 | CW loop: F(|psi_+>) = 0.504078
+    Hermitian null asymmetry            = 1.110223e-16
+  Lindblad CPTP Audit: |tr(rho)-1| <= 2.00e-15, herm <= 1.60e-15, lam_min = -7.22e-16
+  H5B PASS (CPTP < 1e-12, chiral EP asymmetry > 0.5, Hermitian null < 1e-3): True
+
+================================================================================================
+ROUND 38 / TRACK 5 SUMMARY
+================================================================================================
+  H5A (2T Discrete Time Crystal under smooth Branch-B drive): NEGATIVE (max SNR=0.425, log in ERRATA §21)
+  H5B (Chiral EP Encircling CW vs CCW + Lindblad CPTP)      : PASS (asym=0.7095 vs null=1.11e-16)
+  Wrote experiments/round38_floquet_dtc_ep_braiding.json; total runtime: 3.16 s

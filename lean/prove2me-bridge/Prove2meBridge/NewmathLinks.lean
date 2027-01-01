@@ -13,6 +13,7 @@ import Prove2meBridge.MacWilliams24DCertificate
 import Prove2meBridge.BottIndexUnitaryInvariance
 import Prove2meBridge.ArtinTraceFactorization
 import Prove2meBridge.FloquetUnitarySpectrum
+import Prove2meBridge.ExceptionalPointJordanBlock
 
 /-!
 # Newmath bridge corollaries
@@ -651,5 +652,14 @@ theorem floquet_unitary_eigenvalue_unit_circle {n : Type*} [Fintype n] [Decidabl
     {v : n → ℂ} (hv : v ≠ 0) {lam : ℂ} (heig : UF *ᵥ v = lam • v) :
     ‖lam‖ = 1 :=
   FloquetUnitarySpectrum.floquet_isUnitary_eigenvalue_norm_eq_one UF hUF hv heig
+
+/-- Round 38 (Golden Jubilee #50): Non-Hermitian EP Jordan block `2√ε` splitting. -/
+theorem ep_jordan_sqrt_splitting (lam0 : ℂ) {eps : ℝ} (heps : 0 ≤ eps) :
+    ‖(lam0 + (Real.sqrt eps : ℂ)) - (lam0 - (Real.sqrt eps : ℂ))‖ = 2 * Real.sqrt eps :=
+  ExceptionalPointJordanBlock.jordanEP_sqrt_splitting lam0 heps
+
+theorem ep_beats_hermitian_sensor {eps : ℝ} (hpos : 0 < eps) (hlt : eps < 1) :
+    2 * eps < 2 * Real.sqrt eps :=
+  ExceptionalPointJordanBlock.ep_splitting_gt_hermitian hpos hlt
 
 end NewmathBridge

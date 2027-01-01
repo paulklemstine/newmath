@@ -404,3 +404,22 @@ import BerggrenZeta
 #print axioms BerggrenZeta.B2C2SpinorEulerFactor.f22_ramanujan_2_3_5
 #print axioms BerggrenZeta.B2C2SpinorEulerFactor.tau_substitution_values
 #print axioms BerggrenZeta.B2C2SpinorEulerFactor.chi12_hecke_ne_tau_substitution
+
+-- Round 38 (Golden Jubilee Modules #48 and #49): Genus-2 Brandt-Ihara N=23 & BB qLDPC CSS Orthogonality
+#print axioms BerggrenZeta.BrandtGenus2D23.eichler_mass_23
+#print axioms BerggrenZeta.BrandtGenus2D23.B23_2_3_comm
+#print axioms BerggrenZeta.BrandtGenus2D23.B23_2_5_comm
+#print axioms BerggrenZeta.BrandtGenus2D23.B23_3_5_comm
+#print axioms BerggrenZeta.BrandtGenus2D23.B23_2_detailed_balance
+#print axioms BerggrenZeta.BrandtGenus2D23.B23_3_detailed_balance
+#print axioms BerggrenZeta.BrandtGenus2D23.B23_5_detailed_balance
+#print axioms BerggrenZeta.BrandtGenus2D23.B23_2_charpoly_factored
+#print axioms BerggrenZeta.BrandtGenus2D23.B23_3_charpoly_factored
+#print axioms BerggrenZeta.BrandtGenus2D23.B23_5_charpoly_factored
+#print axioms BerggrenZeta.BrandtGenus2D23.brandt_level23_graph_RH
+#print axioms BerggrenZeta.CSSOrthogonalityQLDPC.css_orthogonality_of_commute
+#print axioms BerggrenZeta.CSSOrthogonalityQLDPC.bivPoly_commute
+#print axioms BerggrenZeta.CSSOrthogonalityQLDPC.torusShiftX_comm_Y
+#print axioms BerggrenZeta.CSSOrthogonalityQLDPC.bivariate_bicycle_css_orthogonal
+#print axioms BerggrenZeta.CSSOrthogonalityQLDPC.grossCode_144_12_12_css_orthogonal
+#print axioms BerggrenZeta.CSSOrthogonalityQLDPC.bb72_12_6_css_orthogonal

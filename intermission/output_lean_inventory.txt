@@ -2,15 +2,17 @@
 NEWMATH INTERMISSION — LIVE 40-MODULE LEAN 4 SCORECARD
 ======================================================================================
 
-[berggren-zeta] (29 modules)
+[berggren-zeta] (31 modules)
   Module                                                Lines  Decls   Thms  Clean
   ---------------------------------------------------- ------ ------ ------ ------
   B2C2SpinorEulerFactor.lean                              110     14      9    YES
   BoundaryCorrection.lean                                 850     67     52    YES
+  BrandtGenus2D23.lean                                    156     33     28    YES
   BrandtHeckeCommutativity.lean                           462     62     47    YES
   BrandtIharaRamanujanBridge.lean                         261     15     15    YES
   BrandtLevel14Commutativity.lean                         262     51     35    YES
   BrandtLevel15Commutativity.lean                         182     40     28    YES
+  CSSOrthogonalityQLDPC.lean                              174     17     10    YES
   ClosedForm.lean                                          80      1      1    YES
   CubicForestD23.lean                                     322     23     20    YES
   Defs.lean                                               149     14     13    YES
@@ -34,9 +36,9 @@ NEWMATH INTERMISSION — LIVE 40-MODULE LEAN 4 SCORECARD
   SymplecticHermiteLadder.lean                            552     54     43    YES
   TreeZeta.lean                                            35      2      2    YES
   TwinForestD5.lean                                       112     13     10    YES
-  SUBTOTAL                                              12529    955    766   PASS
+  SUBTOTAL                                              12859   1005    804   PASS
 
-[prove2me-bridge] (18 modules)
+[prove2me-bridge] (19 modules)
   Module                                                Lines  Decls   Thms  Clean
   ---------------------------------------------------- ------ ------ ------ ------
   AffineCoboundaryInvariance.lean                         362     42     32    YES
@@ -46,6 +48,7 @@ NEWMATH INTERMISSION — LIVE 40-MODULE LEAN 4 SCORECARD
   BinaryQuadraticFormCard_automorphs.lean                 189      5      5    YES
   BinaryQuadraticFormExistsUnique_reduced_and_finite.lean    108      5      5    YES
   BottIndexUnitaryInvariance.lean                         151      9      7    YES
+  ExceptionalPointJordanBlock.lean                        144     12     10    YES
   FiniteAbelianPoleCancellation.lean                      348     32     29    YES
   FloquetUnitarySpectrum.lean                             108      6      6    YES
   FractionalTorusHeatTrace.lean                           373      6      6    YES
@@ -53,12 +56,12 @@ NEWMATH INTERMISSION — LIVE 40-MODULE LEAN 4 SCORECARD
   GenericPoleCancellation.lean                            457     40     34    YES
   MacWilliams24DCertificate.lean                          205     34     16    YES
   MacWilliamsDualCertificate.lean                         291     28     17    YES
-  NewmathLinks.lean                                       655     62     58    YES
+  NewmathLinks.lean                                       665     64     60    YES
   NonAbelianTraceCancellation.lean                        209     18     15    YES
   RationalLargeSieve.lean                                 283     17     17    YES
   SiegelGramInvariance.lean                               307     37     24    YES
-  SUBTOTAL                                               4355    358    283   PASS
+  SUBTOTAL                                               4509    372    295   PASS
 
 ======================================================================================
-TOTAL CORE LEAN 4: 47 modules | 16,884 lines | 1,313 declarations (1,049 theorems/lemmas) | forbidden tokens: 0
+TOTAL CORE LEAN 4: 50 modules | 17,368 lines | 1,377 declarations (1,099 theorems/lemmas) | forbidden tokens: 0
 ======================================================================================

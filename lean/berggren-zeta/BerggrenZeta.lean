@@ -27,6 +27,8 @@ import BerggrenZeta.BrandtLevel14Commutativity
 import BerggrenZeta.BrandtLevel15Commutativity
 import BerggrenZeta.BrandtIharaRamanujanBridge
 import BerggrenZeta.B2C2SpinorEulerFactor
+import BerggrenZeta.BrandtGenus2D23
+import BerggrenZeta.CSSOrthogonalityQLDPC
 
 /-!
 # The Berggren-tree zeta function

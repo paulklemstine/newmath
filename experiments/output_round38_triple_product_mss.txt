@@ -1,0 +1,44 @@
+================================================================================================
+ROUND 38 / TRACK 4 — SL2xSL2 AT p=23, TRIPLE-PRODUCT SL2^3 (p=5,7) & MSS BOUND
+================================================================================================
+  Untwisted Hausdorff dimension delta(W_{no-run}) = 0.398073004662985
+
+================================================================================================
+H4A-1: PRODUCT-GROUP SL2(F_23) x SL2(F_23) AT p = 23 (UNIFYING p=23)
+================================================================================================
+  p=23 (dim=529, Goursat=True): s_single=0.25537424 (Delta_1=0.142699)
+    s_prod(N=24)=0.21127352, N=32=0.21127353, N=40=0.21127352 (|s32-s40|=9.67e-09)
+    Delta_prod(23) = 0.18679948 | diag_null=7.772e-16 | sf_null=1.067e-11 (90.0s)
+  H4A-1 PASS (p=23 unified across linear/affine/product): True
+
+================================================================================================
+H4A-2: TRIPLE-PRODUCT SL2(F_p)^3 SUPER-APPROXIMATION (p = 5, 7)
+================================================================================================
+  p=5 (dim=125, Hall/Goursat=True, invs=[(2, 1), (1, 1), (1, 2)]):
+    s_tri(N=24)=0.22864015, N=32=0.22864015, N=40=0.22864015 (|s32-s40|=1.08e-13)
+    Delta_triple(5) = 0.16943285 | pairwise-diag nulls = (0.00e+00, 0.00e+00, 1.11e-16) (2.8s)
+  p=7 (dim=343, Hall/Goursat=True, invs=[(2, 3), (3, 1), (3, 2)]):
+    s_tri(N=24)=0.21834651, N=32=0.21834651, N=40=0.21834651 (|s32-s40|=8.33e-16)
+    Delta_triple(7) = 0.17972649 | pairwise-diag nulls = (0.00e+00, 0.00e+00, 2.22e-16) (19.3s)
+  H4A-2 PASS (SL2^3 p=5,7 with all 3 pairwise-diagonal nulls < 1e-10): True
+
+================================================================================================
+H4B: MALDACENA-SHENKER-STANFORD (MSS) THERMAL CHAOS BOUND CHECK
+================================================================================================
+  Classical Berggren Lyapunov exponent chi_cl(W_{no-run})     = 1.69612602
+  Unfolded band (N=128, span=127.00): beta_eff = 0.038205 -> 2*pi/beta_eff = 164.4599
+  Unit-spacing scale (T_eff = 1):       beta_eff = 1.000000 -> 2*pi/beta_eff = 6.2832
+  Bottleneck min(chi_cl, 2*pi/beta_eff)                       = 1.69612602 (governed by chi_cl!)
+  Round 36 OTOC lambda_L (W_no_run, W_AC)                     = (-0.003996, 0.001344)
+  MSS inequality lambda_L <= min(chi_cl, 2*pi/beta_eff) holds : True
+  Honest caveat: as proven in R36 ERRATA §19, finite-N OTOC lambda_L is universal dephasing
+  indistinguishable from Poisson (-0.0008), so the MSS bound holds trivially rather than
+  saturating a holographic black-hole scrambling bound!
+
+================================================================================================
+ROUND 38 / TRACK 4 SUMMARY
+================================================================================================
+  H4A-1 (SL2xSL2 at p=23, Goursat & nulls < 1e-10)    : PASS (Delta_23=0.186799)
+  H4A-2 (Triple SL2^3 at p=5,7, 3x diag nulls < 1e-10): PASS
+  H4B   (MSS bound lambda_L <= min(chi_cl, 2pi/beta)) : HOLDS TRIVIALLY (universal dephasing caveat)
+  Wrote experiments/round38_triple_product_mss.json; total runtime: 112.06 s

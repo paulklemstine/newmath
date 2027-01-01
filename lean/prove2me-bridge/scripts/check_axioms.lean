@@ -229,3 +229,15 @@ import Prove2meBridge.FiniteAbelianPoleCancellation
 #print axioms NewmathBridge.artin_S3_residue_concentration
 #print axioms NewmathBridge.artin_D5_residue_concentration
 #print axioms NewmathBridge.floquet_unitary_eigenvalue_unit_circle
+
+-- Round 38 (Golden Jubilee Module #50): Exceptional-Point Jordan Block & sqrt(eps) Splitting
+#print axioms ExceptionalPointJordanBlock.jordanEP_det_charpoly
+#print axioms ExceptionalPointJordanBlock.jordanEP_eigenvalue_sq
+#print axioms ExceptionalPointJordanBlock.jordanEP_zero_coalescence
+#print axioms ExceptionalPointJordanBlock.jordanEP_eigvec_plus
+#print axioms ExceptionalPointJordanBlock.jordanEP_eigvec_minus
+#print axioms ExceptionalPointJordanBlock.jordanEP_sqrt_splitting
+#print axioms ExceptionalPointJordanBlock.hermDiag_linear_splitting
+#print axioms ExceptionalPointJordanBlock.ep_splitting_gt_hermitian
+#print axioms NewmathBridge.ep_jordan_sqrt_splitting
+#print axioms NewmathBridge.ep_beats_hermitian_sensor
