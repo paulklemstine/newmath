@@ -16,6 +16,8 @@ import BerggrenZeta.E8HarmonicDelta
 import BerggrenZeta.InducedJumpMap
 import BerggrenZeta.E8HarmonicTower
 import BerggrenZeta.QuaternionX011
+import BerggrenZeta.QuaternionX014
+import BerggrenZeta.SymplecticHermiteLadder
 
 /-!
 # The Berggren-tree zeta function
@@ -111,4 +113,19 @@ identity is formalized here.
   difference `(r_Q0 - r_Q1)/4 = (1,-2,-1,2)` matching the leading coefficients
   of `f11 = η² η11²`, and the formal common-Eisenstein / `C_2`
   pole-residue cancellation statement (no analytic Eisenstein theorem claimed).
+-/
+
+/-! ### Round 32 additions
+
+* `BerggrenZeta.QuaternionX014`: explicit level-14 Eichler-order norm forms
+  `Q14_0`, `Q14_1`, exact sum-of-squares positive definiteness, exact
+  representation counts at `n = 1,2,3,4`, the exact theta difference
+  `(6,-6,-12,6) = 6 f14` and normalized difference `(1,-1,-2,1)` matching
+  `f14 = η(τ)η(2τ)η(7τ)η(14τ)`, plus formal common-Eisenstein / `C_2`
+  residue cancellation (no analytic Eisenstein theorem claimed).
+* `BerggrenZeta.SymplecticHermiteLadder`: exact real chain
+  `1 < 2/√3 < √2 < 2 < 4`, explicit Gram matrices/determinants for
+  `Z², A₂, D₄`, the E₈ Bourbaki-root sum-of-squares certificate, minimal
+  norm-squared certificates for `Z², A₂, D₄, E₈`, Hermite invariants
+  `1, 2/√3, √2, 2, 4`, and encoded (cited) E₈ determinant/Leech data.
 -/

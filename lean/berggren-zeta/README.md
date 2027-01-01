@@ -346,3 +346,76 @@ theta-series modularity, of the Eisenstein decomposition
 common-term lemma is purely algebraic. `BerggrenZeta.lean` imports the module,
 and `scripts/check_axioms.lean` prints the axioms of all main declarations
 (standard axioms only, no `sorry`/`admit`/`native_decide`).
+
+## Round 32 Track 2 additions: `QuaternionX014` and `SymplecticHermiteLadder`
+
+`BerggrenZeta/QuaternionX014.lean` formalizes the finite/exact part of the
+level-14 Eichler-order calculation (`B = (-1,-1)`, `O_14` of level 7,
+reduced discriminant 14):
+
+- Explicit integral quaternary norm forms (LLL-reduced representatives from
+  `experiments/output_round31_gkp_lossy.txt`):
+  `Q0 x1 x2 x3 x4 = x1²+x2²+5x3²+5x4²-x1x2+x1x3-x1x4+4x3x4` and
+  `Q1 x1 x2 x3 x4 = 2x1²+2x2²+3x3²+3x4²+2x1x2-2x1x3-2x1x4-2x2x3+3x3x4`,
+  with real versions `Q0R`, `Q1R`.
+- Exact sum-of-squares completions:
+  `twelve_mul_Q0 : 12 Q0 = 3(2x1-x2+x3-x4)² + (3x2+x3-x4)² + 14(2x3+x4)² + 42x4²`,
+  `twelve_mul_Q1 : 12 Q1 = 6(2x1+x2-x3-x4)² + 2(3x2-x3+x4)² + 7(2x3+x4)² + 21x4²`.
+  Consequences: `Q0_nonneg`, `Q1_nonneg`, `Q0R_nonneg`, `Q1R_nonneg`,
+  `Q0_eq_zero_iff`, `Q1_eq_zero_iff`, `Q0R_pos`, `Q1R_pos`,
+  `Q0_pos_of_ne_zero`, `Q1_pos_of_ne_zero`.
+- Schur-complement certificates
+  `seven_mul_x1_sq_le_twelve_mul_Q0 : 7 x1² ≤ 12 Q0` and
+  `seven_mul_x1_sq_le_six_mul_Q1 : 7 x1² ≤ 6 Q1`, and completeness lemmas
+  `Q0_coord_bounds_of_le_four`, `Q1_coord_bounds_of_le_four` for the box
+  `{-2,-1,0,1,2}^4`.
+- Exact representation counts at `n = 1,2,3,4`:
+  * `repCount_Q0_1..4 : r_Q0(1..4) = (6, 0, 6, 6)`;
+  * `repCount_Q1_1..4 : r_Q1(1..4) = (0, 6, 18, 0)`.
+- Exact theta difference and normalization:
+  * `thetaDiff_values : (thetaDiff 1, thetaDiff 2, thetaDiff 3, thetaDiff 4) =
+    (6, -6, -12, 6)`, and `thetaDiff_eq_six_mul_f14Leading` identifies the
+    exact constant `6` (`Θ(Q0) - Θ(Q1) = 6 f14`);
+  * `normalizedDiff n = (r_Q0(n) - r_Q1(n)) / 6`,
+    `normalizedDiff_values : (1, -1, -2, 1)`, matching
+    `f14(τ) = η(τ)η(2τ)η(7τ)η(14τ) = q - q² - 2q³ + q⁴ + ...` via
+    `normalizedDiff_eq_f14Leading`.
+- Formal common-Eisenstein and `C_2` residue cancellation:
+  `common_eisenstein_cancellation : (E n + 3 f n) - (E n - 3 f n) = 6 f n`,
+  `classChar2`, `classChar2_sum_zero`, `classResidue`, `classResidue_zero`,
+  `shared_pole_residue_cancellation : 1*R + (-1)*R = 0`.
+- Honest scope: only finite algebra and finite enumeration are proved; no
+  modularity, no all-`n` identity `Θ(Q0)-Θ(Q1)=6 f14`, no analytic Eisenstein
+  decomposition or residue at `s = 1`.
+
+`BerggrenZeta/SymplecticHermiteLadder.lean` formalizes the exact GKP Hermite
+ladder:
+
+- `hermite_ladder_inequalities : 1 < 2/√3 ∧ 2/√3 < √2 ∧ √2 < 2 ∧ 2 < 4`
+  (individual lemmas `one_lt_two_div_sqrt_three`,
+  `two_div_sqrt_three_lt_sqrt_two`, `sqrt_two_lt_two`).
+- Explicit Gram matrices `gramZ2`, `gramA2`, `gramD4` (D₄ Cartan) and `gramE8`
+  (E₈ Cartan for the Bourbaki simple roots of `NewmathLinks.lean`), with
+  `det_gramZ2 : det = 1`, `det_gramA2 : det = 3`, `det_gramD4 : det = 4`;
+  the 8×8 E₈ determinant `1` is encoded in `e8Data` (not evaluated by the
+  kernel).
+- Exact minimal norm-squared certificates:
+  `Z2_minNormSq : min = 1`, `A2_minNormSq : min = 2`,
+  `D4_minNormSq : min = 2`, `E8_minNormSq : min = 2`, each with a
+  lower-bound proof for all nonzero vectors in `ℤ^d` and an attaining vector.
+  Positivity uses `twelve_mul_normSq_D4` and the Bourbaki-root identity
+  `four_mul_normSq_E8`.
+- Hermite invariants `LatticeData.hermite L =
+  L.minNormSq / L.detGram^(1/L.rank)`:
+  `z2_hermite : 1`, `a2_hermite : 2/√3`, `d4_hermite : √2`,
+  `e8_hermite : 2`, `leech_hermite : 4`; bundled in `hermite_ladder_values` and
+  `hermite_ladder_strict`.  Covolume values
+  `covolume L = √L.detGram`: `z2_covolume = 1`, `a2_covolume = √3`,
+  `d4_covolume = 2`, `e8_covolume = 1`, `leech_covolume = 1`.
+- Data certificates `z2Data_certified`, `a2Data_certified`,
+  `d4Data_certified`, `e8Data_certified`, `leechData_certified`.
+- Honest scope: the E₈ determinant and all Leech-lattice data are encoded
+  cited invariants; the 24-dimensional Leech lattice is not constructed.
+  Links to `E8HarmonicDelta.lean` and to `FractionalTorusHeatTraceShortest.lean`
+  / `NewmathLinks.E8Lattice` in the separate `prove2me-bridge` project are
+  documented in the module docstring.

@@ -76,3 +76,26 @@ import Prove2meBridge.FiniteAbelianPoleCancellation
 #print axioms NewmathBridge.finite_abelian_character_pole_cancellation
 #print axioms NewmathBridge.biquadratic_chi1_pole_cancellation
 #print axioms NewmathBridge.biquadratic_models_summary
+
+-- Round 32 Track 2: non-abelian trace cancellation
+#print axioms NonAbelianTraceCancellation.HasNoInvariantVector
+#print axioms NonAbelianTraceCancellation.group_average_mulVec_eq_zero
+#print axioms NonAbelianTraceCancellation.group_average_eq_zero
+#print axioms NonAbelianTraceCancellation.trace_sum_eq_zero
+#print axioms NonAbelianTraceCancellation.trace_mul_residue_zero
+#print axioms NonAbelianTraceCancellation.s3MatZ_one
+#print axioms NonAbelianTraceCancellation.s3MatZ_mul
+#print axioms NonAbelianTraceCancellation.rhoS3_swap01
+#print axioms NonAbelianTraceCancellation.rhoS3_swap02
+#print axioms NonAbelianTraceCancellation.s3_noncommutative
+#print axioms NonAbelianTraceCancellation.rhoS3_invariant_free
+#print axioms NonAbelianTraceCancellation.s3_group_average_eq_zero
+#print axioms NonAbelianTraceCancellation.s3_trace_sum_zero
+#print axioms NonAbelianTraceCancellation.s3_trace_mul_residue_zero
+#print axioms NewmathBridge.nonabelian_group_average_eq_zero
+#print axioms NewmathBridge.nonabelian_trace_sum_zero
+#print axioms NewmathBridge.nonabelian_trace_mul_residue_zero
+#print axioms NewmathBridge.s3_invariant_free
+#print axioms NewmathBridge.s3_group_average_eq_zero
+#print axioms NewmathBridge.s3_trace_sum_zero
+#print axioms NewmathBridge.s3_trace_mul_residue_zero

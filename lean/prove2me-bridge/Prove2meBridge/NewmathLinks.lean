@@ -5,6 +5,7 @@ import Prove2meBridge.BinaryQuadraticForm
 import Prove2meBridge.BinaryQuadraticFormCard_automorphs
 import Prove2meBridge.BinaryQuadraticFormExistsUnique_reduced_and_finite
 import Prove2meBridge.FiniteAbelianPoleCancellation
+import Prove2meBridge.NonAbelianTraceCancellation
 
 /-!
 # Newmath bridge corollaries
@@ -358,5 +359,54 @@ theorem biquadratic_models_summary :
     FiniteAbelianPoleCancellation.modelD84.forms.card = 4 ∧
     FiniteAbelianPoleCancellation.modelD120.forms.card = 4 :=
   FiniteAbelianPoleCancellation.biquadratic_models_summary
+
+/-! ## Non-abelian trace cancellation (Round 32 Track 2) -/
+
+/-- For any finite group `G` (no commutativity) and any complex matrix
+representation with no nonzero invariant vector, the group average vanishes. -/
+theorem nonabelian_group_average_eq_zero {G : Type*} [Group G] [Fintype G] {n : ℕ}
+    (ρ : G →* Matrix (Fin n) (Fin n) ℂ)
+    (hρ : NonAbelianTraceCancellation.HasNoInvariantVector ρ) :
+    (∑ g : G, ρ g) = 0 :=
+  NonAbelianTraceCancellation.group_average_eq_zero ρ hρ
+
+/-- For any finite group `G` and invariant-vector-free representation, the sum
+of traces vanishes. -/
+theorem nonabelian_trace_sum_zero {G : Type*} [Group G] [Fintype G] {n : ℕ}
+    (ρ : G →* Matrix (Fin n) (Fin n) ℂ)
+    (hρ : NonAbelianTraceCancellation.HasNoInvariantVector ρ) :
+    (∑ g : G, Matrix.trace (ρ g)) = 0 :=
+  NonAbelianTraceCancellation.trace_sum_eq_zero ρ hρ
+
+/-- For any finite group `G`, invariant-vector-free representation, and common
+residue `R : ℂ`, the trace sum times `R` vanishes. -/
+theorem nonabelian_trace_mul_residue_zero {G : Type*} [Group G] [Fintype G] {n : ℕ}
+    (ρ : G →* Matrix (Fin n) (Fin n) ℂ)
+    (hρ : NonAbelianTraceCancellation.HasNoInvariantVector ρ) (R : ℂ) :
+    (∑ g : G, Matrix.trace (ρ g)) * R = 0 :=
+  NonAbelianTraceCancellation.trace_mul_residue_zero ρ hρ R
+
+/-- The standard two-dimensional irreducible representation of `S₃` has no
+nonzero invariant vector. -/
+theorem s3_invariant_free :
+    NonAbelianTraceCancellation.HasNoInvariantVector NonAbelianTraceCancellation.rhoS3 :=
+  NonAbelianTraceCancellation.rhoS3_invariant_free
+
+/-- The group average of the standard two-dimensional `S₃` representation is
+zero. -/
+theorem s3_group_average_eq_zero :
+    (∑ g : Equiv.Perm (Fin 3), NonAbelianTraceCancellation.rhoS3 g) = 0 :=
+  NonAbelianTraceCancellation.s3_group_average_eq_zero
+
+/-- The trace sum of the standard two-dimensional `S₃` representation is zero. -/
+theorem s3_trace_sum_zero :
+    (∑ g : Equiv.Perm (Fin 3), Matrix.trace (NonAbelianTraceCancellation.rhoS3 g)) = 0 :=
+  NonAbelianTraceCancellation.s3_trace_sum_zero
+
+/-- The trace sum of the standard two-dimensional `S₃` representation times any
+common residue `R` is zero. -/
+theorem s3_trace_mul_residue_zero (R : ℂ) :
+    (∑ g : Equiv.Perm (Fin 3), Matrix.trace (NonAbelianTraceCancellation.rhoS3 g)) * R = 0 :=
+  NonAbelianTraceCancellation.s3_trace_mul_residue_zero R
 
 end NewmathBridge

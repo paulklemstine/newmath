@@ -119,5 +119,37 @@ lake build
 lake env lean scripts/check_axioms.lean
 ```
 
-All 72 checked declarations depend only on the standard axioms
-`[propext, Classical.choice, Quot.sound]`.
+All 93 checked declarations (including the Round 32 additions) depend only on
+the standard axioms `[propext, Classical.choice, Quot.sound]` (or a subset).
+
+## Round 32 Track 2 addition: non-abelian trace cancellation
+
+`Prove2meBridge/NonAbelianTraceCancellation.lean` generalizes Round 31's
+finite-abelian character orthogonality to arbitrary finite non-abelian groups:
+
+- `NonAbelianTraceCancellation.HasNoInvariantVector ρ`:
+  `∀ v : Fin n → ℂ, (∀ g : G, ρ g *ᵥ v = v) → v = 0` for
+  `ρ : G →* Matrix (Fin n) (Fin n) ℂ`, with `[Group G] [Fintype G]`.
+- `group_average_mulVec_eq_zero`: `(∑ g, ρ g) *ᵥ v = 0` for every `v`.
+- `group_average_eq_zero`: `(∑ g : G, ρ g) = 0` (the group average matrix is
+  identically zero; no division by `|G|` is needed).
+- `trace_sum_eq_zero`: `(∑ g : G, Matrix.trace (ρ g)) = 0`.
+- `trace_mul_residue_zero (R : ℂ)`:
+  `(∑ g : G, Matrix.trace (ρ g)) * R = 0` for any common residue `R`.
+- Explicit non-abelian instantiation for `S₃ = Equiv.Perm (Fin 3)`: the
+  standard two-dimensional irreducible representation on the sum-zero
+  subspace of `ℂ³` in the basis `(e₀-e₂, e₁-e₂)`:
+  `s3Coeff`, `s3MatZ`, `s3MatC`, `rhoS3`, `rhoS3_swap01`,
+  `rhoS3_swap02`, `s3_noncommutative`, `rhoS3_invariant_free`,
+  `s3_group_average_eq_zero`, `s3_trace_sum_zero`,
+  `s3_trace_mul_residue_zero`.
+- `NewmathBridge` re-exports `nonabelian_group_average_eq_zero`,
+  `nonabelian_trace_sum_zero`, `nonabelian_trace_mul_residue_zero`,
+  `s3_invariant_free`, `s3_group_average_eq_zero`, `s3_trace_sum_zero`,
+  `s3_trace_mul_residue_zero`.
+- Honest scope: finite-dimensional complex linear algebra only; the common
+  factor `R` is an abstract parameter with no analytic zeta interpretation.
+
+All checked declarations in both projects depend only on the standard axioms
+`[propext, Classical.choice, Quot.sound]` (or a subset); no `sorry`, `admit`,
+`native_decide` or new `axiom` occurs in any Round 32 module.

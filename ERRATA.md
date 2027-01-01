@@ -235,7 +235,7 @@ This file records known corrections that override earlier drafts in this reposit
   nearest Δ=0.202107; G_max truncation-dependent ×9.73); H5B PASS (<0.21% error vs 1.5%);
   OpenSCAD refined but not rendered (no binary).
 
-## 11. Round 31 Track 2 Lean audit notes
+## 11b. Round 31 Track 2 Lean audit notes
 
 - **`GenericPoleCancellation.character_sum_zero` was already general.**
   Inspection of `Prove2meBridge/GenericPoleCancellation.lean` confirms that
@@ -287,3 +287,124 @@ This file records known corrections that override earlier drafts in this reposit
   G_max=0.07901 vs matched single control 0.09685; PR deviations 60.91% vs 52.08%;
   k_max drift ×8.46. Passivity and matched-width parity checked.
 - **Mandatory audits:** `round30_audit.py` 36/36 PASS; `round31_audit.py` 58/58 PASS.
+
+## 13. Round 32 Track 2 Lean notes
+
+- **`QuaternionX014` normalization.** The Round-31 exact identity for the
+  level-14 Eichler-order norm forms `Q14_0, Q14_1` is
+  `Θ(Q14_0) − Θ(Q14_1) = 6 f14`, i.e. the theta difference starts
+  `(6,-6,-12,6)` at `q¹..q⁴`.  The tuple `(1,-1,-2,1)` quoted in the Round-32
+  directive is the **normalized** difference `(Θ(Q14_0) − Θ(Q14_1))/6`, not the
+  raw difference; the Lean module proves both forms explicitly
+  (`thetaDiff_values`, `normalizedDiff_values`).  `Q14_0` is the principal
+  class and `Q14_1` the nonprincipal class; the two forms are LLL-reduced
+  integral representatives from `experiments/output_round31_gkp_lossy.txt`.
+- **`QuaternionX014` is finite/exact only.**  It proves positive definiteness
+  by sum-of-squares, the coordinate-bound completeness of `{-2,-1,0,1,2}^4`
+  for `n ≤ 4`, the exact counts `(6,0,6,6)` and `(0,6,18,0)`, the finite
+  difference table, and purely algebraic common-Eisenstein / `C_2` residue
+  cancellation.  It does **not** prove modularity of the theta series, the
+  all-`n` identity `Θ(Q14_0)−Θ(Q14_1)=6 f14`, the analytic Eisenstein
+  decomposition, or the pole residue at `s = 1`.
+- **`NonAbelianTraceCancellation` is finite-dimensional linear algebra.**
+  It proves `∑ g, ρ g = 0` and `(∑ g, tr(ρ g)) * R = 0` for arbitrary finite
+  groups `G` (no commutativity) and invariant-vector-free representations, and
+  instantiates the standard 2D irreducible representation of `S₃`; it does not
+  attach any analytic meaning to the abstract residue parameter `R`.
+- **`SymplecticHermiteLadder` conventions.**  `LatticeData.detGram` is the
+  Gram determinant `det(Gram) = covolume²`, so
+  `γ(L) = minNormSq / detGram^(1/rank) = minNormSq / covolume^(2/rank)`.
+  With `gramD4` (D₄ Cartan, `det = 4`, `minNormSq = 2`) this gives
+  `γ(D₄) = 2 / 4^(1/4) = √2` (not `2 / 2^(1/4)`).
+- **`SymplecticHermiteLadder` scope.**  The strict real inequality chain
+  `1 < 2/√3 < √2 < 2 < 4`, the Gram determinants for `Z², A₂, D₄`, and the
+  minimal norm-squared certificates for `Z², A₂, D₄, E₈` are proved.  The E₈
+  determinant and all Leech-lattice invariants are encoded as cited data (the
+  24-dimensional Leech lattice is not constructed); the E₈ convex/minimal-norm
+  proof uses the explicit Bourbaki-root sum-of-squares identity.  The links to
+  `BerggrenZeta/E8HarmonicDelta.lean` and the other project's
+  `FractionalTorusHeatTraceShortest.lean` / `NewmathLinks.E8Lattice` are
+  documented in the module docstring; the two Lean projects have separate
+  lakefiles and are not cross-imported.
+
+## 14. Round 32 Track 4 semiclassical scattering (H4A)
+
+- **H4A falsified; no stabilization or PR-gap convergence.** Deliverables:
+  `experiments/round32_semiclassical_scattering.py`,
+  `experiments/output_round32_semiclassical_scattering.txt` (269 lines, exit 0,
+  153.1 s), `experiments/round32_semiclassical_poles.json`, and
+  `round32/track4-semiclassical.md`.  Across `k=50..300` the decay-rate gap
+  `gamma_min(k)=min(-2 Im k)` is `0.004846..0.048863` (3-aperture) and
+  `0.003659..0.030359` (matched single `17/60`).  Every band is at least 4.1x
+  below the smallest PR gap `Delta_5=0.202106887` (nearest-PR relative
+  deviation `75.82%..98.19%`); above threshold (`k>=200`) the relative spread
+  is `85.7%` (3-aperture) / `118.8%` (single).  No convergence to
+  `round31_weyl_resonances.json` gaps occurs.
+- **Unitarity PASS, pole accuracy NOT 1e-10.** `max ||S_norm^H S_norm - I|| =
+  2.396e-14` over 44 cases (11 k x 2 geometries x 2 discretizations), and
+  reciprocity `2.308e-14`.  Pole stability under `M -> 1.5 M` at fixed
+  `margin=30` is `6.487e-5` max relative shift (over 668 production poles);
+  under `M -> 1.5 M` and `margin 30 -> 45` it is `7.719e-5`.  This does not meet
+  a `1e-10` pole-stability standard: the sharp aperture edges have `r^{2/3}`
+  trace / `r^{-1/3}` normal-derivative singularities, and the global cosine
+  and waveguide-mode bases converge slowly there.  Worst `|Delta gamma_min|`
+  is `1.49e-3` (single port, `k=275`; one narrow pole unmatched within
+  `|dk|<0.01`).
+- **Diffraction-threshold wording correction.** `k w_min = 2 pi` with
+  `w_min=1/20` is `k=40 pi=125.663706`, not the low-k edge; the directive's
+  `kL in [50,300]` is not all in the `lambda << w_min` regime.  Bands
+  `50,75,100` are below/around threshold; no convergence appears after crossing
+  it at `125.664`.
+- **Units/scaling caveat.** PR gaps are dimensionless `s`-plane gaps
+  (`Delta_p = delta_AC - Re sigma_1(p)`), while `gamma = -2 Im k` has units
+  `1/L` and rescales under cavity dilation; the `L=1` comparison is
+  conventional, not a proved correspondence.  Mean high-k widths
+  (`0.27..0.47`) are ~3x the ergodic billiard flux `17/(60 pi)=0.0901878`,
+  consistent with the integrable square cavity's non-uniform escape.
+- **Completeness caveat.** Searches cover `Im k in [-1.0,-1e-5]`
+  (`2e-5 <= gamma <= 2`); 22-39 resonances per ~40 Weyl-expected band were
+  found (`found/Weyl=0.550..0.975`).  Very broad resonances outside this strip
+  or missed by finite contour order are not certified, but this does not affect
+  the smallest-`gamma` gap `gamma_min`.
+- **Independent cross-check.** Against Round-31 FD-PML N=48
+  (`round31_cavity_3aperture_2d.json`), 19/19 A seeds (3-aperture) match with
+  median relative difference `1.805e-3` (max `3.370e-3`); 21/23 B seeds match
+  within 10% (median `1.870e-3`, max `6.710e-2`).  Residual differences are
+  attributable to the Round-31 `h=1/48` finite-difference discretization and
+  grid-rounded chimney widths.
+
+
+## 15. Round 32 corrections, falsifications and new results
+
+- **Baseline corrections (round32/baseline-audit.md, 163/163 checks):** Z_T(2)=0.056840309066158...;
+  D=5 not entire; δ_AC=0.8289509286538317 (not 0.703; Lean only upper bound 19/20);
+  D=71 Q3/Q4 listing order vs class-group powers (9 Hecke violations if ascending listed
+  order); P8 zonal root value 103680 vs theta shell coefficient 24,883,200; GKP Round31
+  ratio label error (printed P_L(A2)/P_L(E8) as E8/A2; true E8/A2 = 0.6088 and 0.1536,
+  not 1.6421/6.5104); "symplectic" Hermite invariants are ordinary Hermite invariants;
+  W_no-run is a subshift with SFT attractor δ≈0.3980730, not a monoid; at kL=300,
+  kw_min/(2π)≈2.39, not >>1.
+- **Track 1 (H1A/H1B falsified):** δ_AC=0.828950928653832, δ_AB=0.719498024836644,
+  δ_no_run=0.398073004662983. Weyl fits after stability filter: W_AC 50 unique accepted
+  (90 stability+8 residual failures), [10,100] β=0.982613±0.038893, [10,49]
+  β=1.490546±0.022501; W_AB 94 accepted (15 failures), [10,100] β=1.742969±0.019405;
+  W_no_run 17 accepted (2 failures), [10,100] β=0.825752±0.019040, [10,64]
+  β=0.874176±0.028754. Removing cusps does not shift β to δ. W_no_run BGS gaps p=5..17:
+  0.126680966, 0.099447425, 0.073074301, 0.082270579, 0.113342675, all < W_AC
+  (0.202106887,0.234314870,0.235746694,0.223647665,0.236423899); gaps shrink, not widen.
+- **Track 2 Lean:** NonAbelianTraceCancellation, QuaternionX014 (counts Q0=(6,0,6,6),
+  Q1=(0,6,18,0), thetaDiff=(6,-6,-12,6)=6f14, normalized=(1,-1,-2,1)), and
+  SymplecticHermiteLadder (real chain + Gram/min-norm certificates; Leech data cited) all
+  build; 8047/8730 jobs; 195/93 axiom-checks standard axioms only; no forbidden tokens.
+- **Track 3 (H3A threshold falsified, H3B confirmed):** soft MAP beats hard null control in
+  all 28 cells, but E8 fixed-LE γ_th shifts vs A2 are all negative (Δ=.20 LE=.01 hard
+  .08629 vs .09415 shift −.00786; soft .10267 vs .12435 shift −.02168). E8 dB gain only
+  at low loss (+6.154 at Δ=.20,γ=.02 hard; −0.715 at .08). H3B: weight8 vanishing 0
+  mismatches (76 T); weight10 Θ_{E8²,P}=-80640χ10; weight12
+  15Θ_D24+−23Θ_E8³+8Θ_Λ24=529920χ12; χ10/χ12 Hecke values verified.
+- **Track 4 (H4A falsified):** unitarity max 2.396e-14 (<1e-10) over 44 cases; pole
+  stability only 6.487e-5/7.719e-5 (not 1e-10); γ_min(k) 0.00485–0.04886 (3-ap),
+  0.00366–0.03036 (single), ≥4.1× below Δ5=.202107; nearest-PR relative deviations
+  75.82–98.19%; no stabilization/convergence. Closed-cavity residual 6.16e-15; Round31
+  FD-PML 19/19 seeds (median rel diff 1.805e-3).
+- **Mandatory audit round32_audit.py:** 71/71 PASS (output_round32_audit.txt).
