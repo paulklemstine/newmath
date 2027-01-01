@@ -1,0 +1,240 @@
+
+==============================================================================
+ROUND 16: multiple root-system Witten zetas, relation module, higher weights
+==============================================================================
+Date: 2026-12-30. Script: pythagorean_zeta_round16_multiple.py
+
+==============================================================================
+A. B2 relation module at fixed weights D=4..12 and D=6 counterexample
+==============================================================================
+Rules R14,R13,R23,R34,R24 (round 13) and KMT parity relation
+(KMT survey Remark 8.1, eq. (8.69), used modulo single-zeta products).
+pointwise rf rank = rank of {x^-s1(1+x)^-s3(1+2x)^-s4}_{sum=D}.
+
+ D | tuples | rank5 | rank5+parity | quotient | rank_pointwise | pf_rel*
+ 4 |      1 |     0 |            0 |        1 |              1 |        0
+ 5 |      4 |     0 |            2 |        2 |              4 |        0
+ 6 |     10 |     3 |            4 |        6 |              7 |        3
+ 7 |     20 |    10 |           15 |        5 |             10 |       10
+ 8 |     35 |    22 |           25 |       10 |             13 |       22
+ 9 |     56 |    40 |           48 |        8 |             16 |       40
+10 |     84 |    65 |           69 |       15 |             19 |       65
+11 |    120 |    98 |          109 |       11 |             22 |       98
+12 |    165 |   140 |          146 |       19 |             25 |      140
+  pf_rel* = number of pointwise rational-function relations;
+  rank5 matches pf_rel* for every D=4..12.
+
+D=6 counterexample (W_p(2)/pi^12, p in sorted compositions of 6).
+  (1, 1, 1, 3) 3.810266358496812477016340081691e-10
+  (1, 1, 2, 2) 8.545258002459965350691782531357e-10
+  (1, 1, 3, 1) 1.918917572664398754134063273527e-09
+  (1, 2, 1, 2) 3.484984712104022176182726132777e-09
+  (1, 2, 2, 1) 7.781753813499844754198233058497e-09
+  (1, 3, 1, 1) 3.243825964165566989809200127391e-08
+  (2, 1, 1, 2) 3.422870486362549874402888170580e-09
+  (2, 1, 2, 1) 7.715024267889594143401199913528e-09
+  (2, 2, 1, 1) 3.089193673766047544217131404394e-08
+  (3, 1, 1, 1) 3.159023549414260928234950706953e-08
+  candidate zero relation c = [3536, -369, -442, -369, 1360, 0, -600, 2637, -899, 0]
+  |sum c_p W_p(2)/pi^12| = 4.106e-29 (M<=149, 60 dps)
+  (independent run at 80 dps, M<=584: residual 4.3e-46, same vector.)
+  exact row-span test: rank(M5+parity)=4, rank(with c)=5 -> not in span: True
+  Conclusion: at D=6 the generated module has rank 4 (quotient 6),
+  but the ten weight-12 W_p(2) values lie in the 9-dimensional space
+  <single-zeta products (8), zeta(2,10)>; the kernel modulo products
+  has dimension >= 9, so the conjectured rank 4 is not complete.
+  In fact the D=6 quotient dimension of the double-zeta space is 1,
+  so all W_p(2) are proportional to a single new direction modulo
+  single-zeta products (verified for all double zetas to 1e-120).
+  [section time 19.1 s]
+
+
+==============================================================================
+B. A2/Tornheim values at weights 9,10,11,12 and G2 degree families
+==============================================================================
+T(a,b,c)=zeta_2(a,b,c;A2), reduced exactly by Huard-Williams-Zhang to
+depth-2 MZVs. Single-zeta product basis uses zeta(2)^K times odd
+zeta monomials of total weight w. PSLQ: dps=110, tol=1e-85,
+accepted residual <1e-95, coefficient bound <=2e7.
+
+  w=9 product+beta basis (5): ['z2^3*z3', 'z3*z3*z3', 'z2^2*z5', 'z2*z7', 'z9']
+w=10 non-Eulerian quotient representative zeta(3,7): Eulerian PSLQ hit? no
+  w=10 product+beta basis (6): ['z2^5', 'z2^2*z3*z3', 'z2*z3*z5', 'z3*z7', 'z5*z5', 'z3_7']
+  w=11 product+beta basis (7): ['z2^4*z3', 'z2*z3*z3*z3', 'z3*z3*z5', 'z2^3*z5', 'z2^2*z7', 'z2*z9', 'z11']
+w=12 non-Eulerian quotient representative zeta(2,10): Eulerian PSLQ hit? no
+  w=12 product+beta basis (9): ['z2^6', 'z2^3*z3*z3', 'z3*z3*z3*z3', 'z2^2*z3*z5', 'z2*z3*z7', 'z3*z9', 'z2*z5*z5', 'z5*z7', 'z2_10']
+
+  T(1, 4, 4)   = 2/5*z2^2*z5 + 19*z2*z7 - 65/2*z9
+  T(2, 2, 5)   = 8/5*z2^2*z5 + 10*z2*z7 - 21*z9
+  T(2, 3, 4)   = -6*z2*z7 + 10*z9
+  T(3, 3, 3)   = -12*z2*z7 + 20*z9
+w=9: reps(a<=b)=16, Eulerian=16, non-Eulerian=0, fails=0
+  [time 29.8 s]
+
+  T(1, 1, 8)   = 16/55*z2^5 - 2*z3*z7 - 1*z5*z5
+  T(1, 8, 1)   = 8/35*z2^5 - 1*z3*z7 - 1/2*z5*z5
+  T(2, 7, 1)   = -16/175*z2^5 + 1*z3*z7 + 1/2*z5*z5
+  T(3, 6, 1)   = 16/175*z2^5 - 1/2*z5*z5
+  T(4, 5, 1)   = 1/2*z5*z5
+w=10: reps(a<=b)=20, Eulerian=5, non-Eulerian=15, fails=0
+  A2 quotient (mod single-zeta products) basis beta=zeta(3, 7);
+  T(a,b,c) = Eulerian + [beta_coeff]*zeta(3, 7):
+    T(1, 1, 8)   coeff=0
+    T(1, 2, 7)   coeff=2/7
+    T(1, 3, 6)   coeff=-5/7
+    T(1, 4, 5)   coeff=2/7
+    T(1, 5, 4)   coeff=2/7
+    T(1, 6, 3)   coeff=-5/7
+    T(1, 7, 2)   coeff=2/7
+    T(1, 8, 1)   coeff=0
+    T(2, 2, 6)   coeff=4/7
+    T(2, 3, 5)   coeff=-1/7
+    T(2, 4, 4)   coeff=1/7
+    T(2, 5, 3)   coeff=3/7
+    T(2, 6, 2)   coeff=-2/7
+    T(2, 7, 1)   coeff=0
+    T(3, 3, 4)   coeff=-2/7
+    T(3, 4, 3)   coeff=-1/7
+    T(3, 5, 2)   coeff=2/7
+    T(3, 6, 1)   coeff=0
+    T(4, 4, 2)   coeff=-2/7
+    T(4, 5, 1)   coeff=0
+  [time 37.4 s]
+
+  T(1, 5, 5)   = -22/5*z2^2*z7 - 71*z2*z9 + 129*z11
+  T(3, 4, 4)   = 2/5*z2^2*z7 + 10*z2*z9 - 35/2*z11
+  T(5, 5, 1)   = -4/5*z2^2*z7 - 2*z2*z9 + 6*z11
+w=11: reps(a<=b)=25, Eulerian=25, non-Eulerian=0, fails=0
+  [time 47.6 s]
+
+  T(1, 1, 10)  = 199008/875875*z2^6 - 2*z3*z9 - 2*z5*z7
+  T(1, 10, 1)  = 11056/67375*z2^6 - 1*z3*z9 - 1*z5*z7
+  T(3, 4, 5)   = 608/375375*z2^6
+  T(4, 4, 4)   = 1216/375375*z2^6
+  T(5, 6, 1)   = 32/1225*z2^6
+w=12: reps(a<=b)=30, Eulerian=8, non-Eulerian=22, fails=0
+  A2 quotient (mod single-zeta products) basis beta=zeta(2, 10);
+  T(a,b,c) = Eulerian + [beta_coeff]*zeta(2, 10):
+    T(1, 1, 10)  coeff=0
+    T(1, 2, 9)   coeff=-1
+    T(1, 3, 8)   coeff=7/2
+    T(1, 4, 7)   coeff=-9/2
+    T(1, 5, 6)   coeff=5/2
+    T(1, 6, 5)   coeff=5/2
+    T(1, 7, 4)   coeff=-9/2
+    T(1, 8, 3)   coeff=7/2
+    T(1, 9, 2)   coeff=-1
+    T(1, 10, 1)  coeff=0
+    T(2, 2, 8)   coeff=-2
+    T(2, 3, 7)   coeff=3/2
+    T(2, 4, 6)   coeff=-3
+    T(2, 5, 5)   coeff=-1/2
+    T(2, 6, 4)   coeff=2
+    T(2, 7, 3)   coeff=-5/2
+    T(2, 8, 2)   coeff=1
+    T(2, 9, 1)   coeff=0
+    T(3, 3, 6)   coeff=3
+    T(3, 4, 5)   coeff=0
+    T(3, 5, 4)   coeff=-1/2
+    T(3, 6, 3)   coeff=3/2
+    T(3, 7, 2)   coeff=-1
+    T(3, 8, 1)   coeff=0
+    T(4, 4, 4)   coeff=0
+    T(4, 5, 3)   coeff=-1/2
+    T(4, 6, 2)   coeff=1
+    T(4, 7, 1)   coeff=0
+    T(5, 5, 2)   coeff=-1
+    T(5, 6, 1)   coeff=0
+  [time 77.0 s]
+
+Quotient functional L_w(zeta(a,w-a)) on depth-2 MZVs
+(coefficient of beta modulo single-zeta products):
+ w=10 beta=zeta(3, 7):
+   zeta(8,2): L=2/7 (res=8.9e-108)
+   zeta(7,3): L=-1 (res=6.4e-109)
+   zeta(6,4): L=1 (res=1.2e-108)
+   zeta(5,5): L=0 (res=4.3e-109)
+   zeta(4,6): L=-1 (res=1.1e-108)
+   zeta(3,7): L=1 (res=0.0e+00)
+   zeta(2,8): L=-2/7 (res=7.7e-108)
+ w=12 beta=zeta(2, 10):
+   zeta(10,2): L=-1 (res=1.7e-105)
+   zeta(9,3): L=9/2 (res=1.0e-103)
+   zeta(8,4): L=-8 (res=3.5e-103)
+   zeta(7,5): L=7 (res=2.8e-103)
+   zeta(6,6): L=0 (res=2.7e-107)
+   zeta(5,7): L=-7 (res=2.8e-103)
+   zeta(4,8): L=8 (res=1.6e-104)
+   zeta(3,9): L=-9/2 (res=7.8e-105)
+   zeta(2,10): L=1 (res=0.0e+00)
+  Therefore c_{abc} = sum_{i<=a} C(a+b-i-1,a-i)L(zeta(N-i,i))
+                     + sum_{i<=b} C(a+b-i-1,b-i)L(zeta(N-i,i)), N=w.
+  Weight 9 and weight 11: all Tornheim values are Eulerian (L=0).
+
+G2 length-class condition p=(a,b,b,b,a,a) forces D=3(a+b);
+hence D=10 is impossible; D=12 is the next after D=9.
+D=12 W_p(s)/pi^(12s) and primitive E_p (recap + new higher degrees):
+  D=12 s=2 (a,b)=(1,3): W/pi^24=91027/1449347623006311428400000
+      E_p=125947619399/2347470792497460736
+  D=12 s=4 (a,b)=(1,3): W/pi^48=9816471868263043845967361/2495074951498628697125351784727773298807141258207176000000000000
+      E_p=122735037950763720607331345857080193/42746724470500765851860134280174892622263099719680
+  D=12 s=2 (a,b)=(3,1): W/pi^24=391420483/770242750118097151820324400000
+  D=12 s=4 (a,b)=(3,1): W/pi^48=5867771425663752774438479908991/22731705227003589007620581990797777662882232766714317895096376000000000000
+      E_p=230075226936932109352090328273/1221334984871450452910289550862139789207517134848
+  D=12 s=2 (a,b)=(2,2): W/pi^24=8165653/1445838676129559305994400000
+  D=12 s=4 (a,b)=(2,2): W/pi^48=47346365461279256768015189/1485697621623958244738368714652675148113575302412190275200000000000
+      E_p=142039096383837770304045567/6107420092571639742451983003989587778732032
+New D=15 at s=4 (a+b=5):
+  (a,b)=(1,4): W/pi^60=600115192125195732541613257996100549/182711939416912716105549679397170545490171554997085563299440637089942400000000000000
+      E_p=1580553710969522487030577804748202498104468162733057/713426444781854039213765217567262729555101804693806966382451836846080
+  (a,b)=(4,1): W/pi^60=15956349818656771478681053110031644765261040199/9141360637062970784583143273518710353629885844113816553512169329968698568805630246876800000000000000
+      E_p=209992739874568180976958826739340523267980197/178356611195463509803441304391815682388775451173451741595612959211520
+  (a,b)=(2,3): W/pi^60=25326459702523797756565642568939762059/951966821526112850586759089887369724174924130972609302406059133487412539200000000000000
+      E_p=3200620973968053492388661573708953854456568881401/178356611195463509803441304391815682388775451173451741595612959211520
+  (a,b)=(3,2): W/pi^60=10090975089539134564317856403280534647927/46826904137080954466175262635082606774677928510887363837166791415506142231387200000000000000
+      E_p=51850059276593942460172802000147064034385385663/356713222390927019606882608783631364777550902346903483191225918423040
+New D=18 at s=2 (a+b=6):
+  (a,b)=(1,5): W/pi^36=649811657135383/12408541710418528730766935076561508800000000
+      E_p=261419750706736860917537/6322316965865266114100462048780288
+  (a,b)=(5,1): W/pi^36=388393783517159422889/113049634957376128965951184429493134763548468800000000
+      E_p=17150421101586751717/6322316965865266114100462048780288
+  (a,b)=(2,4): W/pi^36=17052740822550341/3618330762758042977891638268325335966080000000
+      E_p=23526515155020193775163/6322316965865266114100462048780288
+  (a,b)=(4,2): W/pi^36=5319186778297629109/139342704267456312914036966156310497909385600000000
+      E_p=95280206991259958971/3161158482932633057050231024390144
+  (a,b)=(3,3): W/pi^36=55940539974690617/131888156302530666544150214880458495963616000000
+      E_p=1398513499367265425/4175902883662659256341124206592
+  [time 92.4 s]
+
+
+==============================================================================
+D. Rank-3 root systems and 2-variable PVS: determinant obstruction
+==============================================================================
+Positive-root counts d=|Phi+|: A3:6, B3:9, C3:9 (A3 d=6 not new;
+B3/C3 d=9 is a new degree but has no prime-index seed self-map).
+
+Exact linear-automorphism check of the root hyperplane arrangements:
+  A3 normalizer modulo scalar: det values in [-1, 1]
+  B3/C3 normalizer modulo scalar: det values in [-1, 1]
+  Any rational M mapping the root-line arrangement to itself is
+  c*W with W in the finite Weyl/diagram group, so det(M)=+/-c^3.
+  If M is integral and det=+/-q prime, c^3=q has no rational c;
+  indeed integer det is +/- perfect cube.  Thus q=2,3 are obstructed
+  in rank 3 (unlike rank-2 B2 (det 2) and G2 (det 3)).
+  The A3 braid arrangement has the same scalar*S4 normalizer,
+  det=+/-c^3; C3 shares the B3 hyperplane arrangement.
+
+2-variable prehomogeneous/reflection degree list (reduced crystallographic):
+  A1xA1: d=2; A2: d=3; B2/C2: d=4; G2: d=6.
+  None other over Q/Z: non-crystallographic I2(m) (m=5,8,10,12) have
+  irrational root-line cross-ratios (cos 2pi/m not rational), and
+  binary-form PVS are not products of linear root forms.
+  Hence no new rational-scale primitive seed quotient with d not in
+  {2,3,4,6} exists in rank 3 or in 2 variables; B3/C3 d=9 rational
+  Witten values exist by KMT/Witten only, with no prime local factor.
+  [time 92.5 s]
+
+
+==============================================================================
+DONE in 92.46 s
+==============================================================================

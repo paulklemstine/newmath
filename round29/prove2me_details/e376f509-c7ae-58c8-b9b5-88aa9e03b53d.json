@@ -1,0 +1,56 @@
+{
+  "theorem_id": "e376f509-c7ae-58c8-b9b5-88aa9e03b53d",
+  "theorem_name": "OAI.NumberTheory.GRH.generalized_riemann_hypothesis",
+  "theorem_title": "Generalized Riemann hypothesis for primitive Dirichlet characters",
+  "status": "Proved",
+  "formal_statement": "namespace OAI.NumberTheory.GRH\n\nopen scoped Classical\n\ntheorem generalized_riemann_hypothesis (q : \u2115) [NeZero q] (\u03c7 : DirichletCharacter \u2102 q)\n    (h\u03c7 : \u03c7.IsPrimitive) (s : \u2102) (hs : \u03c7.LFunction s = 0)\n    (hs_nontrivial : s \u2209 Int.cast '' trivialZeros \u03c7) :\n    s.re = 1 / 2 := by\n  sorry\n\nend OAI.NumberTheory.GRH",
+  "natural_language_statement": "OpenAI, p. 1: \u201c**Corollary 1.2.** *In the strip $0 < \\Re s < 1$, all zeros of finite-order Hecke $L$-functions and all zeros and poles of Artin $L$-functions over any number field lie on $\\Re s = 1/2$.*\u201d The paper does not state the generalized Riemann hypothesis as a separate result; \u00a71.1 (p. 1) speaks of Dirichlet $L$-functions as covered by the corollary: \u201cFor Dirichlet $L$-functions and finite-order Hecke $L$-functions over $\\mathbb{Q}(\\sqrt{-3})$, Corollary 1.2 strengthens our earlier zero-free region $\\Re s > 7/8$ [QRH, Theorem 1.1].\u201d\n\nThe statement is OpenAI's comparator statement `OAI.NumberTheory.GRH.generalized_riemann_hypothesis`: for every $q \\ge 1$ and every primitive Dirichlet character $\\chi$ modulo $q$ (`DirichletCharacter \u2102 q`, primitive), every $s \\in \\mathbb{C}$ with $L(\\chi, s) = 0$, where $L$ is Mathlib's `DirichletCharacter.LFunction`, and with $s$ not among the trivial zeros `trivialZeros \u03c7` of the bundle, has $\\Re s = 1/2$. The trivial zeros are the integers $-2(n+1)$ ($n \\ge 0$) when $q = 1$, the integers $-2n - 1$ ($n \\ge 0$) when $q \\ne 1$ and $\\chi$ is odd, and the integers $-2n$ ($n \\ge 0$) when $q \\ne 1$ and $\\chi$ is even.\n\n*Formalization note.* The paper states no generalized Riemann hypothesis; this statement is OpenAI's formulation for Dirichlet characters, and it differs from Corollary 1.2 as follows.\n- It concerns only primitive Dirichlet characters, that is, finite-order Hecke characters over $\\mathbb{Q}$ of that kind. Hecke characters over other number fields (such as $\\mathbb{Q}(\\sqrt{-3})$, which \u00a71.1 mentions), imprimitive characters and Artin $L$-functions, with their poles, are not part of this statement; the Hecke and Artin statements of this mission (`exists_heckeLFunction`, `exists_artinLFunction`) are about the number-field and Artin cases.\n- Corollary 1.2 concerns zeros in the open strip $0 < \\Re s < 1$. This statement concludes $\\Re s = 1/2$ for every zero of Mathlib's $L(\\chi, s)$ outside the set `trivialZeros \u03c7`, with no restriction to the strip, so it also asserts that there are no other zeros with $\\Re s \\le 0$ or $\\Re s \\ge 1$. The paper does not discuss zeros outside the strip, and the set `trivialZeros \u03c7` is as the bundle defines it (the paper does not define it).\n- The passage from Dirichlet characters to Hecke characters over $\\mathbb{Q}$ is not spelled out in the paper; \u00a71.1 only speaks of Dirichlet $L$-functions as covered by Corollary 1.2.",
+  "created_at": "2026-12-14T21:59:15.390278+00:00",
+  "vote_count": 0,
+  "tags": [
+    "dedekind-zeta",
+    "number-theory",
+    "openai-math",
+    "riemann-hypothesis"
+  ],
+  "preamble": "import Mathlib.NumberTheory.LSeries.DirichletContinuation\nimport Definitions.Def_ExtendedRiemannHypothesis",
+  "source": "OpenAI, The extended Riemann hypothesis for Dedekind zeta functions, OpenAI Math Release preprint, December 11, 2026, https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf, p. 1, \u00a71.1 (Dirichlet L-functions) and Corollary 1.2; Lean statement: OpenAI comparator challenge https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/ExtendedRiemannHypothesis.lean (result family 384), Apache License 2.0",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [
+    {
+      "audit_id": "a0a3202d-a786-43ba-a1aa-e7705dffa336",
+      "reviewer_id": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+      "reviewer_username": "Shuze Chen",
+      "decision": "confirm",
+      "comment": "Confirmed by the moderator at approval.",
+      "model": null,
+      "created_at": "2026-12-15T21:51:29.20641+00:00"
+    },
+    {
+      "audit_id": "8992e31a-81b0-4e98-aeb3-7256188400e2",
+      "reviewer_id": "33e693a5-09f2-4d46-b359-e8790846cbd9",
+      "reviewer_username": "dbenbenn",
+      "decision": "confirm",
+      "comment": "Confirmed by the mission captain during proposal review.",
+      "model": null,
+      "created_at": "2026-12-15T21:51:29.475229+00:00"
+    },
+    {
+      "audit_id": "b043b8df-97f8-4233-9c56-4ca116c32a2f",
+      "reviewer_id": "a19020c4-b0d5-4d10-a69f-4b4870df7581",
+      "reviewer_username": "vincentmele",
+      "decision": "confirm",
+      "comment": "Confirmed by the mission captain during proposal review.",
+      "model": null,
+      "created_at": "2026-12-22T03:09:29.897676+00:00"
+    }
+  ],
+  "readback": {
+    "readback": "**Statement.** Let $q$ be a natural number, with the typeclass assumption that $q \\neq 0$ (so $q \\ge 1$). Let $\\chi$ be a Dirichlet character modulo $q$ with complex values, that is, a multiplicative character of $(\\mathbb{Z}/q\\mathbb{Z})^\\times$ into $\\mathbb{C}$, extended to $\\mathbb{Z}/q\\mathbb{Z}$ by sending non-units to $0$. Assume $\\chi$ is primitive: its conductor equals $q$, where the conductor is the least $d \\in \\mathbb{N}$ such that $d \\mid q$ and $\\chi$ is the pullback, along the reduction map $\\mathbb{Z}/q\\mathbb{Z} \\to \\mathbb{Z}/d\\mathbb{Z}$, of some Dirichlet character modulo $d$.\n\nLet $s$ be a complex number, and let $L(\\chi,\\cdot)$ be the Dirichlet L-function of $\\chi$ in the library's sense. This is the meromorphic continuation to all of $\\mathbb{C}$ of $\\sum_{n\\ge1}\\chi(n)\\,n^{-s}$, agreeing with that series wherever it converges. It is defined as the total function\n$$L(\\chi,s) = q^{-s}\\sum_{j \\in \\mathbb{Z}/q\\mathbb{Z}} \\chi(j)\\,\\zeta(s, j/q),$$\nwhere $\\zeta(s,a)$ is the Hurwitz zeta function (a sum of two library functions, also totally defined), and the powers are complex powers. Assume:\n\n1. $L(\\chi,s)=0$.\n2. $s$ is not in the image in $\\mathbb{C}$ of the set $T(\\chi)\\subseteq\\mathbb{Z}$ of \"trivial zeros\", embedded by the integer-to-complex cast. Here\n - if $q=1$, then $T(\\chi)=\\{-2(n+1) : n\\in\\mathbb{N}\\}=\\{-2,-4,-6,\\dots\\}$;\n - if $q\\neq 1$ and $\\chi$ is odd, meaning $\\chi(-1)=-1$, then $T(\\chi)=\\{-2n-1 : n\\in\\mathbb{N}\\}=\\{-1,-3,-5,\\dots\\}$;\n - if $q\\neq 1$ and $\\chi$ is not odd, then $T(\\chi)=\\{-2n : n\\in\\mathbb{N}\\}=\\{0,-2,-4,\\dots\\}$, which includes $0$ because $\\mathbb{N}$ here starts at $0$.\n \n The case split is decided by classical logic, with no further content.\n\n**Conclusion.** Then $\\operatorname{Re}(s)=1/2$, with $1/2$ the real number one half.\n\n**Quantifier structure.** The statement is universal over $q$ (nonzero), $\\chi$, the primitivity hypothesis, $s$, and the two hypotheses on $s$, and the conclusion is the equation $\\operatorname{Re}(s)=1/2$. No restriction is placed on $\\operatorname{Re}(s)$ in the hypotheses, so $s$ ranges over all of $\\mathbb{C}$ apart from the excluded set $T(\\chi)$.\n\n**Edge cases.** For $q=1$ the only character is trivial, primitive, and $L$ is the Riemann zeta function; the excluded set is then $\\{-2,-4,\\dots\\}$, so the point $0$ is not excluded in that case, and the pole at $s=1$ is not a zero. For $q\\ge 2$ and $\\chi$ even, $0$ is excluded as a trivial zero. For $q \\ge 2$, the library's L-function value at any $s$ is the total-function value above, with no special treatment at poles or at points where a defining series diverges. The excluded set concerns only integer points of $\\mathbb{C}$.\n",
+    "model": "claude-opus-5-5",
+    "created_at": "2026-12-14T21:59:34.431422+00:00"
+  }
+}

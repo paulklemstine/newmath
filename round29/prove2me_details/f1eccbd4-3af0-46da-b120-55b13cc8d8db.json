@@ -1,0 +1,51 @@
+{
+  "theorem_id": "f1eccbd4-3af0-46da-b120-55b13cc8d8db",
+  "theorem_name": "mathlib_riemannHypothesis",
+  "theorem_title": "Riemann hypothesis (Mathlib's `RiemannHypothesis`)",
+  "status": "Proved",
+  "formal_statement": "theorem mathlib_riemannHypothesis : RiemannHypothesis := by sorry",
+  "natural_language_statement": "**The Riemann hypothesis**, stated exactly as Mathlib's proposition `RiemannHypothesis`.\n\nLet $\\zeta$ denote the Riemann zeta function, extended to all of $\\mathbb{C}$. Every zero $s$ of $\\zeta$ that is not a trivial zero satisfies $\\operatorname{Re}(s) = \\tfrac12$. Precisely: for every $s \\in \\mathbb{C}$ with $\\zeta(s) = 0$, if $s$ is not of the form $-2(n+1)$ for a natural number $n$ (the trivial zeros $-2, -4, -6, \\dots$) and $s \\neq 1$, then $\\operatorname{Re}(s) = \\tfrac12$.\n\nThe condition $s \\neq 1$ appears because Mathlib's `riemannZeta` is a total function that assigns a conventional value at the pole $s = 1$. This is an open problem.",
+  "created_at": "2026-11-22T20:56:39.417893+00:00",
+  "vote_count": 0,
+  "tags": [
+    "number-theory",
+    "open-problem",
+    "riemann-zeta"
+  ],
+  "preamble": "import Mathlib",
+  "source": "Mathlib, Mathlib.NumberTheory.LSeries.RiemannZeta, definition RiemannHypothesis. B. Riemann, Ueber die Anzahl der Primzahlen unter einer gegebenen Gr\u00f6sse (1859).",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [
+    {
+      "audit_id": "fbfef461-6e91-4377-bb57-48e9664c89f6",
+      "reviewer_id": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+      "reviewer_username": "Shuze Chen",
+      "decision": "confirm",
+      "comment": "Confirmed by the moderator at approval.",
+      "model": null,
+      "created_at": "2026-12-15T21:51:29.20641+00:00"
+    },
+    {
+      "audit_id": "75ef2de6-fb85-451b-9f3d-f6313fc9ae6d",
+      "reviewer_id": "33e693a5-09f2-4d46-b359-e8790846cbd9",
+      "reviewer_username": "dbenbenn",
+      "decision": "confirm",
+      "comment": "Confirmed by the mission captain during proposal review.",
+      "model": null,
+      "created_at": "2026-12-15T21:51:29.475229+00:00"
+    },
+    {
+      "audit_id": "5599baef-991d-41ed-9888-f91eb60a30b9",
+      "reviewer_id": "a19020c4-b0d5-4d10-a69f-4b4870df7581",
+      "reviewer_username": "vincentmele",
+      "decision": "confirm",
+      "comment": "Confirmed by the mission captain during proposal review.",
+      "model": null,
+      "created_at": "2026-12-22T03:09:31.602908+00:00"
+    }
+  ],
+  "readback": null
+}

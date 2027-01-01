@@ -1,0 +1,287 @@
+==============================================================================
+ROUND 24 / 1.  Matrices, spectra, branch formulas
+==============================================================================
+3x3 eigenvalues (exact sympy characteristic roots):
+  A3: trace=3 det=1 eigs={1 (mult 3)}
+  B3: trace=5 det=-1 eigs={-1 (mult 1), 3 - 2*sqrt(2) (mult 1), 2*sqrt(2) + 3 (mult 1)}
+  C3: trace=3 det=1 eigs={1 (mult 3)}
+  Jordan checks (A-I): ||(A-I)^2||_F=8, ||(A-I)^3||_F=0 -> single Jordan block size 3;
+  same for C. Thus both are unipotent/parabolic: c(A^n), c(C^n) are quadratic,
+  while B has eigenvalues 3+2sqrt2, -1, 3-2sqrt2 (spectral radius 3+2sqrt2).
+2x2 seed matrices: det(A),det(B),det(C) = 1 -1 1
+  tr(MA),tr(MB),tr(MC) = 2.0 2.0 2.0
+Seed consistency at root (2,1):
+  A: seed=[3 2], pyth=[ 5 12 13], 3x3*root=[ 5 12 13]
+  B: seed=[5 2], pyth=[21 20 29], 3x3*root=[21 20 29]
+  C: seed=[4 1], pyth=[15  8 17], 3x3*root=[15  8 17]
+  (seed (2,1) has hyp 5; moves generate coprime opposite-parity seeds)
+
+Branch hypotenuse formulas (root at n=0, c_0=5):
+  A^n: seed=(n+2,n+1), c_A(n)=2n^2+6n+5
+  C^n: seed=(2n+2,1),   c_C(n)=4n^2+8n+5
+  B^n: c_B(n)=alpha*lam^n+beta*lam^(-n), lam=3+2sqrt2=5.828427124746190
+       alpha=(10+7sqrt2)/4=4.974873734152917, beta=(10-7sqrt2)/4=0.025126265847084
+       recurrence c(n+1)=6c(n)-c(n-1), c(0)=5,c(1)=29
+   n   c_A(n)    c_C(n)    c_B(n)       c_B(n)/lam^n
+   0        5        5            5  5.000000000000   Binet diff=0.00e+00
+   1       13       17           29  4.975613382360   Binet diff=0.00e+00
+   2       25       37          169  4.974895507363   Binet diff=0.00e+00
+   3       41       65          985  4.974874375096
+   4       61      101         5741  4.974873753021
+   5       85      145        33461  4.974873734708
+   6      113      197       195025  4.974873734169
+   7      145      257      1136689  4.974873734153
+   8      181      325      6625109  4.974873734153
+   9      221      401     38613965  4.974873734153
+  10      265      485    225058681  4.974873734153
+  NOTE: max_n (c(w)/lam^n) is attained at B^n and -> alpha=4.974873734153 (<5);
+        c(w) <= 5 lam^n holds for all finite words (paper Thm 4.2).
+
+Spectral growth classification of 2x2 seed matrices:
+  A,C: trace=2, det=1, eigenvalues 1,1 (nontrivial Jordan: parabolic),
+       vector growth linear, hypotenuse growth quadratic (degree 2).
+  B  : trace=2, det=-1, eigenvalues 1+sqrt2, 1-sqrt2; spectral radius
+       rho=1+sqrt2=2.414213562373; hyp growth per letter rho^2=5.828427124746.
+  (B has det -1, so B^2 has eigenvalues lam_B, lam_B^{-1}.)
+  Any hyperbolic word g of length L with rho(M_g)>1 has repeated-block
+  hyp rate rho(M_g)^(2/L); B has rho=1+sqrt2 and L=1 -> lam_B.
+  Alternating CA block P=M_A M_C=[[2,3],[1,2]]: trace=4, rho=2+sqrt3,
+  L=2 -> hyp rate (2+sqrt3)^(2/2)=2+sqrt3=3.732050807569.
+
+==============================================================================
+ROUND 24 / 2.  Depth slices of the full ternary tree and pressure
+==============================================================================
+depth  3: N=3^3=     27  min=      41 (A^n=41)  max=         985 ratio max/lam^n=4.9748743751
+depth  6: N=3^6=    729  min=     113 (A^n=113)  max=      195025 ratio max/lam^n=4.9748737342
+depth  9: N=3^9=  19683  min=     221 (A^n=221)  max=    38613965 ratio max/lam^n=4.9748737342
+depth 12: N=3^12= 531441  min=     365 (A^n=365)  max=  7645370045 ratio max/lam^n=4.9748737342
+
+Depth-slice sums S_n(s)=sum_{|w|=n} c(w)^(-s) and finite pressure
+P_n(s)=log(S_n/S_{n-1}) (last line: n=12; true P(s) is limit):
+   s     n=6 S_n     n=9 S_n     n=12 S_n    P_8     P_10    P_12
+ 0.500      7.8892       33.93      145.98 +0.4863 +0.4864 +0.4864
+ 0.623      2.7268      7.7291      21.934 +0.3473 +0.3476 +0.3477
+ 0.750     0.93902      1.7711      3.3524 +0.2116 +0.2125 +0.2129
+ 0.900     0.27654     0.33377     0.40765 +0.0629 +0.0658 +0.0675
+ 1.000      0.1256     0.11561     0.10898 -0.0273 -0.0217 -0.0178
+ 1.200    0.027727    0.016051    0.010007 -0.1817 -0.1645 -0.1508
+ 1.500   0.0034418   0.0012301  0.00054188 -0.3419 -0.2932 -0.2541
+ 2.000  0.00016424   3.849e-05  1.3211e-05 -0.4801 -0.3891 -0.3256
+Facts: exact closed form for the FULL height zeta (previous round):
+  Z(s)=1/2*( zeta(s)L(s,chi4)/((1+2^-s) zeta(2s)) - 1 ), abscissa=1.
+  Hence P(1)=0, P(s)>=0 for s<1, P(s)<=0 for s>1 (numerically P_12(1)~-0.018).
+  Naive silver/PF lower bound: c(w)<=5 lam^n gives P(s)>=log3 - s log lam,
+  critical lower bound sigma0=log3/log lam=0.623238718 (budget 0.623239...).
+  At s=1, S_n(1) decays subexponentially (e.g. n=6 0.12560, n=12 0.10898),
+  so naive pressure P_naive(s)=log3-s loglam misses the parabolic reservoirs.
+
+Rigorous depth-height sandwich for p=n (seed moves increase m+n by >=2):
+  (2n+3)^2/2 <= c(w) <= 5 lam^n   for every word |w|=n.
+  n   min_actual  lower_rig   max_actual  upper_rig   ratio
+  1        13.0        12.5         29.0     2.91e+01 0.9951
+  3        41.0        40.5        985.0     9.90e+02 0.9950
+  6       113.0       112.5     195025.0     1.96e+05 0.9950
+  9       221.0       220.5   38613965.0     3.88e+07 0.9950
+ 12       365.0       364.5 7645370045.0     7.68e+09 0.9950
+  This yields 3^n (5 lam^n)^(-s) <= S_n(s) <= 3^n ((2n+3)^2/2)^(-s) (s>=0),
+  with actual S_n(1) checked between the two bounds at n=6,9,12:
+   n= 6: lower=3.719e-03  actual=0.125603  upper=6.480e+00
+   n= 9: lower=5.072e-04  actual=0.115611  upper=8.927e+01
+   n=12: lower=6.916e-05  actual=0.108981  upper=1.458e+03
+
+==============================================================================
+ROUND 24 / 3.  Binary avoiding-B subtree {A,C}*: pressure and abscissa
+==============================================================================
+Binary max hyp and finite per-letter rate max(c)^(1/n):
+  n= 4: max c=9.010000e+02  max^(1/n)=5.478746  (cf 2+sqrt3=3.732051)
+  n= 8: max c=1.747250e+05  max^(1/n)=4.521623  (cf 2+sqrt3=3.732051)
+  n=12: max c=3.389568e+07  max^(1/n)=4.241427  (cf 2+sqrt3=3.732051)
+  n=16: max c=6.575588e+09  max^(1/n)=4.107910  (cf 2+sqrt3=3.732051)
+  n=20: max c=1.275630e+12  max^(1/n)=4.029825  (cf 2+sqrt3=3.732051)
+  n=22: max c=1.776724e+13  max^(1/n)=4.001801  (cf 2+sqrt3=3.732051)
+  Finite-n max^(1/n) is above the asymptotic joint rate due to prefactor;
+  max periodic hyp rate over all binary words length<=14: 3.732050808 at AC
+  equals 2+sqrt3=3.732050808 (alternating word); slow words A^n,C^n rate 1.
+
+Binary avoiding-B finite pressures P_n(s)=log(S_n/S_{n-1}) and fit limit:
+   s      P_16     P_18     P_20     P_22    limit(1/n fit)  slope
+ 0.550  +0.1730  +0.1731  +0.1732  +0.1732   +0.17399    -0.016
+ 0.600  +0.1327  +0.1330  +0.1331  +0.1332   +0.13466    -0.031
+ 0.650  +0.0944  +0.0948  +0.0951  +0.0953   +0.09798    -0.057
+ 0.700  +0.0584  +0.0591  +0.0596  +0.0600   +0.06462    -0.101
+ 0.750  +0.0248  +0.0260  +0.0269  +0.0276   +0.03535    -0.170
+ 0.780  +0.0059  +0.0075  +0.0087  +0.0097   +0.02008    -0.227
+ 0.790  -0.0001  +0.0016  +0.0030  +0.0041   +0.01540    -0.249
+ 0.800  -0.0061  -0.0042  -0.0027  -0.0014   +0.01094    -0.272
+ 0.820  -0.0176  -0.0153  -0.0135  -0.0120   +0.00268    -0.324
+ 0.830  -0.0231  -0.0207  -0.0187  -0.0171   -0.00111    -0.352
+ 0.840  -0.0286  -0.0259  -0.0238  -0.0220   -0.00466    -0.382
+ 0.850  -0.0339  -0.0310  -0.0287  -0.0267   -0.00799    -0.414
+  Interpolated critical abscissa sigma_AC ≈ 0.8271
+  Rigorous unconditional window: c(w)<=5 lam_B^n for every binary word gives
+    lower bound log2/log(lam_B) = 0.393220;
+    trivial upper bound 1 (subset of the full tree, whose abscissa is 1).
+  If the maximal periodic binary rate 2+sqrt3 governs all binary words,
+  the sharper lower bound is log2/log(2+sqrt3) = 0.526324.
+  The finite-depth 1/n fit gives numerical sigma_AC~0.827; convergence is
+  slow because of near-parabolic words (at n=22 P_22(0.8)=-0.0014 while the
+  fit limit is +0.0108).  No closed form is claimed.
+  CAUTION: the set {A^n,C^n} alone is polynomial (abscissa 1/2), but mixed
+  words make the joint monoid hyperbolic; 'avoiding B' is NOT polynomial.
+
+==============================================================================
+ROUND 24 / 4.  Branch/subtree zeta functions
+==============================================================================
+B-branch zeta Z_B(s)=sum_{n>=0} c_B(n)^(-s), c_B(n)=alpha lam^n+beta lam^-n
+  Binet expansion: Z_B(s)=alpha^-s sum_{k>=0} (-1)^k binom(s+k-1,k)
+                     (beta/alpha)^k / (1 - lam^(-(s+2k))).
+  Meromorphic on C; simple poles at s=-2k + 2 pi i m/log(lam), k>=0,m in Z.
+  k=0,m=0: residue alpha^0/log(lam)=1/log(lam)=0.567296328553
+  First poles (k=0,1; m=0,1,2):
+    k=0 m=0: s= +0.00  +0.0000i   Res≈+0.567296+0j
+    k=0 m=1: s= +0.00  +3.5644i   Res≈+0.479309+0.30346j
+    k=0 m=2: s= +0.00  +7.1289i   Res≈+0.24264+0.512787j
+    k=1 m=0: s= -2.00  +0.0000i   Res≈+0.141824+0j
+    k=1 m=1: s= -2.00  +3.5644i   Res≈+0.255035-0.137693j
+    k=1 m=2: s= -2.00  +7.1289i   Res≈+0.517608-0.0880218j
+  check s=(2+0j): direct=0.0412251353714+0j, series=0.0412251353714+0j, absdiff=0.00e+00
+  check s=(1+1j): direct=-0.038239457771-0.187401050852j, series=-0.038239457771-0.187401050852j, absdiff=2.87e-42
+  check s=(0.5+2j): direct=-0.320183183728-0.00991861800435j, series=-0.320183183728-0.00991861800435j, absdiff=2.30e-41
+  near s=0: s Z_B(s) at s=1.0e-04 = 0.567255312227+0.000000000000j (limit 0.567296328553)
+  near s=0: s Z_B(s) at s=1.0e-08 = 0.567296324452+0.000000000000j (limit 0.567296328553)
+  Hence B-branch abscissa 0 (terms decay exponentially), no height-fractal
+  mass (N_B(H)=O(log H), height exponent 0).
+
+A-branch and C-branch zetas (quadratic height):
+  Z_A(s)=sum (2n^2+6n+5)^(-s), Z_C(s)=sum (4n^2+8n+5)^(-s)
+  c_A=2(n+(3+i)/2)(n+(3-i)/2), c_C=4(n+1+i/2)(n+1-i/2).
+  Both converge for Re(s)>1/2; simple pole at s=1/2 with residues
+    Res_{1/2} Z_A = 2^(-1/2)*(1/2) = 1/(2 sqrt2) = 0.353553390593
+    Res_{1/2} Z_C = 4^(-1/2)*(1/2) = 1/4          = 0.250000000000
+  partial-sum check A at s=1/2 (shift by (coeff)*log N):
+    N=  100: S_N=3.203168698, S_N-0.707107*log N=-0.053178369
+    N= 1000: S_N=4.825005892, S_N-0.707107*log N=-0.059514709
+    N=10000: S_N=6.452543306, S_N-0.707107*log N=-0.060150828
+  partial-sum check C at s=1/2 (shift by (coeff)*log N):
+    N=  100: S_N=2.528690271, S_N-0.500000*log N=0.226105178
+    N= 1000: S_N=3.677733880, S_N-0.500000*log N=0.223856241
+    N=10000: S_N=4.828801437, S_N-0.500000*log N=0.223631251
+  Analytic continuation: binomial expansion of [(n+a)(n+b)]^(-s) gives
+  poles at s=1/2,0,-1/2,-1,-3/2,... (from n^{-2s-j}, j=0,1,2,...).
+  Abscissa=1/2; N_A(H)~sqrt(H/2), N_C(H)~sqrt(H)/2 -> height exponent 1/2.
+
+Alternating branch CA: P=M_A M_C=[[2,3],[1,2]] (NOT symmetric), trace=4, det=1.
+  P eigenvalues 2 ± sqrt3; c_n=||P^n(2,1)||^2 obeys c_{n+2}=14 c_{n+1}-c_n-12C.
+  lambda_AC=(2+sqrt3)^2=7+4sqrt3=13.928203230275509
+  c_CA(n)=alpha lam_AC^n+beta lam_AC^(-n)+gamma; alpha=4.642734410092 beta=0.023932256575 gamma=0.333333333333
+   n=0: c=5, formula=5.000000000
+   n=1: c=65, formula=65.000000000
+   n=2: c=901, formula=901.000000000
+   n=3: c=12545, formula=12545.000000000
+   n=4: c=174725, formula=174725.000000000
+  Because eigenvectors are not orthogonal, the constant term gamma!=0 is
+  present (unlike symmetric B).  Dirichlet series sum_n c_CA(n)^(-s):
+  abscissa 0; meromorphic via three-term Binet expansion; poles at
+   s=-k + 2pi i m/log(lam_AC) (k>=0,m in Z), residue at 0=1/log(lam_AC)=0.379662859
+  Nonzero gamma produces all negative integer lines Re(s)=-k (not only even).
+  Permuted AC has same spectral data (same abscissa 0 and rate 2+sqrt3).
+
+Repeated-word g^n growth classification (M_g, trace, type, hyp rate per letter):
+   g    length  tr(M_g)   |tr| cat     rho         hyp rate per letter  symmetric?
+  A        1   +2.0000   2.0000 parabolic     1.00000       1.000000   False
+  B        1   +2.0000   2.0000 hyperbolic    2.41421       5.828427    True
+  C        1   +2.0000   2.0000 parabolic     1.00000       1.000000   False
+  CA       2   +4.0000   4.0000 hyperbolic    3.73205       3.732051   False
+  AC       2   +4.0000   4.0000 hyperbolic    3.73205       3.732051   False
+  ABA      3   +6.0000   6.0000 hyperbolic    6.16228       3.361199   False
+  BC       2   +4.0000   4.0000 hyperbolic    4.23607       4.236068   False
+  ABC      3   +8.0000   8.0000 hyperbolic    8.12311       4.040931   False
+  AAC      3   +6.0000   6.0000 hyperbolic    5.82843       3.238677   False
+  Classification of fixed-word zeta Z_g(s)=sum_n c(g^n)^(-s):
+   hyperbolic |tr|>2: abscissa 0; Binet-like meromorphic continuation,
+      poles on Re(s)=-k (all k>=1 if non-orthogonal eigenvectors; B has
+      symmetric MB so only even k) plus Re(s)=0 line; no zeros on Re>0?
+      (positive series converges on Re>0).
+   parabolic |tr|=2: abscissa 1/2 (quadratic hyp); simple pole at 1/2.
+   elliptic |tr|<2: bounded orbit -> zeta divergent for all s (not in monoid).
+  In the positive monoid, all non-identity words except powers of A or C are
+  hyperbolic (checked all words length <= 8).
+  all words length<=8: counts {'parabolic': 16, 'hyperbolic': 9824, 'elliptic': 0}
+  parabolic words found: ['A', 'AA', 'AAA', 'AAAA', 'AAAAA', 'AAAAAA', 'AAAAAAA', 'AAAAAAAA', 'C', 'CC', 'CCC', 'CCCC', 'CCCCC', 'CCCCCC', 'CCCCCCC', 'CCCCCCCC'] (all pure A^n or C^n)
+
+Palindrome restriction spot check (words w=w^rev over ABC):
+  n= 4: count=    9=3^ceil(n/2)  min=61  max=5.74e+03  max^(1/n)=8.7046
+  n= 8: count=   81=3^ceil(n/2)  min=181  max=6.63e+06  max^(1/n)=7.1228
+  n=12: count=  729=3^ceil(n/2)  min=365  max=7.65e+09  max^(1/n)=6.6622
+  Palindromes have entropy (log3)/2 per letter and still contain B^...B;
+  their height abscissa is not computed here, but max rate is lam_B (B-only).
+
+==============================================================================
+ROUND 24 / 5.  Depth x height transfer operator, pressure, Maass check
+==============================================================================
+Two-variable depth-height zeta F(x,s)=sum_w x^{|w|} c(w)^(-s).
+  For fixed s>0, radius of convergence in x is R(s)=exp(-P(s)), where
+  P(s)=lim (1/n) log S_n(s) is the pressure of the projective cocycle
+  M_a: u=n/m -> (M_a u); weight ||M_a(m,n)||^{-2s}.
+  Full ternary: R(s)=1 at s=1 because height zeta Z(s)=F(1,s) has abscissa 1
+  (exact closed form), while R(s)<1 for s<1 and R(s)>1 for s>1.
+  Binary avoiding B: R_AC(s)=1 at sigma_AC≈0.827 (numerical).
+  Ideal silver model: c(w)->lam_B^{|w|} gives F_id(x,s)=1/(1-3x lam_B^{-s}),
+  radius x=lam_B^s/3; at x=1 poles at Re(s)=log3/log lam_B=0.623239...,
+  Im(s)=2pi k/log lam_B = 3.564428*k.
+  This is the depth-graded Ihara zeta already in the Lean corpus (not new).
+
+Ruelle transfer operator vs Selberg/Maass:
+  The depth pressure comes from the 2x2 matrix cocycle on P^1; its leading
+  eigenvalue exp(P(s)) is a Ruelle dynamical eigenvalue.  It is NOT the
+  Selberg zeta Z_S(s) of Round 17 (whose geodesics are closed geodesics on
+  PSL(2,Z)\H with norms N(P), not Berggren words) nor the Mayer determinant.
+  The pole set of F_id is a periodic-orbit lattice on Re=0.6232, not Maass
+  eigenvalues 1/2+i r_j.  Numerical comparison of first frequencies:
+   j=1: Maass r_j=  9.533695   ideal depth pole Im=  3.564428   diff= 5.969267
+   j=2: Maass r_j= 12.173008   ideal depth pole Im=  7.128856   diff= 5.044152
+   j=3: Maass r_j= 13.779751   ideal depth pole Im= 10.693284   diff= 3.086467
+   j=4: Maass r_j= 14.358510   ideal depth pole Im= 14.257712   diff= 0.100798
+  No equalities or simple linear relation; also all ideal poles lie on one
+  vertical line Re=log3/log(lam_B), while Maass zeros lie on Re=1/2.
+  In the true height zeta, zeros satisfy zeta(s)L(s,chi4)=(1+2^-s)zeta(2s);
+  these are arithmetic zeta/L zeros, not Maass eigenvalues.  The Round 17
+  Maass residues came from zeta(1+2ir_j)/Z_S'(w_j) in Q_d=zeta(2ds)/Z_S(ds);
+  applying depth grading to Berggren does not produce a comparable identity.
+  Honest verdict: no new zeros/Maass eigenvalues from depth-height transition;
+  only real/pressure phase transition at s=1 (full) and s~0.827 (binary),
+  plus complex Ruelle resonances of the toy ideal model.
+
+Rigorous statements available:
+  (i) c(w) sandwich -> pressure bounds log3-s log lam_B <= P(s) <= log3.
+  (ii) full Z(s) closed form -> height abscissa exactly 1, P(1)=0.
+  (iii) [negative] no Selberg trace formula or Maass spectral identity is known
+        (and none is expected: matrix cocycle is non-arithmetic in that sense).
+  (iv) positivity/Landau: for real s, S_n(s) and F(x,s) with positive
+        coefficients have no zeros on the real axis; complex Ruelle resonances
+        occur off the real axis in explicit models but are not Maass eigenvalues.
+  Time elapsed: 4.70 s
+
+==============================================================================
+ROUND 24 / 6.  Audit of scaling claims in paper-submitted.tex (spot checks)
+==============================================================================
+s=4: sum(m^2+n^2)^(-s/2)=4 zeta(s/2)L(s/2)=6.02681203969
+       paper RHS 4 zeta(s)L(s)               =4.28143066081
+s=6: sum(m^2+n^2)^(-s/2)=4 zeta(s/2)L(s/2)=4.6589136156
+       paper RHS 4 zeta(s)L(s)               =4.06402192772
+  Thus the paper's displayed Dedekind identity (lines 54-64) uses the wrong
+  scaling variable: sum(m^2+n^2)^(-s/2) is 4 zeta(s/2)L(s/2,chi4), not 4 zeta(s)L(s,chi4).
+  Consequently Z_prim=Z/Z(s)=4 zeta(s/2)L(s/2)/zeta(s), not 4L(s,chi4);
+  dividing by zeta(s) gives 4 zeta(2)L(2)/zeta(4)=5.568403 at s=4, while
+  4L(4,chi4)=3.955778.
+  The true primitive Berggren tree closed form (results file) is
+    Z_T(s)=1/2*(zeta(s)L(s,chi4)/((1+2^-s)zeta(2s))-1);
+  Z_T(2)=0.0568403091 (recomputed; results/ rounded 0.0568386165 appears a truncation slip).
+  The paper Table row for Z_T (unscaled) claims
+    2/(1+2^-2) L(4,chi4)/zeta(4)=1.461958, which does not match.
+  Also Z_{alpha=1/2}(s)=Z_T(s/2) has a pole at s=2 (from s/2=1); the paper
+  claims it is 2/(1+2^{-s/2})L(s,chi4), finite there.  These are errors in
+  the submitted draft, not in the closed form recorded in results/.
+  For the present depth/branch report the exact closed form is used only
+  as the known height-zeta theorem (abscissa 1, analytic continuation).
+==============================================================================

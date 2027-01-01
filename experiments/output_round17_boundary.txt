@@ -1,0 +1,165 @@
+PARI stack size set to 134217728 bytes, maximum size set to 134217728
+
+==============================================================================
+1. GENUS-1 PRIMITIVE-PAIR ORACLE: h RECOVERY AND COMPLEXITY
+==============================================================================
+For E/F_q, h=#E(F_q), the exact character formula is
+  P_0(x)=1/h [ hatP(1;x) + (h-1) q x^6(1-x)/((1-x^4)(1-qx^3)) ],
+with zeta_A(x^4)=P_C(x^4)/(1-qx^4), P_C(y)=1-(q+1-h)y+q y^2.
+
+Check E/F_3: y^2=x^3+x, h=4, C_4:
+  height h : [6, 9, 11, 12, 13, 14]
+  P_0      : [3, 9, 18, 27, 0, 54]
+  naive    : ['3', '9', '27', '27', '-27', '72']
+  coefficient x^13 of naive Q_0/zeta_A(x^4) = -27 (negative, not a count)
+
+Affine dependence of P_0 coefficients on h (fixed q):
+  q=3: [x^11]P_0 = 30 + (-3) h ; [x^14]P_0 = 78 + (-6) h
+  q=5: [x^11]P_0 = 130 + (-5) h ; [x^14]P_0 = 620 + (-20) h
+
+Recovery from oracle coefficients (q, [x^11]P_0, [x^14]P_0):
+  q=3, true h=4: c11=18, c14=54 -> h_rec(11)=4, h_rec(14)=4
+  q=5, true h=3: c11=115, c14=560 -> h_rec(11)=3, h_rec(14)=3
+  q=5, true h=4: c11=110, c14=540 -> h_rec(11)=4, h_rec(14)=4
+  q=5, true h=5: c11=105, c14=520 -> h_rec(11)=5, h_rec(14)=5
+=> PrimitivePairCount(E/F_q,H) with H>=14 reduces in O(H) rational arithmetic to #E(F_q).
+   But #E(F_q) is already deterministic polynomial-time by Schoof (poly(log q));
+   the oracle is not efficiently computable without the very data it reveals.
+
+Direct-enumeration search-space scaling (q=3; pairs of functions pole degree <=H/3):
+  H= 6: q^(2*a) ~ 3^4 = 3^4 ~ 1.91 digits
+  H= 9: q^(2*a) ~ 3^6 = 3^6 ~ 2.86 digits
+  H=12: q^(2*a) ~ 3^8 = 3^8 ~ 3.82 digits
+  H=15: q^(2*a) ~ 3^10 = 3^10 ~ 4.77 digits
+  H=18: q^(2*a) ~ 3^12 = 3^12 ~ 5.73 digits
+  H=21: q^(2*a) ~ 3^14 = 3^14 ~ 6.68 digits
+  H=24: q^(2*a) ~ 3^16 = 3^16 ~ 7.63 digits
+  H=30: q^(2*a) ~ 3^20 = 3^20 ~ 9.54 digits
+   An oracle returning H coefficients has input/output size O(H log q) bits,
+   while naive enumeration costs q^{O(H)}; the analytic character formula needs
+   the class group and its L-polynomials as input (or already computed).
+
+==============================================================================
+2. TWISTED GENUS-2 INVERSE: FINITE PREFIXES AND UNTWISTED BM
+==============================================================================
+Twisted series division recovers L_A(x,chi) from hatQ/hatP:
+  chi=1, prefix H=10: recovered coeffs at x^(0,4,8,12) = [1, 0, None, None] (expected [1, 0, 2, -3])
+  chi=1, prefix H=14: recovered coeffs at x^(0,4,8,12) = [1, 0, 2, None] (expected [1, 0, 2, -3])
+  chi=1, prefix H=18: recovered coeffs at x^(0,4,8,12) = [1, 0, 2, -3] (expected [1, 0, 2, -3])
+  chi=1, prefix H=22: recovered coeffs at x^(0,4,8,12) = [1, 0, 2, -3] (expected [1, 0, 2, -3])
+  chi=2, prefix H=10: recovered coeffs at x^(0,4,8,12) = [1, 0, None, None] (expected [1, 0, 2, -3])
+  chi=2, prefix H=14: recovered coeffs at x^(0,4,8,12) = [1, 0, 2, None] (expected [1, 0, 2, -3])
+  chi=2, prefix H=18: recovered coeffs at x^(0,4,8,12) = [1, 0, 2, -3] (expected [1, 0, 2, -3])
+  chi=2, prefix H=22: recovered coeffs at x^(0,4,8,12) = [1, 0, 2, -3] (expected [1, 0, 2, -3])
+  chi=3, prefix H=10: recovered coeffs at x^(0,4,8,12) = [1, -2, None, None] (expected [1, -2, 4, -3])
+  chi=3, prefix H=14: recovered coeffs at x^(0,4,8,12) = [1, -2, 4, None] (expected [1, -2, 4, -3])
+  chi=3, prefix H=18: recovered coeffs at x^(0,4,8,12) = [1, -2, 4, -3] (expected [1, -2, 4, -3])
+  chi=3, prefix H=22: recovered coeffs at x^(0,4,8,12) = [1, -2, 4, -3] (expected [1, -2, 4, -3])
+
+Untwisted P_0 first nonzero coefficients (h: value):
+  6:3, 12:9, 14:18, 15:27, 17:63, 18:81, 19:192, 20:180, 21:243, 22:546, 23:2259, 24:729, 25:1665, 26:6750, 27:17448, 28:4968
+  all coefficients integral: True
+
+Berlekamp-Massey on untwisted P_0 (R16 denominator degree 42; numerator also degree 42):
+  prefix terms= 40: BM order= 20, predicts all held-out terms=False
+  prefix terms= 60: BM order= 30, predicts all held-out terms=False
+  prefix terms= 80: BM order= 40, predicts all held-out terms=False
+  prefix terms= 84: BM order= 42, predicts all held-out terms=False
+  prefix terms= 86: BM order= 43, predicts all held-out terms=True
+  prefix terms= 88: BM order= 43, predicts all held-out terms=True
+  prefix terms= 90: BM order= 43, predicts all held-out terms=True
+  prefix terms=100: BM order= 43, predicts all held-out terms=True
+  prefix terms=110: BM order= 43, predicts all held-out terms=True
+  prefix terms=121: BM order= 43, predicts all held-out terms=True
+
+==============================================================================
+3. VERIFICATION COST: SMALL POINT COUNTS AND EXPONENTIAL ENUMERATION
+==============================================================================
+  F_ 3:   6 smooth curves; #E range 1..7, distinct values [1, 4, 7]
+  F_ 5:  20 smooth curves; #E range 2..10, distinct values [2, 3, 4, 5, 6, 7, 8, 9, 10]
+  F_ 7:  42 smooth curves; #E range 3..13, distinct values [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+  F_11: 110 smooth curves; #E range 6..18, distinct values [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+  exhaustive enumeration time for all four fields: 0.0005s
+
+PARI ellcard point-counting scaling (not ECDLP; no cryptographic targets):
+  p~2^20 (21 bits): #E = 1059036, time = 0.0001s
+  p~2^40 (41 bits): #E = 1099511957967, time = 0.0004s
+  p~2^60 (61 bits): #E = 1152921503195223381, time = 0.1672s
+
+Genus-2 example: A_n(k) table is tiny and exact; direct ring enumeration to height 14
+was already feasible (Round 16), while generic height-H enumeration grows like q^{2H/3}.
+
+==============================================================================
+4. NEWFORM COUNTS / GU-MARTIN BOUNDARY (PARI mfdim)
+==============================================================================
+Oldspace divisor identity A(k,N)=sum_{M|N} tau(N/M) B(k,M):
+  k=2: verified N<=30: True
+  k=4: verified N<=30: True
+  B(2,N), N=1..20: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 1]
+  B(4,N), N=1..20: [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 2, 1, 3, 2, 2, 1, 4, 1, 4, 1]
+  PARI timings N<=30: 0.003s
+  mfdim is fast once N is factored (it uses divisor sums), but recovering B(k,N)
+  from A(k,N) requires the divisor set/factorization of N; a poly(log N) count
+  is exactly Gu-Martin's open problem and would give probabilistic factoring.
+  Cusp quotient Z_{f,d} involves one fixed L-function; it gives no newform-space count.
+
+==============================================================================
+5. SPECTRAL TRUNCATIONS: MAYER DETERMINANT AND WITTEN SUM
+==============================================================================
+Finite N x N Mayer truncation at s=2/3 (reference Z_S(2/3) = -5.8551078550...):
+  N= 1: Z_S^(N) =     -5.764877181762008  |err| = 0.09023
+  N= 2: Z_S^(N) =     -7.787163494650331  |err| = 1.932
+  N= 3: Z_S^(N) =     -7.373001508490153  |err| = 1.518
+  N= 4: Z_S^(N) =     -6.703184592364788  |err| = 0.8481
+  N= 5: Z_S^(N) =     -6.303144601036758  |err| = 0.448
+  N= 6: Z_S^(N) =     -6.089561664529749  |err| = 0.2345
+  N= 8: Z_S^(N) =     -5.917521331162661  |err| = 0.06241
+  N=10: Z_S^(N) =     -5.871401650032461  |err| = 0.01629
+  N=12: Z_S^(N) =     -5.859320091091991  |err| = 0.004212
+  N=15: Z_S^(N) =     -5.855654943956688  |err| = 0.0005471
+  N=20: Z_S^(N) =     -5.855125741504642  |err| = 1.789e-5
+  => finite truncations converge, but N=15 still has error ~5e-4; no small finite
+     determinant matches Z_S(2/3). In fact Z_S is entire of order 2 with infinitely
+     many zeros, while det(I-M^2) for an N x N matrix is a polynomial of degree <=2N.
+
+Finite-N eigenvalues of Mayer L_s at first Maass point w1=1/2+i*r1:
+  N= 2: min|lambda-1|=    1.0136, min|lambda+1|=    0.9889, |Z_S^(N)(w1)|=12.67
+  N= 4: min|lambda-1|=   0.99555, min|lambda+1|=   0.38422, |Z_S^(N)(w1)|=64.51
+  N= 6: min|lambda-1|=   0.75492, min|lambda+1|=   0.99981, |Z_S^(N)(w1)|=292.5
+  N= 8: min|lambda-1|=   0.99985, min|lambda+1|=   0.61177, |Z_S^(N)(w1)|=69.29
+  N=10: min|lambda-1|=   0.88648, min|lambda+1|=   0.93557, |Z_S^(N)(w1)|=13.83
+  N=12: min|lambda-1|=   0.67733, min|lambda+1|=   0.31915, |Z_S^(N)(w1)|=1.779
+  N=14: min|lambda-1|=   0.86041, min|lambda+1|=   0.18865, |Z_S^(N)(w1)|=0.5594
+  N=16: min|lambda-1|=    0.8478, min|lambda+1|=  0.033952, |Z_S^(N)(w1)|=0.07212
+  N=18: min|lambda-1|=     0.868, min|lambda+1|= 0.0086422, |Z_S^(N)(w1)|=0.01855
+  At the true Maass zero Z_S(w1)=0, so L_{w1} has eigenvalue +1 or -1; finite N
+  only approaches this. Residues require Z_S'(w1) and zeta(1+2ir1), not finite data.
+
+Truncated Witten B2 representation sum for Z_Delta(2)=1/34:
+  cutoff m,n<=  5: partial Z_Delta(2) =  0.0293850459350464194  err = -2.672e-5
+  cutoff m,n<= 10: partial Z_Delta(2) =  0.0294101884445978824  err = -1.576e-6
+  cutoff m,n<= 20: partial Z_Delta(2) =  0.0294116927806452905  err = -7.193e-8
+  cutoff m,n<= 40: partial Z_Delta(2) =  0.0294117619020509398  err = -2.804e-9
+  cutoff m,n<= 80: partial Z_Delta(2) =  0.0294117646063297883  err = -9.955e-11
+  cutoff m,n<=160: partial Z_Delta(2) =  0.0294117647025354052  err = -3.347e-12
+  => convergence to 1/34, never exact at finite cutoff; no finite-dimensional
+     representation truncation reproduces 1/34 exactly.
+  Quantum/spectral reading: a finite qubit Hamiltonian with algebraic/rational
+  entries has a finite spectrum; Z_S has infinitely many Maass/Selberg zeros and
+  residues involving zeta(1+2ir_j), so no natural exact finite qubit Hamiltonian.
+  QPE on a truncated operator would need block-encoding; no efficient construction
+  is known. Even coding N eigenvalues needs dimension ~N (Weyl law N(T)~T^2/12).
+
+==============================================================================
+6. LEVEL-STATISTICS DIAGNOSTICS
+==============================================================================
+First 20 zeta zeros: unfolded gap mean=0.9973, variance=0.0964
+Scaled zeros gamma_j/4: mean=0.9973, variance=0.0964; max|gap difference|=0.00e+00
+=> rescaling d only rescales frequencies/mean density; normalized gap statistics are
+   identically the same. No new independent level-statistics test is created by d-scaling.
+First four Maass eigenvalues r_j: [9.53369526135, 12.1730083247, 13.7797513519, 14.3585095183]
+Raw gaps: [2.6393, 1.6067, 0.5788]
+=> n=4 is far too small for GUE/GOE/Poisson discrimination; any level-statistics
+   claim would need hundreds of Maass eigenvalues plus zero cross-correlations.
+
+DONE. elapsed = 2.21s

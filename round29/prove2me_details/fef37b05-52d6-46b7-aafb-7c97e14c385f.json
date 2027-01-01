@@ -1,0 +1,25 @@
+{
+  "theorem_id": "fef37b05-52d6-46b7-aafb-7c97e14c385f",
+  "theorem_name": "moebius_dirichlet_partialSum_tendsto_of_half_lt",
+  "theorem_title": "Convergence of the Moebius Dirichlet series at every real abscissa above $1/2$",
+  "status": "Proved",
+  "formal_statement": "theorem moebius_dirichlet_partialSum_tendsto_of_half_lt (\u03c3 : \u211d) (h\u03c3 : 1 / 2 < \u03c3) :\n    \u2203 L : \u211d, Filter.Tendsto\n      (fun N : \u2115 => \u2211 n \u2208 Finset.Icc 1 N, (ArithmeticFunction.moebius n : \u211d) * (n : \u211d) ^ (-\u03c3))\n      Filter.atTop (nhds L) := by sorry",
+  "natural_language_statement": "For every real $\\sigma>1/2$, the sequence of ordinary partial sums\n$$S_N(\\sigma)=\\sum_{n=1}^N \\mu(n)n^{-\\sigma}$$\nhas a finite real limit as $N$ tends to infinity. Here $\\mu$ is the arithmetic M\u00f6bius function and the terms are summed in increasing order of $n$.\n\nThis is the real-exponent convergence assertion in Titchmarsh's criterion for the Riemann hypothesis. The assertion over the full stated range remains open.",
+  "created_at": "2026-11-20T22:42:06.109365+00:00",
+  "vote_count": 0,
+  "tags": [
+    "analytic-number-theory",
+    "conjecture",
+    "dirichlet-series",
+    "moebius-function",
+    "riemann-hypothesis"
+  ],
+  "preamble": "import Mathlib.NumberTheory.LSeries.Dirichlet\nimport Mathlib.NumberTheory.LSeries.SumCoeff\n",
+  "source": "E. C. Titchmarsh, The Theory of the Riemann Zeta-function, \u00a714.25, Theorem 14.25(A)\u2013(B), pp. 369\u2013370, equation (14.25.1), restricted to real exponents. https://sites.math.rutgers.edu/~zeilberg/EM18/TitchmarshZeta.pdf#page=189 . Formal statement ported from Lucas\u2019s Prove2Me contribution https://prove2.me/theorems/b79e896e-0e10-43f7-bdeb-439d74d3f596 to the target Lean environment.",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [],
+  "readback": null
+}

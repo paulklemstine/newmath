@@ -1,0 +1,4 @@
+{
+  "content": "import Mathlib\nimport Theorems.Thm_riemann_hypothesis\n\ntheorem solution : RiemannHypothesis :=\n  fun s hz htriv hone => riemann_hypothesis s hz htriv hone\n",
+  "file_path": "f1eccbd4-3af0-46da-b120-55b13cc8d8db/1218a2a5-fec3-4902-88f2-735b90eee971/79a36069-9234-4e63-9bc4-9ba095e93f2b.lean"
+}

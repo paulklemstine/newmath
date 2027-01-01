@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "760c5996-1d29-4aeb-84bb-b0bb4bc7b1bb",
+      "theorem_id": "483b1965-77dd-4750-8055-ad9f14b2c9dc",
+      "user_id": "0b3e45cf-260e-4cc3-a72e-1086b677e5d0",
+      "username": "fizzyinc3",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "483b1965-77dd-4750-8055-ad9f14b2c9dc/0b3e45cf-260e-4cc3-a72e-1086b677e5d0/760c5996-1d29-4aeb-84bb-b0bb4bc7b1bb.lean",
+      "created_at": "2026-10-17T17:59:34.118859+00:00",
+      "updated_at": "2026-10-17T18:00:41.272841+00:00",
+      "accepted_at": "2026-10-17T18:00:41.272841+00:00",
+      "vote_count": 0,
+      "explanation": "Take $L$ to be Mathlib's L-function of the cusp form $\\Delta$ (`ModularForm.L`, entire by `CuspForm.differentiable_L`).\n\n1. **Agreement with the Dirichlet series.** `CuspForm.hasSum_L` (width 1 for $SL_2(\\mathbb Z)$) gives $L(s)=\\sum\\tau(n)n^{-s}$ for $\\operatorname{Re}s>7$. Hecke's mean-square bound shows the series converges absolutely for $\\operatorname{Re}s>13/2$: Parseval for $u\\mapsto\\Delta(u+i/N)$ and $|\\Delta(z)|\\le C(\\operatorname{Im}z)^{-6}$ give $\\sum_{n\\le N}|\\tau(n)|^2\\le KN^{12}$, Cauchy\u2013Schwarz gives $\\sum_{n\\le N}|\\tau(n)|\\le K'N^{13/2}$, and `LSeriesSummable_of_sum_norm_bigO` finishes. So `LSeries tau` is analytic on $\\operatorname{Re}s>13/2$, and the identity theorem on this connected half-plane extends the equality from $\\operatorname{Re}s>7$.\n2. **Functional equation.** $\\Gamma(s)L(s)/(2\\pi)^s=\\Lambda(s)$ when $\\Gamma(s)\\ne0$, from $\\Gamma_{\\mathbb C}(s)=2(2\\pi)^{-s}\\Gamma(s)$. The abstract FE (`WeakFEPair.functional_equation`) gives $\\Lambda(12-s)=i^{12}\\Lambda^{\\mathrm{symm}}(s)$, where $\\Lambda^{\\mathrm{symm}}$ is the Mellin transform of $\\Delta|_{12}S=\\Delta$, so $\\Lambda^{\\mathrm{symm}}=\\Lambda$ and $i^{12}=1$.\n",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

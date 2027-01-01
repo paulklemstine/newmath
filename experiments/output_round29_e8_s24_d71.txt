@@ -1,0 +1,233 @@
+================================================================================
+ROUND 29 / TRACK 3: E8 S24 SPLITTING (H3A) & D=-71 WEIGHT-1 FORMS (H3B)
+================================================================================
+Exact rational/integer arithmetic; PARI/GP only for exact cross-checks.
+~/lean is read-only and was not modified.
+
+[H3A-1] E8 SHELLS, ORBITS, AND ZONAL DEGREE-20 POLYNOMIALS
+--------------------------------------------------------------------------------
+  E8 roots (shell n=1): 240, all norm^2=2: True
+  E8 shell n=2 (norm^2=4): 2160, all norm^2=4: True
+  W(E8) orbit under the 8 simple reflections: root orbit size=240, 2e1 orbit size=2160
+  Orbit sizes equal full shell sizes -> W(E8) transitive on shell n=1 and n=2: True
+
+  Definition (sum normalization, consistent with Round-28 P20):
+    P_k^(n)(v) = sum_{r in shell n} ||v||^k C_k^(3)( r.v / (sqrt(2n) ||v||) ),
+    where v.v = 2n' on shell n' and shell n has norms^2 = 2n.
+    P_20^(1) is exactly Round-28's zonal P20.  P_20^(2) is the shell-2 average-form.
+    (Dividing by |shell n| = 240 or 2160 gives the literal mean; it only rescales the
+     theta series by 1/240 or 1/2160 and leaves the 2x2 determinant nonzero.)
+
+  Expanded form: with Q(v)=v.v, S_m^(n)(v)=sum_{r in shell n}(r.v)^m,
+    P_k^(n)(v) = sum_{j=0}^{k/2} c_{k,j}^{(n)} Q(v)^j S_{k-2j}^{(n)}(v),
+    c_{k,j}^{(n)} = gamma_{k,j}/(2n)^{k/2-j},  gamma_{k,j}=(-1)^j ((k-j+2)(k-j+1)/2) C(k-j,j) 2^{k-2j}.
+  For k=20:
+    n=1 coefficient row == Round-28 d-row:
+      236544, -2042880, 7441920, -14883840, 17821440, -13069056, 5765760, -1441440, 180180, -8580, 66
+    n=2 coefficient row:
+      231, -3990, 29070, -116280, 278460, -408408, 360360, -180180, 45045, -4290, 66
+    cross-check n=1 row equals Round-28 d_coeff: [True, True, True, True, True, True, True, True, True, True, True]
+    cross-check n=2 row equals c_j=(-1)^j((22-j)(21-j)/2)C(20-j,j): [True, True, True, True, True, True, True, True, True, True, True]
+
+  C_20^(3)(t) coefficients gamma_m (exact):
+    t^20:242221056, t^18:-1045954560, t^16:1905131520, t^14:-1905131520, t^12:1140572160, t^10:-418209792, t^8:92252160, t^6:-11531520, t^4:720720, t^2:-17160, t^0:66
+  Exact Laplacian check in (s=u.v, rho=v.v): Delta[f]=f_ss+4s f_sr+4rho f_rr+16 f_rho
+    f(s,rho)=rho^10 C_20^(3)(s/sqrt(rho)), |u|=1, dimension 8: Delta f == 0: True
+  Since this holds for each unit vector r/||r||, every summand is harmonic and both sums are harmonic.
+  Each shell is W(E8)-stable, so both P_20^(1), P_20^(2) are W(E8)-invariant and harmonic;
+  weight of theta series = 4 + 20 = 24 (cusp forms, since degree 20 > 0).
+
+  Exact W(E8)-invariance evaluation at v=(1/3,2/3,...,8/3), under all 8 simple reflections:
+    P_20^(1): invariant under s_1,...,s_8: True
+    P_20^(2): invariant under s_1,...,s_8: True
+
+[H3A-2] EXACT SHELL SUMS c_i(n), n=1..10
+--------------------------------------------------------------------------------
+  Shell enumeration n=1..10: count matches r_E8(n)=240*sigma_3(n): True
+  counts: 240, 2160, 6720, 17520, 30240, 60480, 82560, 140400, 181680, 272160
+  total E8 vectors visited: 794160
+  Histogram n=1 t=v1+v2: {-2: 1, -1: 56, 0: 126, 1: 56, 2: 1}
+  Histogram n=1 x=v1:    {-1: 14, -1/2: 64, 0: 84, 1/2: 64, 1: 14}
+  Histogram n=2 x=v1:    {-2: 1, -3/2: 64, -1: 280, -1/2: 448, 0: 574, 1/2: 448, 1: 280, 3/2: 64, 2: 1}
+  Fixed-vector reduction: shell n=1 -> t=v1+v2 (root e1+e2); shell n=2 -> 2*v1 (vector 2e1),
+  using W(E8) transitivity certified in H3A-1.
+
+  All c_1(n), c_2(n) integral: True
+  n | c_1(n)=sum_{shell n} P_20^(1) | c_2(n)=sum_{shell n} P_20^(2) | c_1(n)/c_1(1) | c_2(n)/c_2(1)
+   1 |            30470307840 |                10259343360 |              1 |              1
+   2 |         10505567600640 |            620151074242560 |       14136/41 |   35603544/589
+   3 |       5457553187143680 |         -27759908441825280 |     7343532/41 | -1593726372/589
+   4 |     379431231915294720 |         793697341166714880 |   510552128/41 | 45567022912/589
+   5 |    1202681681923276800 |       -8868929790996172800 |  1618295070/41 | -509174852970/589
+   6 |  -28426146244429086720 |       79110329540643717120 | -38249432928/41 | 4541809593888/589
+   7 |  -14843309405723688960 |     -612870472608069795840 | -19972744904/41 | -35185556784616/589
+   8 |  724618988935446528000 |     3239439760615145472000 | 975027187200/41 | 9788407411200/31
+   9 | -436291763565731512320 |   -10194646700266507745280 |   -14318587323 | -585285694781247/589
+  10 | -9081784105980080947200 |    14461959965688513331200 | -12220196471280/41 | 830276765372880/589
+
+  Direct O(240/2160) zonal-sum cross-checks at v1=e1+e2 (shell1) and v2=2e1 (shell2):
+    P_20^(1)(v1)=126959616 vs c_1(1)/240=126959616 match=True
+    P_20^(2)(v1)=42747264 vs c_2(1)/240=42747264 match=True
+    P_20^(1)(v2)=4863688704 vs c_1(2)/2160=4863688704 match=True
+    P_20^(2)(v2)=287106978816 vs c_2(2)/2160=287106978816 match=True
+
+[H3A-3] 2x2 COEFFICIENT MATRIX, DETERMINANT, AND S24 EIGENFORM SPLITTING
+--------------------------------------------------------------------------------
+  M = [[c_1(1), c_1(2)],[c_2(1), c_2(2)]] =
+      [[30470307840, 10505567600640],
+       [10259343360, 620151074242560]]
+  det(M) (sum normalization) = 18788413914270840913920000
+  det(M) != 0: True
+  det(M) for mean-normalized P_20^(1)/240, P_20^(2)/2160 = 36243082396355788800
+  Basis-independent consistency: det / (240*2160) matches scaled matrix: True
+  => no collinearity; the two theta series are linearly independent in S24 and span it.
+  (The fallback test of shell n=3 or non-zonal P8*P12 is therefore not needed.)
+
+  Weight-24 Hecke eigenforms f24^+- (Round-28 normalization):
+    B1=E4^3*Delta (q coeff 1), B2=Delta^2 (q coeff 0);
+    f24^+- = B1 + (-156 +- 12*sqrt(144169)) B2,  a2(f24^+-)=540 +- 12*sqrt(144169).
+  Hecke T2 eigen-check f24+-: {'+': True, '-': True} (n=1..5, T2(f)_n=a_(2n)+2^23 a_(n/2))
+  Hecke T3 eigen-check f24+-: {'+': True, '-': True} (n=1..3, T3(f)_n=a_(3n)+3^23 a_(n/3))
+  P_20^(1): theta = A f24^+ + B f24^-, A=alpha+beta*sqrt(144169), B=alpha-beta*sqrt(144169)
+    alpha=15235153920, beta=-247849943040/144169
+    alpha != 0: True, beta != 0: True
+    exact equality theta(n)=A*f+(n)+B*f-(n) for 1<=n<=10: True
+  P_20^(2): theta = A f24^+ + B f24^-, A=alpha+beta*sqrt(144169), B=alpha-beta*sqrt(144169)
+    alpha=5129671680, beta=25608792867840/144169
+    alpha != 0: True, beta != 0: True
+    exact equality theta(n)=A*f+(n)+B*f-(n) for 1<=n<=10: True
+  Change-of-basis from (f24^+,f24^-) to (theta_1,theta_2):
+    det([[A1,B1],[A2,B2]]) = 2*sqrt(144169)*(beta1*alpha2-alpha1*beta2)
+    beta1*alpha2 - alpha1*beta2 = -391425289880642519040000/144169 != 0: True
+  => both eigenforms f24^+ and f24^- are isolated by the two shell theta series.
+  First coefficients c_1(1..6): 30470307840, 10505567600640, 5457553187143680, 379431231915294720, 1202681681923276800, -28426146244429086720
+  First coefficients c_2(1..6): 10259343360, 620151074242560, -27759908441825280, 793697341166714880, -8868929790996172800, 79110329540643717120
+
+[H3B-1] D=-71: REDUCED FORMS AND CLASS GROUP C7 (NOT D7)
+--------------------------------------------------------------------------------
+  Reduced primitive positive-definite forms of discriminant -71: 7
+    (1, 1, 18): disc=-71, gcd=1
+    (2, -1, 9): disc=-71, gcd=1
+    (2, 1, 9): disc=-71, gcd=1
+    (3, -1, 6): disc=-71, gcd=1
+    (3, 1, 6): disc=-71, gcd=1
+    (4, -3, 5): disc=-71, gcd=1
+    (4, 3, 5): disc=-71, gcd=1
+  Class group: Cl(-71) is ALWAYS abelian; here h=7 so Cl(-71) = C7 (cyclic of order 7).
+  The Galois group of the Hilbert class field H over Q is Cl(-71) x| C2 = D7 of order 14
+  (dihedral; LMFDB records projective_image=D7, artin_degree=14).
+  Generator g=[2,1,9]; powers g^k (reduced):
+    g^0 = (1, 1, 18)
+    g^1 = (2, 1, 9)
+    g^2 = (4, -3, 5)
+    g^3 = (3, 1, 6)
+    g^4 = (3, -1, 6)
+    g^5 = (4, 3, 5)
+    g^6 = (2, -1, 9)
+  g^7 = (1, 1, 18) equals identity: True
+  all 7 powers distinct and cover all reduced forms: True
+  PARI qfbclassno(-71) = 7
+
+  Complex conjugation pairs g^k <-> g^{-k}; Q_{g^{-k}}(x,y)=Q_{g^k}(x,-y), hence Z equal.
+  Naming (matching the directive's Q1, Q2+- , Q3+- , Q4+- up to ordering of the last two pairs):
+    A0 = Z[Q0], Q0=[1,1,18]   (class g^0; directive Q1)
+    A1 = Z[Q1], Q1=[2,1,9]    (g^1), conjugate [2,-1,9]  = g^6  (directive Q2+-)
+    A2 = Z[Q2], Q2=[4,-3,5]   (g^2), conjugate [4,3,5]   = g^5  (directive Q3+-)
+    A3 = Z[Q3], Q3=[3,1,6]    (g^3), conjugate [3,-1,6]  = g^4  (directive Q4+-)
+  Explicit pair-equal count check for all 7 forms, n<=2000:
+    r[g^1] == r[g^6]: True (n<= 2000)
+    r[g^2] == r[g^5]: True (n<= 2000)
+    r[g^3] == r[g^4]: True (n<= 2000)
+
+[H3B-2] FOURIER INVERSION ON Cl=C7, POLE CANCELLATION, EXACT WEIGHTS
+--------------------------------------------------------------------------------
+  For chi_j(g)=zeta_7^j, j=1..6 (chi_{7-j}=conj(chi_j)):
+    L(s,chi_j) = sum_{k=0}^6 chi_j(g^k) zeta_{g^k}(s),  Z_{g^k}=2*zeta_{g^k}
+                = (1/2)[ Z_0 + 2cos(2pi j/7) Z_1 + 2cos(4pi j/7) Z_2 + 2cos(6pi j/7) Z_3 ]
+                = (1/2) Z_0 + cos(2pi j/7) Z_1 + cos(4pi j/7) Z_2 + cos(6pi j/7) Z_3,
+    where Z_k = Z_{Q_k} = Z_{Q_{-k}} (all-representation Epstein zeta).
+  Pole weights inside bracket: [1, 2cos(2pi j/7), 2cos(4pi j/7), 2cos(6pi j/7)] sum to 0.
+  Equivalently 1/2 + cos(2pi j/7)+cos(4pi j/7)+cos(6pi j/7) = 0.
+  Exact field check in K=Q[y]/(y^3-y^2-2y+1), y=-2cos(2pi/7):
+    w1=2cos(2pi/7)=-y, w2=2cos(4pi/7)=y^2-2, w3=2cos(6pi/7)=1+y-y^2
+    j=1: 1 + 2cos + 2cos + 2cos = 0; zero: True
+           weights (1/2, cos, cos, cos) = (1/2, -1/2*y, -1 + 1/2*y^2, 1/2 + 1/2*y - 1/2*y^2)
+    j=2: 1 + 2cos + 2cos + 2cos = 0; zero: True
+           weights (1/2, cos, cos, cos) = (1/2, -1 + 1/2*y^2, 1/2 + 1/2*y - 1/2*y^2, -1/2*y)
+    j=3: 1 + 2cos + 2cos + 2cos = 0; zero: True
+           weights (1/2, cos, cos, cos) = (1/2, 1/2 + 1/2*y - 1/2*y^2, -1/2*y, -1 + 1/2*y^2)
+  Residues at s=1: Res Z_Q = 2*pi/sqrt(71) = 0.7456769078 (all reps);
+    Res (Z_Q/zeta(2s)) = 12/(pi*sqrt(71)) = 0.4533172015 (primitive reps);
+    weighted sum = 0 * residue = 0 exactly in both cases.
+  No local corrections: h=7 is odd, so the ramified ideal P|71 has [P]^2=1 in C7 => [P]=1,
+    chi_j(P)=1; and -71==1 (mod 8) so 2 splits. Thus A_{chi_j}=L(s,chi_j)/zeta(2s) for primitive ideals.
+
+[H3B-3] EXACT EPSTEIN COEFFICIENTS IN THE CUBIC FIELD K
+--------------------------------------------------------------------------------
+  Representation counts r_Q(n) enumerated for n<= 2000 by 4aQ=(2ax+by)^2+71*y^2.
+  Forms used: Q0=[1,1,18] (g^0), Q1=[2,1,9] (g^1), Q2=[4,-3,5] (g^2), Q3=[3,1,6] (g^3).
+  Conjugate pairs have identical counts because Q_{g^{-k}}(x,y)=Q_{g^k}(x,-y) (checked in H3B-1).
+  r0(1..10) = [2, 0, 0, 2, 0, 0, 0, 0, 2, 0]
+  r1(1..10) = [0, 2, 0, 0, 0, 0, 0, 2, 2, 2]
+  r2(1..10) = [0, 0, 0, 2, 2, 2, 0, 0, 0, 0]
+  r3(1..10) = [0, 0, 2, 0, 0, 2, 0, 2, 0, 2]
+  All coefficients a_j(n) are algebraic integers in Z[y] (denominators 1): True
+  First coefficients in K (format c0 + c1*y + c2*y^2):
+    form j=1: a(1)=1; a(2)=-1*y; a(3)=1 + 1*y - 1*y^2; a(4)=-1 + 1*y^2; a(5)=-2 + 1*y^2; a(6)=-1 + 1*y; a(7)=0; a(8)=1 - 1*y^2
+    form j=2: a(1)=1; a(2)=-2 + 1*y^2; a(3)=-1*y; a(4)=2 + 1*y - 1*y^2; a(5)=1 + 1*y - 1*y^2; a(6)=1 - 1*y^2; a(7)=0; a(8)=-2 - 1*y + 1*y^2
+    form j=3: a(1)=1; a(2)=1 + 1*y - 1*y^2; a(3)=-2 + 1*y^2; a(4)=1 - 1*y; a(5)=-1*y; a(6)=-2 - 1*y + 1*y^2; a(7)=0; a(8)=-1 + 1*y
+  Galois conjugacy check: a_2(n)=sigma_2(a_1(n)), a_3(n)=sigma_3(a_1(n)) with
+    sigma_2(y)=2-y^2, sigma_3(y)=y^2-y-1:
+    all n<= 2000: True, True
+
+[H3B-4] PARI/GP MODULAR-FORM VERIFICATION AND LMFDB LABEL
+--------------------------------------------------------------------------------
+  PARI mfdim(mfinit([71,1,Mod(70,71)],1)) = 3
+  PARI mffields = [y^3 - y^2 - 2*y + 1]
+  PARI mfparams(eigenform) = [71, 1, -71, y^3 - y^2 - 2*y + 1, t + 1]
+  PARI mfembed(eigenform) = [[y^3 - y^2 - 2*y + 1, [1, -1.24697960371747, 1.55495813208737]]~, [y^3 - y^2 - 2*y + 1, [1, 0.445041867912629, 0.198062...
+  Exact comparison a_1(n) == [q^n] mfcoefs(f,2000) for n<= 2000: mismatches=0
+  (a_2,a_3 are the sigma_2,sigma_3 conjugates of f, hence the other two embeddings of the orbit.)
+  PARI caveat: mfcoef(f,1) = Mod(3*y^2 - 3*y - 3, y^3 - y^2 - 2*y + 1) but mfcoefs(f,5)[2] = Mod(1, y^3 - y^2 - 2*y + 1)
+    (PARI 2.17.2 one-shot n=1 anomaly; n>=2 agree. We use mfcoefs.)
+
+  LMFDB API (https://www.lmfdb.org/api/mf_newforms/?level=71&weight=1&_format=json): rows=1
+    label=71.1.b.a, dim=3, relative_dim=3, field_poly=[1, -2, -1, 1], field_disc=49
+    nf_label=3.3.49.1, char_conductor=71, conrey_index=70, char_order=2, char_parity=-1
+    cm_discs=[-71], artin_image=14.1, projective_image=D7, artin_degree=14, artin_field_label=7.1.357911.1
+    LMFDB traces compared for n<= 2000: mismatches=0
+    first 10 traces ours: [3, -1, -1, 2, -1, -2, 0, -2, 2, -2]
+    first 10 traces LMFDB: [3, -1, -1, 2, -1, -2, 0, -2, 2, -2]
+
+[H3B-5] HECKE MULTIPLICATIVITY AND a(p^2)=a(p)^2-chi_{-71}(p)
+--------------------------------------------------------------------------------
+  form j=1: coprime pairs with mn<=500: 1785, violations=0; mn<=2000: 8811, violations=0
+  form j=2: coprime pairs with mn<=500: 1785, violations=0; mn<=2000: 8811, violations=0
+  form j=3: coprime pairs with mn<=500: 1785, violations=0; mn<=2000: 8811, violations=0
+  form j=1: a(p^2)=a(p)^2-chi(p) for p^2<=2000 (14 primes): violations=0
+  form j=2: a(p^2)=a(p)^2-chi(p) for p^2<=2000 (14 primes): violations=0
+  form j=3: a(p^2)=a(p)^2-chi(p) for p^2<=2000 (14 primes): violations=0
+
+  Stronger p<=500 check using representation counts up to 250000:
+  form j=1: primes p<=500 checked=95, violations=0; a(71)=1, a(71^2)=1, a(71)^2=1
+  form j=2: primes p<=500 checked=95, violations=0; a(71)=1, a(71^2)=1, a(71)^2=1
+  form j=3: primes p<=500 checked=95, violations=0; a(71)=1, a(71^2)=1, a(71)^2=1
+
+  Character chi_{-71}(p) cross-check vs PARI kronecker for primes p<=71:
+    mismatches: []
+
+VERDICT / FALSIFICATION SUMMARY
+--------------------------------------------------------------------------------
+  H3A: P_20^(1) (Shell-1 sum, Round-28 P20) and P_20^(2) (Shell-2 sum) are distinct
+       W(E8)-invariant harmonic degree-20 polynomials; their theta series are in S24.
+       det[[c1(1),c1(2)],[c2(1),c2(2)]] = 18788413914270840913920000 != 0, so they span S24 and isolate
+       both eigenforms f24^+- with a2 = 540 +- 12*sqrt(144169).  H3A CONFIRMED.
+  H3B: Reduced forms of disc -71: 7; Cl(-71)=C7, Gal(H/Q)=D7 order 14.
+       Cos-weighted combinations of the 4 norm-distinct Epstein zeta classes cancel
+       the s=1 residue (weight sum 0) and give three Galois-conjugate weight-1 forms
+       spanning S1(Gamma_0(71),chi_-71) (PARI dim=3; LMFDB orbit 71.1.b.a, dim 3).
+       Hecke multiplicativity: 0 violations up to n=2000 (hence n<=500).
+       a(p^2)=a(p)^2-chi_{-71}(p): 0 violations for p^2<=2000 and for all p<=500.
+       H3B CONFIRMED.
+
+Done in 17.90s.

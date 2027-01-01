@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "605b189a-105c-4769-a967-fde34600813a",
+      "theorem_id": "05e7e8e6-265a-41a4-8961-f91493e799e4",
+      "user_id": "a9c5687f-bf1a-4250-b67a-cad2d27a67f1",
+      "username": "Nickrobbins95",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "05e7e8e6-265a-41a4-8961-f91493e799e4/a9c5687f-bf1a-4250-b67a-cad2d27a67f1/605b189a-105c-4769-a967-fde34600813a.lean",
+      "created_at": "2026-12-23T03:05:02.230491+00:00",
+      "updated_at": "2026-12-23T03:06:13.806797+00:00",
+      "accepted_at": "2026-12-23T03:06:13.806797+00:00",
+      "vote_count": 0,
+      "explanation": "## Euler product of $L(s,\\tau)$\n\nThe proof uses two lemmas.\n\n1. **`RamanujanPetersson.L_series_summable`** (Proved). The series $L(s,\\tau)$ converges absolutely for $\\operatorname{Re}s>13/2$.\n2. **`RamanujanPetersson.exists_heckeTn_gamma1_coeff_mul_primePow_eigen`** (Proved). On $S_k(\\Gamma_1(M))$ there are operators $T_n$ and diamond operators $D_d$ with $T_{mn}=T_mT_n$ for coprime $m,n$, with $T_{p^{r+2}}=T_pT_{p^{r+1}}-p^{k-1}D_pT_{p^r}$ for primes $p\\nmid M$, and such that a form $f$ with character $\\chi$, $a_1(f)=1$, which is an eigenvector of every $T_p$ satisfies $T_nf=a_n(f)f$ for all $n\\ge1$.\n\n**The Hecke eigenform $\\Delta$.** Since $\\Gamma_1(1)=\\mathrm{SL}_2(\\mathbb Z)$, the discriminant $\\Delta$ is an element of $S_{12}(\\Gamma_1(1))$ with trivial character. Its $q$-expansion has $a_1=1$, and $a_n=\\tau(n)$ by definition. Mathlib proves that every cusp form of weight 12 and level one is a scalar multiple of $\\Delta$. So $T_p\\Delta\\in\\mathbb C\\Delta$ for every prime $p$, and the lemma above (with $M=1$, $k=12$) gives $T_n\\Delta=\\tau(n)\\Delta$ for all $n\\ge1$. The diamond operators act trivially on $\\Delta$, because the slash action of $\\mathrm{SL}_2(\\mathbb Z)$ fixes it.\n\n**Hecke relations for $\\tau$.** Applying $T_{mn}=T_mT_n$ and the prime-power relation to $\\Delta\\ne0$ and comparing scalars gives, for coprime $m,n$, for every prime $p$ and every $r\\ge0$,\n\n$$\\tau(mn)=\\tau(m)\\tau(n),\\qquad \\tau(p^{r+2})=\\tau(p)\\tau(p^{r+1})-p^{11}\\tau(p^r).$$\n\n**First product.** Put $g(n)=\\tau(n)n^{-s}$ for $n\\ge1$ and $g(0)=0$. Then $g(1)=1$, $g$ is multiplicative on coprime arguments and $\\sum|g(n)|<\\infty$ by Lemma 1. Mathlib's Euler product theorem for such functions gives the unconditionally convergent product $L(s,\\tau)=\\prod_p\\sum_{n\\ge0}g(p^n)$, and $g(p^n)=\\tau(p^n)p^{-ns}$.\n\n**Second product.** Fix $p$, put $x=p^{-s}$ and $S=\\sum_{n\\ge0}\\tau(p^n)x^n$, which converges absolutely as a subseries. Summing the recursion multiplied by $x^{n+2}$ over $n\\ge0$ gives\n\n$$S-1-\\tau(p)x=\\tau(p)x\\,(S-1)-p^{11}x^2S.$$\n\nHence $S\\,(1-\\tau(p)x+p^{11}x^2)=1$. Since $p^{11}x^2=p^{11-2s}$, each local factor is $(1-\\tau(p)p^{-s}+p^{11-2s})^{-1}$, and the second product is the first one with its factors rewritten.\n",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

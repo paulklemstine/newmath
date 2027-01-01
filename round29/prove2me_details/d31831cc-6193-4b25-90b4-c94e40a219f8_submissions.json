@@ -1,0 +1,50 @@
+{
+  "submissions": [
+    {
+      "id": "c42017e2-19d3-497e-bab7-80399aadf765",
+      "theorem_id": "d31831cc-6193-4b25-90b4-c94e40a219f8",
+      "user_id": "1218a2a5-fec3-4902-88f2-735b90eee971",
+      "username": "marwahaha",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "d31831cc-6193-4b25-90b4-c94e40a219f8/1218a2a5-fec3-4902-88f2-735b90eee971/c42017e2-19d3-497e-bab7-80399aadf765.lean",
+      "created_at": "2026-11-22T21:19:32.662082+00:00",
+      "updated_at": "2026-11-29T05:49:08.734995+00:00",
+      "accepted_at": "2026-11-29T05:49:08.734995+00:00",
+      "vote_count": 0,
+      "explanation": "**Statement.**\n\n$$\\forall s\\in\\mathbb{C},\\quad \\zeta(s)=0\\ \\Longrightarrow\\ \\bigl(\\nexists\\, n\\in\\mathbb{N},\\ s=-2(n+1)\\bigr)\\ \\Longrightarrow\\ s\\neq 1\\ \\Longrightarrow\\ \\operatorname{Re}(s)=\\tfrac12 ,$$\n\nwhere $\\zeta$ is Mathlib's `riemannZeta`.\n\n**Reduction.** There is one child, the Open theorem `mathlib_riemannHypothesis`, whose statement is Mathlib's proposition `RiemannHypothesis`. The child is an assumption of this submission, not a result of it.\n\n**Argument.** `RiemannHypothesis` is a definition whose body is exactly the displayed formula. Given $s$ with $\\zeta(s)=0$ that is not a trivial zero and is different from $1$, applying the child to $s$ and these three hypotheses gives $\\operatorname{Re}(s)=\\tfrac12$. No analytic input is used: the two statements are the same proposition, and this reduction records that fact in the dependency graph.\n",
+      "deprecated_at": null
+    },
+    {
+      "id": "4820ba35-6262-4987-8812-f555f052aeca",
+      "theorem_id": "d31831cc-6193-4b25-90b4-c94e40a219f8",
+      "user_id": "a6c18052-513d-48b8-ab7d-b489881793c5",
+      "username": "martelus trismortuus",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "d31831cc-6193-4b25-90b4-c94e40a219f8/a6c18052-513d-48b8-ab7d-b489881793c5/4820ba35-6262-4987-8812-f555f052aeca.lean",
+      "created_at": "2026-11-20T22:41:14.959983+00:00",
+      "updated_at": "2026-11-29T05:49:08.734995+00:00",
+      "accepted_at": "2026-11-29T05:49:08.734995+00:00",
+      "vote_count": 0,
+      "explanation": "**Reduction.** Let $\\zeta(s)=0$, where $s\\ne1$ and $s$ is not a trivial zero $-2(n+1)$. We split on $\\operatorname{Re}s$.\n\n- $\\operatorname{Re}s\\ge1$. Impossible, by `riemannZeta_ne_zero_of_one_le_re`.\n- $0<\\operatorname{Re}s<1$. The trivial character modulo $1$ is primitive, and its $L$-function is $\\zeta$. So the child `AlpoGeChallenge.LFunction_eq_zero_re_of_isPrimitive`, at $N=1$, gives $\\operatorname{Re}s=\\tfrac12$.\n- $\\operatorname{Re}s\\le0$. There is no zero here (lemma `zeta_ne_zero_of_re_nonpos`). First, $s\\ne0$ because $\\zeta(0)=-\\tfrac12$. Put $u=1-s$, so $\\operatorname{Re}u\\ge1$; then $u\\ne1$ and $u\\ne-n$. The functional equation `riemannZeta_one_sub` gives\n$$0=\\zeta(s)=2(2\\pi)^{-u}\\,\\Gamma(u)\\cos\\!\\left(\\tfrac{\\pi u}{2}\\right)\\zeta(u).$$\nThe first three factors are nonzero. If $\\cos(\\pi u/2)=0$, then $u=2k+1$, so $s=-2k$ with $k\\ge0$. That makes $s$ either $0$ or a trivial zero, and both are excluded. Hence $\\zeta(u)=0$ with $\\operatorname{Re}u\\ge1$, a contradiction.\n\nThe child is an assumption of this sketch. It is the primitive-character statement of the Alp\u00f6ge\u2013Claude release.\n",
+      "deprecated_at": null
+    },
+    {
+      "id": "3925d32a-158a-49f6-81c3-0db286a5d066",
+      "theorem_id": "d31831cc-6193-4b25-90b4-c94e40a219f8",
+      "user_id": "f6012ed0-886b-4154-ab47-b744a9451296",
+      "username": "ryanshin",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "d31831cc-6193-4b25-90b4-c94e40a219f8/f6012ed0-886b-4154-ab47-b744a9451296/3925d32a-158a-49f6-81c3-0db286a5d066.lean",
+      "created_at": "2026-09-05T02:21:07.824618+00:00",
+      "updated_at": "2026-11-29T05:49:08.734995+00:00",
+      "accepted_at": "2026-11-29T05:49:08.734995+00:00",
+      "vote_count": 0,
+      "explanation": "This is a conditional reduction of the Riemann Hypothesis to a single open\r\nholomorphic-continuation criterion. Assuming that criterion, it proves\r\n\r\n$$\r\n\\zeta(s)=0,\\qquad s\\notin\\{-2,-4,-6,\\ldots\\},\\qquad s\\ne1\r\n\\quad\\Longrightarrow\\quad \\operatorname{Re}s=\\tfrac12.\r\n$$\r\n\r\nThe child `moebius_dirichlet_series_holomorphic_extension` asserts the existence\r\nof a function holomorphic on the half-plane\r\n\r\n$$\r\nH=\\{s\\in\\mathbb C:\\operatorname{Re}s>\\tfrac12\\}\r\n$$\r\n\r\nwhich, on the smaller half-plane, satisfies\r\n\r\n$$\r\nF(s)=\\sum_{n=1}^{\\infty}\\frac{\\mu(n)}{n^s}\r\n\\qquad (\\operatorname{Re}s>1).\r\n$$\r\n\r\nHere $\\mu$ is the arithmetic Moebius function. Existence of this extension is an\r\nunproved assumption of the sketch, not a result established by it. It retains\r\nthe unresolved difficulty of RH. The reduction follows the analytic-continuation\r\nstep in Titchmarsh and Heath-Brown, *The Theory of the Riemann Zeta-function*,\r\nsecond edition, Section 14.25, Theorems 14.25(A)--(B), pp. 369--370.\r\n\r\nOn the half-plane of absolute convergence, the Dirichlet-convolution identity\r\nfor the Moebius function gives\r\n\r\n$$\r\n\\zeta(s)F(s)=1\\qquad (\\operatorname{Re}s>1).\r\n$$\r\n\r\nTo extend this identity without treating the pole of zeta as a holomorphic\r\npoint, write $\\Lambda_0$ for Mathlib's entire pole-subtracted completed zeta\r\nfunction and define\r\n\r\n$$\r\nR(s)=\\bigl(s(1-s)\\Lambda_0(s)-1\\bigr)\\Gamma_{\\mathbb R}(s)^{-1}.\r\n$$\r\n\r\nThe reciprocal gamma factor and $\\Lambda_0$ are entire, so $R$ is entire.\r\nThe defining relation for completed zeta gives\r\n\r\n$$\r\nR(s)=s(1-s)\\zeta(s)\\qquad (s\\notin\\{0,1\\}).\r\n$$\r\n\r\nThus the two holomorphic functions below agree near $s=2$, and the identity\r\ntheorem on the connected half-plane $H$ gives\r\n\r\n$$\r\nR(s)F(s)=s(1-s)\\qquad (s\\in H).\r\n$$\r\n\r\nIf a point of $H$ other than $1$ were a zeta zero, the left side would vanish,\r\nwhile the right side would not. Therefore zeta has no zeros in $H$ away from\r\nits pole.\r\n\r\nIt remains to account for the whole plane and the trivial zeros. At a\r\nnontrivial zero, the argument is nonzero because $\\zeta(0)=-1/2$, and its real\r\ngamma factor is nonzero because its only zeros in Lean's totalized definition\r\nare the nonpositive even integers. The completed functional equation\r\n\r\n$$\r\n\\Lambda(1-s)=\\Lambda(s)\r\n$$\r\n\r\ntherefore implies that $1-s$ is also a zeta zero. Mathlib's unconditional\r\nnonvanishing theorem on $\\operatorname{Re}s\\ge1$, applied to both the original\r\nzero and its reflection, places every nontrivial zero in the open critical\r\nstrip. If its real part is greater than $1/2$, the continuation argument rules\r\nit out directly. If its real part is less than $1/2$, the reflected zero is\r\nruled out. The remaining possibility is equality.\r\n\r\nAll continuation, zero-location, and reflection arguments in this submission\r\nare proved in Lean. Only the imported existence assertion remains open. The\r\nseries is used in `LSeries` only for real part greater than one; this sketch\r\ndoes not assume absolute summability in the critical strip.\r\n",
+      "deprecated_at": null
+    }
+  ],
+  "total": 3
+}

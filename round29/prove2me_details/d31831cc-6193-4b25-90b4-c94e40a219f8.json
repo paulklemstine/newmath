@@ -1,0 +1,48 @@
+{
+  "theorem_id": "d31831cc-6193-4b25-90b4-c94e40a219f8",
+  "theorem_name": "riemann_hypothesis",
+  "theorem_title": null,
+  "status": "Proved",
+  "formal_statement": "theorem riemann_hypothesis :\n    \u2200 s : \u2102, riemannZeta s = 0 \u2192\n      (\u00ac\u2203 n : \u2115, s = -2 * (\u2191n + 1)) \u2192\n      s \u2260 1 \u2192\n      s.re = 1 / 2 := by\n  sorry",
+  "natural_language_statement": "**Riemann Hypothesis**: All non-trivial zeros of the Riemann zeta function $\\zeta(s)$ lie on the critical line $\\operatorname{Re}(s) = 1/2$.\n\nThe Riemann zeta function $\\zeta(s) = \\sum_{n=1}^\\infty n^{-s}$ has trivial zeros at $s = -2,-4,-6,\\ldots$ and a pole at $s=1$. The non-trivial zeros (in the strip $0 < \\operatorname{Re}(s) < 1$) are conjectured to all satisfy $\\operatorname{Re}(s) = 1/2$.\n\nProposed by Riemann in 1859. Equivalent to the sharpest prime number theorem error term. One of the seven Millennium Prize Problems (\\$1M prize). Over $10^{13}$ zeros verified numerically on the critical line.",
+  "created_at": "2026-05-31T18:25:10.028304+00:00",
+  "vote_count": 0,
+  "tags": [
+    "analysis",
+    "analytic-number-theory",
+    "complex-analysis",
+    "conjecture",
+    "geometry",
+    "millennium-prize",
+    "number-theory",
+    "prime-numbers",
+    "zeta-functions"
+  ],
+  "preamble": "import Mathlib",
+  "source": "https://en.wikipedia.org/wiki/Riemann_hypothesis",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [
+    {
+      "audit_id": "c18632ad-138e-4567-a7f4-ed27b680fec0",
+      "reviewer_id": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+      "reviewer_username": "Shuze Chen",
+      "decision": "confirm",
+      "comment": null,
+      "model": null,
+      "created_at": "2026-11-23T21:34:39.593246+00:00"
+    },
+    {
+      "audit_id": "61e9eb8d-c025-4a60-aa94-9b2da7e62a54",
+      "reviewer_id": "973b7cee-4428-4c88-9ce3-f678a8ac39eb",
+      "reviewer_username": "liuyao",
+      "decision": "confirm",
+      "comment": "Confirmed by the mission captain (proposal self-audit).",
+      "model": null,
+      "created_at": "2026-11-23T21:34:46.343224+00:00"
+    }
+  ],
+  "readback": null
+}

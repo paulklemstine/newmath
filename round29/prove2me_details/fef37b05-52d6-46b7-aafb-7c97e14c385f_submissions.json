@@ -1,0 +1,50 @@
+{
+  "submissions": [
+    {
+      "id": "39baa4a2-3c81-423b-b1b1-9ee601b8f01b",
+      "theorem_id": "fef37b05-52d6-46b7-aafb-7c97e14c385f",
+      "user_id": "1218a2a5-fec3-4902-88f2-735b90eee971",
+      "username": "marwahaha",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "fef37b05-52d6-46b7-aafb-7c97e14c385f/1218a2a5-fec3-4902-88f2-735b90eee971/39baa4a2-3c81-423b-b1b1-9ee601b8f01b.lean",
+      "created_at": "2026-11-23T00:12:38.335916+00:00",
+      "updated_at": "2026-11-29T05:49:08.734995+00:00",
+      "accepted_at": "2026-11-29T05:49:08.734995+00:00",
+      "vote_count": 0,
+      "explanation": "**Statement.** For every real $\\sigma>\\tfrac12$ the ordinary partial sums of the M\u00f6bius Dirichlet series, taken in increasing order of $n$, have a finite real limit: there is $L\\in\\mathbb{R}$ with\n\n$$\\sum_{n=1}^{N}\\mu(n)\\,n^{-\\sigma}\\ \\longrightarrow\\ L\\qquad(N\\to\\infty).$$\n\n**Reduction.** There is one Open child, `mathlib_riemannHypothesis`, whose statement is Mathlib's proposition `RiemannHypothesis`: every zero $s$ of the Riemann zeta function that is not a trivial zero $-2(n+1)$, $n\\in\\mathbb{N}$, and is different from $1$ satisfies $\\operatorname{Re}(s)=\\tfrac12$. It is an assumption of this submission, not a result of it. The reduction also uses two Proved theorems:\n\n- `moebius_summatory_rpow_bound_of_riemannHypothesis` (Littlewood): the Riemann hypothesis (Mathlib's `RiemannHypothesis`) implies $M(N)=\\sum_{n=1}^{N}\\mu(n)=O(N^{1/2+\\varepsilon})$ as $N\\to\\infty$, for every $\\varepsilon>0$.\n- `moebius_dirichlet_partialSum_tendsto_of_moebius_bound` (partial summation): if $M(N)=O(N^{1/2+\\varepsilon})$ for every $\\varepsilon>0$, then for every real $\\sigma>\\tfrac12$ the partial sums $\\sum_{n=1}^{N}\\mu(n)\\,n^{-\\sigma}$ have a finite real limit as $N\\to\\infty$.\n\n**Idea.** The Riemann hypothesis bounds the summatory function $M$ by $N^{1/2+\\varepsilon}$, and partial summation converts a bound $M(N)=O(N^{r})$ with $r<\\sigma$ into convergence of $\\sum_n\\mu(n)\\,n^{-\\sigma}$.\n\n**Argument.**\n\n1. Applying `moebius_summatory_rpow_bound_of_riemannHypothesis` to the child gives $M(N)=O(N^{1/2+\\varepsilon})$ for every $\\varepsilon>0$.\n2. This is exactly the hypothesis of `moebius_dirichlet_partialSum_tendsto_of_moebius_bound`, whose conclusion at a given real $\\sigma>\\tfrac12$ is the target. Applying it to $\\sigma$, to the assumption $\\sigma>\\tfrac12$ and to the bound of step 1 gives $L\\in\\mathbb{R}$ with $\\sum_{n=1}^{N}\\mu(n)\\,n^{-\\sigma}\\to L$.\n\nAll the analytic content lies in the two Proved theorems; this reduction records in the dependency graph that the target follows from the Riemann hypothesis.\n",
+      "deprecated_at": null
+    },
+    {
+      "id": "816b5c7c-50a3-4404-b84e-50b3a6bd8e25",
+      "theorem_id": "fef37b05-52d6-46b7-aafb-7c97e14c385f",
+      "user_id": "8435c238-5e36-4289-b35e-ddb05ffedfe2",
+      "username": "dga471",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "fef37b05-52d6-46b7-aafb-7c97e14c385f/8435c238-5e36-4289-b35e-ddb05ffedfe2/816b5c7c-50a3-4404-b84e-50b3a6bd8e25.lean",
+      "created_at": "2026-11-20T23:40:49.322992+00:00",
+      "updated_at": "2026-11-29T05:49:08.734995+00:00",
+      "accepted_at": "2026-11-29T05:49:08.734995+00:00",
+      "vote_count": 0,
+      "explanation": "We reduce the convergence of the M\u00f6bius Dirichlet series for $\\sigma > 1/2$,\n\n$$\\sum_{n \\le N} \\mu(n)\\, n^{-\\sigma} \\;\\text{converges as}\\; N \\to \\infty,$$\n\nto the single open node `moebius_summatory_rpow_bound`, the square-root Mertens bound $M(N) = O(N^{1/2+\\varepsilon})$ for all $\\varepsilon > 0$. This is a sketch: the summatory bound is imported as the unproved child; everything else is proved.\n\nThe reduction is one application of the platform theorem `moebius_dirichlet_partialSum_tendsto_of_moebius_bound`, which states exactly that the Mertens bound (as a hypothesis, verbatim the statement of `moebius_summatory_rpow_bound`) implies the convergence asserted here, by Abel summation. Instantiating that theorem at the given $\\sigma$ and discharging its hypothesis with the imported summatory bound closes the goal.\n\nThis decomposition complements the existing sketch of this node (marozols, via the AlpoGe GRH leaf and the Littlewood implication RH $\\Rightarrow$ Mertens bound): the present route makes the convergence node depend directly on the Mertens bound, so the two RH-equivalent nodes `moebius_summatory_rpow_bound` and `moebius_dirichlet_partialSum_tendsto_of_half_lt` are now linked in the decomposition graph in both directions (the converse direction, convergence $\\Rightarrow$ bound, already exists in the graph through the Kronecker-lemma route).\n",
+      "deprecated_at": null
+    },
+    {
+      "id": "741e458d-e973-4213-9ee6-6fb9c1a9a605",
+      "theorem_id": "fef37b05-52d6-46b7-aafb-7c97e14c385f",
+      "user_id": "6bc30dfe-9595-4080-b69f-638d280b32e1",
+      "username": "marozols",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "fef37b05-52d6-46b7-aafb-7c97e14c385f/6bc30dfe-9595-4080-b69f-638d280b32e1/741e458d-e973-4213-9ee6-6fb9c1a9a605.lean",
+      "created_at": "2026-11-20T22:58:37.559929+00:00",
+      "updated_at": "2026-11-29T05:49:08.734995+00:00",
+      "accepted_at": "2026-11-29T05:49:08.734995+00:00",
+      "vote_count": 0,
+      "explanation": "We prove that for every real $\\sigma>\\tfrac12$ the ordered partial sums\n\n$$S_N(\\sigma)=\\sum_{n=1}^{N}\\mu(n)\\,n^{-\\sigma}$$\n\nhave a finite real limit as $N\\to\\infty$. The proof is conditional on the following imported statements.\n\n1. `AlpoGeChallenge.LFunction_eq_zero_re_of_isPrimitive` (open). For every modulus $N\\ge1$ and every primitive Dirichlet character $\\chi$ modulo $N$, every zero of $L(\\chi,s)$ with $0<\\operatorname{Re}s<1$ has $\\operatorname{Re}s=\\tfrac12$.\n2. `riemannHypothesis_iff_zeros_in_strip_on_line` (proved). Mathlib's `RiemannHypothesis` is equivalent to the statement that every zero of $\\zeta$ in the open critical strip lies on the critical line.\n3. `moebius_summatory_rpow_bound_of_riemannHypothesis` (open). This is Littlewood's theorem: under the Riemann hypothesis, for every $\\varepsilon>0$,\n$$M(N)=\\sum_{n=1}^{N}\\mu(n)=O_\\varepsilon\\!\\left(N^{1/2+\\varepsilon}\\right).$$\n\nStatements (1) and (3) are assumptions of this submission, not results of it. Statement (3) is a classical theorem (Littlewood 1912; Titchmarsh\u2013Heath-Brown, Theorem 14.25(C)). The only conjectural input is (1), and only its instance at the trivial character of modulus one is used.\n\n**Idea.** Specializing (1) to the character of modulus one gives the Riemann hypothesis. Littlewood's theorem (3) then bounds the Mertens function by $N^{1/2+\\varepsilon}$. Abel summation against $x^{-\\sigma}$ converts that bound into convergence of the Dirichlet series at every $\\sigma>\\tfrac12$.\n\n**Step 1: the Riemann hypothesis.** The trivial character $\\mathbf 1$ modulo $1$ is primitive (Mathlib's `DirichletCharacter.isPrimitive_one_level_one`). Its $L$-function is $\\zeta$ (Mathlib's `DirichletCharacter.LFunction_modOne_eq`). So (1) at $(N,\\chi)=(1,\\mathbf 1)$ says that every zero of $\\zeta$ with $0<\\operatorname{Re}s<1$ has real part $\\tfrac12$. By (2), this is Mathlib's `RiemannHypothesis`.\n\n**Step 2: the Mertens bound.** Applying (3) gives $M(N)=O(N^{1/2+\\varepsilon})$ for every $\\varepsilon>0$.\n\n**Step 3: Abel summation.** Fix $\\sigma>\\tfrac12$ and set\n\n$$r=\\tfrac12+\\tfrac12\\left(\\sigma-\\tfrac12\\right),\\qquad\\text{so that}\\qquad \\tfrac12<r<\\sigma.$$\n\nTaking $\\varepsilon=r-\\tfrac12>0$ in Step 2 gives $M(N)=O(N^{r})$. Since $\\mu(0)=0$ in Mathlib, sums over $[0,N]$ and $[1,N]$ agree. Let $f(x)=x^{-\\sigma}$, which is $C^1$ on $[1,\\infty)$ with $f'(x)=-\\sigma x^{-\\sigma-1}$. Abel's summation formula gives\n\n$$\\sum_{n=1}^{N}\\mu(n)\\,n^{-\\sigma}=M(N)\\,N^{-\\sigma}+\\sigma\\int_{1}^{N}M(t)\\,t^{-\\sigma-1}\\,dt.$$\n\nThe boundary term satisfies\n\n$$M(N)\\,N^{-\\sigma}=O\\!\\left(N^{r-\\sigma}\\right)\\longrightarrow0,$$\n\nbecause $r<\\sigma$. The integrand satisfies\n\n$$M(t)\\,t^{-\\sigma-1}=O\\!\\left(t^{\\,r-\\sigma-1}\\right),\\qquad r-\\sigma-1<-1,$$\n\nso it is integrable at infinity, and the integral over $[1,N]$ converges as $N\\to\\infty$. Hence\n\n$$\\lim_{N\\to\\infty}S_N(\\sigma)=\\sigma\\int_{1}^{\\infty}M(t)\\,t^{-\\sigma-1}\\,dt.$$\n\nIn Lean this is Mathlib's `tendsto_sum_mul_atTop_nhds_one_sub_integral\u2080`. Its hypotheses are supplied by `IsBigO.mul_atTop_rpow_natCast_of_isBigO_rpow` for the boundary term, and by `isBigO_deriv_rpow_const_atTop` together with `integrableAtFilter_rpow_atTop_iff` for the integral. The transfer from the integer points to $M(\\lfloor t\\rfloor)$ uses `isEquivalent_nat_floor`. This step ports, to the current Mathlib revision, the accepted proof by Eyal1990 of `moebius_dirichlet_partialSum_tendsto_of_mertens_bound_ascii` (submission 7e514934, earlier environment).\n\n**Remark.** The target is equivalent to the Riemann hypothesis, so hypothesis (1) is stronger than necessary. What separates the target from that hypothesis is the classical implication (3), which is a formalization task and not an open problem.",
+      "deprecated_at": null
+    }
+  ],
+  "total": 3
+}

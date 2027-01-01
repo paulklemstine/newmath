@@ -1,0 +1,82 @@
+PASS - exists round33/baseline-audit.md 
+PASS - exists round33/track1-macwilliams-gkp.md 
+PASS - exists round33/track3-affine-faure.md 
+PASS - exists round33/track4-genus2-narain.md 
+PASS - exists round33/track5-cavity-qed.md 
+PASS - exists round33/lean-track2.md 
+PASS - exists experiments/pythagorean_zeta_round33_macwilliams_gkp.py 
+PASS - exists experiments/output_round33_macwilliams_gkp.txt 
+PASS - exists experiments/pythagorean_zeta_round33_affine_faure.py 
+PASS - exists experiments/output_round33_affine_faure.txt 
+PASS - exists experiments/round33_affine_faure.json 
+PASS - exists experiments/pythagorean_zeta_round33_genus2_narain.py 
+PASS - exists experiments/output_round33_genus2_narain.txt 
+PASS - exists experiments/round33_cavity_qed_berggren.py 
+PASS - exists experiments/output_round33_cavity_qed_berggren.txt 
+PASS - exists experiments/round33_cavity_qed_berggren.json 
+PASS - exists lean/berggren-zeta/BerggrenZeta/QuaternionX015.lean 
+PASS - exists lean/berggren-zeta/BerggrenZeta/QuaternionNormBounds.lean 
+PASS - exists lean/prove2me-bridge/Prove2meBridge/SiegelGramInvariance.lean 
+
+=== TRACK 1: MacWilliams LP ===
+PASS - 20-point (Delta,sigma) grid parsed : 20
+PASS - F_LP >= F_E8 at every grid point : 0.001088925599999957
+PASS - eps_gap column equals F_LP-F_E8 to 1e-9 
+PASS - min gap = 1.0889e-3 at (0.15,0.15) : 0.001088925599999957
+PASS - max primal-dual gap volume1 = 2.723e-9 < 1e-8 
+PASS - max primal-dual gap volume8 = 3.793e-10 < 1e-8 
+PASS - continuous dual violation <= 1e-16 
+PASS - Poisson/MacWilliams theta normalization check max 4.547e-13 
+PASS - LP grid row (0.15,0.15): F_LP=0.9998780096, F_E8=0.9987890840 
+
+=== TRACK 3: affine super-approx & Faure ===
+PASS - p=5: winner accepted N=24,32,40 and Delta=0.105806179622 : Delta=0.105806179622, d32_40=2.220e-16
+PASS - p=7: winner accepted N=24,32,40 and Delta=0.131128591636 : Delta=0.131128591636, d32_40=1.443e-15
+PASS - p=11: winner accepted N=24,32,40 and Delta=0.171061377515 : Delta=0.171061377515, d32_40=7.216e-16
+PASS - p=13: winner accepted N=24,32,40 and Delta=0.172104979129 : Delta=0.172104979129, d32_40=8.327e-16
+PASS - all affine gaps positive and min 0.105806 at p=5 
+PASS - 12 null-control cases all Delta_null=0 
+PASS - null control residuals <= 1e-14 : 7.33272681608831e-15
+PASS - literal fixed-xi twist fails null control (delta 0.0044–0.0213) 
+PASS - H3B falsified: W_AC is cleaner, no-run max gap 0.024150 vs 0.344636 
+PASS - Track3 output reports coboundary null PASS 
+
+=== TRACK 4: genus-2 Niemeier / Narain ===
+PASS - chi12 SK Hecke T2=2784, T3=107352 
+PASS - directive tau(p) formula flagged false 
+PASS - correct SK preimage E4*E6*Delta with a2=-288, a3=-128844 
+PASS - independent SK values: -288+2^11+2^10=2784 and -128844+3^11+3^10=107352 
+PASS - root counts 720,1104,528,0,720 present 
+PASS - no pairwise genus-1-isospectral pair among 4 named lattices flagged 
+PASS - Leech minimum det=12 at (2,±2,2) with r=904176000 
+PASS - H4B Narain bootstrap bound det(2T) >= 3(mu/2)^2 present 
+PASS - nonzero chi12 combinations 529920 and 126720 present 
+
+=== TRACK 5: Cavity QED ===
+PASS - Hermiticity PASS True 
+PASS - Anti-Hermitian part PASS True 
+PASS - Lindblad trace PASS True 
+PASS - Lindblad trace residual 1.110e-16 
+PASS - null control uniform and perm mean exact (diff 0) 
+PASS - shift vs 17/60 control max 5.317% at g=0.50 
+PASS - H5A falsified / all observables <5% vs 17/60 False 
+PASS - vs uniform and perm null all <5% True 
+PASS - crossover exists D2_scale 1.1864 -> 0.4515 
+
+=== LEAN DUAL BUILD / AXIOMS ===
+PASS - lean/berggren-zeta/BerggrenZeta/QuaternionX015.lean no forbidden tokens : []
+PASS - lean/berggren-zeta/BerggrenZeta/QuaternionNormBounds.lean no forbidden tokens : []
+PASS - lean/prove2me-bridge/Prove2meBridge/SiegelGramInvariance.lean no forbidden tokens : []
+PASS - berggren-zeta lake build exit0 : Build completed successfully (8049 jobs).
+PASS - berggren-zeta check_axioms exit0 :  Quot.sound]
+PASS - berggren-zeta check_axioms no sorryAx/trustCompiler 
+PASS - berggren-zeta check_axioms standard axioms 
+PASS - prove2me-bridge lake build exit0 : Build completed successfully (8731 jobs).
+PASS - prove2me-bridge check_axioms exit0 : 'NewmathBridge.siegel_evenLattice_realGram_diagonal_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS - prove2me-bridge check_axioms no sorryAx/trustCompiler 
+PASS - prove2me-bridge check_axioms standard axioms 
+PASS - berggren-zeta has 22 BerggrenZeta modules : 22
+PASS - prove2me-bridge has 12 Prove2meBridge modules : 12
+PASS - ~/lean git status clean 
+
+SUMMARY: 70 passed, 0 failed

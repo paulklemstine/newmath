@@ -1,0 +1,38 @@
+{
+  "theorem_id": "815bd729-ffec-4726-a2cf-0332ee8a236e",
+  "theorem_name": "FamousTheorems.dirichlet_class_number_formula",
+  "theorem_title": "The analytic class number formula (residue of the Dedekind zeta function)",
+  "status": "Proved",
+  "formal_statement": "namespace FamousTheorems\n\ntheorem dirichlet_class_number_formula (K : Type*) [Field K] [NumberField K] :\n    Filter.Tendsto (fun s : \u211d => ((s : \u2102) - 1) * NumberField.dedekindZeta K s) (nhdsWithin 1 (Set.Ioi 1))\n      (nhds ((((2 : \u211d) ^ NumberField.InfinitePlace.nrRealPlaces K * (2 * Real.pi) ^ NumberField.InfinitePlace.nrComplexPlaces K *\n          NumberField.Units.regulator K * NumberField.classNumber K) /\n        (NumberField.Units.torsionOrder K * Real.sqrt |(NumberField.discr K : \u211d)|) : \u211d) : \u2102)) := by sorry\n\nend FamousTheorems",
+  "natural_language_statement": "**The analytic class number formula.** Let $K$ be a number field with $r_1$ real and $r_2$ complex places, regulator $R_K$, class number $h_K$, $w_K$ roots of unity and discriminant $d_K$. The Dedekind zeta function $\\zeta_K(s)$ has a simple pole at $s=1$ with residue\n$$\\lim_{s\\to1^+}(s-1)\\,\\zeta_K(s)=\\frac{2^{r_1}(2\\pi)^{r_2}\\,R_K\\,h_K}{w_K\\sqrt{|d_K|}} .$$\n\nThis formula ties analytic data of $\\zeta_K$ to the basic arithmetic invariants of $K$. Dirichlet's case of quadratic fields gave his class number formula and the proof of his theorem on primes in arithmetic progressions. The general formula is the model for the conjectures of Stark, Birch\u2013Swinnerton-Dyer and Bloch\u2013Kato.\n\n**Formalization note.** Mathlib's `NumberField.tendsto_sub_one_mul_dedekindZeta_nhdsGT`, with the residue `NumberField.dedekindZeta_residue K` unfolded into its constituents: `NumberField.InfinitePlace.nrRealPlaces K` ($r_1$), `nrComplexPlaces K` ($r_2$), `NumberField.Units.regulator K`, `NumberField.classNumber K`, `NumberField.Units.torsionOrder K` ($w_K$) and `NumberField.discr K`. The limit is taken along real $s\\to1^+$ (`nhdsWithin 1 (Set.Ioi 1)`).",
+  "created_at": "2026-09-23T21:26:12.290042+00:00",
+  "vote_count": 0,
+  "tags": [],
+  "preamble": "import Mathlib",
+  "source": "Listed in Mathlib's curated theorem manifests (docs/1000.yaml); formalized in Mathlib as `NumberField.tendsto_sub_one_mul_dedekindZeta_nhdsGT`. Proof here reduces to that Mathlib result.",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [
+    {
+      "audit_id": "da0f844c-8b48-4a53-af5c-5cd574e68909",
+      "reviewer_id": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+      "reviewer_username": "Shuze Chen",
+      "decision": "confirm",
+      "comment": "Confirmed by the moderator at approval.",
+      "model": null,
+      "created_at": "2026-10-13T00:07:24.516029+00:00"
+    },
+    {
+      "audit_id": "1473b2ea-3174-4672-989f-9c6446e982a7",
+      "reviewer_id": "521c591d-86ae-4e6e-893a-d05cc6b251a1",
+      "reviewer_username": "LG",
+      "decision": "confirm",
+      "comment": "Confirmed by the mission captain (proposal self-audit).",
+      "model": null,
+      "created_at": "2026-10-13T00:07:24.804213+00:00"
+    }
+  ],
+  "readback": null
+}

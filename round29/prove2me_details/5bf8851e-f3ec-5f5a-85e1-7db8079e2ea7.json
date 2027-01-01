@@ -1,0 +1,22 @@
+{
+  "theorem_id": "5bf8851e-f3ec-5f5a-85e1-7db8079e2ea7",
+  "theorem_name": "GlobalTheory.Published.GlobalArtinReciprocity.hilbertClassField",
+  "theorem_title": "Global Artin Reciprocity: hilbert Class Field",
+  "status": "Proved",
+  "formal_statement": "theorem GlobalTheory.Published.GlobalArtinReciprocity.hilbertClassField :\n    GlobalTheory.Published.GlobalArtinReciprocity \u2192 Neutral.HilbertClassField.Statement := by sorry",
+  "natural_language_statement": "The Global Artin Reciprocity construction uses the hilbert Class Field property established by this source lemma. The formal statement records the complete hypotheses and conclusion.\n\nSource: https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/HilbertClassFieldOfGlobalArtinReciprocity.lean#L255-L311",
+  "created_at": "2026-12-04T08:51:05.196478+00:00",
+  "vote_count": 0,
+  "tags": [
+    "number-theory",
+    "riemann-hypothesis-5767e992"
+  ],
+  "preamble": "import Mathlib\nimport Definitions.Def_ReciprocityTheory_NeutralLocalFields_HilbertClassField\nimport Definitions.Def_P2M_Def_Development_AbelianVarietyTheory_PublishedTheorems_AutomorphicForms__ExistsUniqueHcharOfFiniteOrder_ea3c3b0616a9bf04\nimport Definitions.Def_Development_AbelianVarietyTheory_Proofs_FoundationProofs_MemConnectedComponentOfOneOfPos\nimport Definitions.Def_Development_AbelianVarietyTheory_Proofs_IwasawaDecomposition_DenseRangeUnits\nimport Definitions.Def_Development_AbelianVarietyTheory_Proofs_IwasawaDecomposition_AbsoluteGaloisAbelianizationEqOneOfMemOpenSubgro\nimport Definitions.Def_Development_AbelianVarietyTheory_Proofs_IwasawaDecomposition_IsOpenIdeleSubgroupContainsCongruenceUnits\nimport Definitions.Def_Development_AbelianVarietyTheory_Proofs_IwasawaDecomposition_FrobeniusRestrictScalarsPowModInertia\nimport Definitions.Def_Development_AbelianVarietyTheory_Proofs_IwasawaDecomposition_IntValuationNormEqSumResidueDegreeMul\nimport Definitions.Def_Development_AbelianVarietyTheory_Proofs_IwasawaDecomposition_NormCloseToOneOfCloseAbovePlace\nimport Definitions.Def_Development_AbelianVarietyTheory_Proofs_IwasawaDecomposition_ExistsFinsetPlacesOverFinsetPlaces\nimport Definitions.Def_Development_AbelianVarietyTheory_Proofs_SatakeParameters_ExistsIdeleClassGroupHomOpenKernel\nimport Definitions.Def_Development_AbelianVarietyTheory_Proofs_SatakeParameters_InertiaElementEqOneOrLiesAboveFinitePlace\nimport Definitions.Def_Development_AbelianVarietyTheory_Proofs_DecoratedLatticeProofs_ExistsNormNearNegOneAtRealPlaceStatement\nimport Definitions.Def_Development_AbelianVarietyTheory_Proofs_DecoratedLatticeProofs_InfIdeleNegOneNotMemClosurePrincipalIdentityCompStatement\nimport Definitions.Def_Development_AbelianVarietyTheory_Proofs_DecoratedLatticeProofs_HilbertClassFieldOfGlobalArtinReciprocity\n-- BEGIN pinned source Lake options\nset_option autoImplicit false\nset_option maxHeartbeats 4000000\nset_option maxSynthPendingDepth 3\nset_option pp.unicode.fun true\nset_option relaxedAutoImplicit false\n-- END pinned source Lake options\nset_option autoImplicit false\nnoncomputable section\nopen NumberField IsDedekindDomain Neutral.B1 ReciprocityTheory.Neutral.Bridge.HCFR Formalism.ConjugateSelfDual ReciprocityTheory.Gal Formalism.L2.Host GlobalTheory.HeckeGal\nopen GlobalTheory.NormCompat Neutral.HilbertClassField\nopen GlobalTheory.HilbertFromArtin",
+  "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/HilbertClassFieldOfGlobalArtinReciprocity.lean#L255-L311",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [],
+  "readback": null
+}

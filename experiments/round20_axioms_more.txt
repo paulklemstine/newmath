@@ -1,0 +1,14 @@
+'Catalog.Pythagorean.HilbertClassField.IsHilbertClassField.finrank_eq_classNumber' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Catalog.Pythagorean.HilbertClassField.IsHilbertClassField.mul_comm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Audit/AxiomsMore.lean:12:14: error(lean.unknownIdentifier): Unknown constant `Applications.BSD.FunctionalEquation.analyticRank_parity`
+Audit/AxiomsMore.lean:13:14: error(lean.unknownIdentifier): Unknown constant `Applications.WeilDualitySign.completedL_functional_equation`
+Audit/AxiomsMore.lean:14:14: error(lean.unknownIdentifier): Unknown constant `Combinatorics.EllipticSecondMoment.second_moment_frobTrace`
+'CyclotomicGL1.correspondence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit/AxiomsMore.lean:16:14: error(lean.unknownIdentifier): Unknown constant `SiegelWeilE8Theta.rE8_hecke_Tp`
+Audit/AxiomsMore.lean:17:14: error(lean.unknownIdentifier): Unknown constant `Novelty.IharaZetaRamanujanRH.ihara_RH_iff_ramanujan`
+'Novelty.GraphZetaGlobalRH.zetaInv_global_RH' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit/AxiomsMore.lean:19:14: error(lean.unknownIdentifier): Unknown constant `ResidueDial.dial20_readout`

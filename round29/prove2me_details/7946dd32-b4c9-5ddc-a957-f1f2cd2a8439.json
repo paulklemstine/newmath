@@ -1,0 +1,21 @@
+{
+  "theorem_id": "7946dd32-b4c9-5ddc-a957-f1f2cd2a8439",
+  "theorem_name": "okounkov_filtered_qmzv_dimensions",
+  "theorem_title": "Okounkov\u2019s dimension conjecture for multiple q-zeta values",
+  "status": "Open",
+  "formal_statement": "theorem okounkov_filtered_qmzv_dimensions\n    : let Q := fun (k : List \u2115) (m : \u2115) =>\n      PowerSeries.coeff m\n        (\u2211 f : Fin k.length \u2192 Fin (m+1),\n          if (\u2200 i j, i < j \u2192 f j < f i) \u2227 (\u2200 i, 0 < (f i).val)\n          then \u220f i, let u := (PowerSeries.X : PowerSeries \u211a) ^ (f i).val\n                    let s := k.get i\n                    u^(s/2) * (if s % 2 = 0 then 1 else 1+u) * ((1-u)\u207b\u00b9)^s\n          else 0)\n    let D := fun w : \u2115 => (Module.finrank \u211a (Submodule.span \u211a\n      {z : \u2115 \u2192 \u211a | \u2203 k : List \u2115, k.sum < w \u2227 (\u2200 a \u2208 k, 2 \u2264 a) \u2227 z = Q k}) : \u2124)\n    let d := fun w i : \u2115 => D (w+1-i) - D (w-i)\n    \u2200 w : \u2115, d w 0 - d w 2 - d w 3 - d w 4 - d w 5 +\n      d w 8 + d w 9 + d w 10 + d w 11 + d w 12 = if w = 0 then 1 else 0 := by sorry",
+  "natural_language_statement": "Set $p_s(u)=u^{s/2}$ for even $s$ and $p_s(u)=u^{(s-1)/2}(1+u)$ for odd $s$. Let $F_w\\subseteq\\mathbb Q[[q]]$ be the rational span of $1$ and the series\n$$\\sum_{n_1>\\cdots>n_r>0}\\prod_i\\frac{p_{s_i}(q^{n_i})}{(1-q^{n_i})^{s_i}},\\qquad s_i\\ge2,\\quad\\sum_i s_i\\le w.$$\nWith $F_{-1}=0$, does Okounkov\u2019s dimension formula hold?\n$$\\sum_{w\\ge0}\\dim_{\\mathbb Q}(F_w/F_{w-1})t^w=\\frac{1}{1-t^2-t^3-t^4-t^5+t^8+t^9+t^{10}+t^{11}+t^{12}}.$$",
+  "created_at": "2026-12-26T10:13:24.39434+00:00",
+  "vote_count": 0,
+  "tags": [
+    "number-theory"
+  ],
+  "preamble": "import Mathlib",
+  "source": "[Hilbert schemes and multiple q-zeta values (arXiv 2014)](https://arxiv.org/abs/1404.3873) | [A dimension conjecture for q-analogues of multiple zeta values (arXiv 2017)](https://arxiv.org/abs/1708.07464)",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [],
+  "readback": null
+}

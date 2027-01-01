@@ -1,0 +1,135 @@
+
+==============================================================================
+0. Closed all-r moment formulas being tested
+==============================================================================
+Gaussian (k in 4Z, u=t-4r):
+ Re Z_G(-2r,t;k) = 2^(-6r-3)[ C(2r,r) P_k(u)
+   + sum_{j=1}^r (-1)^j C(2r,r-j)(P_{k+8j}(u)+P_{|k-8j|}(u)) ].
+Gaussian (u=t-4r+2):
+ Im Z_G(-(2r-1),t;k) = 2^(-6r) sum_{j=0}^{r-1} (-1)^(r-1-j) C(2r-1,j)
+   x [P_{|k-A|}(u)-P_{k+A}(u)],  A=4(2r-1-2j).
+Eisensteinian untwisted (k in 6Z, u=t-6r):
+ Re S_R(-2r,t;k) = 1/(12*27^r)[ C(2r,r) P^E_k(u)
+   + sum_{j=1}^r (-1)^j C(2r,r-j)(P^E_{k+12j}+P^E_{|k-12j|}) ].
+Eisensteinian twisted (k==3 mod 6, same formula with P^E -> Q_M):
+ Re S_{R,chi}(-2r,t;k) = same with Q_M(u)=6 L_new(u+M/2,f_{M,9})/L(2u,chi_-3).
+Odd R powers (u=t-6r+3, A=6(2r-1-2j)):
+ Im S_R      (-(2r-1),t;k) = -(1/12)(2/(3sqrt3))^(2r-1) 2^(1-2r)
+   x sum_j (-1)^(r-1-j) C(2r-1,j)[P^E_{|k-A|}-P^E_{k+A}].
+ Im S_{R,chi} (-(2r-1),t;k) = same with P^E -> Q (k==3 mod 6).
+
+==============================================================================
+1. Normalization check: twisted unitary L vs round-13 function
+==============================================================================
+u=5, M=3: L_tw_unitary=0.999084790326557022090219  L13=0.999084790326557022090219  diff=0.0
+u=5, M=9: L_tw_unitary=0.99890897027144824819727  L13=0.99890897027144824819727  diff=0.0
+u=6, M=15: L_tw_unitary=0.999761175503230355936658  L13=0.999761175503230355936658  diff=0.0
+u=6, M=21: L_tw_unitary=0.999768509899265647744293  L13=0.999768509899265647744293  diff=0.0
+
+==============================================================================
+2. Gaussian moments: r=2,3 even; r=1,2,3 odd (u=6)
+==============================================================================
+Re Z_G(-4, 14; 0): direct=2.12627634101962796388e-7  formula=2.12627634101962769059e-7  diff=2.733e-23
+Re Z_G(-4, 14; 4): direct=-5.955685825799476561e-8  formula=-5.95568582579947637455e-8  diff=-1.865e-24
+Re Z_G(-6, 18; 0): direct=1.22408371792740723104e-8  formula=1.22408371792740705545e-8  diff=1.756e-24
+Re Z_G(-6, 18; 4): direct=-3.42727643041944396799e-9  formula=-3.42727643041944366559e-9  diff=-3.024e-25
+Im Z_G(-1, 8; 4): direct=0.0000147796341595974466528  formula=0.0000147796341595974440923  diff=2.56e-21
+Im Z_G(-1, 8; 8): direct=-0.00000828676446451317421134  formula=-0.00000828676446451317433773  diff=1.264e-22
+Im Z_G(-3, 12; 4): direct=8.50510536407851252542e-7  formula=8.50510536407851076234e-7  diff=1.763e-22
+Im Z_G(-3, 12; 8): direct=-4.76454866063958140894e-7  formula=-4.76454866063958109964e-7  diff=-3.093e-23
+Im Z_G(-5, 16; 4): direct=4.8963348717096293095e-8  formula=4.89633487170962822178e-8  diff=1.088e-23
+Im Z_G(-5, 16; 8): direct=-2.74182114433555526583e-8  formula=-2.74182114433555493247e-8  diff=-3.334e-24
+
+==============================================================================
+3. Eisensteinian untwisted moments: r=2,3 even; r=1,2 odd (u=6)
+==============================================================================
+Re S_R(-4, 18; 0): direct=1.31855080456103915469e-7  formula=1.3185508045610386016e-7  diff=5.531e-23
+Re S_R(-4, 18; 6): direct=-5.26317562009345581255e-8  formula=-5.26317562009344826807e-8  diff=-7.544e-23
+Re S_R(-6, 24; 0): direct=1.62389558605357515559e-8  formula=1.62389558605357464823e-8  diff=5.074e-24
+Re S_R(-6, 24; 6): direct=-6.42635592880059250441e-9  formula=-6.42635592880058206859e-9  diff=-1.044e-23
+Im S_R(-1, 9; 6): direct=-0.00000278531784837430030502  formula=-0.00000278531784837429928365  diff=-1.021e-21
+Im S_R(-1, 9; 12): direct=0.00000224046216666255133036  formula=0.00000224046216666254885087  diff=2.479e-21
+Im S_R(-3, 15; 6): direct=-3.42569547879081108405e-7  formula=-3.42569547879080970561e-7  diff=-1.378e-22
+Im S_R(-3, 15; 12): direct=2.73482627494790901529e-7  formula=2.73482627494790507707e-7  diff=3.938e-22
+
+==============================================================================
+4. Twisted level-9 Eisensteinian moments (u=6)
+==============================================================================
+Re S_R,chi(-2, 12; 3): direct=5.39646802016276533859e-7  formula=5.39646802016276318154e-7  diff=2.157e-22
+Re S_R,chi(-2, 12; 9): direct=-0.00000101381754823416241887  formula=-0.00000101381754823416156202  diff=-8.569e-22
+Re S_R,chi(-4, 18; 3): direct=6.5484627992162409049e-8  formula=6.54846279921623862181e-8  diff=2.283e-23
+Re S_R,chi(-4, 18; 9): direct=-1.23606479136229359042e-7  formula=-1.23606479136229248746e-7  diff=-1.103e-22
+Re S_R,chi(-6, 24; 3): direct=7.93473062846204694289e-9  formula=7.93473062846204559701e-9  diff=1.346e-24
+Re S_R,chi(-6, 24; 9): direct=-1.50645788806090466889e-8  formula=-1.50645788806090341228e-8  diff=-1.257e-23
+Im S_R,chi(-1, 9; 3): direct=-0.00000245537088462351428565  formula=-0.00000245537088462351285643  diff=-1.429e-21
+Im S_R,chi(-1, 9; 9): direct=-3.48716153079247970578e-7  formula=-3.48716153079247452128e-7  diff=-5.185e-22
+Im S_R,chi(-3, 15; 3): direct=-2.98964353597859356507e-7  formula=-2.98964353597859130846e-7  diff=-2.257e-22
+Im S_R,chi(-3, 15; 9): direct=-4.13037547936579696097e-8  formula=-4.13037547936579751456e-8  diff=5.536e-24
+Im S_R,chi(-5, 21; 3): direct=-3.63906005339804525719e-8  formula=-3.63906005339804245783e-8  diff=-2.799e-23
+Im S_R,chi(-5, 21; 9): direct=-4.8394692446271408764e-9  formula=-4.83946924462714941157e-9  diff=8.535e-24
+
+==============================================================================
+5. Twisted level-9 CM family weights appearing in moments
+==============================================================================
+r=1, k=3: M=[3, 9, 15], weights M+1=[4, 10, 16]
+r=2, k=3: M=[3, 9, 15, 21, 27], weights M+1=[4, 10, 16, 22, 28]
+r=3, k=3: M=[3, 9, 15, 21, 27, 33, 39], weights M+1=[4, 10, 16, 22, 28, 34, 40]
+General k==3 mod 6, r-th moment uses M=k+12j (|j|<=r), folded by |.|;
+as r -> infinity every M==3 mod 6 appears, i.e. every level-9 CM newform
+f_{M,9} of weight M+1 == 4 (mod 6), trivial character, CM by Q(sqrt-3).
+Weight/level pattern:  f_{6m+3, 9}, weight 6m+4, level 9, all m>=0.
+
+==============================================================================
+6. New s=0 angle-twist identities at higher k
+==============================================================================
+E, s=0 angle twist k=12, u=6: direct=-0.000005742848848899244036  formula=-0.00000574284884889923876758  diff=-5.268e-21
+G, s=0 angle twist k=8, u=6: direct=-0.0000539819811614490446341  formula=-0.0000539819811614490295038  diff=-1.513e-20
+Twisted s=0, k=9 (weight 10, level 9), u=6: direct=-0.00000831557632761449022305  formula=-0.00000831557632761448464558  diff=-5.577e-21
+Twisted s=0, k=15 (weight 16, level 9), u=6: direct=0.00000263092275950563961394  formula=0.00000263092275950563922987  diff=3.841e-22
+
+==============================================================================
+7. Generating functions in r (fixed u; t=u+4r / u+6r etc.)
+==============================================================================
+Gaussian even: sum_{r>=0} X^(2r) Re Z_G(-2r,u+4r;k)
+  = sum_seeds N^-u cos(k theta) / [1 - (X^2/16) sin^2(4 theta)].
+Gaussian odd: sum_{r>=1} X^(2r-1) Im Z_G(-(2r-1),u+4r-2;k)
+  = sum_seeds N^-u sin(k theta) (X/4)sin(4 theta)/[1-(X^2/16)sin^2(4 theta)].
+Eisensteinian even: kernel 1/[1-(4/27)X^2 sin^2(6 phi)].
+Eisensteinian odd: kernel -(2/(3sqrt3))X sin(6phi)/[1-(4/27)X^2 sin^2(6 phi)].
+Together with the binomial coefficient formulas, these resum all r.
+Binomial constant identity: C(2r,r)+2 sum_{j=1}^r (-1)^j C(2r,r-j)=0
+(checked r=1..4), so P_m->4/Q->6 cancellation holds as u->infinity.
+
+==============================================================================
+8. Cone/full-lattice separation and PSLQ non-combination test
+==============================================================================
+For D4-invariant integrands, full primitive sum = 8 * seed sum exactly:
+Complementary cone sum Im Z_G(-2,10;4) = 0.000000204060726603136111612555
+PSLQ against [1,P_0,P_4,...,P_28] at u=6, maxcoeff=1e5: None
+Complementary cone sum Im S_R(-2,18;6) = -0.000000120200698503956256329178
+PSLQ against [1,P^E_0,P^E_6,...,P^E_42] at u=6, maxcoeff=1e5: None
+Structural reason: the D4/D6-invariant parity component gives an exact
+rational multiple (1/8 or 1/12) of a full-lattice moment; the opposite
+parity component is supported on one chamber (indicator has infinite
+Fourier series), hence no finite rational combination of full-lattice
+Hecke character moments can equal it (PSLQ finds no relation).
+
+==============================================================================
+9. Symmetric-power support summary and projectors
+==============================================================================
+Gaussian: support of r-th moment = {psi_{k+8j}: |j|<=r} = psi_k tensor
+  Sym^{2r}(Ind psi_4)|_K. Coefficients: C(2r,r) at j=0, and
+  (-1)^j C(2r,r-j) on j and -j; all at common u=t-4r.
+Eisensteinian untwisted: support {psi_{k+12j}: |j|<=r} = psi_k tensor
+  Sym^{2r}(Ind psi_6)|_K, coefficients as above, common u=t-6r.
+Twisted: support {chi_pi psi_{k+12j}: |j|<=r} = mu_k tensor
+  Sym^{2r}(Ind psi_6)|_K, where mu_k=chi_pi psi_k, k==3 mod 6.
+For r>=2 the support is exactly the constituent set of the symmetric
+power, but the moment is a weighted LINEAR combination of its degree-2
+Hecke L-values, with binomial weights; it is not the Sym^{2r} Euler product.
+Example r=2 Gaussian k=0 coefficients (P0,P8,P16) = (6,-8,2)/2^15:
+  (6*P0 - 8*P8 + 2*P16) / 32768: 2.12627634101962769e-7  vs direct  2.12627634101962796e-7
+
+Runtime: 9.72 s
+
+All numerical checks completed.

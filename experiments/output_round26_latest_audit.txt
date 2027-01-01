@@ -1,0 +1,85 @@
+
+==============================================================================
+0. COROLLARY 3.2 AND BASIC NORM-INDEXED VALUES
+==============================================================================
+T(2) exact = 6G/pi^2 - 1/2 = 0.05684030906615824443094597
+zeta_T,quad(2) = zeta(4) T(2) = 0.06151958711362491659662417
+Latest Corollary 3.2 printed quotient at s=2 = (1.532589189711920931396339 + 0.0j)
+Corrected quotient with zeta(2s) at s=2     = (1.644934066848226436472415 + 0.0j)
+zeta(2)                                      = 1.644934066848226436472415
+difference printed-zeta(2) = (-0.112344877136 + 0.0j)
+difference corrected-zeta(2) = (-3.94430452611e-31 + 0.0j)
+Z_Z[i](2)=4 zeta(2) L(2,chi-4) = (6.02681203969194012354626 + 0.0j)
+Z_prim(2)=Z_Z[i](2)/zeta(4)   = (5.56840309066158244430946 + 0.0j)
+T(rho_1) with rho_1= (0.5 + 14.1347251417346938j)  = (-0.5 - 7.38713650998189424e-31j) (exact -1/2)
+Z_Z[i](rho_1)=4 zeta(rho_1)L(rho_1,chi-4) = (3.68352776379e-30 - 4.1286709636e-30j) (zero, not pole)
+
+==============================================================================
+1. HURWITZ / LIPSCHITZ IDENTITIES, RESIDUES, AND REMOVABILITY AT s=1
+==============================================================================
+Hurwitz r_H(n)=24 sigma_1^odd(n) check (definitional) n<=15: ok; sample n=1..8: [24, 24, 96, 24, 144, 96, 192, 24]
+Lipschitz/Z^4 r_L(n)=8 sum_{d|n,4 nmid d} d sample n=1..8: [8, 24, 32, 24, 48, 96, 64, 24]
+Z_H(s)=24(1-2^(1-s)) zeta(s) zeta(s-1):
+  Res_{s=2} Z_H = 24*(1-2^-1)*zeta(2) = 19.739208802178717238 (=2 pi^2)
+  At s=1, 1-2^(1-s) cancels zeta(s): limit = -12 log 2 = -8.317766166719343713
+Z_L(s)=8(1-2^(2-2s)) zeta(s) zeta(s-1):
+  Res_{s=2} Z_L = 8*(1-1/4)*zeta(2) = 9.8696044010893586188 (=pi^2)
+  At s=1 removable, limit = -8 log 2 = -5.5451774444795624753
+Z_H^prim=Z_H/zeta(2s): Res_{s=2} = 2 pi^2 / zeta(4) = 180/pi^2 = 18.23781305562079886
+Note: s=1 is NOT a pole of Z_H or Z_L; it is removable (value -12 log 2, -8 log 2).
+
+==============================================================================
+2. D=5 CLASS-LABELLED DIFFERENCE: EXACT FORMULA, POLE AT s=1, NON-ENTIRE
+==============================================================================
+L(1,chi_-4)=pi/4, L(1,chi_5)=2 log(phi)/sqrt5, L(1,chi_-20)=pi/sqrt5
+Res_{s=1} S_5(s) = 0.94901672455623607797
+T_1(1)-T_g(1) = 2 L(1,chi_-4)L(1,chi_5)/[(1-1/2)(1+1/5)zeta(2)] = 0.68501710505369002009
+  (Round25 audit value 0.6850171051...)
+Direct enumeration c<=600 at s=3: T1-Tg = 1.846165854684
+Exact formula at s=3                  = (1.846165874726598 + 0.0j)
+  difference (tail O(1/600)) = -2.004e-08
+At s=rho_1/2 = (0.25 + 7.067362570867347j) :
+  numerator L(s,chi-4)L(s,chi_5) = (-1.48927951413 + 0.799298192933j) (nonzero)
+  zeta(2s)=zeta(rho_1)= (9.7586985e-32 - 6.1298797e-31j)
+  => 1/zeta(2s) produces poles at rho/2; the difference is MEROMORPHIC, not entire.
+  Also denominators 1-2^(-s), 1+5^(-s) give local poles on Re s=0.
+
+==============================================================================
+3. AREA = B2/C2 QUOTIENT AND SPECIAL VALUE
+==============================================================================
+Z_Delta(2) direct m<=160 = 0.029411764703857; 1/34 = 0.029411764705882
+xi_B2(2) = pi^8/302400 = 0.031377417381185760606
+Z_Delta(s) = xi_B2(s)/[(1+2^(-2s)) zeta(4s)], abscissa 1/2; NOT su(3)/A2.
+Check: xi_B2(2)/[(1+2^-4) zeta(8)] = 0.02941176470588235
+
+==============================================================================
+4. delta_AC: {A,C}* PRESSURE VS 0.703, AND PAIR SUBMONOIDS
+==============================================================================
+Submonoid {A,C}: extrapolated pressure root ~ 0.82655; P(0.703) ~ +0.06334
+Submonoid {A,B}: extrapolated pressure root ~ 0.70968; P(0.703) ~ +0.00224
+Submonoid {B,C}: extrapolated pressure root ~ 0.71361; P(0.703) ~ +0.00344
+Round25 improved bounds for {A,C}: delta in [0.80,0.86], estimate ~0.828.
+No submonoid tested gives 0.703; 0.703 is not found in Round24/25 reports.
+
+==============================================================================
+5. BLUEPRINT CHECKS: D=23, HARMONIC WEIGHTS, LEECH/E8^3
+==============================================================================
+Reduced forms disc -23 (maximal Q(sqrt(-23))): [(1, 1, 6), (2, -1, 3), (2, 1, 3)]
+Reduced forms disc -92 (order Z[sqrt(-23)], equation a^2+23b^2=c^2): [(1, 0, 23), (3, -2, 8), (3, 2, 8)]
+Both class numbers are 3 (C3); blueprint Q1,Q2,Q3 are disc -23 forms, not the disc -92 norm-form classes.
+For G=C3, G[2]={1}; no three h(-D) forests; untwisted series sees all 3 characters (Round24).
+eta(tau)eta(23tau) nonzero coeffs q^1..q^12: [(1, 1), (2, -1), (3, -1), (6, 1), (8, 1)]
+Harmonic weighting: P_k in 3 variables gives weight k+3/2; odd k gives zero on symmetric Z^3;
+  Shimura lift of weight k+3/2 has weight 2k+2, so k=2,3,4 lift to weights 6,8,10, not elliptic weight 2.
+E4^3 coefficients q^0..q^6: [1, 720, 179280, 16954560, 396974160, 4632858720, 34413301440]
+Delta coefficients q^1..q^6: [1, -24, 252, -1472, 4830, -6048] (tau(n))
+E4^3 - 720 Delta = Leech theta coefficients q^0..q^6: [1, 0, 196560, 16773120, 398034000, 4629381120, 34417656000]
+  (q, q^2 coefficients of difference from E4^3 are -720, +17280 = -720*tau(n);
+   Leech theta has no roots: q coefficient 0, q^2=196560, etc.)
+  So Leech - E8^3 = -720 Delta is exact (weight-12 modular forms; theta E8^3=E4^3).
+  Ramanujan-Petersson |tau(p)|<=2p^(11/2) is Deligne's theorem, not proved by finite probing.
+E8 theta E4=1+240 sum sigma_3(n)q^n; Z_E8(s)=240 zeta(s)zeta(s-3);
+primitive coefficient divisor relation a_n=sum_{d^2|n} b_{n/d^2}, i.e. Z_E8^prim=Z_E8/zeta(2s).
+  Check at n=4: a_4=240*sigma_3(4)= 17520 , b_4=a_4-a_1= 17280
+
+Done.

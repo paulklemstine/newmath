@@ -1,0 +1,13 @@
+=== PGL_d residue formula check (symbolic) ===
+d=2: match=True; factor=-2/(q*(q - 1)**2)
+d=3: match=True; factor=-3/(q**2*(q - 1)**4*(q + 1))
+d=4: match=True; factor=-4/(q**3*(q - 1)**6*(q + 1)**2*(q**2 + q + 1))
+d=5: match=True; factor=-5/(q**4*(q - 1)**8*(q + 1)**3*(q**2 + 1)*(q**2 + q + 1)**2)
+d=6: match=True; factor=-6/(q**5*(q - 1)**10*(q + 1)**4*(q**2 + 1)**2*(q**2 + q + 1)**2*(q**4 + q**3 + q**2 + q + 1))
+
+=== Completed Hecke L reflection check for K=Q(sqrt(-5)), nontrivial genus character ===
+s=(0.3 + 2.0j): zetaK ratio=(1.0 + 0.0j) genus ratio=(1.0 - 1.0075068319e-31j)
+s=(0.7 - 1.3j): zetaK ratio=(1.0 + 4.38044826326e-32j) genus ratio=(1.0 + 7.74748009706e-32j)
+s=(0.4 + 0.5j): zetaK ratio=(1.0 + 3.03136630439e-32j) genus ratio=(1.0 - 6.91295015091e-33j)
+product identity s=(0.35 + 0.7j): zeta_H(4s)=(0.862123774671 + 0.29419631349j)
+product identity s=(0.6 + 0.2j): zeta_H(4s)=(1.01946928839 - 0.0855179659766j)

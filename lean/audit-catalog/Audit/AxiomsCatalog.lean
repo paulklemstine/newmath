@@ -1,0 +1,6 @@
+import Catalog.NumberTheory.HilbertClassFieldDescent
+#print axioms HilbertClassFieldReciprocity.finrank_eq_classNumber
+#print axioms HilbertClassFieldDescent.character_descent
+#print axioms HilbertClassFieldDescent.galoisEquivQuotient
+#print axioms HilbertClassFieldDescent.eq_bot_or_eq_top_of_classNumber_prime
+#print axioms HilbertClassFieldIntermediate.intermediate_isGalois

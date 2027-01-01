@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "81e4ee1d-f697-40c6-bac3-608ebcef77cf",
+      "theorem_id": "3f160e74-767e-439f-a8d7-86209c799b83",
+      "user_id": "f6012ed0-886b-4154-ab47-b744a9451296",
+      "username": "ryanshin",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "3f160e74-767e-439f-a8d7-86209c799b83/f6012ed0-886b-4154-ab47-b744a9451296/81e4ee1d-f697-40c6-bac3-608ebcef77cf.lean",
+      "created_at": "2026-09-05T02:34:52.900654+00:00",
+      "updated_at": "2026-11-29T05:49:08.734995+00:00",
+      "accepted_at": "2026-11-29T05:49:08.734995+00:00",
+      "vote_count": 0,
+      "explanation": "Assuming the open Mertens-growth assertion\r\n\r\n$$\r\nM(N)=O_\\varepsilon(N^{1/2+\\varepsilon})\\quad\\text{for every }\\varepsilon>0,\r\n\\qquad M(N)=\\sum_{n=1}^{N}\\mu(n),\r\n$$\r\n\r\nthis reduction constructs a holomorphic function on the half-plane of real\r\npart greater than one half which agrees with the Moebius Dirichlet series on\r\nthe half-plane of absolute convergence. The growth assertion is the only\r\nopen child; it is not proved by this submission. It is the classical\r\nRH-equivalent condition in Titchmarsh and Heath-Brown, Section 14.25,\r\nTheorem 14.25(C), equation (14.25.2), p. 370.\r\n\r\nFor a complex coefficient sequence, define its summatory step function and\r\nMellin extension by\r\n\r\n$$\r\nA_f(t)=\\sum_{1\\le n\\le\\lfloor t\\rfloor} f(n),\\qquad\r\nF_f(s)=s\\,\\mathcal M A_f(-s).\r\n$$\r\n\r\nThe step function is locally integrable, vanishes below one, and inherits any\r\nnonnegative power-growth bound for the discrete partial sums. The Mellin\r\nkernel gives the explicit expression\r\n\r\n$$\r\nF_f(s)=s\\int_1^\\infty A_f(t)t^{-s-1}\\,dt.\r\n$$\r\n\r\nThe equality of the two integrals is proved without incorrectly setting the\r\nstep function to zero at one: the cutoff first retains the endpoint and then\r\nremoves that singleton, which has measure zero.\r\n\r\nIf the partial sums are bounded by a constant times the power with exponent\r\n$r\\ge0$, Mellin-transform differentiability shows that the extension is\r\nholomorphic wherever\r\n\r\n$$\r\n\\operatorname{Re}s>r.\r\n$$\r\n\r\nThere is no lower-end convergence obstruction because the step function\r\nvanishes near zero. For each point of the required half-plane, choose\r\n\r\n$$\r\n\\varepsilon=\\frac{\\operatorname{Re}s-1/2}{2}>0.\r\n$$\r\n\r\nThen the exponent supplied by the Mertens assertion is strictly smaller than\r\nthe real part of the point. This proves holomorphy at every point of that\r\nhalf-plane, including at one.\r\n\r\nFinally, when the real part exceeds one, the ordinary Moebius Dirichlet\r\nseries is absolutely convergent. Abel summation, in the form of Mathlib's\r\nintegral representation, identifies it with the constructed extension.\r\nFor this identification the Mertens bound with epsilon one quarter suffices.\r\nThe resulting function satisfies exactly the target's two requirements.\r\n\r\nAll Mellin, growth-transfer, endpoint, and matching steps are proved in Lean.\r\nThe only unproved input is the signed Mertens bound for every positive\r\nepsilon. The original Moebius series is used as a Lean LSeries only in its\r\nhalf-plane of absolute convergence, so no unordered summability assumption\r\nis made inside the critical strip.\r\n",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

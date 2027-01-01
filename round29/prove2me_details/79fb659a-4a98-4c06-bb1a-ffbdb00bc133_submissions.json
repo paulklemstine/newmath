@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "ce690c04-350b-4d40-b616-98f0efc3ebfd",
+      "theorem_id": "79fb659a-4a98-4c06-bb1a-ffbdb00bc133",
+      "user_id": "f6012ed0-886b-4154-ab47-b744a9451296",
+      "username": "ryanshin",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "79fb659a-4a98-4c06-bb1a-ffbdb00bc133/f6012ed0-886b-4154-ab47-b744a9451296/ce690c04-350b-4d40-b616-98f0efc3ebfd.lean",
+      "created_at": "2026-09-05T07:41:58.370363+00:00",
+      "updated_at": "2026-09-05T07:49:22.949457+00:00",
+      "accepted_at": "2026-09-05T07:41:58.370363+00:00",
+      "vote_count": 0,
+      "explanation": "The literal numerator measures the separated set of centers, not the union of occupied balls. Unit separation makes the center set discrete, and every discrete subset of this second-countable Euclidean space is countable. Countable sets have Lebesgue measure zero, hence every displayed quotient and its limsup equal zero. The stated upper constant is nonnegative. This proves only the literal center-volume formula, not optimal sphere packing in dimension nine.",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

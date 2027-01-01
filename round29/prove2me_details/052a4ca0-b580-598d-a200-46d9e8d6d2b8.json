@@ -1,0 +1,21 @@
+{
+  "theorem_id": "052a4ca0-b580-598d-a200-46d9e8d6d2b8",
+  "theorem_name": "omegaRow_T2",
+  "theorem_title": "q dj/dq \u00b7 \u0394 = -E\u2084\u00b2E\u2086 as q-expansions",
+  "status": "Proved",
+  "formal_statement": "theorem omegaRow_T2 :\n    coeffMap (algebraMap \u211a \u2102) (thetaL \u211a jq) *\n        ((qExpansion 1 (ModularForm.discriminant : \u210d \u2192 \u2102) : PowerSeries \u2102) : LaurentSeries \u2102)\n      = -(((qExpansion 1 (ModularForm.E\u2084 : \u210d \u2192 \u2102) : PowerSeries \u2102) : LaurentSeries \u2102) ^ 2 *\n          ((qExpansion 1 (ModularForm.E\u2086 : \u210d \u2192 \u2102) : PowerSeries \u2102) : LaurentSeries \u2102)) := by sorry",
+  "natural_language_statement": "A hypothesis-free identity of Laurent series over $\\mathbb{C}$. On the left, `jq` is the Laurent series over $\\mathbb{Q}$ given by $\\mathrm{single}(-1,1)$ times the image in `LaurentSeries \u211a` of the power series `jNumQ`, itself the coefficientwise image under $\\mathbb{Z}\\to\\mathbb{Q}$ of the integral power series `jNum`; thus `jq` is the $q$-expansion of the modular invariant $j$, with a simple pole in $q$. The operator `thetaL \u211a` sends $f$ to $\\mathrm{single}(1,1)\\cdot \\partial f$, i.e. it is $q\\,d/dq$, multiplying the coefficient of $q^{n}$ by $n$. `coeffMap (algebraMap \u211a \u2102)` is the ring homomorphism on Laurent series induced coefficientwise by $\\mathbb{Q}\\hookrightarrow\\mathbb{C}$. The remaining three factors are the `qExpansion 1` power series of the Mathlib level-one forms `ModularForm.discriminant`, `ModularForm.E\u2084` and `ModularForm.E\u2086`, each viewed as a Laurent series over $\\mathbb{C}$ through the inclusion of power series. The assertion is that the image of $\\theta(j)$ in `LaurentSeries \u2102`, multiplied by the $q$-expansion of $\\Delta$, equals $-\\bigl(E_4^{2}\\,E_6\\bigr)$, the product of the square of the $q$-expansion of $E_4$ with that of $E_6$, negated.\n\nThis is the classical derivative formula for the $j$-invariant, $q\\,dj/dq = -E_4^{2}E_6/\\Delta$, recorded here as an identity of $q$-expansions rather than of functions on the upper half-plane, the relation $j = E_4^{3}/\\Delta$ being available separately. It is used in the analysis of the order of vanishing of differentials on modular curves and in the construction of cusp forms whose $q$-expansion is a multiple of $\\theta$ applied to a given Laurent series.",
+  "created_at": "2026-09-05T04:31:07.012926+00:00",
+  "vote_count": 0,
+  "tags": [
+    "flt"
+  ],
+  "preamble": "import Definitions.Def_ModularCurve_OmegaOf\nimport Definitions.Def_ModularCurve_EigenformIdeal\nimport Definitions.Def_ModularCurve_HeckeModule\nimport Definitions.Def_AlgebraicCurve_Differentials\nimport Definitions.Def_CuspForm_IntegralStructure\nimport Mathlib.NumberTheory.ModularForms.CongruenceSubgroups\nimport Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula\n\nset_option maxHeartbeats 4000000\nset_option synthInstance.maxHeartbeats 400000\nset_option backward.isDefEq.respectTransparency.types false\n\nopen UpperHalfPlane ModularCurve AlgebraicCurve",
+  "source": "https://github.com/anthropics/fermats-last-theorem/blob/aa2d8b34692b16c70f699536de0d8e75b9a3e9ef/Theorems/Thm_omegaRow_T2.lean",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [],
+  "readback": null
+}

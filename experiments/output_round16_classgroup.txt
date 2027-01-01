@@ -1,0 +1,95 @@
+==============================================================================
+ROUND 16: Pythagorean area zeta with nontrivial class group
+==============================================================================
+Fields built: GF(3^d) d=1,2,3; GF(5^d) d=1,2.
+
+[1] ELLIPTIC CURVES: #E(F3) values are 1,4,7 (no #=3 or 5);
+    E/F5 can have #=2,3,4,5,6,... .  We use h>1 examples.
+    E/F3: y^2=x^3+x: #E(F_3)=4
+    E/F5: y^2=x^3+4x+2: #E(F_5)=3
+    E/F5: y^2=x^3+3x+2: #E(F_5)=5
+
+[2] E/F3: y^2=x^3+x, #E=4, class group C4 (direct ring enumeration)
+    raw element counts by pole degree n=0..4: [2, 0, 6, 18, 54] (expect 2*A_n(0))
+    direct all pairs  h:6,9,11,12,14 -> [3, 9, 27, 27, 81]
+    direct prim pairs h:6,9,11,12,14 -> [3, 9, 18, 27, 54]
+    analytic all pairs   h:6,9,11,12,14 -> [3, 9, 27, 27, 81]
+    analytic P_0 (prim)  h:6,9,11,12,14 -> [3, 9, 18, 27, 54]
+    hatP(1)=sum_k P_k = (all-ideal same-class pairs)/zeta_A(x^4) h:6,9,11,12,14 -> [3, 9, 81, 27, 234]
+    discrepancy hatP(1)-P_0 at h=6,9,11,12,14 -> [0, 0, 63, 0, 180]
+    direct primitive counts match analytic P_0 at all tested heights [OK]
+    DFT: nontrivial hatP(chi)=q x^6(1-x)/((1-x^4)(1-qx^3)) for all chi!=1: OK
+    first nonzero coeffs of universal nontriv hatP (x^6,x^10,x^13,x^14): [3.0, -6.0, -18.0, -6.0]
+    actual function-pair Q_0 coeffs h:6,9,11,12,13,14 -> [3, 9, 27, 27, 0, 81]
+    naive Q_0/zeta_A(x^4) coeffs h:6,9,11,12,13,14 -> [3.0, 9.0, 27.0, 27.0, -27.0, 72.0]
+    actual primitive P_0 coeffs h:6,9,11,12,13,14 -> [3, 9, 18, 27, 0, 54]
+    (negative coefficients at h=13 show Q_0/zeta_A(x^4) is not a count.)
+
+[3] Elliptic F5 examples: h=3 (C3) and h=5 (C5), analytic
+    y^2=x^3+4x+2: #E(F5)=3; class group C_3
+      P_0 coeffs h=6,9,11,12,13,14,16: [5, 25, 115, 125, 0, 560, 0]
+      nontriv hatP formula OK: True
+    y^2=x^3+3x+2: #E(F5)=5; class group C_5
+      P_0 coeffs h=6,9,11,12,13,14,16: [5, 25, 105, 125, 0, 520, 0]
+      nontriv hatP formula OK: True
+    E/F5 h=4 (both C4 and C2xC2): P_0 coeffs h=6,9,11,12,13,14,16: [5, 25, 110, 125, 0, 540, 0] nontriv formula OK: True
+    Direct E/F5 h=3: raw counts n=0,1,2: [4, 0, 20] all/prim at h=6: 5 5
+
+[4] Genus 2: C: y^2 = x^5 + x^4 + 2x^3 + 2x over F3
+    C(F3)={inf,(0,0),(1,0)}; P_C(T)=1-T-2T^2-3T^3+9T^4; h=P_C(1)=4.
+    Both affine rational points are Weierstrass => Cl(A)=C2 x C2.
+    total ideal counts from P/(1-3x), n=0..8: [1, 2, 4, 9, 36, 108, 324, 972, 2916]
+    sums sum_k A_n(k),       n=0..8: [1, 2, 4, 9, 36, 108, 324, 972, 2916]
+    characters chi=(r,s), L_A(x,chi) coefficients b0..b3:
+     chi 0 vals [1.0, 1.0, 1.0, 1.0] L coeffs [1.0, 2.0, 4.0, 9.0]
+     chi 1 vals [1.0, 1.0, -1.0, -1.0] L coeffs [1.0, 0.0, 2.0, -3.0]
+     chi 2 vals [1.0, -1.0, 1.0, -1.0] L coeffs [1.0, 0.0, 2.0, -3.0]
+     chi 3 vals [1.0, -1.0, -1.0, 1.0] L coeffs [1.0, -2.0, 4.0, -3.0]
+    verification hatQ(chi)=L_A(x^4,chi)*hatP(chi) for chi!=1 through x^40: True
+    P_0 coefficients h=0..20: [0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 9, 0, 18, 27, 0, 63, 81, 192, 180]
+    nonzero P_0 coeffs h<=24: {6: 3, 12: 9, 14: 18, 15: 27, 17: 63, 18: 81, 19: 192, 20: 180, 21: 243, 22: 546, 23: 2259, 24: 729}
+    P_k coeff at h=6,10,11,12,14,15,18,19,20 for k=0,1,2,3:
+      h 6 : [3, 0, 0, 0]
+      h 10 : [0, 0, 0, 0]
+      h 11 : [0, 0, 0, 3]
+      h 12 : [9, 0, 0, 0]
+      h 14 : [18, 0, 0, 6]
+      h 15 : [27, 24, 24, 27]
+      h 18 : [81, 48, 48, 72]
+      h 19 : [192, 270, 270, 186]
+      h 20 : [180, 0, 0, 36]
+    actual function all-pair Q_0 coeffs h=6,10,11,12,14,18,19: [3, 0, 0, 9, 27, 81, 243]
+    naive Q_0/zeta_A(x^4) coeffs  h=6,10,11,12,14,18,19: [3.0, -6.0, 0.0, 9.0, 27.0, 24.0, 189.0]
+    actual primitive P_0 coeffs    h=6,10,11,12,14,18,19: [3, 0, 0, 9, 18, 81, 192]
+
+[5] Direct genus-2 ring enumeration y^2=f5(x), f=x^5+x^4+2x^3+2x
+    raw element counts n=0..4: [2, 0, 6, 0, 18]  (expect 2*A_n(0): [2, 0, 6, 0, 18] )
+    direct all pairs h<=14 : {6: 3, 7: 0, 12: 9, 13: 0, 14: 27}
+    direct prim pairs h<=14: {6: 3, 7: 0, 12: 9, 13: 0, 14: 18}
+    analytic Q_0 h<=14      : {6: 3, 12: 9, 14: 27}
+    analytic P_0 h<=14      : {6: 3, 12: 9, 14: 18}
+    direct genus-2 counts match analytic Q_0 and P_0 [OK]
+    verification hatQ(chi)=L_A(x^4,chi)*hatP(chi) ALL chi through x^40: True
+
+[6] Twisted inverse: recover L_A(x,chi) from hatQ(chi)/hatP(chi)
+    chi=1: leading order 6; recovered L coeffs [1, 0, 2, -3]; expected [1, 0, 2, -3]
+    chi=2: leading order 6; recovered L coeffs [1, 0, 2, -3]; expected [1, 0, 2, -3]
+    chi=3: leading order 6; recovered L coeffs [1, -2, 4, -3]; expected [1, -2, 4, -3]
+
+[7] P_0 rational pole structure (sympy, exact integer characters)
+    numerator degree: 42  denominator degree: 42
+    irreducible factors of denominator:
+      ( x + 1 )^ 1
+      ( x**2 + 1 )^ 1
+      ( 3*x**2 - 1 )^ 1
+      ( 3*x**2 + 1 )^ 1
+      ( 3*x**3 - 1 )^ 1
+      ( 3*x**8 - x**4 + 1 )^ 1
+      ( 3*x**8 + x**4 + 1 )^ 1
+      ( 9*x**16 - 3*x**12 - 2*x**8 - x**4 + 1 )^ 1
+    P_0 series h=6,10,11,12,14,18,19: [3, 0, 0, 9, 18, 81, 192]
+
+[8] Frobenius eigenvalues of nontrivial class-group L-functions
+    chi=chi1,chi2 (mult 2): L_C(x)=1+x+3x^2  eigenvalues beta: [-0.5 - 1.6583124*I, -0.5 + 1.6583124*I]
+    chi=chi3       (mult 1): L_C(x)=1-x+3x^2  eigenvalues beta: [0.5 - 1.6583124*I, 0.5 + 1.6583124*I]
+    P_C roots (inverse eigenvalues): [-0.39538022 - 0.42072297*I, -0.39538022 + 0.42072297*I, 0.56204689 - 0.13204783*I, 0.56204689 + 0.13204783*I]

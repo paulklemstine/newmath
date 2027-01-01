@@ -1,0 +1,4 @@
+{
+  "content": "import Mathlib\n\ntheorem solution : \u2200 {x y z : \u2124}, PythagoreanTriple x y z \u2194\n    \u2203 k m n, (x = k * (m ^ 2 - n ^ 2) \u2227 y = k * (2 * m * n) \u2228\n        x = k * (2 * m * n) \u2227 y = k * (m ^ 2 - n ^ 2)) \u2227\n      (z = k * (m ^ 2 + n ^ 2) \u2228 z = -k * (m ^ 2 + n ^ 2)) :=\n  PythagoreanTriple.classification\n",
+  "file_path": "94ea710a-6f77-41ed-ba69-bdbdc6d9883e/e4289c6c-f34f-42b6-94ec-56aaa6b89a2b/349f6639-9ec6-446d-a98f-bad2af1fa956.lean"
+}

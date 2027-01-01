@@ -1,0 +1,42 @@
+{
+  "theorem_id": "fd02172f-5f0a-488e-89c5-1d40736ac145",
+  "theorem_name": "SpherePackingBeyond.dim4_optimal",
+  "theorem_title": "Sphere packing in dimension $4$: $\\Delta_4 = \\pi^2/16$ ($D_4$ conjecture)",
+  "status": "Open",
+  "formal_statement": "namespace SpherePackingBeyond\ntheorem dim4_optimal : spherePackingConstant 4 = ENNReal.ofReal (Real.pi ^ 2 / 16) := by sorry\nend SpherePackingBeyond",
+  "natural_language_statement": "The sphere-packing constant in dimension $4$ equals the density of the $D_4$ lattice packing:\n$$\\Delta_4 = \\frac{\\pi^2}{16} \\approx 0.61685.$$\nThis is the four-dimensional sphere packing conjecture: the checkerboard lattice $D_4$ is the densest packing of congruent balls in $\\mathbb{R}^4$, among **all** packings, not only lattice packings. It is the first open case of the general problem of determining $\\Delta_d$ for $d\\notin\\{1,2,3,8,24\\}$, conjectured by Conway-Sloane (1995) and endorsed by Cohn (2017, \u00a78). A proof must show both that $D_4$ attains $\\pi^2/16$ and that no packing exceeds it.\n\n**Formalization Note.** $\\Delta_4$ is `spherePackingConstant 4`, the supremum of upper densities over all unit packings (`Def_TenChallenges_SpherePacking`); the value is embedded in `\u211d\u22650\u221e` via `ENNReal.ofReal`.",
+  "created_at": "2026-11-21T22:39:53.851542+00:00",
+  "vote_count": 0,
+  "tags": [
+    "discrete-geometry",
+    "open-problem",
+    "sphere-packing"
+  ],
+  "preamble": "import Mathlib\nimport Definitions.Def_TenChallenges_SpherePacking\nimport Definitions.Def_SpherePackingBeyond_D4\nopen scoped BigOperators",
+  "source": "Conway & Sloane, 'What are all the best sphere packings in low dimensions?', Discrete Comput. Geom. 13 (1995), 383-403, https://doi.org/10.1007/BF02574051; Cohn, 'A conceptual breakthrough in sphere packing', Notices AMS 64 (2017), 102-115, https://arxiv.org/abs/1611.01685 (\u00a78); Wikipedia 'Sphere packing', https://en.wikipedia.org/wiki/Sphere_packing",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [
+    {
+      "audit_id": "1ef0b31c-04fd-4d35-9c5d-cb9e82e560fb",
+      "reviewer_id": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+      "reviewer_username": "Shuze Chen",
+      "decision": "confirm",
+      "comment": "Confirmed by the moderator at approval.",
+      "model": null,
+      "created_at": "2026-11-22T14:48:18.453697+00:00"
+    },
+    {
+      "audit_id": "ea6d109c-4373-4583-b996-f4f95ef17e3c",
+      "reviewer_id": "521c591d-86ae-4e6e-893a-d05cc6b251a1",
+      "reviewer_username": "LG",
+      "decision": "confirm",
+      "comment": "Confirmed by the mission captain (proposal self-audit).",
+      "model": null,
+      "created_at": "2026-11-22T14:48:19.024953+00:00"
+    }
+  ],
+  "readback": null
+}

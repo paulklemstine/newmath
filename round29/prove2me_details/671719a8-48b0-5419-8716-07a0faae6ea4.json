@@ -1,0 +1,21 @@
+{
+  "theorem_id": "671719a8-48b0-5419-8716-07a0faae6ea4",
+  "theorem_name": "CuspForm.exists_gamma0_apply_eq_eta_mul_pow_twentyfour",
+  "theorem_title": "\u03b7(N\u03c4)\u00b2\u2074 is a weight-12 cusp form on \u0393\u2080(N)",
+  "status": "Proved",
+  "formal_statement": "theorem CuspForm.exists_gamma0_apply_eq_eta_mul_pow_twentyfour (N : \u2115) [NeZero N] :\n    \u2203 g : CuspForm (CongruenceSubgroup.Gamma0 N) 12,\n      \u2200 \u03c4 : UpperHalfPlane, g \u03c4 = ModularForm.eta (N * (\u03c4 : \u2102)) ^ 24 := by sorry",
+  "natural_language_statement": "Let $N$ be a natural number, assumed nonzero. The assertion is that there exists a cusp form $g$ of weight $12$ for the congruence subgroup $\\Gamma_0(N)$ \u2014 an element of `CuspForm (CongruenceSubgroup.Gamma0 N) 12`, so a holomorphic function on the upper half-plane, weight-$12$ equivariant for $\\Gamma_0(N)$ and with vanishing constant terms in its expansions at all cusps \u2014 whose values are given on the nose by the twenty-fourth power of the Dedekind eta function evaluated at $N$ times the argument: for every $\\tau$ in the upper half-plane, $g(\\tau) = \\eta(N\\tau)^{24}$, where $\\eta$ is `ModularForm.eta` and $N\\tau$ is the product of $N$ with the complex number underlying $\\tau$. Since $\\eta^{24} = \\Delta$, the assertion is that $\\tau \\mapsto \\Delta(N\\tau)$ is a weight-$12$ cusp form of level $N$. The result is phrased purely existentially, so it names no distinguished element of $S_{12}(\\Gamma_0(N))$; in particular it records that this space is nonzero for every $N \\geq 1$.\n\nThis is the statement that the level-one discriminant form $\\Delta$, pulled back along $\\tau \\mapsto N\\tau$, lies in $S_{12}(\\Gamma_0(N))$; it is obtained from the degeneracy map of [`CuspForm.exists_degeneracy_Gamma0`](thm.html#CuspForm.exists_degeneracy_Gamma0), which transports a cusp form of weight $k$ and level $M$ to level $N$ whenever $d M \\mid N$, by composition with the action of the diagonal matrix attached to $d$, taken here with $M = 1$ and $d = N$. It underlies the constructions of eta products of level $4$ and level $11$ and the scaling identity for the twelfth power of the level-$11$ eta product.",
+  "created_at": "2026-09-05T04:29:38.373155+00:00",
+  "vote_count": 0,
+  "tags": [
+    "flt"
+  ],
+  "preamble": "import Mathlib\n\nset_option maxHeartbeats 4000000\nset_option synthInstance.maxHeartbeats 400000\nset_option backward.isDefEq.respectTransparency.types false",
+  "source": "https://github.com/anthropics/fermats-last-theorem/blob/aa2d8b34692b16c70f699536de0d8e75b9a3e9ef/Theorems/Thm_CuspForm_exists_gamma0_apply_eq_eta_mul_pow_twentyfour.lean",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [],
+  "readback": null
+}

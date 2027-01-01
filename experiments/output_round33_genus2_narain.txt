@@ -1,0 +1,196 @@
+====================================================================================================
+ROUND 33 / TRACK 4: GENUS-2 EXTENSION OF JIAN ZHOU'S 2026 NARAIN CFT / SPHERE-PACKING EQUIVALENCE
+====================================================================================================
+Python 3.12.3; numpy 2.5.2; numba 0.68.0; fpylll True; sympy True
+Convention: for an even lattice L,
+  r_L^{(2)}(T) = #{(v1,v2) in L^2 : v1^2/2 = a, v1.v2 = b, v2^2/2 = c},
+  T = [[a,b/2],[b/2,c]], coefficient of q^a r^b s^c in Theta_L^{(2)}, with
+  Theta_L^{(2)}(Omega) = sum_{(v1,v2) in L^2} exp(pi i (v1^2 Omega11 + 2 v1.v2 Omega12 + v2^2 Omega22)).
+Equivalently 2T = [[2a,b],[b,2c]] is the Gram matrix of (v1,v2) and det(2T)=4ac-b^2.
+Hecke notation: (T(p) F)(T) = lambda_F(T(p)) F(T) for Hecke eigenform F.
+/home/raver1975/lean is read-only and is never touched.
+
+====================================================================================================
+H4A: GENUS-2 FOURIER COEFFICIENTS OF 24D NIEMEIER LATTICES, PAIRWISE DIFFERENCES, SAITO-KUROKAWA
+====================================================================================================
+[H4A-1] Lattice constructions and exact genus-1 theta series
+  E8 shells n=1..3: [240, 2160, 6720]; 240*sigma_3(n): [240, 2160, 6720]; W(E8) orbit mismatches=0
+  D24+ = D24 union (D24 + (1/2)^24); exact 24-coordinate DP (Round 32 method).
+  D12^2 Niemeier = D12^2 + glue <(v,s),(s,v)>, order 4, where v=(1,0,...,0), s=(1/2,...,1/2).
+    Exact block DP over 4 cosets.
+  D16+ + E8 = (D16 union (D16+(1/2)^16)) + E8; exact convolution.
+
+[H4A-2] Exact Leech shell-2 enumeration and chi_12
+  Standard Leech model: integer coordinates with minimum norm^2 = 32; standard even
+  unimodular normalization divides by sqrt(8), giving minimum norm^2 = 4 and half-norm a=2.
+  Leech integer basis determinant det(B) = 68719476736 = 2^36 (scaled by 1/sqrt(8): covolume 1)
+  Leech shell-2 count = 196560 (expected 196560)
+  Inner-product histogram vs shell-2 vector v0 (b=v0.v2 in standard normalization): {-4: 1, -2: 4600, -1: 47104, 0: 93150, 1: 47104, 2: 4600, 4: 1}
+  chi_12 from Streng's theta-constant formula (15 syzygetic tetrads):
+    h12 = sum_{C} prod_{m in T\C} theta_m^4, scaling h12(1,1,1) = 32768 = 2^15
+    chi12(1,1,1)=1, chi12(1,0,1)=10, chi12(1,-1,1)=1, chi12(2,2,2)=2784
+    tetrads = 15; computed on 0<=a,c<=3, |b|<=6 (enough for all T with a,c<=2 and T(p) at p=2,3).
+
+[H4A-3] Exact genus-1 theta series (computed from r_L^{(2)}(0,0,1) and r_L^{(2)}(0,0,2))
+  Lattice | r(1) | r(2) | c_L=r(1)-720 in theta_L=E4^3+c_L Delta | matches q^2=179280-24 c_L
+  E8^3     |  720 | 179280 |    0 | True
+  D24+     | 1104 | 170064 |  384 | True
+  D12^2    |  528 | 183888 | -192 | True
+  Lambda24 |    0 | 196560 | -720 | True
+  D16+E8   |  720 | 179280 |    0 | True
+
+[H4A-4] Genus-2 Fourier coefficients on all 29 PSD T with 0<=a,c<=2 (20 positive definite)
+  T=(a,b,c) | det(2T) | E8^3 | D24+ | D12^2 | Lambda24 | D16+E8 | chi12
+  (0, 0, 0)    |      0 |                1 |                1 |                1 |                1 |                1 |            0
+  (0, 0, 1)    |      0 |              720 |             1104 |              528 |                0 |              720 |            0
+  (0, 0, 2)    |      0 |           179280 |           170064 |           183888 |           196560 |           179280 |            0
+  (1, 0, 0)    |      0 |              720 |             1104 |              528 |                0 |              720 |            0
+  (1, -2, 1)   |      0 |              720 |             1104 |              528 |                0 |              720 |            0
+  (1, -1, 1)   |      3 |            40320 |            97152 |            21120 |                0 |            40320 |            1
+  (1, 0, 1)    |      4 |           436320 |          1022304 |           235488 |                0 |           436320 |           10
+  (1, 1, 1)    |      3 |            40320 |            97152 |            21120 |                0 |            40320 |            1
+  (1, 2, 1)    |      0 |              720 |             1104 |              528 |                0 |              720 |            0
+  (1, -2, 2)   |      4 |           436320 |          1022304 |           235488 |                0 |           436320 |           10
+  (1, -1, 2)   |      7 |         19768320 |         27202560 |         15240192 |                0 |         19768320 |          -88
+  (1, 0, 2)    |      8 |         88672320 |        131300928 |         66141504 |                0 |         88672320 |         -132
+  (1, 1, 2)    |      7 |         19768320 |         27202560 |         15240192 |                0 |         19768320 |          -88
+  (1, 2, 2)    |      4 |           436320 |          1022304 |           235488 |                0 |           436320 |           10
+  (2, 0, 0)    |      0 |           179280 |           170064 |           183888 |           196560 |           179280 |            0
+  (2, -2, 1)   |      4 |           436320 |          1022304 |           235488 |                0 |           436320 |           10
+  (2, -1, 1)   |      7 |         19768320 |         27202560 |         15240192 |                0 |         19768320 |          -88
+  (2, 0, 1)    |      8 |         88672320 |        131300928 |         66141504 |                0 |         88672320 |         -132
+  (2, 1, 1)    |      7 |         19768320 |         27202560 |         15240192 |                0 |         19768320 |          -88
+  (2, 2, 1)    |      4 |           436320 |          1022304 |           235488 |                0 |           436320 |           10
+  (2, -4, 2)   |      0 |           179280 |           170064 |           183888 |           196560 |           179280 |            0
+  (2, -3, 2)   |      7 |         19768320 |         27202560 |         15240192 |                0 |         19768320 |          -88
+  (2, -2, 2)   |     12 |        757296000 |        777313152 |        772944768 |        904176000 |        757296000 |         2784
+  (2, -1, 2)   |     15 |       7503805440 |       6283791360 |       8039715840 |       9258762240 |       7503805440 |        -8040
+  (2, 0, 2)    |     16 |      15579220320 |      14744809824 |      16158627168 |      18309564000 |      15579220320 |        17600
+  (2, 1, 2)    |     15 |       7503805440 |       6283791360 |       8039715840 |       9258762240 |       7503805440 |        -8040
+  (2, 2, 2)    |     12 |        757296000 |        777313152 |        772944768 |        904176000 |        757296000 |         2784
+  (2, 3, 2)    |      7 |         19768320 |         27202560 |         15240192 |                0 |         19768320 |          -88
+  (2, 4, 2)    |      0 |           179280 |           170064 |           183888 |           196560 |           179280 |            0
+
+[H4A-5] Pairwise difference audit: which pairs are genus-1-isospectral?
+  Genus-1 theta is E4^3 + (r_L(1)-720) Delta; genus-1-isospectral <=> equal root count.
+  Lattice | root count r_L(1) | c_L
+  E8^3     |   720 |     0
+  D24+     |  1104 |   384
+  D12^2    |   528 |  -192
+  Lambda24 |     0 |  -720
+  D16+E8   |   720 |     0
+
+  Pair | root counts | genus1-isospectral | check
+  E8^3 vs D24+ | 720,1104 | NO | Siegel operator = (-384)*Delta; diff at (0,0,1)=-384 != 0 while chi12(0,0,1)=0 -> not a scalar multiple of chi12
+  E8^3 vs D12^2 | 720,528 | NO | Siegel operator = (192)*Delta; diff at (0,0,1)=192 != 0 while chi12(0,0,1)=0 -> not a scalar multiple of chi12
+  E8^3 vs Lambda24 | 720,0 | NO | Siegel operator = (720)*Delta; diff at (0,0,1)=720 != 0 while chi12(0,0,1)=0 -> not a scalar multiple of chi12
+  E8^3 vs D16+E8 | 720,720 | YES | ratio set over 29 T = ['0']; mismatches=0
+  D24+ vs D12^2 | 1104,528 | NO | Siegel operator = (576)*Delta; diff at (0,0,1)=576 != 0 while chi12(0,0,1)=0 -> not a scalar multiple of chi12
+  D24+ vs Lambda24 | 1104,0 | NO | Siegel operator = (1104)*Delta; diff at (0,0,1)=1104 != 0 while chi12(0,0,1)=0 -> not a scalar multiple of chi12
+  D24+ vs D16+E8 | 1104,720 | NO | Siegel operator = (384)*Delta; diff at (0,0,1)=384 != 0 while chi12(0,0,1)=0 -> not a scalar multiple of chi12
+  D12^2 vs Lambda24 | 528,0 | NO | Siegel operator = (528)*Delta; diff at (0,0,1)=528 != 0 while chi12(0,0,1)=0 -> not a scalar multiple of chi12
+  D12^2 vs D16+E8 | 528,720 | NO | Siegel operator = (-192)*Delta; diff at (0,0,1)=-192 != 0 while chi12(0,0,1)=0 -> not a scalar multiple of chi12
+  Lambda24 vs D16+E8 | 0,720 | NO | Siegel operator = (-720)*Delta; diff at (0,0,1)=-720 != 0 while chi12(0,0,1)=0 -> not a scalar multiple of chi12
+
+  Conclusion on pairwise differences:
+  - The four lattices specified in the directive (E8^3, D24+, D12^2, Lambda24) have
+    root counts 720, 1104, 528, 0: ALL DISTINCT.  No pair among the four is
+    genus-1-isospectral, so the pairwise statement is vacuous for those four.
+  - Adding D16+ + E8 gives the one genus-1-isospectral pair {E8^3, D16+ + E8}
+    (both theta = E4^3); their genus-2 difference is identically 0 on all 29 T,
+    consistent with S_8(Sp4(Z)) = 0.  Thus the scalar is 0: 0*chi12.
+  - A nonzero extraction of chi12 requires a 3-lattice combination (not a pairwise
+    difference), namely F = 15 Theta_{D24+} - 23 Theta_{E8^3} + 8 Theta_{Leech}.
+  F = 15 D24+ - 23 E8^3 + 8 Lambda24: ratio set over all 29 T = ['529920']; nonzero-with-zero-denominator=0
+  Selected F coefficients:
+    T | F(T) | chi12(T) | F/chi12
+    (1, 0, 1) | 5299200 | 10 | 529920
+    (1, 1, 1) | 529920 | 1 | 529920
+    (1, 1, 2) | -46632960 | -88 | 529920
+    (2, 0, 2) | 9326592000 | 17600 | 529920
+    (2, 2, 2) | 1475297280 | 2784 | 529920
+    (2, 3, 2) | -46632960 | -88 | 529920
+  Second independent genus-1-cancelling combination G = 11 E8^3 - 15 D12^2 + 4 Lambda24:
+    ratio set over all 29 T = ['126720']; nonzero-with-zero-denominator=0
+    e.g. G(1,1,1)=126720, chi12(1,1,1)=1; G(2,2,2)=352788480, chi12(2,2,2)=2784
+
+[H4A-6] Saito-Kurokawa Siegel Hecke eigenvalue audit
+  Exact q-expansions (q^1..q^5):
+    Delta       : [1, -24, 252, -1472, 4830]
+    E6*Delta    : [1, -528, -4284, 147712, -1025850]   (weight 18, dim S18=1)
+    E4*E6*Delta : [1, -288, -128844, -2014208, 21640950]   (weight 22, dim S22=1; E4*E6=E10)
+  Direct Hecke eigenvalues of chi12 computed from Streng's chi12:
+    T(2) ratios [T, (T(p)chi12)(T), chi12(T), ratio]: [((1, 0, 1), '27840', '10', '2784'), ((1, 1, 1), '2784', '1', '2784'), ((1, -1, 1), '2784', '1', '2784')]
+    T(3) ratios [T, (T(p)chi12)(T), chi12(T), ratio]: [((1, 0, 1), '1073520', '10', '107352'), ((1, 1, 1), '107352', '1', '107352'), ((1, -1, 1), '107352', '1', '107352')]
+    lambda_chi12(T(2)) = 2784; lambda_chi12(T(3)) = 107352
+  Saito-Kurokawa lift for weight k=12 on Sp4(Z): preimage is weight 2k-2=22 cusp form f,
+  here f = E4*E6*Delta (normalized).  Hecke eigenvalue relation:
+    lambda_{SK(f)}(T(p)) = a_p(f) + p^{k-1} + p^{k-2} = a_p(f) + p^11 + p^10.
+    a2(E4*E6*Delta) = -288; a3(E4*E6*Delta) = -128844
+    p=2: -288 + 2^11 + 2^10 = -288 + 2048 + 1024 = 2784; computed lambda = 2784; MATCH = True
+    p=3: -128844 + 3^11 + 3^10 = -128844 + 177147 + 59049 = 107352; computed lambda = 107352; MATCH = True
+
+  AUDIT of the directive formula lambda_chi12(T(p)) = tau(p) + p^11 + p^10:
+    tau(2)=-24, tau(3)=252 (Delta eta^24 coefficients)
+    p=2: tau(2)+2^11+2^10 = -24+2048+1024 = 3048 != 2784
+    p=3: tau(3)+3^11+3^10 = 252+177147+59049 = 236448 != 107352
+    => The directive formula with tau(p) is FALSE for chi12 (and also for chi10).
+    The correct SK preimage of chi12 is the weight-22 form E4*E6*Delta, not Delta.
+    (The weight-12 form Delta would correspond to a weight-7 target, where S_7=0;
+     there is no holomorphic scalar weight-7 genus-2 SK lift from Delta.)
+
+  Cross-check weight 10 (Round 32): chi10 is the SK lift of weight-18 E6*Delta.
+    a2(E6*Delta)=-528, a3(E6*Delta)=-4284
+    p=2: -528+2^9+2^8 = 240 (Round 32 chi10 T(2)=240)
+    p=3: -4284+3^9+3^8 = 21960 (Round 32 chi10 T(3)=21960)
+
+====================================================================================================
+H4B: MINIMAL GENUS-2 GRAM DETERMINANT min_{T>0, r_L^{(2)}(T)>0} det(2T)
+====================================================================================================
+[H4B-1] Exact minimum on the computed grid 0<=a,c<=2 (all positive-definite T)
+  Lattice | root count | min det(2T) | attaining T=(a,b,c) | r_L^{(2)}(T) | all attaining T
+  E8^3     |   720 |      3 | (1, -1, 1) | 40320 | (1, -1, 1):40320, (1, 1, 1):40320
+  D24+     |  1104 |      3 | (1, -1, 1) | 97152 | (1, -1, 1):97152, (1, 1, 1):97152
+  D12^2    |   528 |      3 | (1, -1, 1) | 21120 | (1, -1, 1):21120, (1, 1, 1):21120
+  Lambda24 |     0 |     12 | (2, -2, 2) | 904176000 | (2, -2, 2):904176000, (2, 2, 2):904176000
+  D16+E8   |   720 |      3 | (1, -1, 1) | 40320 | (1, -1, 1):40320, (1, 1, 1):40320
+
+[H4B-2] Exact global lower bound (Gauss reduction of the binary Gram matrix)
+  For a positive-definite pair (v1,v2) in an even lattice with squared minimum norm mu,
+  G = 2T = [[2a,b],[b,2c]], det(G) = 4ac - b^2.  Applying GL2(Z) (Gauss reduction) to
+  the basis (v1,v2) preserves det(G) and preserves the lattice generated, and yields a
+  basis with |b| <= a <= c.  Since a = v1^2/2 is a positive integer with 2a >= mu,
+  a >= mu/2 (for mu=2: a>=1; for mu=4: a>=2).  Therefore
+      det(2T) = 4ac - b^2 >= 4a^2 - b^2 >= 4a^2 - a^2 = 3a^2 >= 3 (mu/2)^2.
+  Equality needs c=a, |b|=a, a=mu/2:
+    tested rootful lattices (mu=2): bound 3 attained at (a,b,c)=(1,+-1,1),
+      T=[[1,+-1/2],[+-1/2,1]], because they contain roots of inner product +-1.
+    (The bound 3 is not always sharp for rootful Niemeier: A1^24 has 24 mutually
+     orthogonal roots, so its minimum is 4 at (1,0,1); every rootful Niemeier has
+     min <= 4 by taking two roots.)
+    Leech (mu=4, no roots): bound 12 attained at (a,b,c)=(2,+-2,2), T=[[2,+-1],[+-1,2]].
+  Computed Leech minimum = 12, attained at [((2, -2, 2), 904176000), ((2, 2, 2), 904176000)].
+  Leech coefficient at T=(2,2,2) = 196560 * 4600 = 904176000.
+  Leech coefficient at T=(2,-2,2) = 196560 * 4600 = 904176000.
+  Note: the minimum is NOT det=16 at T=2I; Leech shell-2 vectors can have inner product
+  b=+-2, giving det(2T)=4*2*2-2^2=12.  The lower bound 12 is attained and r_Leech>0 there.
+
+  Quantitative Genus-2 Narain Bootstrap bound:
+    For every even lattice L with squared minimum norm mu(L) and every positive-definite T
+    with r_L^{(2)}(T) > 0:   det(2T) >= 3 (mu(L)/2)^2.
+    Niemeier rootful lattices: mu=2 -> det(2T) >= 3 (attained at 3 for the tested
+    rootful lattices; at most 4 for any rootful lattice); Leech: mu=4 -> det(2T) >= 12.
+    Since Leech is the unique rootless Niemeier lattice and every rootful Niemeier
+    has two nonparallel roots giving det<=4, Leech uniquely maximizes the minimal
+    determinant among the 24 Niemeier lattices (12 vs <=4).
+
+H4B VERDICT:
+  - Among the 5 tested 24D Niemeier lattices (E8^3, D24+, D12^2, Lambda24, D16+E8),
+    Leech uniquely has the maximal minimal genus-2 Gram determinant: 12.
+    All rootful tested lattices have minimum 3.  Leech is the unique Niemeier
+    lattice with no roots, so this is the sharp Genus-2 Narain Bootstrap bound
+    det(2T) >= 3 (mu(L)/2)^2 (12 for Leech).
+
+====================================================================================================
+TOTAL RUNTIME: 7.95 s; output lines: 196
+====================================================================================================

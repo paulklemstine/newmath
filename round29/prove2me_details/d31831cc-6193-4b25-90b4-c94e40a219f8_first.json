@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "3925d32a-158a-49f6-81c3-0db286a5d066",
+      "theorem_id": "d31831cc-6193-4b25-90b4-c94e40a219f8",
+      "user_id": "f6012ed0-886b-4154-ab47-b744a9451296",
+      "username": "ryanshin",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "d31831cc-6193-4b25-90b4-c94e40a219f8/f6012ed0-886b-4154-ab47-b744a9451296/3925d32a-158a-49f6-81c3-0db286a5d066.lean",
+      "created_at": "2026-09-05T02:21:07.824618+00:00",
+      "updated_at": "2026-11-29T05:49:08.734995+00:00",
+      "accepted_at": "2026-11-29T05:49:08.734995+00:00",
+      "vote_count": 0,
+      "explanation": "This is a conditional reduction of the Riemann Hypothesis to a single open\r\nholomorphic-continuation criterion. Assuming that criterion, it proves\r\n\r\n$$\r\n\\zeta(s)=0,\\qquad s\\notin\\{-2,-4,-6,\\ldots\\},\\qquad s\\ne1\r\n\\quad\\Longrightarrow\\quad \\operatorname{Re}s=\\tfrac12.\r\n$$\r\n\r\nThe child `moebius_dirichlet_series_holomorphic_extension` asserts the existence\r\nof a function holomorphic on the half-plane\r\n\r\n$$\r\nH=\\{s\\in\\mathbb C:\\operatorname{Re}s>\\tfrac12\\}\r\n$$\r\n\r\nwhich, on the smaller half-plane, satisfies\r\n\r\n$$\r\nF(s)=\\sum_{n=1}^{\\infty}\\frac{\\mu(n)}{n^s}\r\n\\qquad (\\operatorname{Re}s>1).\r\n$$\r\n\r\nHere $\\mu$ is the arithmetic Moebius function. Existence of this extension is an\r\nunproved assumption of the sketch, not a result established by it. It retains\r\nthe unresolved difficulty of RH. The reduction follows the analytic-continuation\r\nstep in Titchmarsh and Heath-Brown, *The Theory of the Riemann Zeta-function*,\r\nsecond edition, Section 14.25, Theorems 14.25(A)--(B), pp. 369--370.\r\n\r\nOn the half-plane of absolute convergence, the Dirichlet-convolution identity\r\nfor the Moebius function gives\r\n\r\n$$\r\n\\zeta(s)F(s)=1\\qquad (\\operatorname{Re}s>1).\r\n$$\r\n\r\nTo extend this identity without treating the pole of zeta as a holomorphic\r\npoint, write $\\Lambda_0$ for Mathlib's entire pole-subtracted completed zeta\r\nfunction and define\r\n\r\n$$\r\nR(s)=\\bigl(s(1-s)\\Lambda_0(s)-1\\bigr)\\Gamma_{\\mathbb R}(s)^{-1}.\r\n$$\r\n\r\nThe reciprocal gamma factor and $\\Lambda_0$ are entire, so $R$ is entire.\r\nThe defining relation for completed zeta gives\r\n\r\n$$\r\nR(s)=s(1-s)\\zeta(s)\\qquad (s\\notin\\{0,1\\}).\r\n$$\r\n\r\nThus the two holomorphic functions below agree near $s=2$, and the identity\r\ntheorem on the connected half-plane $H$ gives\r\n\r\n$$\r\nR(s)F(s)=s(1-s)\\qquad (s\\in H).\r\n$$\r\n\r\nIf a point of $H$ other than $1$ were a zeta zero, the left side would vanish,\r\nwhile the right side would not. Therefore zeta has no zeros in $H$ away from\r\nits pole.\r\n\r\nIt remains to account for the whole plane and the trivial zeros. At a\r\nnontrivial zero, the argument is nonzero because $\\zeta(0)=-1/2$, and its real\r\ngamma factor is nonzero because its only zeros in Lean's totalized definition\r\nare the nonpositive even integers. The completed functional equation\r\n\r\n$$\r\n\\Lambda(1-s)=\\Lambda(s)\r\n$$\r\n\r\ntherefore implies that $1-s$ is also a zeta zero. Mathlib's unconditional\r\nnonvanishing theorem on $\\operatorname{Re}s\\ge1$, applied to both the original\r\nzero and its reflection, places every nontrivial zero in the open critical\r\nstrip. If its real part is greater than $1/2$, the continuation argument rules\r\nit out directly. If its real part is less than $1/2$, the reflected zero is\r\nruled out. The remaining possibility is equality.\r\n\r\nAll continuation, zero-location, and reflection arguments in this submission\r\nare proved in Lean. Only the imported existence assertion remains open. The\r\nseries is used in `LSeries` only for real part greater than one; this sketch\r\ndoes not assume absolute summability in the critical strip.\r\n",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

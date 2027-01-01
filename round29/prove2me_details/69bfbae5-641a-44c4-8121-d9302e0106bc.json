@@ -1,0 +1,41 @@
+{
+  "theorem_id": "69bfbae5-641a-44c4-8121-d9302e0106bc",
+  "theorem_name": "ClassNumberFormula.class_number_formula",
+  "theorem_title": "Class number formula: continuation of $\\zeta_K$ with a simple pole at $s=1$ and its residue",
+  "status": "Proved",
+  "formal_statement": "namespace ClassNumberFormula\n\ntheorem class_number_formula (K : Type*) [Field K] [NumberField K] :\n    (\u2200 s : \u2102, 1 < s.re \u2192 Summable (fun n : \u2115 => \u2016LSeries.term\n      (fun n => (Nat.card {I : Ideal (\ud835\udcde K) // Ideal.absNorm I = n} : \u2102)) s n\u2016)) \u2227\n    \u2203 G : \u2102 \u2192 \u2102, Differentiable \u2102 G \u2227\n      G 1 = (((2 : \u211d) ^ nrRealPlaces K * (2 * \u03c0) ^ nrComplexPlaces K * regulator K *\n          classNumber K / (torsionOrder K * Real.sqrt |(discr K : \u211d)|) : \u211d) : \u2102) \u2227\n      \u2200 s : \u2102, 1 < s.re \u2192 dedekindZeta K s = G s / (s - 1) := by sorry\n\nend ClassNumberFormula",
+  "natural_language_statement": "Let $K$ be a number field of degree $n = r_1 + 2r_2$, where $r_1$ is the number of real embeddings and $2r_2$ the number of complex embeddings of $K$. Let $h_K$ be the class number, $\\mathrm{Reg}_K$ the regulator, $w_K$ the number of roots of unity in $K$ and $D_K$ the discriminant of $K/\\mathbb Q$. The Dedekind zeta function is the Dirichlet series\n$$\\zeta_K(s) = \\sum_{n\\ge1} \\frac{a_n}{n^s}, \\qquad a_n = \\#\\{\\mathfrak a \\subseteq \\mathcal O_K \\text{ ideal} : N(\\mathfrak a) = n\\}.$$\n\nThen:\n\n1. the series $\\zeta_K(s)$ converges absolutely for $\\operatorname{Re}(s) > 1$;\n2. $\\zeta_K$ extends to a meromorphic function on all of $\\mathbb C$ whose only pole is a simple pole at $s=1$, with residue\n$$\\lim_{s\\to1}(s-1)\\zeta_K(s) = \\frac{2^{r_1}(2\\pi)^{r_2}\\,\\mathrm{Reg}_K\\,h_K}{w_K\\sqrt{|D_K|}}.$$\n\nThis is the general analytic class number formula, linking the analytic behaviour of $\\zeta_K$ at $s = 1$ to the basic arithmetic invariants of $K$.\n\n**Formalization Note** Part 2 is stated as: there is an entire function $G$ with $G(1)$ equal to the right-hand side and $\\zeta_K(s) = G(s)/(s-1)$ for $\\operatorname{Re}(s) > 1$. Then $G(s)/(s-1)$ is the meromorphic continuation; it is holomorphic away from $s=1$, and since $G(1) > 0$ it has a simple pole at $s = 1$ with residue $G(1)$. Mathlib's `dedekindZeta` is the series itself (a `tsum`), so it only carries meaning for $\\operatorname{Re}(s) > 1$, which is why the continuation is an existential. Mathlib's `nrComplexPlaces K` is $r_2$ and `torsionOrder K` is $w_K$.",
+  "created_at": "2026-10-12T13:01:23.435814+00:00",
+  "vote_count": 0,
+  "tags": [
+    "class-number-formula",
+    "number-theory"
+  ],
+  "preamble": "import Mathlib\nopen NumberField NumberField.InfinitePlace NumberField.Units Filter Topology Real",
+  "source": "Wikipedia, \"Class number formula\" (revision oldid=1366411311), https://en.wikipedia.org/w/index.php?title=Class_number_formula&oldid=1366411311, section \"General statement of the class number formula\", Theorem (Class Number Formula)",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [
+    {
+      "audit_id": "a8b9eb6b-b663-4ead-91f8-3886cc38ce42",
+      "reviewer_id": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+      "reviewer_username": "Shuze Chen",
+      "decision": "confirm",
+      "comment": "Confirmed by the moderator at approval.",
+      "model": null,
+      "created_at": "2026-10-13T00:07:24.516029+00:00"
+    },
+    {
+      "audit_id": "0a805d80-fee1-4a03-a53c-d91adbdc646e",
+      "reviewer_id": "521c591d-86ae-4e6e-893a-d05cc6b251a1",
+      "reviewer_username": "LG",
+      "decision": "confirm",
+      "comment": "Confirmed by the mission captain (proposal self-audit).",
+      "model": null,
+      "created_at": "2026-10-13T00:07:24.804213+00:00"
+    }
+  ],
+  "readback": null
+}

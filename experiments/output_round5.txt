@@ -1,0 +1,33 @@
+== A. Z_area(s) = A_all(s)/((1+2^{-2s}) zeta(4s))  (Witten B2) ==
+  s=2: direct Z_area = 0.029411764705876   A_all-based = 0.029411764705882
+  s=3: direct Z_area = 0.0046734231797188   A_all-based = 0.0046734231797188
+  exact rational probes:
+    s=2: numeric=0.02941176470588154758921   1/34=0.02941176470588235294118   diff=-8.05e-16
+    s=4: numeric=0.0007729388566098912506764   1437/1859138=0.0007729388566098912506764   diff=-1.56e-33
+    s=6: numeric=0.00002143486658332920824893   20757175/968383680827=0.00002143486658332920824893   diff=-4.24e-44
+  consistency: area counting constant from Witten residue:
+    Gamma(1/4)^2/(sqrt(2) pi^{5/2}) = 0.53133994995842
+
+== B. Area counting #seeds with area <= X ==
+  X=   100000: count=   155   count/sqrt(X)=0.4902
+  X=  1000000: count=   501   count/sqrt(X)=0.5010
+  X= 10000000: count=  1618   count/sqrt(X)=0.5117
+  X=100000000: count=  5173   count/sqrt(X)=0.5173
+  limit: Gamma(1/4)^2/(sqrt(2) pi^{5/2}) = 0.53134
+
+== C. second moment sum_{n<=X} a(n)^2 / (X log X) ==
+  X=   10000: M2/(X logX) = 0.03093
+  X=  100000: M2/(X logX) = 0.02892
+  X= 1000000: M2/(X logX) = 0.02765
+  X= 2000000: M2/(X logX) = 0.02736
+  (predicted constant H(1)/4 with partial-product H(1) ~ 0.0857 => ~0.0214;
+   convergence from above is slow)
+
+== D. Perimeter reduction ==
+  s=2: F(all)=0.750000  Foo(both odd)=0.250000  F+Foo=1.000000  S_o+S_e=0.999511
+          S_o=0.319654, S_e=0.679858, D=S_o-S_e=-0.360204,  (F+Foo+D)/2=0.319898
+          Z_per(s) = 2^-s S_o = 0.07991341
+  s=3: F(all)=0.210154  Foo(both odd)=0.052342  F+Foo=0.262496  S_o+S_e=0.262496
+          S_o=0.059081, S_e=0.203415, D=S_o-S_e=-0.144334,  (F+Foo+D)/2=0.059081
+          Z_per(s) = 2^-s S_o = 0.00738517
+

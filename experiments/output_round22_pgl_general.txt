@@ -1,0 +1,191 @@
+==============================================================================
+ROUND 22: GENERAL BRUHAT--TITS HEIGHT ZETAS (A,B,C,D,G2)
+==============================================================================
+
+[1] A_{d-1}, minuscule omega_1: face formula -> closed F_d(w)
+    A_1 omega_1: D=2 p=[1] H=[1] sigma=2  matches (q-1)F_d: True
+      omega_1: D=2 matches omega_1: True
+    A_2 omega_1: D=3 p=[2, 1] H=[2, 2] sigma=3  matches (q-1)F_d: True
+      omega_2: D=3 matches omega_1: True
+    A_3 omega_1: D=4 p=[3, 2, 1] H=[3, 4, 3] sigma=4  matches (q-1)F_d: True
+      omega_3: D=4 matches omega_1: True
+    A_4 omega_1: D=5 p=[4, 3, 2, 1] H=[4, 6, 6, 4] sigma=5  matches (q-1)F_d: True
+      omega_4: D=5 matches omega_1: True
+    A_5 omega_1: D=6 p=[5, 4, 3, 2, 1] H=[5, 8, 9, 8, 5] sigma=6  matches (q-1)F_d: True
+      omega_5: D=6 matches omega_1: True
+
+    Parabolic-type / non-minuscule A-case (A_3 = PGL_4):
+      omega_1: D=4 p=[3, 2, 1] H=[3, 4, 3] sigma=4
+        F = (w + 1)*(w**2 + 1)/((q - 1)**3*(q + 1)**2*(q - w)*(q**2 + 1)*(q**2 - w)*(q**3 - w)*(q**2 + q + 1))
+      omega_2: D=2 p=[1, 2, 1] H=[3, 4, 3] sigma=4
+        F = (w + 1)*(q**2*w + q**2 + 2*q*w + w**2 + w)/((q - 1)**3*(q + 1)**2*(q**2 + 1)*(q**2 - w)*(q**3 - w)**2*(q**2 + q + 1))
+
+[2] OTHER ROOT SYSTEMS: B_2/C_2, D_4, B_3, C_3, G_2
+
+  C2 omega_1: D=2 p=[2, 1] H=[3, 4] sigma=3
+    num = q**3*w**2 + q**3 + q**2*w**2 + q**2*w + q*w**2 + q*w + w**3 + w
+    den = (q - 1)**2*(q + 1)**2*(q**2 + 1)*(q**3 - w**2)*(q**4 - w)
+
+  C2 omega_2: D=1 p=[1, 1] H=[3, 4] sigma=3
+    num = q**3*w + q**3 + 2*q**2*w + 2*q*w + w**2 + w
+    den = (q - 1)**2*(q + 1)**2*(q**2 + 1)*(q**3 - w)*(q**4 - w)
+
+  G2 omega_1: D=1 p=[2, 1] H=[6, 10] sigma=3
+    num = q**10 + q**9*w**2 + q**8*w**2 + q**7*w**2 + q**6*w**2 + q**5*w**2 + q**5*w + q**4*w + q**3*w + q**2*w + q*w + w**3
+    den = (q - 1)**2*(q + 1)**2*(q**3 - w)*(q**3 + w)*(q**10 - w)*(q**2 - q + 1)*(q**2 + q + 1)
+
+  G2 omega_2: D=1 p=[3, 2] H=[6, 10] sigma=2
+    num = q**10 + q**9*w**3 + q**8*w**3 + q**7*w**3 + q**6*w**3 + q**5*w**3 + q**5*w**2 + q**4*w**2 + q**3*w**2 + q**2*w**2 + q*w**2 + w**5
+    den = (q - 1)**2*(q + 1)**2*(q**2 - w)*(q**5 - w)*(q**5 + w)*(q**2 - q + 1)*(q**2 + q + 1)*(q**4 + q**2*w + w**2)
+
+  D4 omega_1: D=2 p=[2, 2, 1, 1] H=[6, 10, 6, 6] sigma=6
+    num = (q**3 + w)*(w + 1)*(q**5*w + q**5 + 2*q**4*w + 2*q**3*w + 2*q**2*w + 2*q*w + w**2 + w)
+    den = (q - 1)**4*(q + 1)**4*(q**2 + 1)**2*(q**3 - w)*(q**5 - w)*(q**6 - w)**2*(q**2 - q + 1)*(q**2 + q + 1)
+
+  B3 omega_3: D=2 p=[1, 2, 3] H=[6, 10, 6] sigma=4
+    num = q**8*w**3 + q**8 + q**7*w**3 + q**7*w + q**6*w**3 + q**6*w + 2*q**5*w**3 + q**5*w**2 + q**5*w + q**4*w**4 + q**4*w**3 + q**4*w**2 + q**4*w + q**3*w**4 + q**3*w**3 + 2*q**3*w**2 + q**2*w**4 + q**2*w**2 + q*w**4 + q*w**2 + w**5 + w**2
+    den = (q - 1)**3*(q + 1)**3*(q**2 + 1)*(q**2 - w)*(q**5 - w)*(q**6 - w)*(q**2 - q + 1)*(q**2 + q + 1)*(q**4 + q**2*w + w**2)
+
+  C3 omega_1: D=2 p=[2, 2, 1] H=[5, 8, 9] sigma=5
+    num = q**13*w**2 + q**13 + 2*q**12*w**2 + 2*q**11*w**2 + 3*q**10*w**2 + q**10*w + 3*q**9*w**2 + q**9*w + q**8*w**4 + 2*q**8*w**2 + q**8*w + q**7*w**4 + q**7*w**3 + 2*q**7*w**2 + 2*q**7*w + 2*q**6*w**4 + 2*q**6*w**3 + q**6*w**2 + q**6*w + q**5*w**4 + 2*q**5*w**3 + q**5*w + q**4*w**4 + 3*q**4*w**3 + q**3*w**4 + 3*q**3*w**3 + 2*q**2*w**3 + 2*q*w**3 + w**5 + w**3
+    den = (q - 1)**3*(q + 1)**3*(q**2 + 1)*(q**4 - w)*(q**4 + w)*(q**5 - w**2)*(q**9 - w)*(q**2 - q + 1)*(q**2 + q + 1)
+
+[3] DIRECT VERTEX-SUM CHECK OF MASS FORMULA AND FACE RATIONAL FUNCTION
+    A2 w1 q=2 w=0.5: rational=0.015873015873016 direct=0.015873012452253 diff=3.421e-9
+    A3 w2 q=2 w=0.5: rational=0.00021164021164021 direct=0.00021164021104889 diff=5.913e-13
+    C2 w1 q=2 w=0.5: rational=0.0027980113307897 direct=0.0027980113307468 diff=4.29e-14
+    G2 w1 q=2 w=0.5: rational=0.0001056711019641 direct=0.0001056711019641 diff=2.839e-22
+    B2 w1 q=2 w=0.5: rational=0.003584229390681 direct=0.0035842293849828 diff=5.698e-12
+
+[4] PGL_d COEFFICIENTS A_d(N), MASS AND VERTEX COUNTS (q=2,3)
+    d=2, q=2:
+      N=0: count=    1  mass_direct=  0.166666666667  A_rat=1.666666666667e-01  diff=0.0e+00
+      N=1: count=    1  mass_direct=            0.25  A_rat=2.500000000000e-01  diff=0.0e+00
+      N=2: count=    1  mass_direct=           0.125  A_rat=1.250000000000e-01  diff=0.0e+00
+      N=3: count=    1  mass_direct=          0.0625  A_rat=6.250000000000e-02  diff=0.0e+00
+      N=4: count=    1  mass_direct=         0.03125  A_rat=3.125000000000e-02  diff=0.0e+00
+      N=5: count=    1  mass_direct=        0.015625  A_rat=1.562500000000e-02  diff=0.0e+00
+      A_d(0)=1/6 = 1/|GL_d(q)|? True
+      Catalog GL volume d/(P_d P_(d-1)) = 2/3 = 0.666666666667; PGL norm (q-1)* = 0.666666666667
+    d=3, q=2:
+      N=0: count=    1  mass_direct=0.00595238095238  A_rat=5.952380952381e-03  diff=0.0e+00
+      N=1: count=    1  mass_direct= 0.0104166666667  A_rat=1.041666666667e-02  diff=0.0e+00
+      N=2: count=    2  mass_direct= 0.0130208333333  A_rat=1.302083333333e-02  diff=1.7e-18
+      N=3: count=    2  mass_direct=0.00846354166667  A_rat=8.463541666667e-03  diff=0.0e+00
+      N=4: count=    3  mass_direct=0.00472005208333  A_rat=4.720052083333e-03  diff=0.0e+00
+      N=5: count=    3  mass_direct=0.00248209635417  A_rat=2.482096354167e-03  diff=0.0e+00
+      A_d(0)=1/168 = 1/|GL_d(q)|? True
+      Catalog GL volume d/(P_d P_(d-1)) = 1/21 = 0.047619047619; PGL norm (q-1)* = 0.047619047619
+    d=4, q=2:
+      N=0: count=    1  mass_direct=4.96031746032e-5  A_rat=4.960317460317e-05  diff=0.0e+00
+      N=1: count=    1  mass_direct= 9.3005952381e-5  A_rat=9.300595238095e-05  diff=0.0e+00
+      N=2: count=    2  mass_direct=0.000120132688492  A_rat=1.201326884921e-04  diff=0.0e+00
+      N=3: count=    3  mass_direct=0.000135149274554  A_rat=1.351492745536e-04  diff=2.7e-20
+      N=4: count=    4  mass_direct=9.34298076327e-5  A_rat=9.342980763269e-05  diff=0.0e+00
+      N=5: count=    5  mass_direct=5.40642511277e-5  A_rat=5.406425112770e-05  diff=0.0e+00
+      A_d(0)=1/20160 = 1/|GL_d(q)|? True
+      Catalog GL volume d/(P_d P_(d-1)) = 4/6615 = 0.000604686319; PGL norm (q-1)* = 0.000604686319
+
+    PGL vs GL normalisation at q=3 (factor q-1=2):
+      d=2: GL mass d/(P_d P_(d-1))=1/16=0.0625000000; PGL mass (q-1)*=0.1250000000; difference factor 2
+      d=3: GL mass d/(P_d P_(d-1))=3/6656=0.0004507212; PGL mass (q-1)*=0.0009014423; difference factor 2
+
+    GL_d/SL_d congruence components (q=2,d=3):
+      heightExp<=8 counts by sum(lambda) mod 3: {0: 7, 1: 10, 2: 8}
+      masses by component: {0: '0.01568748837', 1: '0.01582654317', 2: '0.01578013102'}
+
+[5] POLES, RESIDUES, EXACT CUSP TAIL (A-case + C2/G2)
+  (a) PGL_d exact tail vs coefficient tail, log-average and liminf/limsup:
+      d=2 q=2: max_tail_err=6.68e-52 A=0.5 liminf/limsup=0.5/1.0 -Res/d=0.7213475204
+      d=2 q=3: max_tail_err=1.67e-52 A=0.04166666667 liminf/limsup=0.041666667/0.125 -Res/d=0.07585326889
+      d=3 q=2: max_tail_err=4.18e-53 A=0.08333333333 liminf/limsup=0.083333333/0.16666667 -Res/d=0.1202245867
+      d=3 q=3: max_tail_err=3.26e-54 A=0.0008680555556 liminf/limsup=0.00086805556/0.0026041667 -Res/d=0.001580276435
+      d=4 q=2: max_tail_err=6.53e-55 A=0.001984126984 liminf/limsup=0.001984127/0.003968254 -Res/d=0.00286249016
+      d=4 q=3: max_tail_err=3.82e-57 A=1.391114672e-6 liminf/limsup=1.3911147e-6/4.173344e-6 -Res/d=2.532494287e-6
+
+  (b) General partial-fraction tail identity (verified on C2 and G2 rational functions):
+    C2 w2 q=2: poles=8.0.. max_tail_vs_enum=9.45e-26
+      real pole alpha=8.0 -> s=3.0, Res=-0.1202245867, -Res/sigma=0.04007486225
+      real pole alpha=16.0 -> s=4.0, Res=0.1502807334, -Res/sigma=-0.05009357781
+    C2 w2 q=3: poles=27.0.. max_tail_vs_enum=5.12e-41
+      real pole alpha=27.0 -> s=3.0, Res=-0.002107035247, -Res/sigma=0.0007023450823
+      real pole alpha=81.0 -> s=4.0, Res=0.003511725411, -Res/sigma=-0.001170575137
+    C2 w1 q=2: poles=-2.82843.. max_tail_vs_enum=9.45e-26
+      real pole alpha=-2.8284271 -> s=(3.0 + 9.0647203j), Res=-0.016510944, -Res/sigma=0.005503648
+      real pole alpha=2.8284271 -> s=3.0, Res=-0.04941866808, -Res/sigma=0.01647288936
+      real pole alpha=16.0 -> s=8.0, Res=0.1260419055, -Res/sigma=-0.04201396848
+    C2 w1 q=3: poles=-5.19615.. max_tail_vs_enum=5.12e-41
+      real pole alpha=-5.1961524 -> s=(3.0 + 5.7192017j), Res=-0.0005329875414, -Res/sigma=0.0001776625138
+      real pole alpha=5.1961524 -> s=3.0, Res=-0.0008949206424, -Res/sigma=0.0002983068808
+      real pole alpha=81.0 -> s=8.0, Res=0.004237288513, -Res/sigma=-0.001412429504
+
+  (c) Leading pole / periodic tail for C2 omega2 (D=1, sigma=3):
+      q=2: pole alpha=8.0, contribution C/(alpha-1)=0.0119047619
+      q=2: pole alpha=16.0, contribution C/(alpha-1)=-0.006944444444
+      exact tail: M(T)=sum_{alpha=C2-poles} C_alpha alpha^{-floor(log_q T)}/(alpha-1);
+      leading q^3 pole gives T^-3 * periodic(q^{{log_q T}},(-1)^{floor(log_q T)}) (T=1.7 check).
+
+  (d) Rightmost poles/residues of general root-system examples (q=2):
+      C2 w1: |w|_min=2.82843 (sigma=3, D=2)
+        pole alpha=-2.828427 m=1 s=(3.0 + 9.06472j) Res=-0.016510944 -Res/sigma=0.005503648
+        pole alpha=2.828427 m=1 s=3.0 Res=-0.0494186681 -Res/sigma=0.0164728894
+      C2 w2: |w|_min=8.0 (sigma=3, D=1)
+        pole alpha=8.0 m=1 s=3.0 Res=-0.120224587 -Res/sigma=0.0400748622
+      G2 w1: |w|_min=8.0 (sigma=3, D=1)
+        pole alpha=-8.0 m=1 s=(3.0 + 4.53236j) Res=-0.00366964582 -Res/sigma=0.00122321527
+        pole alpha=8.0 m=1 s=3.0 Res=-0.0038457668 -Res/sigma=0.00128192227
+      G2 w2: |w|_min=4.0 (sigma=2, D=1)
+        pole alpha=4.0 m=1 s=2.0 Res=-0.00262394931 -Res/sigma=0.00131197466
+        pole alpha=(-2.0 - 3.464102j) m=1 s=(2.0 - 3.021573j) Res=(-0.00244508667 - 0.000100088965j) -Res/sigma=(0.00122254334 + 5.00444827e-5j)
+        pole alpha=(-2.0 + 3.464102j) m=1 s=(2.0 + 3.021573j) Res=(-0.00244508667 + 0.000100088965j) -Res/sigma=(0.00122254334 - 5.00444827e-5j)
+      D4 w1: root grouping skipped (NoConvergence); see symbolic denominator
+      B3 w3: |w|_min=4.0 (sigma=4, D=2)
+        pole alpha=4.0 m=1 s=4.0 Res=-0.000143124508 -Res/sigma=3.5781127e-5
+        pole alpha=(-2.0 + 3.464102j) m=1 s=(4.0 + 6.043147j) Res=(-6.56050169e-5 - 2.35099081e-5j) -Res/sigma=(1.64012542e-5 + 5.87747702e-6j)
+        pole alpha=(-2.0 - 3.464102j) m=1 s=(4.0 - 6.043147j) Res=(-6.56050169e-5 + 2.35099081e-5j) -Res/sigma=(1.64012542e-5 - 5.87747702e-6j)
+      C3 w1: |w|_min=5.65685 (sigma=5, D=2)
+        pole alpha=-5.656854 m=1 s=(5.0 + 9.06472j) Res=-0.000182133352 -Res/sigma=3.64266703e-5
+        pole alpha=5.656854 m=1 s=5.0 Res=-0.000211786672 -Res/sigma=4.23573343e-5
+
+[6] PRIMITIVE ZETA Z_prim=Z/zeta(sigma*s): NON-CANCELLATION TESTS
+  (a) PGL/A-minuscule (proved structural): Z_d(rho/d) nonzero for zeta zeros
+      d=2 q=2: |Z_adj(rho_j/d)| j=1..3 = 0.0814406, 0.0583777, 0.150354
+      d=2 q=3: |Z_adj(rho_j/d)| j=1..3 = 0.0251361, 0.125179, 0.120071
+      d=3 q=2: |Z_adj(rho_j/d)| j=1..3 = 0.0147878, 0.00467056, 0.00135206
+      d=3 q=3: |Z_adj(rho_j/d)| j=1..3 = 0.000116661, 8.96901e-5, 0.000124623
+      d=4 q=2: |Z_adj(rho_j/d)| j=1..3 = 0.0003396, 0.000176375, 0.000108126
+      d=4 q=3: |Z_adj(rho_j/d)| j=1..3 = 2.21239e-7, 3.41868e-8, 2.99344e-8
+
+  (b) Other root systems: value at first scaled zeta zero and root-annulus criterion
+      C2 w1 (sigma=3,D=2, annulus upper=1.1225): roots in annulus=0, |Z(rho_j/sigma)|=0.0013521, 0.0018445, 0.0027015
+      C2 w2 (sigma=3,D=1, annulus upper=1.2599): roots in annulus=0, |Z(rho_j/sigma)|=0.0020524, 0.0045588, 0.006691
+      G2 w1 (sigma=3,D=1, annulus upper=1.2599): roots in annulus=2, |Z(rho_j/sigma)|=0.00017968, 3.6065e-5, 0.00016853
+      G2 w2 (sigma=2,D=1, annulus upper=1.4142): roots in annulus=3, |Z(rho_j/sigma)|=0.0001099, 5.742e-5, 0.00019845
+      D4 w1 (sigma=6,D=2, annulus upper=1.0595): roots in annulus=0, |Z(rho_j/sigma)|=5.0128e-8, 3.7105e-8, 2.9686e-8
+      B3 w3 (sigma=4,D=2, annulus upper=1.0905): roots in annulus=0, |Z(rho_j/sigma)|=6.5748e-7, 1.6106e-6, 1.9125e-6
+      C3 w1 (sigma=5,D=2, annulus upper=1.0718): roots in annulus=0, |Z(rho_j/sigma)|=2.2614e-6, 1.6039e-6, 1.5404e-6
+
+  (c) G2 numerator root argument vs scaled-zero w arguments (q=2):
+      G2 w1: sigma=3, roots= [('-991.939', '991.939'), ('(-0.0307316 + 1.01557j)', '1.01603'), ('(-0.0307316 - 1.01557j)', '1.01603')]
+        rho/sigma w arg=-3.0174 |w|=1.12246
+        rho/sigma w arg=-1.4261 |w|=1.12246
+      G2 w2: sigma=2, roots= [('-1.03152', '1.03152'), ('(0.485032 - 0.874901j)', '1.00035'), ('(0.485032 + 0.874901j)', '1.00035'), ('(0.0307296 - 31.4961j)', '31.4961'), ('(0.0307296 + 31.4961j)', '31.4961')]
+        rho/sigma w arg=-1.3845 |w|=1.18921
+        rho/sigma w arg=1.0025 |w|=1.18921
+
+[7] RECIPROCAL-ZERO-HARMONICS GENERAL SIGMA PAIR/WINDOW
+      sigma=3/2: pair identity error=1.044e-53
+      sigma=4/3: pair identity error=1.044e-53
+      sigma=3: pair identity error=2.088e-53
+      sigma=4: pair identity error=0.0
+      sigma=6: pair identity error=4.176e-53
+
+[8] SELBERG/MAASS SCATTERING COMPARISON
+    compact surface Selberg zeta: formal-papers proves entire continuation, simple zero at 1 (no cusps => no cusp tail).
+    noncompact PSL2Z Mayer/scattering: Z_S'(1)=4.258578701325428, Res_(1/2)Z_S=-1.88760427334141, R1=0.3862636297730653
+    PGL exact log-average = -Res_sigma/sigma; Maass main coeff = d*Res_(1/d)Q_d = R1 (d-independent).
+    difference: PGL pole lattice arithmetic (rational F), Maass poles 1/2±i r_j irregular (almost-periodic, not periodic).
+
+==============================================================================
+SUMMARY: general face theorem + A/C2/G2/D4 formulas, tails, non-cancellation
+==============================================================================

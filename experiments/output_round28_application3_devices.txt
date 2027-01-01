@@ -1,0 +1,226 @@
+==============================================================================
+GEOMETRY AUDIT: Lambda_AC from Möbius IFS g_C=u/(1+2u), g_A=1/(2-u)
+==============================================================================
+g_B(u)=1/(2+u) maps [0,1] to [1/3,1/2] (deleted Branch-B gap).
+Fixed points: g_C(0)=0, g_C'(0)=1; g_A(1)=1, g_A'(1)=1 (parabolic).
+Images: g_C([0,1])=[0,1/3]; g_A([0,1])=[1/2,1]; gap=[1/3,1/2].
+Asymmetry: |g_C'(0)|=1, |g_C'(1)|=1/9; |g_A'(1)|=1, |g_A'(0)|=1/4.
+True delta_AC = 0.8289509287 +/- 2e-9 (Round 26/27), NOT 0.703.
+Round 25 bracket [0.80,0.86]; Lean rigorous upper bound only <=49/50.
+
+--- Lambda_AC generation N=0: 1 H bands, 0 L gaps, 1 layers ---
+endpoints: 0, 1
+layers (M, fraction, cumulative interval):
+  H        1  [     0,      1]
+  total H fraction=1 (1.000000), L fraction=0 (0.000000)
+
+--- Lambda_AC generation N=1: 2 H bands, 1 L gaps, 3 layers ---
+endpoints: 0, 1/3, 1/2, 1
+layers (M, fraction, cumulative interval):
+  H      1/3  [     0,    1/3]
+  L      1/6  [   1/3,    1/2]
+  H      1/2  [   1/2,      1]
+  total H fraction=5/6 (0.833333), L fraction=1/6 (0.166667)
+
+--- Lambda_AC generation N=2: 4 H bands, 3 L gaps, 7 layers ---
+endpoints: 0, 1/5, 1/4, 1/3, 1/2, 3/5, 2/3, 1
+layers (M, fraction, cumulative interval):
+  H      1/5  [     0,    1/5]
+  L     1/20  [   1/5,    1/4]
+  H     1/12  [   1/4,    1/3]
+  L      1/6  [   1/3,    1/2]
+  H     1/10  [   1/2,    3/5]
+  L     1/15  [   3/5,    2/3]
+  H      1/3  [   2/3,      1]
+  total H fraction=43/60 (0.716667), L fraction=17/60 (0.283333)
+
+--- Lambda_AC generation N=3: 8 H bands, 7 L gaps, 15 layers ---
+endpoints: 0, 1/7, 1/6, 1/5, 1/4, 3/11, 2/7, 1/3, 1/2, 5/9, 4/7, 3/5, 2/3, 5/7, 3/4, 1
+layers (M, fraction, cumulative interval):
+  H      1/7  [     0,    1/7]
+  L     1/42  [   1/7,    1/6]
+  H     1/30  [   1/6,    1/5]
+  L     1/20  [   1/5,    1/4]
+  H     1/44  [   1/4,   3/11]
+  L     1/77  [  3/11,    2/7]
+  H     1/21  [   2/7,    1/3]
+  L      1/6  [   1/3,    1/2]
+  H     1/18  [   1/2,    5/9]
+  L     1/63  [   5/9,    4/7]
+  H     1/35  [   4/7,    3/5]
+  L     1/15  [   3/5,    2/3]
+  H     1/21  [   2/3,    5/7]
+  L     1/28  [   5/7,    3/4]
+  H      1/4  [   3/4,      1]
+  total H fraction=311/495 (0.628283), L fraction=184/495 (0.371717)
+
+--- symmetric middle-third Cantor N=2 (control) ---
+endpoints: 0, 1/9, 2/9, 1/3, 2/3, 7/9, 8/9, 1
+layers: [('H', '1/9'), ('L', '1/9'), ('H', '1/9'), ('L', '1/3'), ('H', '1/9'), ('L', '1/9'), ('H', '1/9')]
+
+N=1: B-gap [1/3,1/2] as single layer: [(1, 'L', Fraction(1, 6))] (0-based index)
+N=2: B-gap [1/3,1/2] as single layer: [(3, 'L', Fraction(1, 6))] (0-based index)
+N=3: B-gap [1/3,1/2] as single layer: [(7, 'L', Fraction(1, 6))] (0-based index)
+
+N=2 ordered thicknesses: ['1/5', '1/20', '1/12', '1/6', '1/10', '1/15', '1/3']
+N=2 thickness sum: 1
+N=2 * 30 cm: [6.0, 1.5, 2.5, 5.0, 3.0, 2.0, 10.0] cm; sum= 30.0
+
+==============================================================================
+TMM BENCHMARK
+==============================================================================
+Optical: n_H=3.48 (Si), n_L=1.45 (SiO2), zeta=1/n, air reference zeta0=1.
+Acoustic: A_L/A_H=4 -> Z_H/Z_L=4; normalized Z_H=1, Z_L=0.25, leads Z0=Z_H=1.
+Common normalized range x=L/lambda0 or x=fL/c: [0.1,5.0], 120001 points.
+Acoustic 30 cm range: f=[200,6000] Hz -> x=[0.174927,5.247813].
+
+------------------------------------------------------------------------------
+CONFIG: optical
+------------------------------------------------------------------------------
+N=1 Lambda_AC       cov01=0.0000 cov05=0.6636 ripVar=2.3820e-02 rip90Var=8.1820e-04 ripple90_pp_dB=0.458 passMean=0.7383 nStop=0 Qneedle=nan xNeedle=nan Tneedle=nan nNeedles=0 phAsymRMS=1.053 maxerrRT=1.11e-15
+N=1 Cantor          cov01=0.0000 cov05=0.5726 ripVar=2.2312e-02 rip90Var=9.5358e-04 ripple90_pp_dB=0.458 passMean=0.8142 nStop=0 Qneedle=nan xNeedle=nan Tneedle=nan nNeedles=0 phAsymRMS=0.000 maxerrRT=1.33e-15
+N=1 Periodic_QW     cov01=0.0000 cov05=0.4305 ripVar=2.6956e-02 rip90Var=9.2382e-04 ripple90_pp_dB=0.458 passMean=0.7373 nStop=0 Qneedle=nan xNeedle=nan Tneedle=nan nNeedles=0 phAsymRMS=0.000 maxerrRT=1.22e-15
+N=1 Periodic_equal  cov01=0.0000 cov05=0.5726 ripVar=2.2312e-02 rip90Var=9.5358e-04 ripple90_pp_dB=0.458 passMean=0.8142 nStop=0 Qneedle=nan xNeedle=nan Tneedle=nan nNeedles=0 phAsymRMS=0.000 maxerrRT=1.33e-15
+N=2 Lambda_AC       cov01=0.0092 cov05=0.7815 ripVar=2.1130e-02 rip90Var=8.5368e-04 ripple90_pp_dB=0.433 passMean=0.7260 nStop=2 Qneedle=nan xNeedle=nan Tneedle=nan nNeedles=0 phAsymRMS=1.280 maxerrRT=1.89e-15
+N=2 Cantor          cov01=0.1366 cov05=0.6045 ripVar=2.2386e-02 rip90Var=9.3353e-04 ripple90_pp_dB=0.458 passMean=0.8307 nStop=3 Qneedle=nan xNeedle=nan Tneedle=nan nNeedles=0 phAsymRMS=0.000 maxerrRT=2.33e-15
+N=2 Periodic_QW     cov01=0.2085 cov05=0.4032 ripVar=2.7175e-02 rip90Var=9.3350e-04 ripple90_pp_dB=0.458 passMean=0.7343 nStop=3 Qneedle=nan xNeedle=nan Tneedle=nan nNeedles=0 phAsymRMS=0.000 maxerrRT=2.11e-15
+N=2 Periodic_equal  cov01=0.1441 cov05=0.5782 ripVar=2.2262e-02 rip90Var=9.8728e-04 ripple90_pp_dB=0.458 passMean=0.8215 nStop=3 Qneedle=3.10 xNeedle=1.0886 Tneedle=1.0000 nNeedles=2 phAsymRMS=0.000 maxerrRT=2.11e-15
+N=3 Lambda_AC       cov01=0.2211 cov05=0.8668 ripVar=2.3207e-02 rip90Var=9.2379e-04 ripple90_pp_dB=0.453 passMean=0.7392 nStop=4 Qneedle=75.86 xNeedle=2.9646 Tneedle=0.4125 nNeedles=2 phAsymRMS=1.294 maxerrRT=4.44e-15
+N=3 Cantor          cov01=0.2949 cov05=0.5611 ripVar=2.0729e-02 rip90Var=9.1872e-04 ripple90_pp_dB=0.458 passMean=0.8489 nStop=4 Qneedle=911.60 xNeedle=2.1217 Tneedle=0.9997 nNeedles=4 phAsymRMS=0.000 maxerrRT=4.11e-15
+N=3 Periodic_QW     cov01=0.2230 cov05=0.3892 ripVar=2.6995e-02 rip90Var=9.2449e-04 ripple90_pp_dB=0.458 passMean=0.7400 nStop=2 Qneedle=nan xNeedle=nan Tneedle=nan nNeedles=0 phAsymRMS=0.000 maxerrRT=6.77e-15
+N=3 Periodic_equal  cov01=0.3097 cov05=0.5542 ripVar=2.2145e-02 rip90Var=9.2293e-04 ripple90_pp_dB=0.458 passMean=0.8216 nStop=3 Qneedle=nan xNeedle=nan Tneedle=nan nNeedles=0 phAsymRMS=0.000 maxerrRT=6.55e-15
+N=4 Lambda_AC       cov01=0.2580 cov05=0.8583 ripVar=2.2868e-02 rip90Var=8.7597e-04 ripple90_pp_dB=0.457 passMean=0.7167 nStop=6 Qneedle=229.57 xNeedle=4.6120 Tneedle=0.7191 nNeedles=6 phAsymRMS=1.410 maxerrRT=1.13e-14
+N=4 Cantor          cov01=0.1314 cov05=0.4701 ripVar=1.8953e-02 rip90Var=9.9310e-04 ripple90_pp_dB=0.458 passMean=0.8542 nStop=3 Qneedle=169.86 xNeedle=2.2333 Tneedle=1.0000 nNeedles=1 phAsymRMS=0.000 maxerrRT=1.17e-14
+N=4 Periodic_QW     cov01=0.4151 cov05=0.5640 ripVar=2.7206e-02 rip90Var=9.2430e-04 ripple90_pp_dB=0.458 passMean=0.7397 nStop=1 Qneedle=nan xNeedle=nan Tneedle=nan nNeedles=0 phAsymRMS=0.000 maxerrRT=2.52e-14
+N=4 Periodic_equal  cov01=0.2752 cov05=0.5116 ripVar=2.1978e-02 rip90Var=9.7993e-04 ripple90_pp_dB=0.458 passMean=0.8322 nStop=1 Qneedle=nan xNeedle=nan Tneedle=nan nNeedles=0 phAsymRMS=0.000 maxerrRT=1.24e-14
+N=5 Lambda_AC       cov01=0.2183 cov05=0.8526 ripVar=2.2455e-02 rip90Var=8.4563e-04 ripple90_pp_dB=0.457 passMean=0.7155 nStop=5 Qneedle=291.34 xNeedle=4.8062 Tneedle=0.4923 nNeedles=5 phAsymRMS=1.394 maxerrRT=1.55e-14
+N=5 Cantor          cov01=0.0355 cov05=0.3913 ripVar=2.0005e-02 rip90Var=8.7688e-04 ripple90_pp_dB=0.458 passMean=0.8610 nStop=1 Qneedle=nan xNeedle=nan Tneedle=nan nNeedles=0 phAsymRMS=0.000 maxerrRT=8.44e-15
+N=5 Periodic_QW     cov01=0.0000 cov05=0.1475 ripVar=2.7062e-02 rip90Var=9.2509e-04 ripple90_pp_dB=0.458 passMean=0.7373 nStop=0 Qneedle=nan xNeedle=nan Tneedle=nan nNeedles=0 phAsymRMS=0.000 maxerrRT=1.38e-14
+N=5 Periodic_equal  cov01=0.0261 cov05=0.4948 ripVar=2.7102e-02 rip90Var=9.1971e-04 ripple90_pp_dB=0.458 passMean=0.7640 nStop=1 Qneedle=nan xNeedle=nan Tneedle=nan nNeedles=0 phAsymRMS=0.000 maxerrRT=8.06e-14
+
+------------------------------------------------------------------------------
+CONFIG: acoustic
+------------------------------------------------------------------------------
+N=1 Lambda_AC       cov01=0.0000 cov05=0.6915 ripVar=2.4901e-02 rip90Var=9.5976e-04 ripple90_pp_dB=0.458 passMean=0.7638 nStop=0 Qneedle=nan xNeedle=nan Tneedle=nan nNeedles=0 phAsymRMS=1.931 maxerrRT=9.99e-16
+N=1 Cantor          cov01=0.0000 cov05=0.6367 ripVar=2.5832e-02 rip90Var=9.1760e-04 ripple90_pp_dB=0.458 passMean=0.7678 nStop=0 Qneedle=nan xNeedle=nan Tneedle=nan nNeedles=0 phAsymRMS=0.000 maxerrRT=1.11e-15
+N=1 Periodic_QW     cov01=0.0000 cov05=0.6367 ripVar=2.5832e-02 rip90Var=9.1760e-04 ripple90_pp_dB=0.458 passMean=0.7678 nStop=0 Qneedle=nan xNeedle=nan Tneedle=nan nNeedles=0 phAsymRMS=0.000 maxerrRT=1.11e-15
+N=2 Lambda_AC       cov01=0.3371 cov05=0.7403 ripVar=2.0455e-02 rip90Var=3.4965e-04 ripple90_pp_dB=0.386 passMean=0.7455 nStop=2 Qneedle=50.54 xNeedle=2.9863 Tneedle=0.9836 nNeedles=1 phAsymRMS=1.717 maxerrRT=2.00e-15
+N=2 Cantor          cov01=0.1865 cov05=0.6553 ripVar=3.0945e-02 rip90Var=6.5720e-04 ripple90_pp_dB=0.457 passMean=0.7972 nStop=1 Qneedle=nan xNeedle=nan Tneedle=nan nNeedles=0 phAsymRMS=0.000 maxerrRT=2.33e-15
+N=2 Periodic_QW     cov01=0.3081 cov05=0.5227 ripVar=2.2016e-02 rip90Var=9.2740e-04 ripple90_pp_dB=0.458 passMean=0.7659 nStop=2 Qneedle=nan xNeedle=nan Tneedle=nan nNeedles=0 phAsymRMS=0.000 maxerrRT=2.22e-15
+N=3 Lambda_AC       cov01=0.1751 cov05=0.7557 ripVar=2.2192e-02 rip90Var=6.8885e-04 ripple90_pp_dB=0.394 passMean=0.7563 nStop=2 Qneedle=80.01 xNeedle=4.7501 Tneedle=0.0280 nNeedles=1 phAsymRMS=1.371 maxerrRT=6.55e-15
+N=3 Cantor          cov01=0.3397 cov05=0.7688 ripVar=2.5457e-02 rip90Var=9.3570e-04 ripple90_pp_dB=0.457 passMean=0.7860 nStop=3 Qneedle=665.32 xNeedle=4.6456 Tneedle=1.0000 nNeedles=2 phAsymRMS=0.000 maxerrRT=1.87e-14
+N=3 Periodic_QW     cov01=0.5692 cov05=0.6609 ripVar=2.1843e-02 rip90Var=9.2623e-04 ripple90_pp_dB=0.457 passMean=0.7620 nStop=1 Qneedle=nan xNeedle=nan Tneedle=nan nNeedles=0 phAsymRMS=0.000 maxerrRT=1.14e-14
+N=4 Lambda_AC       cov01=0.0787 cov05=0.7308 ripVar=2.2378e-02 rip90Var=1.0335e-03 ripple90_pp_dB=0.454 passMean=0.7501 nStop=1 Qneedle=nan xNeedle=nan Tneedle=nan nNeedles=0 phAsymRMS=1.596 maxerrRT=5.77e-15
+N=4 Cantor          cov01=0.1151 cov05=0.5633 ripVar=1.9992e-02 rip90Var=1.0425e-03 ripple90_pp_dB=0.458 passMean=0.7751 nStop=1 Qneedle=nan xNeedle=nan Tneedle=nan nNeedles=0 phAsymRMS=0.000 maxerrRT=5.33e-15
+N=4 Periodic_QW     cov01=0.0898 cov05=0.2718 ripVar=2.2394e-02 rip90Var=9.2704e-04 ripple90_pp_dB=0.458 passMean=0.7650 nStop=1 Qneedle=nan xNeedle=nan Tneedle=nan nNeedles=0 phAsymRMS=0.000 maxerrRT=5.66e-14
+N=5 Lambda_AC       cov01=0.0760 cov05=0.6931 ripVar=1.9422e-02 rip90Var=7.9561e-04 ripple90_pp_dB=0.430 passMean=0.7237 nStop=1 Qneedle=nan xNeedle=nan Tneedle=nan nNeedles=0 phAsymRMS=1.642 maxerrRT=6.00e-15
+N=5 Cantor          cov01=0.0000 cov05=0.5220 ripVar=2.7213e-02 rip90Var=8.0302e-04 ripple90_pp_dB=0.458 passMean=0.8226 nStop=0 Qneedle=nan xNeedle=nan Tneedle=nan nNeedles=0 phAsymRMS=0.000 maxerrRT=8.44e-15
+N=5 Periodic_QW     cov01=0.0000 cov05=0.0000 ripVar=1.9696e-02 rip90Var=9.3056e-04 ripple90_pp_dB=0.458 passMean=0.7740 nStop=0 Qneedle=nan xNeedle=nan Tneedle=nan nNeedles=0 phAsymRMS=0.000 maxerrRT=9.33e-15
+
+------------------------------------------------------------------------------
+CONFIG: acoustic30
+------------------------------------------------------------------------------
+N=1 Lambda_AC       cov01=0.0000 cov05=0.7168 ripVar=2.4637e-02 rip90Var=9.1742e-04 ripple90_pp_dB=0.457 passMean=0.7550 nStop=0 Qneedle=nan xNeedle=nan Tneedle=nan nNeedles=0 phAsymRMS=1.941 maxerrRT=1.11e-15
+N=1 Cantor          cov01=0.0000 cov05=0.6639 ripVar=2.6841e-02 rip90Var=9.1769e-04 ripple90_pp_dB=0.458 passMean=0.7673 nStop=0 Qneedle=nan xNeedle=nan Tneedle=nan nNeedles=0 phAsymRMS=0.000 maxerrRT=1.11e-15
+N=1 Periodic_QW     cov01=0.0000 cov05=0.6639 ripVar=2.6841e-02 rip90Var=9.1769e-04 ripple90_pp_dB=0.458 passMean=0.7673 nStop=0 Qneedle=nan xNeedle=nan Tneedle=nan nNeedles=0 phAsymRMS=0.000 maxerrRT=1.11e-15
+N=2 Lambda_AC       cov01=0.3256 cov05=0.7639 ripVar=2.1075e-02 rip90Var=3.4188e-04 ripple90_pp_dB=0.386 passMean=0.7398 nStop=2 Qneedle=50.53 xNeedle=2.9863 Tneedle=0.9836 nNeedles=1 phAsymRMS=1.752 maxerrRT=1.78e-15
+N=2 Cantor          cov01=0.1801 cov05=0.6329 ripVar=3.0081e-02 rip90Var=6.0919e-04 ripple90_pp_dB=0.458 passMean=0.8289 nStop=1 Qneedle=nan xNeedle=nan Tneedle=nan nNeedles=0 phAsymRMS=0.000 maxerrRT=2.44e-15
+N=2 Periodic_QW     cov01=0.3465 cov05=0.5538 ripVar=2.2645e-02 rip90Var=9.2756e-04 ripple90_pp_dB=0.458 passMean=0.7669 nStop=2 Qneedle=nan xNeedle=nan Tneedle=nan nNeedles=0 phAsymRMS=0.000 maxerrRT=2.22e-15
+N=3 Lambda_AC       cov01=0.2180 cov05=0.7788 ripVar=2.3511e-02 rip90Var=6.8882e-04 ripple90_pp_dB=0.394 passMean=0.7560 nStop=2 Qneedle=79.98 xNeedle=4.7501 Tneedle=0.0280 nNeedles=1 phAsymRMS=1.372 maxerrRT=6.88e-15
+N=3 Cantor          cov01=0.3740 cov05=0.7843 ripVar=2.4417e-02 rip90Var=9.3534e-04 ripple90_pp_dB=0.457 passMean=0.7941 nStop=4 Qneedle=666.01 xNeedle=4.6456 Tneedle=1.0000 nNeedles=3 phAsymRMS=0.000 maxerrRT=1.91e-14
+N=3 Periodic_QW     cov01=0.5986 cov05=0.6872 ripVar=2.2695e-02 rip90Var=9.2683e-04 ripple90_pp_dB=0.458 passMean=0.7641 nStop=1 Qneedle=nan xNeedle=nan Tneedle=nan nNeedles=0 phAsymRMS=0.000 maxerrRT=9.77e-15
+N=4 Lambda_AC       cov01=0.1249 cov05=0.7547 ripVar=2.3391e-02 rip90Var=1.0334e-03 ripple90_pp_dB=0.454 passMean=0.7531 nStop=1 Qneedle=nan xNeedle=nan Tneedle=nan nNeedles=0 phAsymRMS=1.658 maxerrRT=7.77e-15
+N=4 Cantor          cov01=0.1112 cov05=0.5799 ripVar=1.9843e-02 rip90Var=1.0424e-03 ripple90_pp_dB=0.458 passMean=0.7761 nStop=1 Qneedle=nan xNeedle=nan Tneedle=nan nNeedles=0 phAsymRMS=0.000 maxerrRT=6.22e-15
+N=4 Periodic_QW     cov01=0.1356 cov05=0.3114 ripVar=2.2773e-02 rip90Var=9.2718e-04 ripple90_pp_dB=0.458 passMean=0.7661 nStop=1 Qneedle=nan xNeedle=nan Tneedle=nan nNeedles=0 phAsymRMS=0.000 maxerrRT=4.25e-14
+N=5 Lambda_AC       cov01=0.1222 cov05=0.7183 ripVar=1.9999e-02 rip90Var=7.9600e-04 ripple90_pp_dB=0.430 passMean=0.7273 nStop=1 Qneedle=nan xNeedle=nan Tneedle=nan nNeedles=0 phAsymRMS=1.723 maxerrRT=6.33e-15
+N=5 Cantor          cov01=0.0000 cov05=0.5219 ripVar=2.6986e-02 rip90Var=8.1653e-04 ripple90_pp_dB=0.458 passMean=0.8195 nStop=0 Qneedle=nan xNeedle=nan Tneedle=nan nNeedles=0 phAsymRMS=0.000 maxerrRT=7.99e-15
+N=5 Periodic_QW     cov01=0.0000 cov05=0.0000 ripVar=1.9867e-02 rip90Var=9.3033e-04 ripple90_pp_dB=0.458 passMean=0.7768 nStop=0 Qneedle=nan xNeedle=nan Tneedle=nan nNeedles=0 phAsymRMS=0.000 maxerrRT=9.10e-15
+
+==============================================================================
+ENERGY CONSERVATION, MATERIAL ASSIGNMENT, BRANCH-B SWITCH, ACOUSTIC N=2
+==============================================================================
+-- Max |R+T-1| over all N=1..5, all x (both configs) --
+   worst = 1.865e-14
+
+-- N=2 material assignment H<->L (fractal bands high vs low) --
+optical: std (bands=H) cov01=0.0092 ripVar=2.113e-02; swapped cov01=0.0000 ripVar=2.116e-02; max|dT|=0.989
+acoustic: std (bands=H) cov01=0.3371 ripVar=2.046e-02; swapped cov01=0.3789 ripVar=1.791e-02; max|dT|=0.761
+
+-- Branch-B switch: toggle central gap [1/3,1/2] between L and H --
+N=2 optical: switched layer idx=3; max|dT|=0.969 at x=1.0181 (T0=0.0300, T1=0.9987); frac(T1>0.5,T0<0.01)=0.0000; frac(T0>0.5,T1<0.01)=0.0000; max T1/T0=7.19e+01 at x=2.4767; max T0/T1=1.58e+01 at x=3.3435
+N=2 acoustic: switched layer idx=3; max|dT|=0.990 at x=4.2856 (T0=0.0097, T1=1.0000); frac(T1>0.5,T0<0.01)=0.0125; frac(T0>0.5,T1<0.01)=0.0000; max T1/T0=1.06e+02 at x=4.2775; max T0/T1=1.55e+01 at x=4.6756
+N=3 optical: switched layer idx=7; max|dT|=0.936 at x=4.9086 (T0=0.0008, T1=0.9365); frac(T1>0.5,T0<0.01)=0.0074; frac(T0>0.5,T1<0.01)=0.0000; max T1/T0=1.18e+03 at x=4.9084; max T0/T1=4.89e+01 at x=3.5111
+N=3 acoustic: switched layer idx=7; max|dT|=0.804 at x=1.6286 (T0=0.0984, T1=0.9024); frac(T1>0.5,T0<0.01)=0.0000; frac(T0>0.5,T1<0.01)=0.0000; max T1/T0=2.56e+02 at x=4.8706; max T0/T1=5.28e+00 at x=1.0753
+N=4 optical: switched layer idx=15; max|dT|=0.923 at x=0.8549 (T0=0.0755, T1=0.9984); frac(T1>0.5,T0<0.01)=0.0013; frac(T0>0.5,T1<0.01)=0.0035; max T1/T0=8.81e+02 at x=3.9180; max T0/T1=4.33e+02 at x=3.7058
+N=4 acoustic: switched layer idx=15; max|dT|=0.767 at x=1.8787 (T0=0.1995, T1=0.9669); frac(T1>0.5,T0<0.01)=0.0000; frac(T0>0.5,T1<0.01)=0.0000; max T1/T0=1.28e+02 at x=4.7994; max T0/T1=5.67e+00 at x=1.0233
+
+-- B-gap defect-mode quality factor (toggled spectrum, peak T>0.5 inside baseline stopband) --
+  N=2 optical: B-defect best (x,T,Q) = (3.2587, 0.9891, 147.0)
+  N=2 acoustic: B-defect best (x,T,Q) = (4.2857, 1.0, 38.7)
+  N=3 optical: B-defect best (x,T,Q) = (4.9086, 0.9365, 385.9)
+  N=3 acoustic: B-defect best (x,T,Q) = None
+  N=4 optical: B-defect best (x,T,Q) = (3.51, 0.8941, 477.5)
+  N=4 acoustic: B-defect best (x,T,Q) = None
+
+-- Acoustic N=2 30 cm tube: exact dimensions and transmission --
+materials: HLHLHLH
+lengths cm: [6.0, 1.5, 2.5, 5.0, 3.0, 2.0, 10.0] sum= 30.0
+energy max|R+T-1|=1.89e-15
+Stop regions T<0.01 (Hz) in 100-8000 Hz:
+  [ 2276.8,  3004.7] Hz  width= 727.9 Hz, minT=6.14e-03
+  [ 3746.4,  4906.9] Hz  width=1160.5 Hz, minT=2.86e-03
+T at key frequencies (Hz):
+     50 Hz  x=0.0437  T=0.97931  (-0.1 dB)
+     60 Hz  x=0.0525  T=0.97058  (-0.1 dB)
+    100 Hz  x=0.0875  T=0.92391  (-0.3 dB)
+    120 Hz  x=0.1050  T=0.89541  (-0.5 dB)
+    150 Hz  x=0.1312  T=0.84928  (-0.7 dB)
+    200 Hz  x=0.1749  T=0.77112  (-1.1 dB)
+    250 Hz  x=0.2187  T=0.70014  (-1.5 dB)
+    300 Hz  x=0.2624  T=0.64158  (-1.9 dB)
+    400 Hz  x=0.3499  T=0.56647  (-2.5 dB)
+    500 Hz  x=0.4373  T=0.54409  (-2.6 dB)
+    600 Hz  x=0.5248  T=0.57051  (-2.4 dB)
+    800 Hz  x=0.6997  T=0.76177  (-1.2 dB)
+   1000 Hz  x=0.8746  T=0.95257  (-0.2 dB)
+   1500 Hz  x=1.3120  T=0.50697  (-3.0 dB)
+   2000 Hz  x=1.7493  T=0.02590  (-15.9 dB)
+   2500 Hz  x=2.1866  T=0.00672  (-21.7 dB)
+   3000 Hz  x=2.6239  T=0.00985  (-20.1 dB)
+   4000 Hz  x=3.4985  T=0.00396  (-24.0 dB)
+   5000 Hz  x=4.3732  T=0.01668  (-17.8 dB)
+   6000 Hz  x=5.2478  T=0.07692  (-11.1 dB)
+Top Q local maxima in 100-8000 Hz (freq Hz, T, Q):
+  f= 3414.40 Hz  T=9.8362e-01  Q=50.51
+  f= 7476.50 Hz  T=9.7317e-01  Q=40.77
+  f= 6327.00 Hz  T=9.0538e-01  Q=35.23
+  f= 5335.90 Hz  T=4.3309e-01  Q=31.95
+  f= 1027.60 Hz  T=9.5572e-01  Q=0.73
+band 20-200 Hz: mean T=8.4872e-01, frac T<0.01=0.000, frac T<0.1=0.000
+band 200-500 Hz: mean T=6.1759e-01, frac T<0.01=0.000, frac T<0.1=0.000
+band 500-2000 Hz: mean T=5.6870e-01, frac T<0.01=0.000, frac T<0.1=0.165
+band 2000-6000 Hz: mean T=5.8055e-02, frac T<0.01=0.472, frac T<0.1=0.870
+band 6000-8000 Hz: mean T=2.4804e-01, frac T<0.01=0.000, frac T<0.1=0.425
+
+==============================================================================
+OPTICAL TELECOM ALIGNMENT CHECK (1310/1550 nm)
+==============================================================================
+N=2 periodic quarter-wave matched L=1 has x_Q=0.804598;
+For lambda_Q=1550 nm choose L=1.2471 um.
+Then x(1310)=L/1310nm=0.952005, x(1550)=0.804598
+  Lambda_AC    lambda=1310 nm (x=0.9520): T=3.63756e-01 R=6.36244e-01
+  Lambda_AC    lambda=1550 nm (x=0.8046): T=7.29108e-02 R=9.27089e-01
+  Cantor       lambda=1310 nm (x=0.9520): T=7.97009e-02 R=9.20299e-01
+  Cantor       lambda=1550 nm (x=0.8046): T=1.23904e-02 R=9.87610e-01
+  Periodic_QW  lambda=1310 nm (x=0.9520): T=6.15557e-03 R=9.93844e-01
+  Periodic_QW  lambda=1550 nm (x=0.8046): T=1.72687e-03 R=9.98273e-01
+Best L for Lambda_AC N=2 blocking both 1310 & 1550 nm: L=4.1650 um, score=1.94, T1310=9.81e-03, T1550=1.33e-02
+N=2 best double-block L=4.1650 um score=1.94 Lambda T1310=9.81e-03 T1550=1.33e-02; Cantor T1310=9.88e-01 T1550=8.58e-01; PeriodicQW T1310=7.77e-01 T1550=7.82e-01
+N=3 best double-block L=3.3050 um score=2.27 Lambda T1310=1.29e-03 T1550=2.28e-02; Cantor T1310=4.67e-04 T1550=1.12e-02; PeriodicQW T1310=4.47e-01 T1550=6.29e-05
+N=4 best double-block L=4.2550 um score=2.48 Lambda T1310=1.96e-02 T1550=5.64e-04; Cantor T1310=3.45e-02 T1550=6.64e-01; PeriodicQW T1310=3.27e-11 T1550=3.89e-04
+Minimum layer thickness fraction / nm at L=4.165 um, and H fill fraction:
+  N=2: min frac=0.050000 -> 208.25 nm; H fill=0.7167; layers=7
+  N=3: min frac=0.012987 -> 54.09 nm; H fill=0.6283; layers=15
+  N=4: min frac=0.003509 -> 14.61 nm; H fill=0.5584; layers=31
+  N=5: min frac=0.000938 -> 3.91 nm; H fill=0.5014; layers=63
+

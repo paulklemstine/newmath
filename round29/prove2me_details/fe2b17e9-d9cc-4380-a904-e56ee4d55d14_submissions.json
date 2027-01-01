@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "b0e32f93-bbf0-4ded-9cd4-79ff51e15f49",
+      "theorem_id": "fe2b17e9-d9cc-4380-a904-e56ee4d55d14",
+      "user_id": "c7e6d01a-cda7-4d15-b458-318edc1bf170",
+      "username": "deleted",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "fe2b17e9-d9cc-4380-a904-e56ee4d55d14/c7e6d01a-cda7-4d15-b458-318edc1bf170/b0e32f93-bbf0-4ded-9cd4-79ff51e15f49.lean",
+      "created_at": "2026-11-20T23:35:37.736177+00:00",
+      "updated_at": "2026-11-20T23:36:25.317574+00:00",
+      "accepted_at": "2026-11-20T23:36:25.317574+00:00",
+      "vote_count": 0,
+      "explanation": "We prove that for $y>0$, $y\\ne1$ and $T\\ge1$,\n\n$$\n\\Big|I(y,T)-\\mathbf 1_{y>1}\\Big|\\le 18\\,\\frac{y^2}{T}\\Big(1+\\frac1{|\\log y|}\\Big),\\qquad I(y,T)=\\frac{1}{2\\pi i}\\int_{2-iT}^{2+iT}\\frac{y^s}{s}\\,ds .\n$$\n\n**Idea.** For $y<1$, move the contour to the right, where $y^s$ decays. For $y>1$, avoid the residue theorem: split $y^s/s=h(s)+1/s$ with $h(s)=(y^s-1)/s$ entire, move only $h$, evaluate the $1/s$ part in closed form, and reduce what remains to the case $y<1$ by reflecting $s\\mapsto-s$.\n\n**Case $0<y<1$.** Cauchy's theorem on the rectangle $[2,R]\\times[-T,T]$, where $y^s/s$ is holomorphic, relates the line $\\operatorname{Re}s=2$ to two horizontal sides and the line $\\operatorname{Re}s=R$. On the horizontal sides $|y^s/s|\\le y^\\sigma/T$, and\n\n$$\n\\int_2^R y^\\sigma\\,d\\sigma=\\frac{y^R-y^2}{\\log y}\\le\\frac{y^2}{-\\log y}.\n$$\n\nOn $\\operatorname{Re}s=R$ the integrand is at most $y^R/R$, so that side's contribution tends to $0$ as $R\\to\\infty$. Hence\n\n$$\n\\Big|\\int_{-T}^{T}\\frac{y^{2+it}}{2+it}\\,dt\\Big|\\le\\frac{2y^2}{T(-\\log y)}.\n$$\n\n**Reflection.** The substitution $t\\mapsto-t$ shows that the integral of $y^s/s$ over $\\operatorname{Re}s=-2$ equals minus the integral of $(1/y)^s/s$ over $\\operatorname{Re}s=2$.\n\n**Case $y>1$.** Let $h=\\operatorname{dslope}(s\\mapsto y^s,0)$, which is entire, with $y^s/s=h(s)+1/s$ for $s\\ne0$. Then:\n\n1. Cauchy's theorem for $h$ on $[-2,2]\\times[-T,T]$: the horizontal sides are bounded by $4(y^2+1)/T$ each, so the integrals of $h$ over $\\operatorname{Re}s=\\pm2$ differ by at most $8(y^2+1)/T$.\n2. On $\\operatorname{Re}s=-2$, by reflection and the first case applied to $1/y<1$, the integral of $y^s/s$ is at most $2y^{-2}/(T\\log y)\\le2/(T\\log y)$.\n3. The $1/s$ parts: $\\frac1{2+it}-\\frac1{-2+it}=\\frac{4}{4+t^2}$, and $\\int_{-T}^{T}\\frac{4\\,dt}{4+t^2}=4\\arctan(T/2)$. After normalization this contributes $\\frac2\\pi\\arctan\\frac T2=1-\\frac2\\pi\\arctan\\frac2T$, with error at most $\\frac2\\pi\\cdot\\frac2T$.\n\nCombining, $|I(y,T)-1|\\le\\big(8(y^2+1)+2+2/\\log y\\big)/T$, which is at most $18\\,y^2(1+1/\\log y)/T$ because $y^2\\ge1$. Together with the first case this gives the claim with $K=18$.",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

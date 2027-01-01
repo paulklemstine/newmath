@@ -1,0 +1,114 @@
+==============================================================================
+ROUND 27 / INVESTIGATION 4: W(E8)-INVARIANT DEGREE-8 HARMONIC P8 AND TAU
+==============================================================================
+Exact rational/integer arithmetic throughout; ~/lean untouched.
+
+[1] E8 ROOT SYSTEM AND EXACT P8 CONSTRUCTION
+------------------------------------------------------------------------------
+  number of standard E8 roots: 240
+  all roots have norm^2=2: True
+  roots split: 112 integer (±e_i±e_j) + 128 half-integer (even minus)
+
+  exact expansion of S8 = sum_r (r.x)^8 built (331 monomials, 0.97s)
+  exact formula P8 = 45/2 p2^4 -210 p2^2 p4 +210 p4^2 +336 p2 p6 -360 p8 +20160 e8
+  formula monomial count: 331
+  S8 root-sum == S8 power-sum formula: True
+  S8 monomials == P8_formula+30Q^4 monomials: 331 == 331
+  Laplacian(S8) == 3360 Q^3 exactly: True
+  exact root-sum identity: P8 == S8 - 30 Q^4: True
+  Laplacian(P8) == 0 exactly: True
+  homogeneous degree 8 exactly: True
+  P8 expanded by monomial symmetric patterns (pattern : coefficient):
+    (8, 0, 0, 0, 0, 0, 0, 0): -3/2
+    (6, 2, 0, 0, 0, 0, 0, 0): 6
+    (4, 4, 0, 0, 0, 0, 0, 0): 135
+    (4, 2, 2, 0, 0, 0, 0, 0): -150
+    (2, 2, 2, 2, 0, 0, 0, 0): 540
+    (1, 1, 1, 1, 1, 1, 1, 1): 20160
+  power-sum coefficients:
+    p2^4: 45/2; p2^2 p4: -210; p4^2: 210; p2 p6: 336; p8: -360; e8: 20160
+
+  W(E8) invariance check (simple reflections):
+    s_1: root set preserved=True, M^T M=I=True, P8(Mv)=P8(v) test=True
+    s_2: root set preserved=True, M^T M=I=True, P8(Mv)=P8(v) test=True
+    s_3: root set preserved=True, M^T M=I=True, P8(Mv)=P8(v) test=True
+    s_4: root set preserved=True, M^T M=I=True, P8(Mv)=P8(v) test=True
+    s_5: root set preserved=True, M^T M=I=True, P8(Mv)=P8(v) test=True
+    s_6: root set preserved=True, M^T M=I=True, P8(Mv)=P8(v) test=True
+    s_7: root set preserved=True, M^T M=I=True, P8(Mv)=P8(v) test=True
+    s_8: root set preserved=True, M^T M=I=True, P8(Mv)=P8(v) test=True
+  all simple reflections preserve roots/orthogonality/sample P8: True
+  P8(root) values over all 240 roots: {Fraction(144, 1)} (unique -> W-invariant orbit value)
+  P8(e1) = -3/2
+  Uniqueness: invariants degrees 2,8,12,...; deg-8 invariants span {Q^4, S8} (dim2),
+    Laplacian maps to deg-6 invariants span {Q^3} (dim1), Delta(Q^4)=112 Q^3 !=0;
+    hence ker(Delta|_{I8}) is 1-dimensional, and P8 is its unique (up to scale) generator.
+
+[2] E8 SHELL SUMS c(n) = sum_{(v,v)=2n} P8(v)
+------------------------------------------------------------------------------
+  4+4 meet-in-the-middle exact coordinate enumeration to n<=60 (0.79s)
+  shell counts r_E8(n)=240 sigma_3(n) match for n<= 60: True
+  direct full 8-coordinate vector enumeration to n<=15 (3.97s)
+  direct counts match 240 sigma_3(n): True
+  direct shell sums == meet-in-middle shell sums for n<=15: True
+  total vectors explicitly enumerated directly n<= 15: 3721680
+
+  c(1) = 34560 = 240 * P8(root) = 240 * 144
+  theta_(E8,P8) = c(1) Delta = 34560 Delta
+
+  n | c(n)              | c(n)/c(1) | tau(n)      | exact match
+  ---+-------------------+-----------+-------------+------------
+   1 |             34560 |         1 |           1 | True
+   2 |           -829440 |       -24 |         -24 | True
+   3 |           8709120 |       252 |         252 | True
+   4 |         -50872320 |     -1472 |       -1472 | True
+   5 |         166924800 |      4830 |        4830 | True
+   6 |        -209018880 |     -6048 |       -6048 | True
+   7 |        -578672640 |    -16744 |      -16744 | True
+   8 |        2919628800 |     84480 |       84480 | True
+   9 |       -3927502080 |   -113643 |     -113643 | True
+  10 |       -4006195200 |   -115920 |     -115920 | True
+  11 |       18476190720 |    534612 |      534612 | True
+  12 |      -12819824640 |   -370944 |     -370944 | True
+  13 |      -19966625280 |   -577738 |     -577738 | True
+  14 |       13888143360 |    401856 |      401856 | True
+  15 |       42065049600 |   1217160 |     1217160 | True
+  16 |       34115420160 |    987136 |      987136 | True
+  17 |     -238669079040 |  -6905934 |    -6905934 | True
+  18 |       94260049920 |   2727432 |     2727432 | True
+  19 |      368458675200 |  10661420 |    10661420 | True
+  20 |     -245713305600 |  -7109760 |    -7109760 | True
+  ALL exact matches c(n)/c(1)=tau(n), c(n)=34560*tau(n) for n<= 60: True
+  tau values n=1..10: [1, -24, 252, -1472, 4830, -6048, -16744, 84480, -113643, -115920]
+
+[3] MODULAR FORM INTERPRETATION, NORMALIZATION, LEECH COMPARISON
+------------------------------------------------------------------------------
+  P8 harmonic homogeneous degree 8; E8 even unimodular rank 8 ->
+  theta_(E8,P8) in S_{4+8}(SL2Z) = S_12(SL2Z) = C Delta.
+  Constant term P8(0)=0 and level 1 -> cusp; dim S12=1; q-coeff c(1)=34560.
+  Therefore theta_(E8,P8) = 34560 Delta exactly (zero mismatches n<=60).
+
+  theta_E8^3 q-coeffs n=0..5: [1, 720, 179280, 16954560, 396974160, 4632858720]
+  theta_Leech=E4^3-720Delta q-coeffs n=0..5: [1, 0, 196560, 16773120, 398034000, 4629381120]
+  Leech rootless (coeff q^1=0): True; coeff q^2=196560: True
+  theta_E8^3 - theta_Leech = 720 Delta exact n<=60: True
+  c(n) = 48 * (theta_E8^3(n) - theta_Leech(n)) = 48 * 720 tau(n) = 34560 tau(n):
+    exact for n<=60: True
+  constant: 34560 / 720 = 48 = 48.
+  Normalizations:
+    P8 = S8 - 30 Q^4, P8(root)=144, theta_(E8,P8)=34560 Delta, c(1)=34560.
+    P8/144 has root value 1 and theta = 240 Delta.
+    P8/34560 has theta = Delta and root value 1/240.
+
+[4] COMPLEXITY / HONEST NOVELTY NOTES
+------------------------------------------------------------------------------
+  Classical: harmonic theta series of even unimodular lattice E8 degree 8
+    lands in S12=C Delta; Venkov/de la Harpe/Pache (2005-2007), Pache (2005),
+    Bannai-Miezaki (2008) already use weighted E8 theta series with degree-8
+    harmonic polynomials to encode tau and spherical 8-designs.
+  Explicit here: W(E8)-invariant representative P8 = sum_roots(r.x)^8 -30(x.x)^4,
+    exact power-sum/monomial coefficients, exact W-invariance/harmonicity/uniqueness,
+    direct coordinate shell sums up to n<=60 (meet-in-middle) and n<=15 (full direct),
+    exact normalization theta=34560 Delta = 48*(theta_E8^3-theta_Leech).
+
+Done in 6.28s.

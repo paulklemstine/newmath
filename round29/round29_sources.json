@@ -1,0 +1,1743 @@
+{
+ "mzv_stuffle": {
+  "theorem_id": "c4d4dd11-0f58-4d43-9455-3703f415c7b2",
+  "theorem_name": "GrothendieckTeichmuller.mzv_stuffle",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "e86660fb-7493-4f52-8f74-f1ae720c7824"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   162
+  ],
+  "solutions": [
+   {
+    "submission_id": "e86660fb-7493-4f52-8f74-f1ae720c7824",
+    "error": null,
+    "has_content": true,
+    "len": 17565,
+    "head": "import Definitions.Def_GT_multizeta\n\nset_option linter.unusedSectionVars false\nset_option linter.unusedVariables false\nset_option maxHeartbeats 1000000\n\nopen GrothendieckTeichmuller\n\n/-!\n# The stuffle (quasi-shuffle) relation for multiple zeta values\n\nMathlib has no multiple zeta values.  The heart "
+   }
+  ],
+  "done": true
+ },
+ "mzv_euler_two_one": {
+  "theorem_id": "95a97589-6cfd-4af3-af97-82a0a1801e68",
+  "theorem_name": "GrothendieckTeichmuller.mzv_euler_two_one",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "0d145ffd-b8ba-4ca3-ab88-395786590f85"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   786
+  ],
+  "solutions": [
+   {
+    "submission_id": "0d145ffd-b8ba-4ca3-ab88-395786590f85",
+    "error": null,
+    "has_content": true,
+    "len": 15232,
+    "head": "import Definitions.Def_GT_multizeta\n\nset_option linter.unusedSectionVars false\nset_option linter.unusedVariables false\nset_option maxHeartbeats 1000000\n\nopen scoped BigOperators\nopen GrothendieckTeichmuller\n\n/-!\n# Euler's identity `zeta(2,1) = zeta(3)`\n\nMathlib has no multiple zeta values.  The symm"
+   }
+  ],
+  "done": true
+ },
+ "zagier_conjecture": {
+  "theorem_id": "551fe5e4-dc41-5f74-be55-23008de99336",
+  "theorem_name": "OAI.NumberTheory.Transcendence.MixedTate.ZagierMZV.zagier_conjecture",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "b6dc2b28-dd27-46e4-8eb5-4cd1074b1252"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   2664
+  ],
+  "solutions": [
+   {
+    "submission_id": "b6dc2b28-dd27-46e4-8eb5-4cd1074b1252",
+    "error": null,
+    "has_content": true,
+    "len": 50476,
+    "head": "import Lean\nimport Mathlib.Algebra.Algebra.Hom\nimport Mathlib.Algebra.Algebra.Hom.Rat\nimport Mathlib.Algebra.Algebra.Rat\nimport Mathlib.Algebra.Algebra.Tower\nimport Mathlib.Algebra.BigOperators.Expect\nimport Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Algebra.BigOperators.Finprod\nimport Mathlib."
+   }
+  ],
+  "done": true
+ },
+ "hoffman_basis_rat": {
+  "theorem_id": "e3ae51b2-ea9f-5e4c-a9a6-22fb4b0981e6",
+  "theorem_name": "OAI.NumberTheory.Transcendence.MixedTate.Hoffman.hoffman_basis_rat",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "0e64b183-d894-41f4-a242-13a82ed1f68b"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   2409
+  ],
+  "solutions": [
+   {
+    "submission_id": "0e64b183-d894-41f4-a242-13a82ed1f68b",
+    "error": null,
+    "has_content": true,
+    "len": 393168,
+    "head": "import Lean\nimport Mathlib.Algebra.Algebra.Hom\nimport Mathlib.Algebra.Algebra.Hom.Rat\nimport Mathlib.Algebra.Algebra.Rat\nimport Mathlib.Algebra.Algebra.Tower\nimport Mathlib.Algebra.BigOperators.Expect\nimport Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Algebra.BigOperators.Finprod\nimport Mathlib."
+   }
+  ],
+  "done": true
+ },
+ "algebraicIndependent_pi_oddZeta": {
+  "theorem_id": "29ad50ca-56a4-5b3b-89d2-e09cef2aed61",
+  "theorem_name": "OAI.NumberTheory.Transcendence.MixedTate.Hoffman.algebraicIndependent_pi_oddZeta",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "9d2db14e-6825-46d7-9068-1b06686e5b1d"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   2320
+  ],
+  "solutions": [
+   {
+    "submission_id": "9d2db14e-6825-46d7-9068-1b06686e5b1d",
+    "error": null,
+    "has_content": true,
+    "len": 392234,
+    "head": "import Lean\nimport Mathlib.Algebra.Algebra.Hom\nimport Mathlib.Algebra.Algebra.Hom.Rat\nimport Mathlib.Algebra.Algebra.Rat\nimport Mathlib.Algebra.Algebra.Tower\nimport Mathlib.Algebra.BigOperators.Expect\nimport Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Algebra.BigOperators.Finprod\nimport Mathlib."
+   }
+  ],
+  "done": true
+ },
+ "period_cohomology_hecke": {
+  "theorem_id": "3b89e47d-4df3-4261-9c0b-3153ce757814",
+  "theorem_name": "MTT.Cohomology.integral_class_hecke",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "409661e4-aebb-482e-a7ec-21de19561db6"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   2863
+  ],
+  "solutions": [
+   {
+    "submission_id": "409661e4-aebb-482e-a7ec-21de19561db6",
+    "error": null,
+    "has_content": true,
+    "len": 30527,
+    "head": "import Definitions.Def_MTT_Cohomology_Integration\nimport Mathlib.NumberTheory.ModularForms.LFunction\nimport Mathlib.NumberTheory.ModularForms.Identities\nset_option autoImplicit false\nnoncomputable section\nopen scoped BigOperators ModularForm TensorProduct\nopen MeasureTheory MatrixGroups Complex Uppe"
+   }
+  ],
+  "done": true
+ },
+ "period_cohomology_exists": {
+  "theorem_id": "c346aaac-d748-4f4f-bc7f-e9c57a8a5697",
+  "theorem_name": "MTT.Cohomology.integral_class_exists",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "edbc90ba-9cdd-40d4-a7d5-d6d59a4cc41e"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   1721
+  ],
+  "solutions": [
+   {
+    "submission_id": "edbc90ba-9cdd-40d4-a7d5-d6d59a4cc41e",
+    "error": null,
+    "has_content": true,
+    "len": 2726,
+    "head": "import Theorems.Thm_MTT_Cohomology_cuspPrimitive_analytic_relations\n\nset_option autoImplicit false\nnoncomputable section\nopen scoped BigOperators TensorProduct\nopen MTT MTT.Cohomology\n\n\nnamespace MTT.Cohomology.ClassConstruction\n\nprivate lemma coeff_cusp_period_polynomial {N k : \u2115} (hk : 2 \u2264 k)\n    "
+   }
+  ],
+  "done": true
+ },
+ "eichlerPeriodPolynomial_limit_at_cusp": {
+  "theorem_id": "97b80088-6664-44d3-8a82-e1365092174c",
+  "theorem_name": "GlobalTheory.T.eichlerPeriodPolynomial_limit_at_cusp",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "846a8cdc-a288-453e-a5af-9fc83ccade56"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   500
+  ],
+  "solutions": [
+   {
+    "submission_id": "846a8cdc-a288-453e-a5af-9fc83ccade56",
+    "error": null,
+    "has_content": true,
+    "len": 2229,
+    "head": "import Mathlib\nimport Definitions.Def_Development_AbelianVarietyTheory_Proofs_FoundationProofs_EichlerPeriodPolynomialLimitAtCusp\nimport Mathlib\nimport Definitions.Def_Development_AbelianVarietyTheory_Definitions_Foundations_IsDCReps\nimport Definitions.Def_Development_AbelianVarietyTheory_Proofs_Fou"
+   }
+  ],
+  "done": true
+ },
+ "maass_raise_lower": {
+  "theorem_id": "2d7b8504-0dda-5cda-90e9-06a9b5b85c81",
+  "theorem_name": "AutomorphicForm.iterate_raise_iterate_lower_eq_smul_of_archCasimirAt_eq_smul",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "ac18322f-3d3b-537a-933f-1d9387952076"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   232
+  ],
+  "solutions": [
+   {
+    "submission_id": "ac18322f-3d3b-537a-933f-1d9387952076",
+    "error": null,
+    "has_content": true,
+    "len": 51057,
+    "head": "import Definitions.Def_AutomorphicForm_ProductionPinsGeneral\nimport Definitions.Def_AutomorphicForm_CuspidalConstituent\nimport Definitions.Def_AutomorphicForm_ArchDerivCasimir\nimport Definitions.Def_AutomorphicForm_FactorizableTestFn\nimport Definitions.Def_AutomorphicForm_RightConvolution\nimport Def"
+   }
+  ],
+  "done": true
+ },
+ "modular_group_volume": {
+  "theorem_id": "4e3773de-df55-4f81-8b42-967fcb23e1f8",
+  "theorem_name": "ModularGroup.volume_fd",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "6a769cda-61f0-43ab-a842-741155b31460"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   937
+  ],
+  "solutions": [
+   {
+    "submission_id": "6a769cda-61f0-43ab-a842-741155b31460",
+    "error": null,
+    "has_content": true,
+    "len": 235,
+    "head": "import Mathlib\nimport Definitions.Def_RPLib_S3_EllipticTermD\n\nset_option autoImplicit false\n\ntheorem solution :\n    MeasureTheory.volume ModularGroup.fd = ENNReal.ofReal (Real.pi / 3) := by\n  exact RamanujanPetersson.EllTerm.volume_fd\n"
+   }
+  ],
+  "done": true
+ },
+ "maass_selberg_two_pairs": {
+  "theorem_id": "a168368e-f436-5f41-a76e-9f1f840802a2",
+  "theorem_name": "AutomorphicForm.exists_forall_integrableOn_and_setIntegral_lambdaT_axis_continuation_mul_conj_eq_maassSelberg_or_twoTerm_or_cross_or_zero_two_pairs_slab_of_flat",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "ad9fb5b4-4a53-5d49-bd2a-8709fc4422f0"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   316
+  ],
+  "solutions": [
+   {
+    "submission_id": "ad9fb5b4-4a53-5d49-bd2a-8709fc4422f0",
+    "error": null,
+    "has_content": true,
+    "len": 19620,
+    "head": "import Mathlib\nimport Theorems.Thm_AutomorphicForm_exists_forall_integrableOn_and_setIntegral_lambdaT_axis_continuation_mul_conj_eq_maassSelberg_or_twoTerm_or_cross_or_zero_two_pairs_canonicalTruncationDomain_of_flat\nimport Theorems.Thm_AutomorphicForm_exists_forall_integrableOn_iff_and_setIntegral_"
+   }
+  ],
+  "done": true
+ },
+ "eichler_selberg_weight_two": {
+  "theorem_id": "c667909b-538f-423a-a328-7556087b006f",
+  "theorem_name": "RamanujanPetersson.trace_heckeT_mul_diamond_gamma1_weight_two",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "f67ed694-d646-459b-8db3-b59b0f9cd395"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   1534
+  ],
+  "solutions": [
+   {
+    "submission_id": "f67ed694-d646-459b-8db3-b59b0f9cd395",
+    "error": null,
+    "has_content": true,
+    "len": 20813,
+    "head": "import Mathlib\nimport Definitions.Def_RPLib_S3_EichlerSelbergWt2\n\nopen UpperHalfPlane MatrixGroups ModularForm\n\nset_option autoImplicit false\n\nnoncomputable section\n\nnamespace UploadESWt2\n\nopen RamanujanPetersson RamanujanPetersson.Diamond RamanujanPetersson.HeckeAlgebra RPLib\n\nlemma companion_pow ("
+   }
+  ],
+  "done": true
+ },
+ "eichler_selberg_weight_ge_three": {
+  "theorem_id": "822ca8a9-0b3f-4e9a-b118-92f785f07d8a",
+  "theorem_name": "RamanujanPetersson.trace_heckeT_mul_diamond_gamma1",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "77715773-81d3-4ecd-b6b9-53aa119f50e8"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   2644
+  ],
+  "solutions": [
+   {
+    "submission_id": "77715773-81d3-4ecd-b6b9-53aa119f50e8",
+    "error": null,
+    "has_content": true,
+    "len": 16998,
+    "head": "import Mathlib\nimport Definitions.Def_RPLib_S3_EichlerSelberg\n\nopen UpperHalfPlane MatrixGroups ModularForm\n\nset_option autoImplicit false\n\nnoncomputable section\n\nnamespace UploadES\n\nopen RamanujanPetersson RamanujanPetersson.Diamond RamanujanPetersson.HeckeAlgebra RPLib\n\nlemma companion_pow (t n : "
+   }
+  ],
+  "done": true
+ },
+ "spectral_side_truncated_gl2": {
+  "theorem_id": "945336cf-e29d-5b36-a59c-c65685a2cb5d",
+  "theorem_name": "AutomorphicForm.exists_atomic_forall_tendsto_setIntegral_lambdaT_finsum_integral_centralScalar_sub_mul",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "09a147ed-8815-5b25-88d6-8941dd4882be"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   258
+  ],
+  "solutions": [
+   {
+    "submission_id": "09a147ed-8815-5b25-88d6-8941dd4882be",
+    "error": null,
+    "has_content": true,
+    "len": 26996,
+    "head": "import Definitions.Def_AutomorphicForm_TwistedOrbital\nimport Definitions.Def_NumberField_PrincipalLevel\nimport Definitions.Def_NumberField_TateGlobalZeta\nimport Definitions.Def_LanglandsTunnell_ConverseData\nimport Definitions.Def_LocalLanglands_HeckeCosetLocal\nimport Definitions.Def_AutomorphicForm_"
+   }
+  ],
+  "done": true
+ },
+ "transfer_operator_p": {
+  "theorem_id": "29232eaa-5721-5da1-92c5-d382ef3c57d7",
+  "theorem_name": "Formalism.MainStatements.NFTie.transfer_operator_p",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "27d5fdad-3526-4aa4-9146-a4c1cf63633d"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   483
+  ],
+  "solutions": [
+   {
+    "submission_id": "27d5fdad-3526-4aa4-9146-a4c1cf63633d",
+    "error": null,
+    "has_content": true,
+    "len": 1949,
+    "head": "import Definitions.Def_CompanionTheory_AutomorphicTheory_NumberFieldModels_NFTieProv\nimport Definitions.Def_Formalism_HermitianCurvature_HermitianCurvatureProofs_CutGaugeGVsTr\nimport Definitions.Def_Formalism_HermitianCurvature_HermitianCurvatureProofs_CutGaugeGTrChain\nimport Definitions.Def_Formali"
+   }
+  ],
+  "done": true
+ },
+ "global_artin_hilbertClassField": {
+  "theorem_id": "5bf8851e-f3ec-5f5a-85e1-7db8079e2ea7",
+  "theorem_name": "GlobalTheory.Published.GlobalArtinReciprocity.hilbertClassField",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 2,
+  "total_submissions": 2,
+  "submission_ids": [
+   "c92bb169-da6a-43ef-bbec-50fdc6d84f52",
+   "3cb29d9a-a1d9-4296-ab0b-99ee00f448d6"
+  ],
+  "submission_statuses": [
+   "ACCEPTED",
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   172,
+   506
+  ],
+  "solutions": [
+   {
+    "submission_id": "c92bb169-da6a-43ef-bbec-50fdc6d84f52",
+    "error": null,
+    "has_content": true,
+    "len": 3285,
+    "head": "import Mathlib\nimport Definitions.Def_ReciprocityTheory_NeutralLocalFields_HilbertClassField\nimport Definitions.Def_P2M_Def_Development_AbelianVarietyTheory_PublishedTheorems_AutomorphicForms__ExistsUniqueHcharOfFiniteOrder_ea3c3b0616a9bf04\nimport Definitions.Def_Development_AbelianVarietyTheory_Pro"
+   },
+   {
+    "submission_id": "3cb29d9a-a1d9-4296-ab0b-99ee00f448d6",
+    "error": null,
+    "has_content": true,
+    "len": 6962,
+    "head": "import Mathlib\nimport Definitions.Def_ReciprocityTheory_NeutralLocalFields_HilbertClassField\nimport Definitions.Def_P2M_Def_Development_AbelianVarietyTheory_PublishedTheorems_AutomorphicForms__ExistsUniqueHcharOfFiniteOrder_ea3c3b0616a9bf04\nimport Definitions.Def_Development_AbelianVarietyTheory_Pro"
+   }
+  ],
+  "done": true
+ },
+ "hilbertClassField_unique": {
+  "theorem_id": "dabe205a-1151-49bf-b946-a9add0f0115b",
+  "theorem_name": "GlobalTheory.Published.IsHilbertClassField.unique",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "919c6b33-6a58-4324-86f9-f19b12454533"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   502
+  ],
+  "solutions": [
+   {
+    "submission_id": "919c6b33-6a58-4324-86f9-f19b12454533",
+    "error": null,
+    "has_content": true,
+    "len": 1094,
+    "head": "import Mathlib\nimport Definitions.Def_Development_AbelianVarietyTheory_Proofs_HomogeneousIdeals_ExistsVariableChangeEqLatticeCurve\nimport Definitions.Def_Development_AbelianVarietyTheory_Proofs_HomogeneousIdeals_ExistsBasisEmbedding\nimport Definitions.Def_Development_AbelianVarietyTheory_PublishedTh"
+   }
+  ],
+  "done": true
+ },
+ "le_hilbertClassField_iff": {
+  "theorem_id": "d7e890a5-32e1-55b0-8ae9-87b0521d8332",
+  "theorem_name": "GroundTheory.Global.le_hilbertClassField_iff",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "0871a239-8757-4187-bf75-17a21d3aef50"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   466
+  ],
+  "solutions": [
+   {
+    "submission_id": "0871a239-8757-4187-bf75-17a21d3aef50",
+    "error": null,
+    "has_content": true,
+    "len": 2578,
+    "head": "import Mathlib\nimport Definitions.Def_GroundTheory_GlobalFields_ClassFieldConsequences_TrivialModulus\nimport Definitions.Def_GroundTheory_GlobalFields_ClassFieldConsequences_HilbertClassField\nimport Theorems.Thm_GroundTheory_Global_range_ideleClassNorm_hilbertClassField\nimport Theorems.Thm_GroundThe"
+   }
+  ],
+  "done": true
+ },
+ "range_ideleClassNorm_hilbertClassField": {
+  "theorem_id": "b0df1e6b-982d-539b-aa8f-7a3af930e45e",
+  "theorem_name": "GroundTheory.Global.range_ideleClassNorm_hilbertClassField",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "8c66f3f0-d614-476d-bbce-d25ae32817bb"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   466
+  ],
+  "solutions": [
+   {
+    "submission_id": "8c66f3f0-d614-476d-bbce-d25ae32817bb",
+    "error": null,
+    "has_content": true,
+    "len": 1367,
+    "head": "import Mathlib\nimport Definitions.Def_GroundTheory_GlobalFields_ClassFieldConsequences_TrivialModulus\nimport Definitions.Def_GroundTheory_GlobalFields_ClassFieldConsequences_HilbertClassField\nimport Theorems.Thm_GroundTheory_Global_Modulus_congruenceSubgroup_one\nimport Theorems.Thm_GroundTheory_Loca"
+   }
+  ],
+  "done": true
+ },
+ "adjoin_j_eq_hilbertClassField": {
+  "theorem_id": "0516443d-5515-57b7-a1d6-473b303a1bbd",
+  "theorem_name": "GroundTheory.Global.Elliptic.adjoin_j_curve_eq_hilbertClassField",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "5f391f50-66b2-4f3a-86f5-895cd41fb969"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   465
+  ],
+  "solutions": [
+   {
+    "submission_id": "5f391f50-66b2-4f3a-86f5-895cd41fb969",
+    "error": null,
+    "has_content": true,
+    "len": 1179,
+    "head": "import Mathlib\nimport Definitions.Def_GroundTheory_GlobalFields_ComplexMultiplication_HilbertClassFieldArtin\nimport Definitions.Def_GroundTheory_GlobalFields_ComplexMultiplication_HilbertClassField\nimport Theorems.Thm_GroundTheory_Global_Elliptic_ELL_j_toEll\n\n\n-- BEGIN pinned source Lake options\nset"
+   }
+  ],
+  "done": true
+ },
+ "dirichlet_class_number_formula": {
+  "theorem_id": "815bd729-ffec-4726-a2cf-0332ee8a236e",
+  "theorem_name": "FamousTheorems.dirichlet_class_number_formula",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 2,
+  "total_submissions": 2,
+  "submission_ids": [
+   "b3a9b764-73a6-4cdb-bd93-021d6d5877f6",
+   "b21a82e0-3a25-4fa8-a162-f864c828a1a2"
+  ],
+  "submission_statuses": [
+   "ACCEPTED",
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   96,
+   96
+  ],
+  "solutions": [
+   {
+    "submission_id": "b3a9b764-73a6-4cdb-bd93-021d6d5877f6",
+    "error": null,
+    "has_content": true,
+    "len": 533,
+    "head": "import Mathlib\n\ntheorem solution (K : Type*) [Field K] [NumberField K] :\n    Filter.Tendsto (fun s : \u211d => ((s : \u2102) - 1) * NumberField.dedekindZeta K s) (nhdsWithin 1 (Set.Ioi 1))\n      (nhds ((((2 : \u211d) ^ NumberField.InfinitePlace.nrRealPlaces K * (2 * Real.pi) ^ NumberField.InfinitePlace.nrComplexPl"
+   },
+   {
+    "submission_id": "b21a82e0-3a25-4fa8-a162-f864c828a1a2",
+    "error": null,
+    "has_content": true,
+    "len": 533,
+    "head": "import Mathlib\n\ntheorem solution (K : Type*) [Field K] [NumberField K] :\n    Filter.Tendsto (fun s : \u211d => ((s : \u2102) - 1) * NumberField.dedekindZeta K s) (nhdsWithin 1 (Set.Ioi 1))\n      (nhds ((((2 : \u211d) ^ NumberField.InfinitePlace.nrRealPlaces K * (2 * Real.pi) ^ NumberField.InfinitePlace.nrComplexPl"
+   }
+  ],
+  "done": true
+ },
+ "gaussian_residue_pi_div_four": {
+  "theorem_id": "d71fd21a-3a91-4972-9909-da3dc2d3ee69",
+  "theorem_name": "ClassNumberFormula.gaussian_residue_eq_pi_div_four",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "41b56955-79d2-451d-8fba-8d6eec15b93a"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   870
+  ],
+  "solutions": [
+   {
+    "submission_id": "41b56955-79d2-451d-8fba-8d6eec15b93a",
+    "error": null,
+    "has_content": true,
+    "len": 4629,
+    "head": "import Mathlib\n\nopen NumberField NumberField.InfinitePlace NumberField.Units Filter Topology Real\n\nnamespace CNGR\n\nlemma cyc (K : Type*) [Field K] [NumberField K] (hK : Module.finrank \u211a K = 2) (i : K)\n    (hi : i ^ 2 = -1) : IsCyclotomicExtension {4} \u211a K := by\n  have hprim : IsPrimitiveRoot i 4 := b"
+   }
+  ],
+  "done": true
+ },
+ "formClasses_equiv_idealClasses": {
+  "theorem_id": "475e0f86-54a9-4223-803d-761d10de21e3",
+  "theorem_name": "BinaryQuadraticForm.formClasses_equiv_idealClasses",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "325ded7d-d12a-4fc8-959e-6b6247359b62"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   2261
+  ],
+  "solutions": [
+   {
+    "submission_id": "325ded7d-d12a-4fc8-959e-6b6247359b62",
+    "error": null,
+    "has_content": true,
+    "len": 3146,
+    "head": "import Mathlib\nimport Definitions.Def_RPLib_S3_DWSTateQ6\n\nset_option autoImplicit false\n\ntheorem solution (a b : \u2124) (hD : b ^ 2 + 4 * a < 0)\n    (I : \u2124 \u2192 \u2124 \u2192 Ideal (QuadraticAlgebra \u2124 a b))\n    (hI : \u2200 A B : \u2124, I A B = Ideal.span {(A : QuadraticAlgebra \u2124 a b), \u27e8-((b + B) / 2), 1\u27e9}) :\n    (\u2200 A B C : "
+   }
+  ],
+  "done": true
+ },
+ "existsUnique_reduced_and_finite": {
+  "theorem_id": "fb451f8d-6e7d-4548-bead-36fb1b7dc088",
+  "theorem_name": "BinaryQuadraticForm.existsUnique_reduced_and_finite",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "6874fb20-ce0f-48c4-b9ab-ad0fd08086e8"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   1826
+  ],
+  "solutions": [
+   {
+    "submission_id": "6874fb20-ce0f-48c4-b9ab-ad0fd08086e8",
+    "error": null,
+    "has_content": true,
+    "len": 4465,
+    "head": "import Mathlib\nimport Definitions.Def_RPLib_S3_HurwitzA\n\nset_option autoImplicit false\n\nnamespace UploadHurwitz\n\nopen RamanujanPetersson.Hurwitz\n\n/-- Textbook reducedness (`|b| \u2264 a \u2264 c`, `b \u2265 0` on the boundary) with `a \u2260 0` gives the library's `IsReduced`. -/\ntheorem isReduced_of_tb {a b c : \u2124} (ha"
+   }
+  ],
+  "done": true
+ },
+ "card_automorphs": {
+  "theorem_id": "91b6fe9c-c596-4c60-a866-47e157060723",
+  "theorem_name": "BinaryQuadraticForm.card_automorphs",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "59f90cd9-dafa-4daf-aec0-40a6ba30917c"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   1986
+  ],
+  "solutions": [
+   {
+    "submission_id": "59f90cd9-dafa-4daf-aec0-40a6ba30917c",
+    "error": null,
+    "has_content": true,
+    "len": 8106,
+    "head": "import Mathlib\nimport Definitions.Def_RPLib_S3_HurwitzA\n\nset_option autoImplicit false\n\nnamespace UploadSW44\n\nopen RamanujanPetersson.Hurwitz\n\n/-- Textbook reducedness (`|b| \u2264 a \u2264 c`, `b \u2265 0` on the boundary) with `a \u2260 0` gives the library's\n`IsReduced`. -/\ntheorem isReduced_of_tb {a b c : \u2124} (ha : "
+   }
+  ],
+  "done": true
+ },
+ "kronecker_hurwitz_class_number_relation": {
+  "theorem_id": "b87b7e76-42b0-4359-afcb-5f81b504eea7",
+  "theorem_name": "BinaryQuadraticForm.kronecker_hurwitz_class_number_relation",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "187f2f06-b8db-4efa-a947-dd4816e24701"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   2311
+  ],
+  "solutions": [
+   {
+    "submission_id": "187f2f06-b8db-4efa-a947-dd4816e24701",
+    "error": null,
+    "has_content": true,
+    "len": 4952,
+    "head": "import Mathlib\nimport Definitions.Def_RPLib_S3_KroneckerHurwitz\n\nset_option autoImplicit false\n\nnamespace UploadKH\n\nopen RamanujanPetersson.S3 RamanujanPetersson.S3.KH\n\n/-- Reduced forms of a negative discriminant `t\u00b2 - 4n` lie in the box `[1, 4n] \u00d7 [-4n, 4n] \u00d7 [1, 4n]`, and the\nlibrary's reducednes"
+   }
+  ],
+  "done": true
+ },
+ "sum_conjClasses_hurwitzClassNumber": {
+  "theorem_id": "9e80ccf7-38b3-41ee-813b-497611418bb2",
+  "theorem_name": "Matrix.SpecialLinearGroup.sum_conjClasses_det_trace_eq_hurwitzClassNumber",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "2d3e336f-ae4c-4498-91cd-2a9773954f47"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   2864
+  ],
+  "solutions": [
+   {
+    "submission_id": "2d3e336f-ae4c-4498-91cd-2a9773954f47",
+    "error": null,
+    "has_content": true,
+    "len": 16037,
+    "head": "import Mathlib\nimport Definitions.Def_RPLib_S3_ConjClassesD\n\nset_option autoImplicit false\n\nopen scoped MatrixGroups\n\nnamespace UploadConjSW33\n\nopen RamanujanPetersson.S3 RamanujanPetersson.S3.Conj RamanujanPetersson.Hurwitz CongruenceSubgroup\n\n/-! ## Class sums written with `Quot` (the posted state"
+   }
+  ],
+  "done": true
+ },
+ "e8_has_240_roots": {
+  "theorem_id": "0a85bc2f-8966-47cd-8a87-098a09aadd45",
+  "theorem_name": "e8_has_240_roots",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "8e888875-7a67-47ac-a42f-c378b2a575a4"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   12
+  ],
+  "solutions": [
+   {
+    "submission_id": "8e888875-7a67-47ac-a42f-c378b2a575a4",
+    "error": null,
+    "has_content": true,
+    "len": 42,
+    "head": "theorem solution : 24 * 10 = 240 := by rfl"
+   }
+  ],
+  "done": true
+ },
+ "kissing_number_twentyfour_lower": {
+  "theorem_id": "e95da47c-beee-4f55-9a72-cdb6ba24929c",
+  "theorem_name": "LefebvreVariations.kissing_number_twentyfour_lower",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "4bb517f5-332b-46b8-98b5-b5bdcd9d3e4f"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   1198
+  ],
+  "solutions": [
+   {
+    "submission_id": "4bb517f5-332b-46b8-98b5-b5bdcd9d3e4f",
+    "error": null,
+    "has_content": true,
+    "len": 26115,
+    "head": "import Mathlib\nimport Definitions.Def_KissingNumber\n\nset_option autoImplicit false\nset_option maxRecDepth 20000\nset_option linter.all false\n\nnamespace LeechKiss\n\ndef g : \u2115 \u2192 \u2115\n  | 0 => 0x800ae3\n  | 1 => 0x8015c6\n  | 2 => 0x216f\n  | 3 => 0x42de\n  | 4 => 0x85bc\n  | 5 => 0x81019b\n  | 6 => 0x820336\n  | "
+   }
+  ],
+  "done": true
+ },
+ "sphere_packing_gegenbauer_branch_sum": {
+  "theorem_id": "d10fb6b1-eb5e-4a31-bf98-9b4cd03af9aa",
+  "theorem_name": "SpherePacking.Gegenbauer.harmonicDimension_branch_sum",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "671537f3-0520-4b9c-8e60-cc8a338cea57"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   379
+  ],
+  "solutions": [
+   {
+    "submission_id": "671537f3-0520-4b9c-8e60-cc8a338cea57",
+    "error": null,
+    "has_content": true,
+    "len": 1030,
+    "head": "import Definitions.Def_SpherePacking\nimport Definitions.Def_MetricCodes\n\nset_option autoImplicit true\nset_option backward.isDefEq.respectTransparency.types false\nset_option autoImplicit false\nset_option autoImplicit false\nset_option linter.unusedVariables false\nset_option linter.unusedSectionVars fa"
+   }
+  ],
+  "done": true
+ },
+ "sphere_sos_gegenbauer_deriv_one": {
+  "theorem_id": "e88ad61b-bf64-4fcc-a279-54d07acc3da9",
+  "theorem_name": "SphereSOS.Rate.gegenbauer_deriv_one",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "96137972-d630-4c4b-ae75-f3b965e85d01"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   1160
+  ],
+  "solutions": [
+   {
+    "submission_id": "96137972-d630-4c4b-ae75-f3b965e85d01",
+    "error": null,
+    "has_content": true,
+    "len": 1629,
+    "head": "import Mathlib\nimport Definitions.Def_SphereSOS_Rate_Gegenbauer\n\nset_option autoImplicit false\nopen SphereSOS.Rate\n\ntheorem geg_aux (d : \u2115) (hd : 2 \u2264 d) (k : \u2115) :\n    ((geg d k).eval 1 = 1 \u2227\n      (geg d k).derivative.eval 1 = (k : \u211d) * ((k : \u211d) + (d : \u211d) - 2) / ((d : \u211d) - 1)) \u2227\n    ((geg d (k + 1))"
+   }
+  ],
+  "done": true
+ },
+ "tau_prime_bound": {
+  "theorem_id": "127be076-0942-4db7-b8ef-639832726fc0",
+  "theorem_name": "RamanujanPetersson.tau_prime_bound",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "db1ee34b-68c9-4473-b44c-8ef6da0ed571"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   2331
+  ],
+  "solutions": [
+   {
+    "submission_id": "db1ee34b-68c9-4473-b44c-8ef6da0ed571",
+    "error": null,
+    "has_content": true,
+    "len": 7071,
+    "head": "import Mathlib\nimport Definitions.Def_RamanujanPetersson_tau\nimport Theorems.Thm_RamanujanPetersson_deligne_hecke_root_bound\nimport Theorems.Thm_RamanujanPetersson_exists_heckeTn_gamma1_coeff_mul_primePow_eigen\n\nset_option autoImplicit false\n\nopen UpperHalfPlane Filter Asymptotics MatrixGroups\nopen "
+   }
+  ],
+  "done": true
+ },
+ "tau_multiplicative": {
+  "theorem_id": "aeace769-463e-46a0-bf4e-916f8d2013ab",
+  "theorem_name": "RamanujanPetersson.tau_multiplicative",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "38b09323-010a-4c9e-8628-df180fd9c411"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   1474
+  ],
+  "solutions": [
+   {
+    "submission_id": "38b09323-010a-4c9e-8628-df180fd9c411",
+    "error": null,
+    "has_content": true,
+    "len": 4333,
+    "head": "import Mathlib\nimport Definitions.Def_RamanujanPetersson_tau\nimport Theorems.Thm_RamanujanPetersson_exists_heckeTn_gamma1_coeff_mul_primePow_eigen\n\nset_option autoImplicit false\n\nopen UpperHalfPlane Filter Asymptotics MatrixGroups\nopen scoped Real\n\nnamespace TauHecke\n\nopen RamanujanPetersson Congrue"
+   }
+  ],
+  "done": true
+ },
+ "tau_q_expansion": {
+  "theorem_id": "3e02cdc9-a574-4e27-91b4-657972735f82",
+  "theorem_name": "RamanujanPetersson.tau_q_expansion",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "5d9978ed-76f2-424d-ae03-aced8bfb028c"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   908
+  ],
+  "solutions": [
+   {
+    "submission_id": "5d9978ed-76f2-424d-ae03-aced8bfb028c",
+    "error": null,
+    "has_content": true,
+    "len": 3145,
+    "head": "import Mathlib\nimport Definitions.Def_RamanujanPetersson_tau\n\nopen UpperHalfPlane ModularForm ModularFormClass MatrixGroups EisensteinSeries\n\nnamespace RPTQ\n\nnoncomputable def G : ModularForm \ud835\udcae\u2112 12 :=\n  (1 / 1728 : \u2102) \u2022 (ModularForm.mcast (by decide) (E\u2084.pow 3) - ModularForm.mcast (by decide) (E\u2086.po"
+   }
+  ],
+  "done": true
+ },
+ "L_euler_product": {
+  "theorem_id": "05e7e8e6-265a-41a4-8961-f91493e799e4",
+  "theorem_name": "RamanujanPetersson.L_euler_product",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "605b189a-105c-4769-a967-fde34600813a"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   2232
+  ],
+  "solutions": [
+   {
+    "submission_id": "605b189a-105c-4769-a967-fde34600813a",
+    "error": null,
+    "has_content": true,
+    "len": 7943,
+    "head": "import Mathlib\nimport Definitions.Def_RamanujanPetersson_tau\nimport Theorems.Thm_RamanujanPetersson_exists_heckeTn_gamma1_coeff_mul_primePow_eigen\nimport Theorems.Thm_RamanujanPetersson_L_series_summable\n\nset_option autoImplicit false\n\nopen UpperHalfPlane Filter Asymptotics MatrixGroups\nopen scoped "
+   }
+  ],
+  "done": true
+ },
+ "ramanujan_petersson": {
+  "theorem_id": "3c5fc8a7-91a1-4082-8d56-e8060c83c825",
+  "theorem_name": "RamanujanPetersson.ramanujan_petersson",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "273ed5d6-7733-4dec-9e5b-a8c85d5f88b9"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   2338
+  ],
+  "solutions": [
+   {
+    "submission_id": "273ed5d6-7733-4dec-9e5b-a8c85d5f88b9",
+    "error": null,
+    "has_content": true,
+    "len": 3381,
+    "head": "import Mathlib\nimport Theorems.Thm_RamanujanPetersson_exists_gamma1_cuspForm_qExpansion_eq\nimport Theorems.Thm_RamanujanPetersson_gamma1_coeff_eq_sum_eigenform_shifts\nimport Theorems.Thm_RamanujanPetersson_deligne_hecke_root_bound\nimport Theorems.Thm_RamanujanPetersson_deligne_serre_hecke_root_bound"
+   }
+  ],
+  "done": true
+ },
+ "petersson_weight_one": {
+  "theorem_id": "a7067957-40d5-43e8-9ad3-441651ffbb35",
+  "theorem_name": "RamanujanPetersson.petersson_weight_one",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "269a1131-1e9d-4543-b80d-05498bd0b29e"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   2242
+  ],
+  "solutions": [
+   {
+    "submission_id": "269a1131-1e9d-4543-b80d-05498bd0b29e",
+    "error": null,
+    "has_content": true,
+    "len": 3629,
+    "head": "import Mathlib\nimport Theorems.Thm_RamanujanPetersson_exists_gamma1_cuspForm_qExpansion_eq\nimport Theorems.Thm_RamanujanPetersson_gamma1_coeff_eq_sum_eigenform_shifts\nimport Theorems.Thm_RamanujanPetersson_deligne_serre_hecke_root_bound\nimport Theorems.Thm_RamanujanPetersson_eigen_shift_sum_isBigO\n\n"
+   }
+  ],
+  "done": true
+ },
+ "deligne_hecke_root_bound": {
+  "theorem_id": "9767e3b0-1c79-4597-98e0-4adb36f9bf2b",
+  "theorem_name": "RamanujanPetersson.deligne_hecke_root_bound",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "a4725509-6707-4dd6-9cf9-a91d55ad92e1"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   4857
+  ],
+  "solutions": [
+   {
+    "submission_id": "a4725509-6707-4dd6-9cf9-a91d55ad92e1",
+    "error": null,
+    "has_content": true,
+    "len": 1286,
+    "head": "import Mathlib\nimport Theorems.Thm_WeierstrassCurve_tate_isogeny_theorem_prime_to_char\nimport Definitions.Def_RPLib_FX_N4P_404\nopen UpperHalfPlane Filter Asymptotics MatrixGroups ModularForm\n\nset_option autoImplicit false\n\ntheorem solution (L : \u2115) (hL : 0 < L) (k : \u2124) (hk : 2 \u2264 k)\n    (\u03c7 : Dirichlet"
+   }
+  ],
+  "done": true
+ },
+ "deligne_hecke_root_bound_weight_two": {
+  "theorem_id": "dd18c626-299d-46c5-8fc3-5732b6e93438",
+  "theorem_name": "RamanujanPetersson.deligne_hecke_root_bound_weight_two",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "073826a8-9862-42d3-bee5-681f68d80e9a"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   1152
+  ],
+  "solutions": [
+   {
+    "submission_id": "073826a8-9862-42d3-bee5-681f68d80e9a",
+    "error": null,
+    "has_content": true,
+    "len": 1954,
+    "head": "import Mathlib\nimport Theorems.Thm_WeierstrassCurve_tate_isogeny_theorem_prime_to_char\nimport Definitions.Def_RPLib_S3_KHCor\nopen UpperHalfPlane Filter Asymptotics MatrixGroups ModularForm\n\nset_option autoImplicit false\n\ntheorem solution (L : \u2115) (hL : 0 < L)\n    (\u03c7 : DirichletCharacter \u2102 L)\n    (F :"
+   }
+  ],
+  "done": true
+ },
+ "tau_odd_iff_odd_square": {
+  "theorem_id": "2d54de55-7335-4931-bf85-823281140da3",
+  "theorem_name": "QseriesFormalization.Pending.TauParity.ramanujanTau_odd_iff_odd_square",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "8290181d-282c-44a5-8acf-9a63c2f3aa6c"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   2776
+  ],
+  "solutions": [
+   {
+    "submission_id": "8290181d-282c-44a5-8acf-9a63c2f3aa6c",
+    "error": null,
+    "has_content": true,
+    "len": 16656,
+    "head": "-- Generated by qseries-p2m/p2m/generate.py for QseriesFormalization.Pending.TauParity.ramanujanTau_odd_iff_odd_square: 12 inline helper(s) from 4 module(s);\n-- node hoisted out of its namespace as top-level `theorem solution`.\nimport Definitions.Def_QseriesFormalization_Chapter20\nimport Theorems.Th"
+   }
+  ],
+  "done": true
+ },
+ "thetaN_functional_equation": {
+  "theorem_id": "c3a4978c-2cfa-5cfa-beb3-9e3bb8049739",
+  "theorem_name": "CongruentNumbers.thetaN_functional_equation",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "e56b3753-0688-4cbc-8a34-ce137f36748a"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   376
+  ],
+  "solutions": [
+   {
+    "submission_id": "e56b3753-0688-4cbc-8a34-ce137f36748a",
+    "error": null,
+    "has_content": true,
+    "len": 46891,
+    "head": "import Definitions.Def_CongruentNumbers_ThetaDefs\nimport Theorems.Thm_CongruentNumbers_dft2D_chiN_even_and_odd\nimport Mathlib.NumberTheory.ModularForms.JacobiTheta.TwoVariable\nimport Mathlib.Analysis.Normed.Group.FunctionSeries\n\nnamespace CongruentNumbers\nopen Complex Real\n\nlemma jacobiSym_modEq_lef"
+   }
+  ],
+  "done": true
+ },
+ "tunnell_card_aRep": {
+  "theorem_id": "9ec57ea6-d6d7-54dc-83b1-3b949050691c",
+  "theorem_name": "TunnellMap.card_aRep",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "876e5b01-f328-4a08-aae6-34a385e5e452"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   472
+  ],
+  "solutions": [
+   {
+    "submission_id": "876e5b01-f328-4a08-aae6-34a385e5e452",
+    "error": null,
+    "has_content": true,
+    "len": 414,
+    "head": "import Definitions.Def_TunnellMap_ComputableTargetRoster\nimport Definitions.Def_TunnellMap_ComputableCounting\nimport Theorems.Thm_TunnellMap_aRepList_toFinset_eq_univ\n\nset_option autoImplicit true\nopen TunnellMap\nnamespace TunnellMap\ntheorem _root_.solution (n : \u2124) : Fintype.card (ARep n) = (aRepLis"
+   }
+  ],
+  "done": true
+ },
+ "tunnell_card_bRep": {
+  "theorem_id": "e7dd2e2e-baf6-467d-98b9-3abe9facc9e1",
+  "theorem_name": "TunnellMap.card_bRep",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "f867553a-f54e-4a9d-9ef0-9c0bbf8c35ed"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   472
+  ],
+  "solutions": [
+   {
+    "submission_id": "f867553a-f54e-4a9d-9ef0-9c0bbf8c35ed",
+    "error": null,
+    "has_content": true,
+    "len": 414,
+    "head": "import Definitions.Def_TunnellMap_ComputableTargetRoster\nimport Definitions.Def_TunnellMap_ComputableCounting\nimport Theorems.Thm_TunnellMap_bRepList_toFinset_eq_univ\n\nset_option autoImplicit true\nopen TunnellMap\nnamespace TunnellMap\ntheorem _root_.solution (n : \u2124) : Fintype.card (BRep n) = (bRepLis"
+   }
+  ],
+  "done": true
+ },
+ "tunnell_n41_card_ARep": {
+  "theorem_id": "a57e0564-661f-4396-b841-cc2f846a7ba4",
+  "theorem_name": "TunnellN41.card_ARep_41",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "2553ba0b-74ed-4ce4-b24a-a9f149e1df01"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   466
+  ],
+  "solutions": [
+   {
+    "submission_id": "2553ba0b-74ed-4ce4-b24a-a9f149e1df01",
+    "error": null,
+    "has_content": true,
+    "len": 440,
+    "head": "import Definitions.Def_TunnellMap_N41TotalMap\nimport Definitions.Def_Palomar_EntryB_Solution\nimport Theorems.Thm_TunnellMap_Examples41_card_ARep_41\n\n\nset_option autoImplicit true\nopen TunnellN41\nopen TunnellMap TunnellMap.Examples41\nnamespace TunnellN41\ntheorem _root_.solution : Nat.card (ARep 41) ="
+   }
+  ],
+  "done": true
+ },
+ "langlands_tunnell_weightOneLift_smooth": {
+  "theorem_id": "009fcee6-45b8-56f3-bb41-1d966db83847",
+  "theorem_name": "LanglandsTunnell.isKfSmooth_weightOneLift",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "4f5372ba-d344-5bbd-bfae-a904ad15e6c7"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   197
+  ],
+  "solutions": [
+   {
+    "submission_id": "4f5372ba-d344-5bbd-bfae-a904ad15e6c7",
+    "error": null,
+    "has_content": true,
+    "len": 18992,
+    "head": "import Definitions.Def_AutomorphicForm_DihedralWeightOneLift\nimport Theorems.Thm_AutomorphicForm_exists_mem_productionPinsCompact_U_mul_eq_rat\nimport Mathlib.NumberTheory.ModularForms.Discriminant\nimport Mathlib.NumberTheory.ModularForms.Bounds\nimport Definitions.Def_NumberField_AdelicLevel\nimport D"
+   }
+  ],
+  "done": true
+ },
+ "langlands_tunnell_weightOneLift_cuspidal": {
+  "theorem_id": "eaf891b8-fd20-5aa6-bd42-1a9916636c3b",
+  "theorem_name": "LanglandsTunnell.isCuspidalFn_weightOneLift",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "0f90ce7f-882c-504a-8cbf-2dcd9b035ac4"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   199
+  ],
+  "solutions": [
+   {
+    "submission_id": "0f90ce7f-882c-504a-8cbf-2dcd9b035ac4",
+    "error": null,
+    "has_content": true,
+    "len": 94336,
+    "head": "import Definitions.Def_AutomorphicForm_DihedralWeightOneLift\nimport Theorems.Thm_AutomorphicForm_exists_mem_productionPinsCompact_U_mul_eq_rat\nimport Theorems.Thm_AutomorphicForm_constantTerm_adelicBox_unipotentGL2_mul\nimport Theorems.Thm_AutomorphicForm_constantTerm_adelicBox_globalPoints_mul_of_me"
+   }
+  ],
+  "done": true
+ },
+ "perron_error_le": {
+  "theorem_id": "d647845d-3a18-4604-88e5-9853aa672b1f",
+  "theorem_name": "PerronFormula.norm_sum_sub_perronIntegral_le",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "eb36b007-7433-425b-8745-e1613278e2eb"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   3946
+  ],
+  "solutions": [
+   {
+    "submission_id": "eb36b007-7433-425b-8745-e1613278e2eb",
+    "error": null,
+    "has_content": true,
+    "len": 22508,
+    "head": "import Mathlib\nimport Definitions.Def_Weil_perron\nimport Theorems.Thm_PNTA_ResidueTheoremInRectangle\n\nset_option autoImplicit false\n\nopen Complex MeasureTheory intervalIntegral\nopen scoped Interval\n\nnamespace Sol_PerronFormula_norm_sum_sub_perronIntegral_le\n\nlemma integral_const_rpow {y : \u211d} (hy : 0"
+   }
+  ],
+  "done": true
+ },
+ "perronIntegral_norm_le": {
+  "theorem_id": "da1e2a3c-f0a1-40f7-bef9-29ca8fb29d50",
+  "theorem_name": "Titchmarsh.perronIntegral_norm_le_of_strip_growth",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "9ec387b6-1fa4-4311-8875-6e8a97f98c98"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   2031
+  ],
+  "solutions": [
+   {
+    "submission_id": "9ec387b6-1fa4-4311-8875-6e8a97f98c98",
+    "error": null,
+    "has_content": true,
+    "len": 11448,
+    "head": "import Definitions.Def_Weil_perron\nimport Mathlib.Analysis.Complex.CauchyIntegral\nimport Mathlib.Analysis.SpecialFunctions.Integrals.Basic\nimport Mathlib.Analysis.SpecialFunctions.Pow.Deriv\nimport Mathlib.Analysis.Real.Pi.Bounds\n\nopen Complex Set intervalIntegral\nopen scoped Interval\n\ntheorem soluti"
+   }
+  ],
+  "done": true
+ },
+ "perronKernel_error_le": {
+  "theorem_id": "fe2b17e9-d9cc-4380-a904-e56ee4d55d14",
+  "theorem_name": "Titchmarsh.perronKernel_error_le",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "b0e32f93-bbf0-4ded-9cd4-79ff51e15f49"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   2128
+  ],
+  "solutions": [
+   {
+    "submission_id": "b0e32f93-bbf0-4ded-9cd4-79ff51e15f49",
+    "error": null,
+    "has_content": true,
+    "len": 16651,
+    "head": "import Definitions.Def_Weil_perron\nimport Mathlib.Analysis.Complex.CauchyIntegral\nimport Mathlib.Analysis.Complex.RemovableSingularity\nimport Mathlib.Analysis.SpecialFunctions.Integrals.Basic\nimport Mathlib.Analysis.SpecialFunctions.Pow.Deriv\nimport Mathlib.Analysis.SpecialFunctions.Trigonometric.Ar"
+   }
+  ],
+  "done": true
+ },
+ "partialSum_isBigO": {
+  "theorem_id": "0cfc5f9d-8e47-4920-b235-f80b5f4f55a7",
+  "theorem_name": "Titchmarsh.partialSum_isBigO_of_holomorphic_growth",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 2,
+  "total_submissions": 2,
+  "submission_ids": [
+   "9cd297dd-c70e-4dd4-9c81-9280bd858946",
+   "26eab261-1a15-4f73-96a5-fe3e674cbeda"
+  ],
+  "submission_statuses": [
+   "ACCEPTED",
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   1845,
+   1447
+  ],
+  "solutions": [
+   {
+    "submission_id": "9cd297dd-c70e-4dd4-9c81-9280bd858946",
+    "error": null,
+    "has_content": true,
+    "len": 4839,
+    "head": "import Theorems.Thm_Weil_perron_halfInteger_error_of_bounded_coefficients\nimport Theorems.Thm_Titchmarsh_perronIntegral_norm_le_of_strip_growth\nimport Mathlib.NumberTheory.LSeries.Basic\nimport Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.Analysis.Asymptotics.Defs\n\nopen Complex\n\ntheorem "
+   },
+   {
+    "submission_id": "26eab261-1a15-4f73-96a5-fe3e674cbeda",
+    "error": null,
+    "has_content": true,
+    "len": 4243,
+    "head": "import Theorems.Thm_Weil_perron_halfInteger_error_of_bounded_coefficients\nimport Theorems.Thm_Weil_perronIntegral_le_of_strip_growth\nimport Mathlib.Tactic\n\nopen Filter\n\nprivate theorem square_rpow (x : \u211d) (hx : 0 \u2264 x) (u : \u211d) :\n    (x ^ 2) ^ u = x ^ (2 * u) := by\n  rw [Real.rpow_mul hx]\n  norm_num\n\n"
+   }
+  ],
+  "done": true
+ },
+ "grh_perron_cancellation": {
+  "theorem_id": "a24f433b-98be-4912-811e-4c701330524c",
+  "theorem_name": "GRH.perron_cancellation_from_sublogarithmic_zero_free_strips",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "baa1a682-c9f8-4d1b-b484-7f1305116af4"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   292
+  ],
+  "solutions": [
+   {
+    "submission_id": "baa1a682-c9f8-4d1b-b484-7f1305116af4",
+    "error": null,
+    "has_content": true,
+    "len": 14766,
+    "head": "import Theorems.Thm_GRH_half_integer_perron_error_on_the_moving_abscissa\nimport Definitions.Def_Weil_perron\nimport Mathlib.NumberTheory.LSeries.Basic\nimport Mathlib.Analysis.Complex.CauchyIntegral\nimport Mathlib.Analysis.SpecialFunctions.Pow.Deriv\nimport Mathlib.Analysis.Real.Pi.Bounds\nimport Mathli"
+   }
+  ],
+  "done": true
+ },
+ "grh_half_integer_perron": {
+  "theorem_id": "c66530e9-647d-425a-9660-ddbe60ac0c79",
+  "theorem_name": "GRH.half_integer_perron_error_on_the_moving_abscissa",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "38884477-3ba0-403d-b0e1-cb3c76bb1041"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   275
+  ],
+  "solutions": [
+   {
+    "submission_id": "38884477-3ba0-403d-b0e1-cb3c76bb1041",
+    "error": null,
+    "has_content": true,
+    "len": 13768,
+    "head": "import Theorems.Thm_PerronFormula_norm_sum_sub_perronIntegral_le\nimport Definitions.Def_Weil_perron\nimport Mathlib.NumberTheory.LSeries.Convergence\nimport Mathlib.NumberTheory.Harmonic.Bounds\nimport Mathlib.Analysis.SpecialFunctions.Integrals.Basic\nimport Mathlib.Analysis.SumIntegralComparisons\nimpo"
+   }
+  ],
+  "done": true
+ },
+ "smoothed_explicit_formula": {
+  "theorem_id": "56f8eb2a-3637-44f7-a983-a0edd29eb1b5",
+  "theorem_name": "Formalism.HermitianLattices.Ext.PrimesInProgressions.smoothed_explicit_formula",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "62afaf62-b7ef-4e95-9e86-41b3dd1ae90a"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   477
+  ],
+  "solutions": [
+   {
+    "submission_id": "62afaf62-b7ef-4e95-9e86-41b3dd1ae90a",
+    "error": null,
+    "has_content": true,
+    "len": 6425,
+    "head": "import Definitions.Def_Formalism_GL3MeanSquares_GenusMeanAsymptotics_JacobiCharacterSums_PNTExplPick\nimport Definitions.Def_Formalism_GL3MeanSquares_GenusMeanAsymptotics_JacobiCharacterSums_PNTExplNeg\nimport Definitions.Def_Formalism_GL3MeanSquares_GenusMeanAsymptotics_JacobiCharacterSums_PNTExplRec"
+   }
+  ],
+  "done": true
+ },
+ "wiener_ikehara": {
+  "theorem_id": "6b01b613-a0af-4d5f-afd5-0446501ec557",
+  "theorem_name": "TauCeti.LSeries.wienerIkehara",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "62666faf-1866-4282-875a-4731f073da5c"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   1307
+  ],
+  "solutions": [
+   {
+    "submission_id": "62666faf-1866-4282-875a-4731f073da5c",
+    "error": null,
+    "has_content": true,
+    "len": 38889,
+    "head": "/- Transplanted from https://github.com/TauCetiProject/TauCeti at 948fe4751b1fe528b6d580c522ca5d743d47f185.\nOriginal source copyright/license notices are retained below.\nGenerated exclusively from compiler declaration, command, and reference facts. -/\nimport Mathlib.Algebra.BigOperators.Fin\nimport M"
+   }
+  ],
+  "done": true
+ },
+ "finite_fields_zeta_functional_eq": {
+  "theorem_id": "05a5ba85-c0f8-4713-acda-686c9a172566",
+  "theorem_name": "FiniteFields.zeta_functional_equation",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "f653fa05-46b5-414a-86f5-7a0dae49e92e"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   3131
+  ],
+  "solutions": [
+   {
+    "submission_id": "f653fa05-46b5-414a-86f5-7a0dae49e92e",
+    "error": null,
+    "has_content": true,
+    "len": 1693,
+    "head": "import Mathlib\nimport Definitions.Def_WeilConjectures_projectiveSpace\nimport Definitions.Def_WeilConjectures_zetaFunction\nimport Theorems.Thm_FiniteFields_zetaFunction_integral_presentation\nimport Theorems.Thm_WeilConjectures_exists_frobenius_cohomology_poincare_duality\nimport Theorems.Thm_WeilConje"
+   }
+  ],
+  "done": true
+ },
+ "LPolynomial_eval_one_class_number": {
+  "theorem_id": "d1715ce3-9a9e-5fdc-a903-a793d6ebf6c5",
+  "theorem_name": "AlgebraicCurve.LPolynomial_eval_one_eq_natCard_pic0",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "3c279e5c-7192-5072-a9e8-5f3eb4ded211"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   207
+  ],
+  "solutions": [
+   {
+    "submission_id": "3c279e5c-7192-5072-a9e8-5f3eb4ded211",
+    "error": null,
+    "has_content": true,
+    "len": 13214,
+    "head": "import Mathlib\nimport Definitions.Def_AlgebraicCurve_IsCurveOver\nimport Definitions.Def_AlgebraicCurve_AdelicIndex\nimport Definitions.Def_AlgebraicCurve_Repartitions\nimport Theorems.Thm_AlgebraicCurve_card_sub_one_mul_card_effectiveDivisors_eq\nimport Theorems.Thm_AlgebraicCurve_exists_divisor_degree"
+   }
+  ],
+  "done": true
+ },
+ "pic0_frobenius_fixed_class_numbers": {
+  "theorem_id": "e014c289-ea2b-5afb-9926-c845f9c7f9f3",
+  "theorem_name": "RamanujanPetersson.PicDescent.natCard_frobeniusFixed_PicBar0_eq_prod_one_sub_pow",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "f3d5303e-8d9f-4c6f-a48e-6ae26055f819"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   2201
+  ],
+  "solutions": [
+   {
+    "submission_id": "f3d5303e-8d9f-4c6f-a48e-6ae26055f819",
+    "error": null,
+    "has_content": true,
+    "len": 1266,
+    "head": "import Mathlib\nimport Definitions.Def_RPLib_F2_038\nset_option autoImplicit false\n\nopen scoped Polynomial\nopen RamanujanPetersson.Places RamanujanPetersson.RR RamanujanPetersson.PicDescent\n\ntheorem solution\n    (Fq : Type) [Field Fq] [Fintype Fq] [DecidableEq (RatFunc Fq)]\n    (F : Type) [Field F] [A"
+   }
+  ],
+  "done": true
+ },
+ "charpoly_frobenius_Pic0_eq_Lpoly": {
+  "theorem_id": "4a669f7f-345f-590f-b818-ca8388db8d40",
+  "theorem_name": "RamanujanPetersson.CoreB.charpoly_frobenius_tateModule_Pic0_eq_Lpoly",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "60b6ce69-fd63-4038-902d-b5643569082c"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   2031
+  ],
+  "solutions": [
+   {
+    "submission_id": "60b6ce69-fd63-4038-902d-b5643569082c",
+    "error": null,
+    "has_content": true,
+    "len": 4784,
+    "head": "import Mathlib\nimport Definitions.Def_RPLib_F2_066\nset_option autoImplicit false\n\nopen scoped Polynomial\nopen RamanujanPetersson.Places RamanujanPetersson.RR RamanujanPetersson.CoreA\n\ntheorem solution\n    (Fq : Type) [Field Fq] [Fintype Fq] [DecidableEq (RatFunc Fq)]\n    (F : Type) [Field F] [Algebr"
+   }
+  ],
+  "done": true
+ },
+ "tateModule_Pic0_free_rank_two_mul_genus": {
+  "theorem_id": "4d6eb22d-98ab-513a-9096-ca23ae68b0d3",
+  "theorem_name": "RamanujanPetersson.CoreA.tateModule_Pic0_free_rank_two_mul_genus",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "20e83f9e-b355-4e47-a119-c2d376795b8b"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   2277
+  ],
+  "solutions": [
+   {
+    "submission_id": "20e83f9e-b355-4e47-a119-c2d376795b8b",
+    "error": null,
+    "has_content": true,
+    "len": 1767,
+    "head": "import Mathlib\nimport Definitions.Def_RPLib_F2_038\nset_option autoImplicit false\n\nopen scoped Polynomial\nopen RamanujanPetersson.Places RamanujanPetersson.RR RamanujanPetersson.CoreA\n\ntheorem solution\n    (Fq : Type) [Field Fq] [Fintype Fq] [DecidableEq (RatFunc Fq)]\n    (F : Type) [Field F] [Algebr"
+   }
+  ],
+  "done": true
+ },
+ "dwork_rationality_explicit": {
+  "theorem_id": "b922d788-9fd3-4a26-8fa7-35f4bcab468b",
+  "theorem_name": "FiniteFields.dwork_rationality_explicit",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "a609a7ec-d91a-42f5-be3e-6063be29c9d8"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   707
+  ],
+  "solutions": [
+   {
+    "submission_id": "a609a7ec-d91a-42f5-be3e-6063be29c9d8",
+    "error": null,
+    "has_content": true,
+    "len": 78604,
+    "head": "import Mathlib\nimport Definitions.Def_FiniteFields_Dwork_Devissage\nimport Theorems.Thm_FiniteFields_Dwork_affineHypersurfaceZeta_archimedeanGrowth\nimport Theorems.Thm_FiniteFields_Dwork_coefficientField_valuation_p\nimport Theorems.Thm_FiniteFields_Dwork_borelDwork_rationalityCriterion\nimport Theorem"
+   }
+  ],
+  "done": true
+ },
+ "weil_polynomials_unique": {
+  "theorem_id": "0fb8adc3-1cf6-4b25-ae22-b3172e66869e",
+  "theorem_name": "FiniteFields.weil_polynomials_unique",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "b22909d5-9311-48a1-81fa-bc58df7206a9"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   195
+  ],
+  "solutions": [
+   {
+    "submission_id": "b22909d5-9311-48a1-81fa-bc58df7206a9",
+    "error": null,
+    "has_content": true,
+    "len": 49315,
+    "head": "import Mathlib\n\n/-!\n# Solution of `FiniteFields.weil_polynomials_unique`\n\nGENERATED by `scripts/gen_node_upload.py` from `Bridge/` (do not edit by hand).\nImports only Mathlib and platform nodes; intermediate lemmas are copied.\n-/\n\n/-! ## Recopi\u00e9 de `Bridge/InverseRoots.lean` -/\n\nsection\n\n/-!\n# Racin"
+   }
+  ],
+  "done": true
+ },
+ "mobius_inversion": {
+  "theorem_id": "32fb98e8-b0f1-4ac2-af76-418e196972c6",
+  "theorem_name": "FamousTheorems.mobius_inversion",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 1,
+  "total_submissions": 1,
+  "submission_ids": [
+   "8dcbe797-0128-4662-8139-a3005d7ecabe"
+  ],
+  "submission_statuses": [
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   96
+  ],
+  "solutions": [
+   {
+    "submission_id": "8dcbe797-0128-4662-8139-a3005d7ecabe",
+    "error": null,
+    "has_content": true,
+    "len": 273,
+    "head": "import Mathlib\n\ntheorem solution {R : Type*} [NonAssocRing R] {f g : \u2115 \u2192 R} :\n    (\u2200 n > 0, \u2211 i \u2208 n.divisors, f i = g n) \u2194\n      \u2200 n > 0, \u2211 x \u2208 n.divisorsAntidiagonal, (ArithmeticFunction.moebius x.1 : R) * g x.2 = f n :=\n  ArithmeticFunction.sum_eq_iff_sum_mul_moebius_eq\n"
+   }
+  ],
+  "done": true
+ },
+ "zetaFunction_transport_localFieldIso": {
+  "theorem_id": "c329dd2e-25df-5aa4-8c60-10163602d7e7",
+  "theorem_name": "GlobalTheory.T.zetaFunction_transport_localFieldIso",
+  "status": "Proved",
+  "submissions_http_error": null,
+  "n_submissions": 2,
+  "total_submissions": 2,
+  "submission_ids": [
+   "54bdbe0c-b572-4981-b9e3-de3141ee76c8",
+   "eba91c2f-fc79-4169-9a90-9b7419866a12"
+  ],
+  "submission_statuses": [
+   "ACCEPTED",
+   "ACCEPTED"
+  ],
+  "submission_explanations_len": [
+   143,
+   497
+  ],
+  "solutions": [
+   {
+    "submission_id": "54bdbe0c-b572-4981-b9e3-de3141ee76c8",
+    "error": null,
+    "has_content": true,
+    "len": 2404,
+    "head": "import Mathlib\nimport Definitions.Def_Development_AbelianVarietyTheory_Proofs_DivisorProofs_ZetaFunctionTransportLocalFieldIso\nimport Definitions.Def_Development_AbelianVarietyTheory_Proofs_DivisorProofs_ContinuousComplEquivSymm\nimport Definitions.Def_Development_AbelianVarietyTheory_Proofs_DivisorP"
+   },
+   {
+    "submission_id": "eba91c2f-fc79-4169-9a90-9b7419866a12",
+    "error": null,
+    "has_content": true,
+    "len": 2177,
+    "head": "import Mathlib\nimport Definitions.Def_Development_AbelianVarietyTheory_Proofs_DivisorProofs_ZetaFunctionTransportLocalFieldIso\nimport Mathlib\nimport Definitions.Def_Development_AbelianVarietyTheory_Proofs_DivisorProofs_ContinuousComplEquivSymm\nimport Definitions.Def_Development_AbelianVarietyTheory_"
+   }
+  ],
+  "done": true
+ }
+}

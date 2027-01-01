@@ -1,0 +1,42 @@
+{
+  "theorem_id": "a365b15d-8cc3-467c-bb49-2d3705c8b1b2",
+  "theorem_name": "RiemannVonMangoldt.riemann_von_mangoldt",
+  "theorem_title": "Riemann\u2013von Mangoldt formula: $N(T)=\\frac{T}{2\\pi}\\log\\frac{T}{2\\pi}-\\frac{T}{2\\pi}+O(\\log T)$",
+  "status": "Proved",
+  "formal_statement": "namespace RiemannVonMangoldt\n\ntheorem riemann_von_mangoldt :\n    (fun T : \u211d => zetaZeroCount T - (T / (2 * \u03c0) * Real.log (T / (2 * \u03c0)) - T / (2 * \u03c0)))\n      =O[atTop] Real.log := by sorry\n\nend RiemannVonMangoldt\n",
+  "natural_language_statement": "Write $N(T)$ for the number of zeros $\\rho$ of the Riemann zeta function $\\zeta(s)$ with $0<\\operatorname{Re}\\rho<1$ and $0<\\operatorname{Im}\\rho\\le T$, counted with multiplicity. The **Riemann\u2013von Mangoldt formula** states that\n$$N(T)=\\frac{T}{2\\pi}\\log\\frac{T}{2\\pi}-\\frac{T}{2\\pi}+O(\\log T)\\qquad (T\\to\\infty),$$\nthat is, there are constants $C$ and $T_0$ such that $\\bigl|N(T)-\\frac{T}{2\\pi}\\log\\frac{T}{2\\pi}+\\frac{T}{2\\pi}\\bigr|\\le C\\log T$ for all $T\\ge T_0$.\n\nThe formula was stated by Riemann in 1859 and proved by von Mangoldt in 1905. It is the basic quantitative statement about the vertical distribution of the nontrivial zeros: the zeros up to height $T$ number about $\\frac{T}{2\\pi}\\log T$, and their average spacing at height $T$ is about $2\\pi/\\log T$.\n\n**Formalization Note** $N(T)$ is `zetaZeroCount T` from `Definitions.Def_RiemannVonMangoldt_ZeroCounts`; the $O(\\log T)$ is Mathlib's `Asymptotics.IsBigO` along `Filter.atTop`.",
+  "created_at": "2026-10-12T02:10:34.80099+00:00",
+  "vote_count": 0,
+  "tags": [
+    "analytic-number-theory",
+    "riemann-zeta",
+    "zeros-of-zeta"
+  ],
+  "preamble": "import Mathlib\nimport Definitions.Def_RiemannVonMangoldt_ZeroCounts\n\nopen Filter Asymptotics Real",
+  "source": "Wikipedia, \"Riemann\u2013von Mangoldt formula\", revision oldid=1362774495 (https://en.wikipedia.org/w/index.php?title=Riemann\u2013von_Mangoldt_formula&oldid=1362774495), first displayed formula (statement of the Riemann\u2013von Mangoldt formula). Riemann 1859; von Mangoldt 1905; Titchmarsh (1986) Theorem 9.4.",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [
+    {
+      "audit_id": "0884026b-2d72-4340-85c7-2aa88fdd9d6a",
+      "reviewer_id": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+      "reviewer_username": "Shuze Chen",
+      "decision": "confirm",
+      "comment": "Confirmed by the moderator at approval.",
+      "model": null,
+      "created_at": "2026-10-13T00:07:20.753355+00:00"
+    },
+    {
+      "audit_id": "97889d93-0da5-43f0-848b-816215cb96fd",
+      "reviewer_id": "521c591d-86ae-4e6e-893a-d05cc6b251a1",
+      "reviewer_username": "LG",
+      "decision": "confirm",
+      "comment": "Confirmed by the mission captain (proposal self-audit).",
+      "model": null,
+      "created_at": "2026-10-13T00:07:21.050603+00:00"
+    }
+  ],
+  "readback": null
+}

@@ -1,0 +1,174 @@
+Round 18 explicit zero-sum, non-cancellation statistics, and search
+c  = 0.531339949958421825591245097552
+c' = 0.29746155298126018897146240227
+
+==============================================================================
+1. Direct A(rho/4) values and scaled-zero coefficients
+==============================================================================
+loaded direct values: first 40 zeros (20 from round14, 20 new);
+r_rho = A(rho/4)/(4 zeta'(rho)(1+2^{-rho/2})), C_rho(triangular)=r_rho*16/[rho(rho+4)]
+  j           gamma   |A(rho/4)|  |zeta'(rho)|      |r_rho|      |C_rho|     arg A  src
+  1    14.134725142     1.135634      0.793160  2.51933e-01  1.92130e-02    0.6798  r14
+  2    21.022039639     2.160931      1.136839  2.94019e-01  1.04062e-02    2.3745  r14
+  3    25.010857580     1.263744      1.371721  3.30982e-01  8.33032e-03   -1.8640  r14
+  4    30.424876126     1.278883      1.303941  2.48460e-01  4.24777e-03   -1.6418  r14
+  5    32.935061588     1.585506      1.382120  1.85465e-01  2.71019e-03   -0.7526  r14
+  6    37.586178159     2.887993      1.936508  2.07964e-01  2.33843e-03    0.3795  r14
+  7    40.918719012     1.432472      1.490611  1.88015e-01  1.78577e-03    1.2751  r14
+  8    43.327073281     0.445664      1.833511  9.46575e-02  8.02413e-04    0.8246  r14
+  9    48.005150881     2.361132      1.568031  4.49684e-01  3.10834e-03    0.4253  r14
+ 10    49.773832478     4.551327      1.418932  6.22532e-01  4.00396e-03   -2.6432  r14
+ 11    52.970321478     4.305139      2.426579  2.48340e-01  1.41098e-03   -1.6299  r14
+ 12    56.446247697     4.955033      2.367935  3.03098e-01  1.51719e-03   -0.8491  r14
+ 13    59.347044003     0.238493      1.391806  3.54598e-02  1.60619e-04   -2.8893  r14
+ 14    60.831778525     0.901478      1.654148  1.66094e-01  7.16167e-04    0.5795  r14
+ 15    65.112544048     1.068691      2.287779  2.14692e-01  8.08274e-04   -1.9856  r14
+ 16    67.079810529     3.254963      1.783580  4.18606e-01  1.48510e-03    0.7841  r14
+ 17    69.546401711     2.679940      2.186311  1.91036e-01  6.30619e-04    1.3409  r14
+ 18    72.067157674     5.787755      2.964534  2.65938e-01  8.17654e-04    2.3721  r14
+ 19    75.704690699     5.667703      1.779556  5.07324e-01  1.41379e-03    2.4080  r14
+ 20    77.144840069     1.441274      1.457543  1.92341e-01  5.16216e-04   -1.3979  r14
+ 21    79.337375020     1.736214      2.637886  2.30581e-01  5.85169e-04    0.4439  r18
+ 22    82.910380854     3.125166      2.626874  6.64572e-01  1.54453e-03   -2.9568  r18
+ 23    84.735492981     2.886652      2.161779  3.45532e-01  7.68879e-04   -0.2508  r18
+ 24    87.425274613     1.999427      1.800443  1.77555e-01  3.71191e-04   -1.0844  r18
+ 25    88.809111208     1.252575      2.176461  8.22622e-02  1.66664e-04    0.9226  r18
+ 26    92.491899271     1.487341      3.005083  7.07725e-02  1.32208e-04   -1.2990  r18
+ 27    94.651344041     5.196485      1.479402  6.18888e-01  1.10403e-03    0.1856  r18
+ 28    95.870634228     4.052531      1.693560  5.23044e-01  9.09500e-04   -2.8693  r18
+ 29    98.831194218     3.727576      3.515767  8.25685e-01  1.35111e-03    3.1339  r18
+ 30   101.317851006     2.689066      3.154647  4.03344e-01  6.28044e-04    2.6415  r18
+ 31   103.725538040     2.609953      2.167415  2.53852e-01  3.77151e-04    2.5132  r18
+ 32   105.446623052     5.317876      1.873685  4.59179e-01  6.60141e-04   -1.5491  r18
+ 33   107.168611184     2.306397      2.982497  1.09198e-01  1.51989e-04    2.7635  r18
+ 34   111.029535543     4.079778      1.590846  3.76371e-01  4.88088e-04    2.4575  r18
+ 35   111.874659177     5.916821      1.361151  6.86058e-01  8.76319e-04    0.4224  r18
+ 36   114.320220915     0.890423      2.546278  8.22526e-02  1.00620e-04    2.5582  r18
+ 37   116.226680321     2.324424      3.119006  3.50939e-01  4.15347e-04    0.8486  r18
+ 38   118.790782866     2.933217      3.887617  5.54928e-01  6.28746e-04   -0.6287  r18
+ 39   121.370125002     4.168138      2.294940  4.26412e-01  4.62833e-04   -0.4694  r18
+ 40   122.946829294     4.685067      1.559146  5.26096e-01  5.56488e-04    1.6232  r18
+
+First-20 certificate (round14 error control <~1e-5 relative):
+  min |A| = 0.23849333 (j=13), max |A| = 5.78775468, min |r_rho| = 3.54597620e-02
+  sum_{j<=20} |r_rho|^2 = 1.83821511 ; sum |r_rho|^2/|rho|^2 = 0.0012192815
+Extended set: min |A| = 0.23849333 (j=13), max |A| = 5.91682078 ; sum_{j<=40}|r_rho|^2 = 5.792786
+[time     0.0s] direct table
+
+==============================================================================
+2. Non-cancellation distribution and statistical tests
+==============================================================================
+first 20: n=20 mean=2.47019 median=1.87322 std=1.73392 CV=0.7019 skew=0.679 kurt=-0.818
+  percentiles(0,10,25,50,75,90,100) = 0.2385, 0.8559, 1.2317, 1.8732, 3.5175, 5.0263, 5.7878
+  mean |A|^2 = 8.95798 ; RMS |A| = 2.99299 ; min=0.238493 max=5.787755
+first 40: n=40 mean=2.81972 median=2.64495 std=1.60734 CV=0.5700 skew=0.385 kurt=-0.969
+  percentiles(0,10,25,50,75,90,100) = 0.2385, 1.0520, 1.4391, 2.6449, 4.1019, 5.2086, 5.9168
+  mean |A|^2 = 10.46980 ; RMS |A| = 3.23571 ; min=0.238493 max=5.916821
+
+Correlations (first 20):
+  |A| vs gamma        Pearson r=+0.4030 p=0.07808
+  |A| vs log gamma    Pearson r=+0.3841 p=0.09452
+  |A| vs |zeta'|      Pearson r=+0.5784 p=0.007544
+  |A| vs log|zeta'|   Pearson r=+0.5387 p=0.01427
+  |A| vs gamma        Spearman rho=+0.3323 p=0.1523
+  |A| vs |zeta'|      Spearman rho=+0.4571 p=0.04272
+  |A| vs log|zeta'|   Spearman rho=+0.4571 p=0.04272
+  log|A| vs log|zeta'| Pearson r=+0.4267 p=0.0606
+
+Correlations (first 40):
+  |A| vs gamma        Pearson r=+0.3785 p=0.01603
+  |A| vs log gamma    Pearson r=+0.3842 p=0.01437
+  |A| vs |zeta'|      Pearson r=+0.0956 p=0.5572
+  |A| vs log|zeta'|   Pearson r=+0.1242 p=0.4452
+  |A| vs gamma        Spearman rho=+0.3769 p=0.01651
+  |A| vs |zeta'|      Spearman rho=+0.1456 p=0.37
+  |A| vs log|zeta'|   Spearman rho=+0.1456 p=0.37
+  log|A| vs log|zeta'| Pearson r=+0.2064 p=0.2013
+
+Distribution fits to |A(rho/4)| (first 40 zeros):
+  lognormal    loglik=  -76.369  AIC= 158.739
+  gamma        loglik=  -73.485  AIC= 152.970
+  exponential  loglik=  -81.466  AIC= 164.931
+  Rayleigh     loglik=  -72.933  AIC= 147.867
+  KS vs lognormal   D=0.1021  asymptotic p=0.761
+  KS vs gamma       D=0.0951  asymptotic p=0.829
+  KS vs exponential D=0.2208  asymptotic p=0.034
+  KS vs Rayleigh    D=0.1115  asymptotic p=0.661
+  Rayleigh (complex-Gaussian) prediction: CV=0.5227, median/mean=0.9394;
+  observed CV=0.5700, median/mean=0.9380 (heavier tail than Rayleigh).
+
+==============================================================================
+3. Arithmetic/Euler-product check and zero search near Re(s)=1/8
+==============================================================================
+Coefficient r(n)=#{(m,n): mn(m+n)(m+2n)=n} computed for n<=3000; support starts at n=6.
+multiplicativity failures among 156 coprime pairs a,b in [2,24], ab<=3000: 18
+  example: r(2)=0, r(3)=0, r(6)=1 != r(2)r(3)=0
+  example: r(2)=0, r(15)=0, r(30)=1 != r(2)r(15)=0
+  example: r(3)=0, r(8)=0, r(24)=1 != r(3)r(8)=0
+  (support of r(n): all nonzero n<=3000 are divisible by 6; smallest is n=6.)
+  conclusion: A(s)=xi_{B2}(s) has no Euler product; a multiplicative random-Euler-product
+  model is structurally unavailable. Complex-Gaussian/Rayleigh and lognormal/gamma
+  phenomenological fits above are reported only as descriptive comparisons.
+
+Coarse scan |A(1/8+it)| on t=0.5,1.0,...,12.0 (23 points, ~1e-3 accuracy):
+  min |A|=0.20321 at t=1.00 (gamma/4=4.00000); max=3.8296; all values >0.
+  (No zero of A(1/8+it) on the coarse grid; first 40 scaled zeros have min |A|=0.23849 at j=13.)
+[time    10.4s] statistics and line scan
+
+==============================================================================
+4. Exact B2 enumeration and finite-X zero-sum reconstruction
+==============================================================================
+enumerated 166650 primitive B2 seeds up to X=10^11 (exact int64 areas).
+[time    10.4s] enumeration
+smooth test function: w(y)=exp(-0.05/[(y-0.2)(0.8-y)]) on (0.2,0.8), C_c^infty(0,inf).
+  wtilde(1/2)=0.347303643122, wtilde(1/3)=0.395442271978 (240-pt GL, flat endpoints)
+
+Smooth-weight reconstruction on X in [1e6,1e11], 55 log-grid points:
+  RMS(observed residual/X^{1/8}) = 0.11568
+ N zeros  RMS(pred)  RMS(obs-pred)     corr  var explained
+       5    0.10707        0.04706   0.9135         0.8345
+      10    0.11120        0.03490   0.9536         0.9090
+      20    0.11290        0.03015   0.9659         0.9321
+      30    0.11762        0.02245   0.9822         0.9623
+      40    0.11904        0.01708   0.9899         0.9782
+
+Triangular weight w1(y)=(1-y)_+: exact S_w1(X) on same grid.
+  residue at s=0 from wtilde1(s)=1/[s(s+1)]: Z_Delta(0)=-3/8 (included below).
+  RMS(R_tri/X^{1/8}) = 0.05392 ; mean = -0.03680
+N=20 triangular model, with vs without the s=0 residue -3/8:
+  without constant: RMS(obs-pred)=0.03926 corr=0.8971
+  with    constant: RMS(obs-pred)=0.00799 corr=0.9793
+ N zeros  RMS(pred)  RMS(obs-pred)     corr  var explained
+       5    0.05251        0.01127   0.9584         0.9563
+      10    0.05318        0.00913   0.9728         0.9714
+      20    0.05329        0.00799   0.9793         0.9781
+      30    0.05378        0.00676   0.9852         0.9843
+      40    0.05426        0.00635   0.9871         0.9861
+
+Block contributions and tail estimate (log-X RMS of 2 Re terms, averaged on grid):
+  j= 1..10 : triangular block RMS=0.03472 ; smooth block RMS=0.11120
+  j=11..20 : triangular block RMS=0.00388 ; smooth block RMS=0.01843
+  j=21..30 : triangular block RMS=0.00416 ; smooth block RMS=0.02182
+  j=31..40 : triangular block RMS=0.00285 ; smooth block RMS=0.01323
+  block-RMS fit slope=-1.325; extrapolated triangular tail RMS (j>40) ~ 0.00307
+  smooth-weight block-RMS fit slope=-1.093; extrapolated tail RMS (j>40) ~ 0.01941
+  Observed residual left after N=40: RMS=0.00635 (triangular), 0.01708 (smooth).
+  This residual includes the log-periodic m-sum (O(1) before X^{-1/8}), the
+  omitted tail of zeros beyond j=40, and any non-smooth-weight remainder.
+[time    10.9s] reconstruction
+
+==============================================================================
+5. Numerical sharpness of the 1/8 error exponent
+==============================================================================
+Triangular residual absolute size on X in [1e6,1e11]:
+  delta=0.000 (theta=0.1250): max first third=0.1137 ; last third=0.1039 ; all=0.1137
+  delta=0.005 (theta=0.1200): max first third=0.1232 ; last third=0.1167 ; all=0.1232
+  delta=0.010 (theta=0.1150): max first third=0.1336 ; last third=0.1310 ; all=0.1336
+  delta=0.020 (theta=0.1050): max first third=0.1570 ; last third=0.1652 ; all=0.1652
+  If R(X)=O(X^{1/8-delta}) held for a fixed delta>0, |R|/X^{1/8-delta}
+  would have to stay bounded; the last-third maxima grow, consistent with the
+  theorem that any nonzero scaled-zero residue forbids such a bound.
+
+==============================================================================
+DONE
+==============================================================================

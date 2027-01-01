@@ -1,0 +1,25 @@
+{
+  "theorem_id": "d647845d-3a18-4604-88e5-9853aa672b1f",
+  "theorem_name": "PerronFormula.norm_sum_sub_perronIntegral_le",
+  "theorem_title": "Effective Perron formula (B.7.1.6) \u2014 $\\bigl|\\sum_{m<x}a_mm^{-s}-\\frac1{2\\pi i}\\int_{c-iT}^{c+iT}f(s+w)\\frac{x^w}{w}dw\\bigr|\\le\\frac{x^c}{\\pi T}\\sum_m\\frac{|a_m|}{m^{\\sigma+c}|\\log(x/m)|}$",
+  "status": "Proved",
+  "formal_statement": "namespace PerronFormula\n\ntheorem norm_sum_sub_perronIntegral_le (a : \u2115 \u2192 \u2102) (s : \u2102) (c T x : \u211d)\n    (hc : 0 < c) (hT : 1 \u2264 T) (hx : 1 \u2264 x) (hxn : \u2200 n : \u2115, (n : \u211d) \u2260 x)\n    (ha : LSeries.abscissaOfAbsConv a < ((s.re + c : \u211d) : EReal)) :\n    \u2016(\u2211 n \u2208 Finset.Icc 1 \u230ax\u230b\u208a, a n / (n : \u2102) ^ s) -\n        Weil.perronIntegral (fun w => LSeries a (s + w)) x c T\u2016 \u2264\n      x ^ c / (Real.pi * T) *\n        \u2211' n : \u2115, \u2016a n\u2016 / ((n : \u211d) ^ (s.re + c) * |Real.log (x / n)|) := by sorry\n\nend PerronFormula",
+  "natural_language_statement": "**Effective (truncated) Perron formula for a Dirichlet series.** Let $(a_m)_{m\\ge1}$ be complex numbers, let\n$$f(s)=\\sum_{m\\ge1}\\frac{a_m}{m^s}$$\nbe the associated Dirichlet series and $\\sigma_a$ its abscissa of absolute convergence. Let $s\\in\\mathbb C$ with $\\sigma=\\operatorname{Re}(s)$, and let $c>0$ be a real number with $\\sigma+c>\\sigma_a$. Let $T\\ge1$ and $x\\ge1$ be real numbers, $x$ not an integer. Then\n$$\\Bigl|\\ \\sum_{1\\le m<x}\\frac{a_m}{m^s}-\\frac1{2\\pi i}\\int_{c-iT}^{c+iT}f(s+w)\\,\\frac{x^w}{w}\\,dw\\ \\Bigr|\\ \\le\\ \\frac{x^c}{\\pi\\,T}\\sum_{m\\ge1}\\frac{|a_m|}{m^{\\sigma+c}\\,|\\log(x/m)|}.$$\n\nThis is formula (B.7.1.6) of the source, $\\sum_{1\\le m<x}a_mm^{-s}=\\frac1{2\\pi i}\\int_{c-iT}^{c+iT}f(s+w)\\frac{x^w}{w}dw+O\\bigl(\\frac{x^c}{T}\\sum_m\\frac{|a_m|}{m^{\\sigma+c}|\\log(x/m)|}\\bigr)$ \"where the $O$-constant is $1/\\pi$\", which the source obtains from [QQ, Ch. 4, Thm. 4.2.3, (4.2.5)], the value $1/\\pi$ of the constant emerging from the method of proof. It is the first step of the source's proof of Titchmarsh's version of Perron's formula (Lemma B.7.1.1), which gives the behaviour of the Dirichlet polynomials of $L_f'/L_f$ on the line $\\operatorname{Re}(s)=1$ (Theorem B.7.1.2).\n\n**Formalization Note.** The Dirichlet series $f$ is Mathlib's `LSeries a` (the coefficient `a 0` plays no role) and $\\sigma_a$ is `LSeries.abscissaOfAbsConv a`, an extended real number. The contour integral is the platform definition `Weil.perronIntegral G x c T` $=\\frac1{2\\pi}\\int_{-T}^{T}G(c+it)\\,x^{c+it}/(c+it)\\,dt$, applied to $G(w)=f(s+w)$. The partial sum runs over `Finset.Icc 1 \u230ax\u230b\u208a`, which is the set of integers $1\\le m<x$ because $x$ is not an integer (hypothesis `hxn`). The series on the right is a `tsum` over $n\\in\\mathbb N$: its term at $n=0$ is $0$ by Lean's conventions for division by zero, and for $n\\ge1$ the terms are those displayed; the series converges under the hypotheses (because $|\\log(x/m)|$ is bounded below for non-integral $x$), so the `tsum` is its sum. The standing assumption $\\sigma_a\\le1$ of Lemma B.7.1.1 is not needed for (B.7.1.6) and is not imposed, in accordance with the general theorem the source cites.",
+  "created_at": "2026-11-22T15:31:44.24214+00:00",
+  "vote_count": 0,
+  "tags": [
+    "analytic-number-theory",
+    "complex-analysis",
+    "dirichlet-series",
+    "masullo",
+    "perron-formula"
+  ],
+  "preamble": "import Mathlib\nimport Definitions.Def_Weil_perron\n\nset_option autoImplicit false",
+  "source": "A. M. Masullo, The Music of the Primes, draft of 20 November 2026, https://math216.wordpress.com/wp-content/uploads/2026/11/the-music-of-the-primes.pdf, p. 644, proof of Lemma B.7.1.1, eq. (B.7.1.6); classical reference: H. Queff\u00e9lec and M. Queff\u00e9lec, Diophantine Approximation and Dirichlet Series, Second Edition, Springer, Ch. 4, Theorem 4.2.3, eq. (4.2.5) (as cited by the source)",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [],
+  "readback": null
+}

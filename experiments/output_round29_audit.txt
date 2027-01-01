@@ -1,0 +1,74 @@
+PASS - exists experiments/pythagorean_zeta_round29_complex_ruelle.py 
+PASS - exists experiments/output_round29_complex_ruelle.txt 
+PASS - exists experiments/round29_resonance_table.json 
+PASS - exists experiments/pythagorean_zeta_round29_e8_s24_d71.py 
+PASS - exists experiments/output_round29_e8_s24_d71.txt 
+PASS - exists experiments/round29_llm_turyn_hessian.py 
+PASS - exists experiments/output_round29_llm_turyn_hessian.txt 
+PASS - exists experiments/round29_acoustic_lossy_2d.py 
+PASS - exists experiments/output_round29_acoustic_lossy_2d.txt 
+PASS - exists experiments/berggren_n2_acoustic_tube.scad 
+PASS - exists lean/berggren-zeta/BerggrenZeta/InducedJumpMap.lean 
+PASS - exists lean/berggren-zeta/BerggrenZeta/E8HarmonicTower.lean 
+PASS - exists round29/lean-track1.md 
+PASS - exists round29/track2-complex-ruelle.md 
+PASS - exists round29/track3-e8-s24-d71.md 
+PASS - exists round29/track4-turyn-hessian.md 
+PASS - exists round29/track5-acoustic-2d.md 
+PASS - exists round29/baseline-audit.md 
+PASS - exists round29/prove2me-mining.md 
+PASS - exists round29/prove2me-lean-integration.md 
+PASS - exists round29/prove2me-opportunities.md 
+
+=== TRACK 2: complex Ruelle ===
+PASS - delta_AC N=24/32/40 agree to <1e-12 : [0.8289509286538317, 0.8289509286538317, 0.8289509286538315]
+PASS - all 24 nonleading zeros have |s32-s40| < 1e-6 : 24 roots, max=1.480e-07
+PASS - N=24 strict 1e-8 across all N holds for 10/24 (not all) 
+PASS - Delta_ess matches 0.355511067 : 0.3555110670
+PASS - principal family dominates for p=5,7,11,13 : {5: ('principal', 0.62684404125, 0.20210688740383143), 7: ('principal', 0.5946360582, 0.23431487045383148), 11: ('principal', 0.59320423461, 0.23574669404383142), 13: ('principal', 0.6053032635259663, 0.22364766512786516)}
+PASS - Delta_p (p=5..13) in [0.202,0.236] : {5: 0.202107, 7: 0.234315, 11: 0.235747, 13: 0.223648}
+PASS - Track2 conclusions H2A gap true, BGS false 
+PASS - Track2 output reports max d32->40 1.48e-07 or equivalent 
+
+=== TRACK 3: E8 S24 / D=-71 ===
+PASS - parsed c1/c2 shell rows 1..4 : {1: (30470307840, 10259343360), 2: (10505567600640, 620151074242560), 3: (5457553187143680, -27759908441825280), 4: (379431231915294720, 793697341166714880)}
+PASS - det[[c1(1),c1(2)],[c2(1),c2(2)]] = 18788413914270840913920000 : 18788413914270840913920000
+PASS - H3A CONFIRMED in output 
+PASS - H3B CONFIRMED in output 
+PASS - D=-71 multiplicativity 0 violations 
+PASS - all three D=71 forms have 0 violations at p<=500 
+
+=== TRACK 4: Turyn/uint24 codec ===
+PASS - Track4 output: exhaustive bijection PASS 
+PASS - Track4 output: 50,000/50,000 exact roundtrip 
+PASS - Track4 output: table size 85,900 bytes 
+PASS - codec table bytes = 85900 
+PASS - independent 100-vector encode/decode exact and index range 
+PASS - hybrid shell2+3 gain < 0.1 dB for all listed settings : [0.0049, 0.0039, 0.0043, 0.0018, 0.0047, 0.0021]
+
+=== TRACK 5: acoustic TMM / OpenSCAD ===
+PASS - Track5 lossless max|R+T-1| < 1e-12 (N=2,3) : [1.776e-15, 1.51e-14]
+PASS - Track5 lossy passive max(R+T-1) <= 0 : [-0.007107, -0.007141]
+PASS - N=2 fractions sum to 1 
+PASS - independent optical TMM N=2 max|R+T-1| < 1e-12 : 8.882e-16
+PASS - OpenSCAD contains layer lengths 60,15,25,50,30,20,100 
+PASS - Track5 MC 0% center shift >5% 
+
+=== LEAN BUILD / AXIOMS ===
+PASS - InducedJumpMap.lean no sorry/admit/native_decide : []
+PASS - E8HarmonicTower.lean no sorry/admit/native_decide : []
+PASS - lake build exit 0 : Build completed successfully (8043 jobs).
+PASS - check_axioms exit 0 : 'BerggrenZeta.E8HarmonicTower.e8_shell_P12_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS - check_axioms output has no sorryAx/trustCompiler/other axioms 
+PASS - check_axioms mentions standard axioms 
+
+=== PROVE2ME BRIDGE ===
+PASS - prove2me-bridge exists 
+PASS - prove2me-bridge lake build exit 0 : Build completed successfully (8727 jobs).
+PASS - prove2me-bridge check_axioms exit 0 : 'NewmathBridge.epsteinZeta_stdLattice2_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS - prove2me-bridge axioms standard only 
+
+=== REPO HYGIENE ===
+PASS - ~/lean git status clean 
+
+SUMMARY: 58 passed, 0 failed

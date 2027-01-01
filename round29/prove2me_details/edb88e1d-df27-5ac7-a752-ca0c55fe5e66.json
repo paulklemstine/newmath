@@ -1,0 +1,21 @@
+{
+  "theorem_id": "edb88e1d-df27-5ac7-a752-ca0c55fe5e66",
+  "theorem_name": "modular_prime_geodesic_square_root_error",
+  "theorem_title": "Square-root error in the prime geodesic theorem for the modular group",
+  "status": "Open",
+  "formal_statement": "theorem modular_prime_geodesic_square_root_error\n    (\u03b5 : \u211d) (h\u03b5 : 0 < \u03b5) :\n    let tr := fun g : Matrix.SpecialLinearGroup (Fin 2) \u2124 =>\n      ((Matrix.trace g.val : \u2124) : \u211d)\n    let normP := fun g => ((tr g + Real.sqrt (tr g ^ 2 - 4)) / 2)^2\n    let weight := fun g => sInf {t : \u211d | \u2203 h, 2 < tr h \u2227\n      (\u2203 k : \u2115, 0 < k \u2227 h^k = g) \u2227 t = Real.log (normP h)}\n    \u2203 C X : \u211d, 0 < C \u2227 1 \u2264 X \u2227 \u2200 x : \u211d, X \u2264 x \u2192\n      \u2200 S : Finset (Matrix.SpecialLinearGroup (Fin 2) \u2124),\n        (\u2200 g \u2208 S, 2 < tr g \u2227 normP g \u2264 x) \u2192\n        (\u2200 g, 2 < tr g \u2192 normP g \u2264 x \u2192 \u2203! h, h \u2208 S \u2227 IsConj g h) \u2192\n        |(\u2211 g \u2208 S, weight g) - x| \u2264 C * x ^ ((1:\u211d)/2 + \u03b5) := by sorry",
+  "natural_language_statement": "For a hyperbolic conjugacy class $[P]$ in $\\mathrm{PSL}_2(\\mathbb Z)$, let $P_0$ be its primitive root and let $N(P)$ be the exponential of its translation length. Is it true for every $\\varepsilon>0$ that\n$$\\sum_{[P]:N(P)\\le x}\\log N(P_0)=x+O_\\varepsilon(x^{1/2+\\varepsilon})?$$\nThe formalization uses positive-trace representatives in $\\mathrm{SL}_2(\\mathbb Z)$.",
+  "created_at": "2026-12-26T10:17:14.103482+00:00",
+  "vote_count": 0,
+  "tags": [
+    "number-theory"
+  ],
+  "preamble": "import Mathlib",
+  "source": "[On the prime geodesic theorem](https://arxiv.org/abs/2610.01998)",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [],
+  "readback": null
+}

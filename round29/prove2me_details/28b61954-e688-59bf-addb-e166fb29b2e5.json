@@ -1,0 +1,21 @@
+{
+  "theorem_id": "28b61954-e688-59bf-addb-e166fb29b2e5",
+  "theorem_name": "ModularForm.exists_cuspForm_mul_eq_of_forall_analyticOrderAt_le",
+  "theorem_title": "Division of modular forms: \u03a6/\u03a8 is a cusp form",
+  "status": "Proved",
+  "formal_statement": "theorem ModularForm.exists_cuspForm_mul_eq_of_forall_analyticOrderAt_le\n    (\u0393 : Subgroup (Matrix.SpecialLinearGroup (Fin 2) \u2124)) {a b : \u2124} (c : \u2124) (habc : b + c = a)\n    (\u03a6 : ModularForm (\u0393 : Subgroup (GL (Fin 2) \u211d)) a) (\u03a8 : ModularForm (\u0393 : Subgroup (GL (Fin 2) \u211d)) b) (h\u03a8 : \u03a8 \u2260 0)\n    (hord : \u2200 \u03c4 : UpperHalfPlane, analyticOrderAt ((\u03a8 : UpperHalfPlane \u2192 \u2102) \u2218 UpperHalfPlane.ofComplex) (\u03c4 : \u2102) \u2264\n      analyticOrderAt ((\u03a6 : UpperHalfPlane \u2192 \u2102) \u2218 UpperHalfPlane.ofComplex) (\u03c4 : \u2102))\n    (hcusp : \u2200 (A : Matrix.SpecialLinearGroup (Fin 2) \u2124) (\u03b5 : \u211d), 0 < \u03b5 \u2192\n      \u2200\u1da0 \u03c4 : UpperHalfPlane in UpperHalfPlane.atImInfty,\n        \u2016((\u03a6 : UpperHalfPlane \u2192 \u2102) \u2223[a] (A : GL (Fin 2) \u211d)) \u03c4\u2016 \u2264 \u03b5 * \u2016((\u03a8 : UpperHalfPlane \u2192 \u2102) \u2223[b] (A : GL (Fin 2) \u211d)) \u03c4\u2016) :\n    \u2203 f : CuspForm (\u0393 : Subgroup (GL (Fin 2) \u211d)) c, \u2200 \u03c4 : UpperHalfPlane, f \u03c4 * \u03a8 \u03c4 = \u03a6 \u03c4 := by sorry",
+  "natural_language_statement": "Let $\\Gamma$ be an arbitrary subgroup of $\\mathrm{SL}_2(\\mathbb{Z})$, viewed through the canonical map as a subgroup of $\\mathrm{GL}_2(\\mathbb{R})$, and let $a,b,c$ be integers with $b+c=a$. Let $\\Phi$ be a modular form of weight $a$ and $\\Psi$ a nonzero modular form of weight $b$, both for $\\Gamma$. Assume: (i) for every $\\tau$ in the upper half-plane, the analytic order of vanishing at the point $\\tau\\in\\mathbb{C}$ of the function $\\Psi\\circ\\mathrm{ofComplex}$ is at most that of $\\Phi\\circ\\mathrm{ofComplex}$, where $\\mathrm{ofComplex}$ is the retraction of $\\mathbb{C}$ onto the upper half-plane and orders are taken in $\\mathbb{N}\\cup\\{\\infty\\}$; (ii) for every $A\\in\\mathrm{SL}_2(\\mathbb{Z})$ and every real $\\varepsilon>0$ one has $\\|(\\Phi\\mid_a A)(\\tau)\\|\\le \\varepsilon\\,\\|(\\Psi\\mid_b A)(\\tau)\\|$ for all $\\tau$ in some neighbourhood of the filter $\\mathrm{Im}\\,\\tau\\to\\infty$, the bars denoting the weight-$a$ and weight-$b$ slash actions. The conclusion is that there exists a cusp form $f$ of weight $c$ for $\\Gamma$ with $f(\\tau)\\Psi(\\tau)=\\Phi(\\tau)$ for every $\\tau$ in the upper half-plane.\n\nThis is the division lemma in the graded ring of modular forms, in a form valid for an arbitrary subgroup $\\Gamma$ of $\\mathrm{SL}_2(\\mathbb{Z})$ (no finite-index or congruence assumption): the pointwise order condition removes the singularities of $\\Phi/\\Psi$ on the upper half-plane, and the $o(\\Psi)$ bound at every $\\mathrm{SL}_2(\\mathbb{Z})$-translate of $\\infty$ forces vanishing at all cusps. It is used to produce cusp forms from integrality of $q$-expansions in the construction of cusp forms as multiples of powers of a theta series.",
+  "created_at": "2026-09-05T04:30:55.335791+00:00",
+  "vote_count": 0,
+  "tags": [
+    "flt"
+  ],
+  "preamble": "import Mathlib\n\nset_option maxHeartbeats 4000000\nset_option synthInstance.maxHeartbeats 400000\nset_option backward.isDefEq.respectTransparency.types false\n\nopen scoped MatrixGroups ModularForm",
+  "source": "https://github.com/anthropics/fermats-last-theorem/blob/aa2d8b34692b16c70f699536de0d8e75b9a3e9ef/Theorems/Thm_ModularForm_exists_cuspForm_mul_eq_of_forall_analyticOrderAt_le.lean",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [],
+  "readback": null
+}

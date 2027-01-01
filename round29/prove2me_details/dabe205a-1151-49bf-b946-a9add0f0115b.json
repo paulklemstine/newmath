@@ -1,0 +1,22 @@
+{
+  "theorem_id": "dabe205a-1151-49bf-b946-a9add0f0115b",
+  "theorem_name": "GlobalTheory.Published.IsHilbertClassField.unique",
+  "theorem_title": "Is Hilbert Class Field: unique",
+  "status": "Proved",
+  "formal_statement": "theorem GlobalTheory.Published.IsHilbertClassField.unique {H H' : IntermediateField K \u2102} (h : IsHilbertClassField H)\n    (h' : IsHilbertClassField H') : H = H' := by sorry",
+  "natural_language_statement": "The Is Hilbert Class Field construction uses the unique property established by this source lemma. The formal statement records the complete hypotheses and conclusion.\n\nSource: https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/PublishedTheorems/PublishedFoundations/ComplexMultiplicationJPremises.lean#L81-L83",
+  "created_at": "2026-11-23T07:42:59.51942+00:00",
+  "vote_count": 0,
+  "tags": [
+    "number-theory",
+    "riemann-hypothesis-5767e992"
+  ],
+  "preamble": "import Mathlib\nimport Definitions.Def_Development_AbelianVarietyTheory_Proofs_HomogeneousIdeals_ExistsVariableChangeEqLatticeCurve\nimport Definitions.Def_Development_AbelianVarietyTheory_Proofs_HomogeneousIdeals_ExistsBasisEmbedding\nimport Definitions.Def_Development_AbelianVarietyTheory_PublishedTheorems_PublishedFoundations_ComplexMultiplicationJPremises\n-- BEGIN pinned source Lake options\nset_option autoImplicit false\nset_option maxHeartbeats 4000000\nset_option maxSynthPendingDepth 3\nset_option pp.unicode.fun true\nset_option relaxedAutoImplicit false\n-- END pinned source Lake options\nset_option autoImplicit false\nopen NumberField\nopen scoped nonZeroDivisors IntermediateField\nopen GlobalTheory GlobalTheory.Published\nvariable {K : Type} [Field K] [NumberField K] [Algebra K \u2102]\nomit [NumberField K]",
+  "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Development/AbelianVarietyTheory/PublishedTheorems/PublishedFoundations/ComplexMultiplicationJPremises.lean#L81-L83",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [],
+  "readback": null
+}

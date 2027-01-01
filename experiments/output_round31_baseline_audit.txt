@@ -1,0 +1,171 @@
+
+==============================================================================
+A. SNAPSHOT, LEAN INVENTORY, EXACT SCOPE
+==============================================================================
+  [INFO] audit started (local time) :: 2026-12-31 17:41:59
+  [PASS] PART I §6: all 17 BerggrenZeta modules exist :: missing=[]
+  [PASS] BerggrenZeta directory has exactly the 17 listed modules :: on disk=['BoundaryCorrection', 'ClosedForm', 'CubicForestD23', 'Defs', 'DihedralForestD47', 'DihedralForestD71', 'E8HarmonicDelta', 'E8HarmonicTower', 'EulerProduct', 'FiniteProduct', 'InducedJumpMap', 'OrientedArea', 'ParabolicSubmonoid', 'PerronKernel', 'Summability', 'TreeZeta', 'TwinForestD5']
+  [PASS] PART I §6: all 9 Prove2meBridge modules exist :: missing=[]
+  [INFO] Prove2meBridge modules on disk (may include concurrent Round-31 work) :: ['Basic', 'BinaryQuadraticForm', 'BinaryQuadraticFormCard_automorphs', 'BinaryQuadraticFormExistsUnique_reduced_and_finite', 'FiniteAbelianPoleCancellation', 'FractionalTorusHeatTrace', 'FractionalTorusHeatTraceShortest', 'GenericPoleCancellation', 'NewmathLinks', 'RationalLargeSieve']
+  [INFO] Definitions/*.lean count :: 12
+  [PASS] BerggrenZeta.lean imports all 17 listed modules :: missing=[]
+  [PASS] No sorry/admit/native_decide/axiom token in the 17+9 listed modules :: hits=[]
+  [PASS] GenericPoleCancellation.character_sum_zero is already stated for arbitrary finite Group G (not only cyclic C_n)
+  [PASS] GenericPoleCancellation has CyclicFormModel and concrete D=5..71 models
+  [PASS] GenericPoleCancellation proves odd-n real cosine combination 1 + 2*sum_{r=1}^m cos(2*pi*j*r/n) = 0
+  [PASS] ParabolicSubmonoid proves Summable at 19/20 (and retains 49/50)
+  [PASS] ParabolicSubmonoid has no lower-bound/Hausdorff-dimension theorem :: matches=[]
+  [PASS] InducedJumpMap contains NA_sq
+  [PASS] InducedJumpMap contains NC_sq
+  [PASS] InducedJumpMap contains MA_pow
+  [PASS] InducedJumpMap contains MC_pow
+  [PASS] InducedJumpMap contains MA_pow_modEq
+  [PASS] InducedJumpMap contains MC_pow_modEq
+  [PASS] InducedJumpMap contains deriv_gA_le
+  [PASS] InducedJumpMap contains deriv_gC_le
+  [PASS] InducedJumpMap contains deriv_gA_one_sharp
+  [PASS] InducedJumpMap contains deriv_gC_one_sharp
+  [PASS] berggren check_axioms (R30): 108 declarations, standard axioms only (prior run) :: got=108
+  [PASS] bridge check_axioms (R30): 40 declarations, standard axioms only (prior run) :: got=40
+  [PASS] prior Round-30 build log reports 8044 jobs :: round30/output_round30_lean_track1_berggren_build.txt
+  [PASS] prior Round-30 build log reports 8728 jobs :: round30/output_round30_lean_track1_bridge_build.txt
+  [INFO] NOTE: this audit did not re-run lake build (16-core machine saturated by a running Round-30 Track-3 job at snapshot); prior logs are for the unchanged 17+9 modules.
+
+==============================================================================
+B. CORE TREE, Z_T(2), PERRON, RATIONAL SCALE
+==============================================================================
+  [PASS] det M_A=+1, det M_B=-1, det M_C=+1
+  [PASS] N_A^2 = N_C^2 = 0
+  [PASS] M_A/B/C(2,1) give (5,12,13), (21,20,29), (15,8,17) :: [(3, 2, 5, 12, 13), (5, 2, 21, 20, 29), (4, 1, 15, 8, 17)]
+  [PASS] Res_{s=1} 4 zeta(s) L(s,chi_-4) = 4*(pi/4) = pi :: 3.1415926535897932385
+  [PASS] Z_T(2) = 6G/pi^2 - 1/2 = formula = 0.056840309066158244... :: 0.05684030906615824443094597
+  [PASS] directive's printed 0.05684015 is FALSE (|diff|=1.59e-7) :: |diff|=1.59066e-7
+  [PASS] Perron leakage |Re(pi X^(1/2+it)/(1/2+it))| <= pi X^(1/2)/sqrt(1/4+t^2) => O(X^(1/2)/(1+|t|)) :: max ratio=1.000000000000000
+  [INFO] Rational Scale Principle Z_{H^alpha}(s)=Z_H(alpha s) is definitional under H^alpha(x)=H(x)^alpha; analytic functoriality is not formalized (Round29 audit).
+
+==============================================================================
+C. CLASS-NUMBER FORESTS D=5,23,31,47,71
+==============================================================================
+  [PASS] disc -20: exactly 2 reduced primitive forms :: [(1, 0, 5), (2, 2, 3)]
+  [PASS] disc -23: exactly 3 reduced primitive forms :: [(1, 1, 6), (2, -1, 3), (2, 1, 3)]
+  [PASS] disc -31: exactly 3 reduced primitive forms :: [(1, 1, 8), (2, -1, 4), (2, 1, 4)]
+  [PASS] disc -47: exactly 5 reduced primitive forms :: [(1, 1, 12), (2, -1, 6), (2, 1, 6), (3, -1, 4), (3, 1, 4)]
+  [PASS] disc -71: exactly 7 reduced primitive forms :: [(1, 1, 18), (2, -1, 9), (2, 1, 9), (3, -1, 6), (3, 1, 6), (4, -3, 5), (4, 3, 5)]
+  [PASS] D=5: 2*L(1,chi_-4)*L(1,chi_5)/[(1-1/2)(1+1/5)zeta(2)] = 0.6850171051 :: 0.685017105054
+  [PASS] D=5 denominator has zero at s=2*pi*i/log(2), other factors nonzero -> NOT entire
+  [PASS] D=5 directive displays L-product without denominator, then parenthetically corrects to 'local/zeta(2s) factors' (display incomplete; actual formula has denominator; not entire)
+  [PASS] disc -23: class weights 1+2*sum cos(2pi*j/h) = 0 :: -2.2959e-41
+  [PASS] disc -31: class weights 1+2*sum cos(2pi*j/h) = 0 :: -2.2959e-41
+  [PASS] disc -47: class weights 1+2*sum cos(2pi*j/h) = 0 :: -2.2959e-41
+  [PASS] D=71 heptagonal cancellation j=1 :: 0.0
+  [PASS] D=71 heptagonal cancellation j=2 :: 4.59177e-41
+  [PASS] D=71 heptagonal cancellation j=3 :: -4.59177e-41
+  [PASS] D=71 all seven listed forms have disc -71 and are primitive
+  [PASS] D=71 Cl(-71)=C7 generated by [2,1,9]: g^2=[4,-3,5] before g^3=[3,1,6] :: [(1, 1, 18), (2, 1, 9), (4, -3, 5), (3, 1, 6)]
+  [PASS] directive lists Q3=[3,+-1,6] before Q4=[4,+-3,5] (class-group order is reversed)
+  [PASS] PARI: h(-71)=7, dim S1(Gamma0(71),chi_-71)=3, field y^3-y^2-2y+1 (3.3.49.1)
+  [PASS] PARI 71.1.b.a first coeffs match Round29 a_1(n): 1,-y,1+y-y^2,-1+y^2,-2+y^2,-1+y,0,1-y^2 :: ['1', '-y', '-y^2 + y + 1', 'y^2 - 1', 'y^2 - 2', 'y - 1', '0', '-y^2 + 1']
+  [PASS] Round30 audit output: directive Q3/Q4 order gives 9 Hecke violations for p<=19 (trace still matches)
+
+==============================================================================
+D. THIN-GROUP DYNAMICS, delta_AC, SELBERG, ROUND-29 ATLAS
+==============================================================================
+  [PASS] g_C([0,1]) = [0,1/3] (images; maps are defined on [0,1]) :: [0, 1/3]
+  [PASS] g_B([0,1]) = [1/3,1/2] (images; maps are defined on [0,1]) :: [1/3, 1/2]
+  [PASS] g_A([0,1]) = [1/2,1] (images; maps are defined on [0,1]) :: [1/2, 1]
+  [PASS] IFS matrices [[0,1],[-1,2]], [[0,1],[1,2]], [[1,0],[2,1]] have |det|=1
+  [PASS] k=1: max derivatives (g_A^k)' on [0,1/3] <= 9/25 and (g_C^k)' on [1/2,1] <= 1/4 :: 9/25, 1/4
+  [PASS] k=2: max derivatives (g_A^k)' on [0,1/3] <= 9/25 and (g_C^k)' on [1/2,1] <= 1/4 :: 9/49, 1/9
+  [PASS] k=3: max derivatives (g_A^k)' on [0,1/3] <= 9/25 and (g_C^k)' on [1/2,1] <= 1/4 :: 1/9, 1/16
+  [PASS] k=4: max derivatives (g_A^k)' on [0,1/3] <= 9/25 and (g_C^k)' on [1/2,1] <= 1/4 :: 9/121, 1/25
+  [PASS] k=5: max derivatives (g_A^k)' on [0,1/3] <= 9/25 and (g_C^k)' on [1/2,1] <= 1/4 :: 9/169, 1/36
+  [PASS] k=6: max derivatives (g_A^k)' on [0,1/3] <= 9/25 and (g_C^k)' on [1/2,1] <= 1/4 :: 1/25, 1/49
+  [PASS] k=7: max derivatives (g_A^k)' on [0,1/3] <= 9/25 and (g_C^k)' on [1/2,1] <= 1/4 :: 9/289, 1/64
+  [PASS] k=8: max derivatives (g_A^k)' on [0,1/3] <= 9/25 and (g_C^k)' on [1/2,1] <= 1/4 :: 9/361, 1/81
+  [PASS] k=9: max derivatives (g_A^k)' on [0,1/3] <= 9/25 and (g_C^k)' on [1/2,1] <= 1/4 :: 1/49, 1/100
+  [PASS] k=10: max derivatives (g_A^k)' on [0,1/3] <= 9/25 and (g_C^k)' on [1/2,1] <= 1/4 :: 9/529, 1/121
+  [PASS] derivative bounds sharp at k=1, x=1/3 and y=1/2
+  [PASS] M_A^k=I+kN_A, M_C^k=I+kN_C and M_A^p=M_C^p=I mod p (k,p<=12)
+  [PASS] Round29 JSON delta_AC_fixed = 0.8289509286538317 (0.8289509287 +/- 2e-9) :: 0.8289509286538317
+  [PASS] directive's 0.703 in Part I/Track1 is FALSE (actual 0.8289509287) :: |diff|=0.125950929
+  [PASS] Round30 partial output confirms delta_AC at N=32/48/64 = 0.828950928653832
+  [INFO] Round30 Track-3 output status :: 33 lines; ends at 'Refining every N=16 root...' -- process still running, no Weyl fit/BGS table yet
+  [PASS] Round30 Track-3 is INCOMPLETE at snapshot (no Weyl fit or p=17,19,23 results)
+  [PASS] Round29 H2B principal leading Delta_5 = 0.202106887 :: 0.20210688740383165
+  [PASS] Round29 H2B principal leading Delta_7 = 0.234314870 :: 0.2343148704538317
+  [PASS] Round29 H2B principal leading Delta_11 = 0.235746694 :: 0.23574669404383164
+  [PASS] Round29 H2B principal leading Delta_13 = 0.223647665 :: 0.22364766512786538
+  [PASS] delta_AC N=24/32/40 agree to <1e-15 :: [0.8289509286538317, 0.8289509286538317, 0.8289509286538315]
+  [INFO] Round29 H2A in-window roots :: 24
+  [PASS] Round29 H2A: 24 roots, all |s32-s40|<1e-6, strict <1e-8 across N=24,32,40 is False
+  [PASS] Round29 N=24 max drift 2.21e-4; window-limited Delta_ess=0.355511067
+  [PASS] Selberg det-1 B: 2 asinh(1)=1.7627471740 = half det+1 length of B^2 (tr=6)
+  [PASS] AB det-1,tr 4: 2 asinh(2)=2.8872709504
+  [PASS] AC det+1,tr 4: 2 arccosh(2)=2.6339157938
+  [PASS] A,C are parabolic tr=2 det=+1 -> arccosh(1)=0; rule needs |tr|>2
+
+==============================================================================
+E. LATTICES, E8/Leech, S24/S28, GKP HERMITE
+==============================================================================
+  [PASS] Hurwitz Z_H(s)=24(1-2^{1-s})zeta(s)zeta(s-1): theta coeffs match for n<=10 :: n1..5=[24, 24, 96, 24, 144]
+  [PASS] theta_{P4} = 6 f_{11/2} (P4=sum a^4-3 sum a^2b^2; exact n<=10) :: [6, -12, -48, 96, 120]
+  [PASS] Round26 output: theta_{H4}=12 f_{11/2}, H4=2P4, in S_{11/2}(Gamma0(4))
+  [PASS] Tunnell convention in repo: 2A=B (odd), 2C=D (even) (ERRATA §9)
+  [PASS] directive mentions 'Tunnell' without parity; apply ERRATA §9 (2A=B, 2C=D)
+  [PASS] C_k^(3) directive formula = Gegenbauer(k,3,t) for k=8
+  [PASS] C_k^(3) directive formula = Gegenbauer(k,3,t) for k=12
+  [PASS] C_k^(3) directive formula = Gegenbauer(k,3,t) for k=14
+  [PASS] C_k^(3) directive formula = Gegenbauer(k,3,t) for k=18
+  [PASS] C_k^(3) directive formula = Gegenbauer(k,3,t) for k=20
+  [PASS] C_k^(3) directive formula = Gegenbauer(k,3,t) for k=24
+  [PASS] C8 = 11520t^8-16128t^6+6720t^4-840t^2+15; C8(1)=1287, C8(1/2)=18, C8(0)=15
+  [PASS] C8 satisfies Gegenbauer ODE (1-t^2)y''-7t y'+112y=0
+  [PASS] P8 zonal value at a root = 16*(2*C8(1)+112*C8(1/2)+126*C8(0)) = 103680 (shell theta coefficient is 240*103680 = 24883200 = 720*34560)
+  [PASS] Round28 output: P8 zonal root value 103680; theta coefficient c(1)=24,883,200; theta=720*34560*Delta
+  [PASS] theta_Leech = E4^3 - 720 Delta: 1,0,196560,16773120 => (1/720)(Z_E8^3 - Z_Leech)=L(s,Delta)
+  [PASS] Leech shell n=3 = 16,773,120 = 99.975586% of 2^24 :: 99.975586%
+  [PASS] S24 T2 = [[696,1],[20736000,384]], disc=24^2*144169 => a2=540±12sqrt(144169)
+  [PASS] S28 T2 = [[108936,116424],[-108000,-117216]], disc=216^2*18209 (18209=131*139), a2=-4140±108sqrt(18209)
+  [PASS] Hermite invariant gamma(Z2)=1, gamma(A2)=2/sqrt(3) :: 1.000000, 1.154701
+  [PASS] Hermite invariant gamma(D4)=sqrt(2), gamma(E8)=2, gamma(Leech)=4 (covolume 1 for E8/Leech; D4 root covolume 2)
+  [PASS] strict ordering 1 < 2/sqrt(3) < sqrt(2) < 2 < 4
+  [PASS] Round30 GKP script did NOT use the term/invariants 'symplectic Hermite'; it used unit-covolume L_unit and sqrt(pi)*L_unit
+
+==============================================================================
+F. QUATERNION B_{11,inf}, f11, and f14/f15 feasibility
+==============================================================================
+  [PASS] Q0 and Q1 are positive definite (all leading principal minors >0) :: Q0=[1, 1, 2, 7]; Q1 dets=['2', '4', '11/2', '121/16']
+  [PASS] det Gram(Q0) = det Gram(Q1) = 121/16 (same lattice covolume) :: 121/16, 121/16
+  [PASS] Theta_Q0(0..4)=[1,4,4,8,20], Theta_Q1(0..4)=[1,0,12,12,12] :: [1, 4, 4, 8, 20], [1, 0, 12, 12, 12]
+  [PASS] Theta_Q0 - Theta_Q1 = 4*f11 with f11=q-2q^2-q^3+2q^4+q^5-...; normalized difference is (Theta_Q0-Theta_Q1)/4, NOT the raw difference
+  [PASS] Round30 output confirms Theta_Q0-Theta_Q1=4*f11 through n=200
+  [PASS] Round30 forms are named Q0/Q1; Round31 directive calls them Q1^(11)/Q2^(11)
+  [PASS] Every integral lattice theta coefficient for n>=1 is even (x <-> -x); hence no difference can equal f11 itself (f11(1)=1)
+  [PASS] f11 = eta(tau)^2 eta(11tau)^2 = q-2q^2-q^3+2q^4+q^5+2q^6-2q^7+...
+  [PASS] f14=eta product matches PARI unique newform in S2(Gamma0(14)), dim=1 :: first=[1, -1, -2, 1, 0, 2, 1]
+  [PASS] f14: Hecke multiplicativity 0 violations for coprime mn<=30
+  [PASS] f14 has odd coefficients (a(1)=1) -> cannot be a direct theta difference; requires division by 2 or 4
+  [PASS] f15=eta product matches PARI unique newform in S2(Gamma0(15)), dim=1 :: first=[1, -1, -1, -1, 1, 1, 0]
+  [PASS] f15: Hecke multiplicativity 0 violations for coprime mn<=30
+  [PASS] f15 has odd coefficients (a(1)=1) -> cannot be a direct theta difference; requires division by 2 or 4
+  [INFO] Eichler-order naming :: a definite quaternion algebra of discriminant D and Eichler level M gives modular level D*M; to obtain modular level 14 use e.g. B_{2,inf} with Eichler level 7, or B_{7,inf} with Eichler level 2 (similarly level 15: B_{3,inf} level 5 or B_{5,inf} level 3). 'Eichler orders of levels 14 and 15' is ambiguous.
+
+==============================================================================
+G. ROUND-30 RESULTS, CAVITY APERTURES, TRACK FEASIBILITY
+==============================================================================
+  [PASS] Round30 H5A single-aperture w_B=1/6: H5A FALSIFIED
+  [PASS] Round30 w_B=1/6: G_max=0.068467254, G_lead=1.845065e-05 :: 0.06846725395526729, 1.845065414928914e-05
+  [PASS] Round30 sweep G_max04 in [0.0255,0.0834], all far below PR gaps (nearest 0.202107, 66.12% away)
+  [PASS] Round30 Control A: kmax 14->18 changes G_max 0.06847->0.66598 (x9.73), exposing truncation/PML dependence
+  [PASS] Generation N=2 gap widths sum 1/20+1/6+1/15 = 17/60 :: 17/60
+  [PASS] gap positions: [1/5,1/4], [1/3,1/2], [3/5,2/3]
+  [PASS] concurrent Round31 Track4 script uses exact gaps and 17/60 matched control
+  [PASS] ERRATA §8: physical 2D cavity fractal Weyl exponent is 1+delta/2 or 1+delta, not delta
+  [INFO] Track1 beta candidates :: delta=0.8289509287, 1, 1+delta/2=1.4144754643, 1+delta=1.8289509287; Round29 atlas has only 24 roots up to Im<=30, strict N-stability only 10/24, so beta is not determined by the Round29 baseline
+  [PASS] Round30 H4A/H4B confirmed; H4C decoders validated (H4C result normalization-dependent)
+  [PASS] C2xC2: 1-1-1+1=0; h(-84)=h(-120)=4 with class group [2,2] :: [2, 2], [2, 2]
+  [PASS] Track2 FiniteAbelianPoleCancellation is already covered structurally by Round30 GenericPoleCancellation.character_sum_zero (no new analytic content)
+
+==============================================================================
+SUMMARY: 130 passed, 0 failed; elapsed 7.5s
+==============================================================================

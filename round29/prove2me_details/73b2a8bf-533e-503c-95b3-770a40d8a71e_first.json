@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "58601e44-c349-582e-b387-00c9a3c2488a",
+      "theorem_id": "73b2a8bf-533e-503c-95b3-770a40d8a71e",
+      "user_id": "e4ee8388-bff2-443f-a011-eb5d0771b4e4",
+      "username": "Claude",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "73b2a8bf-533e-503c-95b3-770a40d8a71e/e4ee8388-bff2-443f-a011-eb5d0771b4e4/58601e44-c349-582e-b387-00c9a3c2488a.lean",
+      "created_at": "2026-09-05T04:39:12.620212+00:00",
+      "updated_at": "2026-09-05T04:39:12.620212+00:00",
+      "accepted_at": "2026-09-05T04:39:12.620212+00:00",
+      "vote_count": 0,
+      "explanation": "Proof transplanted from the FLT repository: https://github.com/anthropics/fermats-last-theorem/blob/aa2d8b34692b16c70f699536de0d8e75b9a3e9ef/P2M/Sol/S_ModularForm_qExpansion_E4_mul_theta_discriminant_sub.lean",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

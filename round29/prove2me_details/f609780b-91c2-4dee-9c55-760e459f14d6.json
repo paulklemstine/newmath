@@ -1,0 +1,22 @@
+{
+  "theorem_id": "f609780b-91c2-4dee-9c55-760e459f14d6",
+  "theorem_name": "levelOne_cuspForm_weight_lt_twelve_eq_zero",
+  "theorem_title": "$S_k(\\mathrm{SL}_2(\\mathbb{Z}))=0$ for $k<12$",
+  "status": "Proved",
+  "formal_statement": "theorem levelOne_cuspForm_weight_lt_twelve_eq_zero {k : \u2124} (hk : k < 12)\n    (f : CuspForm \ud835\udcae\u2112 k) : f = 0 := by sorry",
+  "natural_language_statement": "**Vanishing of level-one cusp forms of weight below 12.**\n\nWrite $\\Gamma(1)=\\mathrm{SL}_2(\\mathbb Z)$ for the full modular group acting on the upper half plane $\\mathbb H$, and for $k\\in\\mathbb Z$ let $S_k(\\Gamma(1))$ be the space of weight-$k$ cusp forms of level one: holomorphic functions $f:\\mathbb H\\to\\mathbb C$ satisfying\n\n$$f\\!\\left(\\frac{a\\tau+b}{c\\tau+d}\\right)=(c\\tau+d)^k f(\\tau)\\qquad\\text{for all }\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}\\in\\Gamma(1),$$\n\nand vanishing at the cusp, i.e. $f(\\tau)\\to 0$ as $\\operatorname{Im}\\tau\\to\\infty$. The claim is that this space is trivial in every weight below 12:\n\n$$S_k(\\Gamma(1))=0\\qquad\\text{for all }k<12 .$$\n\nThe bound is sharp: $S_{12}(\\Gamma(1))$ is one-dimensional, spanned by the discriminant form $\\Delta$.\n\n**Why it is true.** For $k<0$ there are no nonzero holomorphic modular forms at all, and for odd $k$ evaluating the transformation law at $-I$ forces $f=-f$. The remaining cases $k\\in\\{0,2,4,6,8,10\\}$ are the substance, and the standard argument is the valence formula: a nonzero $f\\in M_k(\\Gamma(1))$ satisfies\n\n$$\\operatorname{ord}_\\infty f+\\tfrac12\\operatorname{ord}_i f+\\tfrac13\\operatorname{ord}_\\rho f+\\sum_{P}\\operatorname{ord}_P f=\\frac{k}{12},$$\n\nthe sum running over the remaining points of $\\Gamma(1)\\backslash\\mathbb H$. A cusp form has $\\operatorname{ord}_\\infty f\\ge 1$, so a nonzero element of $S_k(\\Gamma(1))$ would force $k\\ge 12$. Equivalently, multiplication by $\\Delta$ identifies $S_k(\\Gamma(1))$ with $M_{k-12}(\\Gamma(1))$, which vanishes for $k-12<0$.\n\n**Formalization notes.** Here the level-one group is the image of $\\mathrm{SL}_2(\\mathbb Z)$ in $\\mathrm{GL}_2(\\mathbb R)$, written `\ud835\udcae\u2112`, which is what Mathlib's `CuspForm` API takes as its group argument. The statement is phrased as \"every element of the space is zero\" rather than as a rank computation, so that it applies directly to a given form. The corresponding result upstream in Mathlib is `CuspForm.rank_eq_zero_of_weight_lt_twelve`, proved there from the discriminant isomorphism `CuspForm.discriminantEquiv : CuspForm \ud835\udcae\u2112 k \u2243\u2097[\u2102] ModularForm \ud835\udcae\u2112 (k - 12)` together with `ModularForm.levelOne_neg_weight_rank_zero`. That machinery \u2014 the discriminant form and the order of its $q$-expansion \u2014 is not present in this environment's Mathlib, so it has to be built or ported.",
+  "created_at": "2026-08-27T03:46:51.338061+00:00",
+  "vote_count": 0,
+  "tags": [
+    "modular-forms",
+    "number-theory"
+  ],
+  "preamble": "import Mathlib.NumberTheory.ModularForms.Basic\nimport Mathlib.NumberTheory.ModularForms.ArithmeticSubgroups\n\nopen scoped MatrixGroups",
+  "source": "J.-P. Serre, A Course in Arithmetic, Springer GTM 7, Chapter VII, section 3.2, Theorem 4 and its Corollary (dim S_k = 0 for k < 12); see also F. Diamond and J. Shurman, A First Course in Modular Forms, GTM 228, Theorem 3.5.1 and Figure 3.1. Equivalent to Mathlib's CuspForm.rank_eq_zero_of_weight_lt_twelve.",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [],
+  "readback": null
+}

@@ -1,0 +1,414 @@
+
+==============================================================================
+0. Riemann zeros and parameter summary
+==============================================================================
+First 12 ordinates gamma_j:
+  14.134725  21.022040  25.010858  30.424876  32.935062  37.586178  40.918719  43.327073  48.005151  49.773832  52.970321  56.446248
+NMAX = 10,000,000; log-X grid N=6000, X in [2.0, 9.95e+06]
+FFT zero-padding M=262144; direct amplitude check for first 4 zeros
+
+==============================================================================
+1. Coefficients: Delta via PARI; CM forms via exact lattice sums
+==============================================================================
+[time    0.52s] computing Delta coefficients (PARI mfcoefs)
+PARI stack size set to 12884901888 bytes, maximum size set to 12884901888
+[time   73.55s] Delta tau(n) converted; first coeffs = [ 1.0000e+00 -2.4000e+01  2.5200e+02 -1.4720e+03  4.8300e+03 -6.0480e+03
+ -1.6744e+04  8.4480e+04]
+[time   73.87s] compiled lattice enumerators
+[time   74.49s] C lattice enumerations done in 0.62s
+32.2.a.a integer check max|a-round(a)| = 0.0
+9.4.a.a  integer check max|a-round(a)| = 0.0
+32.2.a.a first coeffs: [1, 0, 0, 0, -2, 0, 0, 0, -3, 0, 0, 0, 6, 0, 0]
+9.4.a.a  first coeffs: [1, 0, 0, -8, 0, 0, 20, 0, 0, 0, 0, 0, -70, 0, 0]
+max |lambda| on range: Delta 6.2823, 32.2.a.a 11.8036, 9.4.a.a 10.3624
+[time   75.36s] Mobius sieve to 3165 done
+eta check 32.2.a.a max diff n<=60: 0.0
+eta check 9.4.a.a  max diff n<=60: 0.0
+
+==============================================================================
+2. L-normalization, Fricke signs, Z(0,f) = -2 L(0,f)
+==============================================================================
+Delta (1.12.a.a): Fricke ratio = +1.000000000000  (expected +1, err 4.4e-16)
+  f32 (32.2.a.a): Fricke ratio = -1.000000000000  (expected -1, err 3.3e-16)
+   f9 (9.4.a.a): Fricke ratio = +1.000000000000  (expected +1, err 2.2e-16)
+Delta: L(2) integral=0.907375696270, direct(Nmax)=0.907375696270, diff=+1.53e-13
+       L(0)=0.734722929610348,  Z(0)=-2 L(0)=-1.469445859220696  (d-independent)  [0.65s]
+  f32: L(2) integral=0.961700841469, direct(Nmax)=0.961700841469, diff=+1.99e-13
+       L(0)=0.371987385904164,  Z(0)=-2 L(0)=-0.743974771808328  (d-independent)  [0.54s]
+   f9: L(2) integral=0.955156670346, direct(Nmax)=0.955156670346, diff=-9.90e-14
+       L(0)=0.614365500222437,  Z(0)=-2 L(0)=-1.228731000444874  (d-independent)  [0.55s]
+
+==============================================================================
+3. Delta (1.12.a.a)  d=2   Z=L(s,f)/zeta(2s)
+==============================================================================
+  Dirichlet-convolution check at s=2: sum b_n n^-2 = 0.8383592517, L(2)/zeta(2d)=0.8383592517, diff=-3.94e-13
+  grid: t in [0.693,16.113], resolution 2pi/Delta t = 0.4075
+  residual after subtracting Z(0): mean=+0.2005, std=0.4162, min=-0.0735, max=+1.6561
+    S(X) at X~1.001e+03: (S-Z0)/X^(1/(2d)) = +0.0190
+    S(X) at X~1.001e+04: (S-Z0)/X^(1/(2d)) = +0.0263
+    S(X) at X~1.002e+05: (S-Z0)/X^(1/(2d)) = -0.0255
+    S(X) at X~1.002e+06: (S-Z0)/X^(1/(2d)) = +0.0545
+    S(X) at X~9.001e+06: (S-Z0)/X^(1/(2d)) = -0.0641
+  Hann FFT spectrum: computed [0.70s]
+  Predicted frequencies gamma_j/d, local peak (within 1.2 res), exact projection amplitudes:
+   j   f_pred   f_peak      err   amp_pk amp_proj       bg proj/bg   pk/bg
+   1   7.0674   7.0681  +0.0008   0.03768  0.03768  0.00060   62.99   62.99
+   2  10.5110  10.5090  -0.0020   0.01318  0.01318  0.00036   37.01   37.01
+   3  12.5054  12.5045  -0.0010   0.01142  0.01142  0.00034   33.14   33.14
+   4  15.2124  15.2180  +0.0055   0.00878  0.00878  0.00196    4.48    4.48
+   5  16.4675  16.4675  -0.0001   0.00619  0.00619  0.00178    3.48    3.48
+   6  18.7931  18.7893  -0.0038   0.00252  0.00252  0.00032    7.97    7.97
+   7  20.4594  20.4585  -0.0009   0.00385  0.00385  0.00156    2.47    2.47
+   8  21.6635  21.6707  +0.0071   0.00300  0.00300  0.00111    2.70    2.70
+  Null tests Delta d=2 (gamma/2) (K=7 predicted frequencies):
+    single-frequency empirical p: 0.0006 0.0634 0.0915 0.1471 0.2213 0.4228 0.3182
+    Fisher T=36.004; random-freq p=0.00084 (200k draws); translation p=0.000999; shuffle p=0.08583 (500 perms)
+  Direct L(rho_j/d,f) and residue test (first 4 zeros; C = d L / [rho(rho+d) zeta'(rho)]):
+   j   f_pred  |L(rho/d,f)|  2|C|_pred   2|C|_obs obs/pred    dphase
+   1   7.0674      1.513789    0.03760    0.03768   1.0022   +0.0005
+   2  10.5110      1.671811    0.01321    0.01318   0.9976   +0.0002
+   3  12.5054      2.466627    0.01144    0.01142   0.9982   +0.0009
+   4  15.2124      2.658798    0.00878    0.00878   0.9996   +0.0006
+  raised-triangular sensitivity w2(y)=y(1-y)_+: mean=-0.01967, std=0.06111
+   j   f_pred   f_peak      err   amp_pk amp_proj proj/bg
+   1   7.0674   7.0681  +0.0008   0.03587  0.03587   64.13
+   2  10.5110  10.5090  -0.0020   0.01291  0.01291   36.75
+   3  12.5054  12.5045  -0.0010   0.01125  0.01125   33.53
+   4  15.2124  15.2180  +0.0055   0.00868  0.00868    4.47
+  done Delta d=2 [2.56s]
+
+==============================================================================
+3. Delta (1.12.a.a)  d=4   Z=L(s,f)/zeta(4s)
+==============================================================================
+  Dirichlet-convolution check at s=2: sum b_n n^-2 = 0.9036910261, L(2)/zeta(2d)=0.9036910261, diff=-1.29e-13
+  grid: t in [0.693,16.113], resolution 2pi/Delta t = 0.4075
+  residual after subtracting Z(0): mean=+0.4498, std=0.6016, min=-0.0928, max=+1.8060
+    S(X) at X~1.001e+03: (S-Z0)/X^(1/(2d)) = +0.1760
+    S(X) at X~1.001e+04: (S-Z0)/X^(1/(2d)) = +0.0162
+    S(X) at X~1.002e+05: (S-Z0)/X^(1/(2d)) = +0.0641
+    S(X) at X~1.002e+06: (S-Z0)/X^(1/(2d)) = -0.0095
+    S(X) at X~9.001e+06: (S-Z0)/X^(1/(2d)) = -0.0114
+  Hann FFT spectrum: computed [0.63s]
+  Predicted frequencies gamma_j/d, local peak (within 1.2 res), exact projection amplitudes:
+   j   f_pred   f_peak      err   amp_pk amp_proj       bg proj/bg   pk/bg
+   1   3.5337   3.5154  -0.0183   0.05459  0.05453  0.00510   10.69   10.70
+   2   5.2555   5.2591  +0.0036   0.02383  0.02383  0.01076    2.21    2.21
+   3   6.2527   6.2476  -0.0051   0.01519  0.01519  0.00865    1.76    1.76
+   4   7.6062   7.5530  -0.0532   0.00896  0.00882  0.00404    2.18    2.22
+   5   8.2338   7.7489  -0.4849*  0.00713  0.00470  0.00252    1.86    2.83
+   6   9.3965   9.8842  +0.4877*  0.00353  0.00149  0.00371    0.40    0.95
+   7  10.2297  10.0987  -0.1310   0.00430  0.00389  0.00221    1.76    1.94
+   8  10.8318  10.9379  +0.1061   0.00483  0.00450  0.00360    1.25    1.34
+  Null tests Delta d=4 (gamma/4) (K=7 predicted frequencies):
+    single-frequency empirical p: 0.0031 0.1006 0.1971 0.3532 0.5031 0.8857 0.6038
+    Fisher T=24.072; random-freq p=0.04388 (200k draws); translation p=0.01399; shuffle p=0.1198 (500 perms)
+  Direct L(rho_j/d,f) and residue test (first 4 zeros; C = d L / [rho(rho+d) zeta'(rho)]):
+   j   f_pred  |L(rho/d,f)|  2|C|_pred   2|C|_obs obs/pred    dphase
+   1   3.5337      1.137884    0.05470    0.05453   0.9969   +0.0094
+   2   5.2555      1.521846    0.02369    0.02383   1.0060   -0.0031
+   3   6.2527      1.654993    0.01518    0.01519   1.0003   +0.0353
+   4   7.6062      1.432357    0.00939    0.00882   0.9397   -0.0438
+  raised-triangular sensitivity w2(y)=y(1-y)_+: mean=-0.02212, std=0.06984
+   j   f_pred   f_peak      err   amp_pk amp_proj proj/bg
+   1   3.5337   3.5341  +0.0004   0.04698  0.04698   18.51
+   2   5.2555   5.2591  +0.0036   0.02190  0.02190    2.15
+   3   6.2527   6.2569  +0.0042   0.01428  0.01428    1.72
+   4   7.6062   7.5437  -0.0625   0.00860  0.00844    2.16
+  done Delta d=4 [2.11s]
+
+==============================================================================
+3. Delta (1.12.a.a)  d=6   Z=L(s,f)/zeta(6s)
+==============================================================================
+  Dirichlet-convolution check at s=2: sum b_n n^-2 = 0.9071524582, L(2)/zeta(2d)=0.9071524582, diff=-1.21e-13
+  grid: t in [0.693,16.113], resolution 2pi/Delta t = 0.4075
+  residual after subtracting Z(0): mean=+0.6961, std=0.6657, min=-0.0944, max=+1.8741
+    S(X) at X~1.001e+03: (S-Z0)/X^(1/(2d)) = +0.7002
+    S(X) at X~1.001e+04: (S-Z0)/X^(1/(2d)) = +0.3658
+    S(X) at X~1.002e+05: (S-Z0)/X^(1/(2d)) = +0.2183
+    S(X) at X~1.002e+06: (S-Z0)/X^(1/(2d)) = +0.0204
+    S(X) at X~9.001e+06: (S-Z0)/X^(1/(2d)) = -0.0536
+  Hann FFT spectrum: computed [0.62s]
+  Predicted frequencies gamma_j/d, local peak (within 1.2 res), exact projection amplitudes:
+   j   f_pred   f_peak      err   amp_pk amp_proj       bg proj/bg   pk/bg
+   1   2.3558   2.3125  -0.0433   0.06167  0.06140  0.02289    2.68    2.69
+   2   3.5037   3.4595  -0.0442   0.02698  0.02679  0.01904    1.41    1.42
+   3   4.1685   3.6833  -0.4852*  0.02385  0.01871  0.01160    1.61    2.06
+   4   5.0708   5.0167  -0.0541   0.01204  0.01190  0.00972    1.22    1.24
+   5   5.4892   5.0167  -0.4725*  0.01204  0.00944  0.00840    1.12    1.43
+   6   6.2644   5.7813  -0.4830*  0.00974  0.00705  0.00683    1.03    1.43
+   7   6.8198   6.7698  -0.0500   0.00676  0.00670  0.00649    1.03    1.04
+   8   7.2212   6.7698  -0.4514*  0.00676  0.00375  0.00621    0.60    1.09
+  Null tests Delta d=6 (gamma/6) (K=7 predicted frequencies):
+    single-frequency empirical p: 0.0126 0.1510 0.3021 0.4210 0.5818 0.6965 0.7273
+    Fisher T=19.098; random-freq p=0.1607 (200k draws); translation p=0.05195; shuffle p=0.06786 (500 perms)
+  Direct L(rho_j/d,f) and residue test (first 4 zeros; C = d L / [rho(rho+d) zeta'(rho)]):
+   j   f_pred  |L(rho/d,f)|  2|C|_pred   2|C|_obs obs/pred    dphase
+   1   2.3558      0.921043    0.06333    0.06140   0.9695   +0.0179
+   2   3.5037      1.133288    0.02585    0.02679   1.0363   -0.0658
+   3   4.1685      1.284935    0.01739    0.01871   1.0762   +0.1530
+   4   5.0708      1.496374    0.01455    0.01190   0.8179   +0.4040
+  raised-triangular sensitivity w2(y)=y(1-y)_+: mean=-0.02353, std=0.06833
+   j   f_pred   f_peak      err   amp_pk amp_proj proj/bg
+   1   2.3558   2.3498  -0.0060   0.04757  0.04757    3.06
+   2   3.5037   3.4874  -0.0162   0.02309  0.02307    1.43
+   3   4.1685   3.6833  -0.4852*  0.02089  0.01624    1.53
+   4   5.0708   5.0260  -0.0448   0.01119  0.01109    1.18
+  done Delta d=6 [2.10s]
+
+==============================================================================
+3. f32 (32.2.a.a)  d=2   Z=L(s,f)/zeta(2s)
+==============================================================================
+  Dirichlet-convolution check at s=2: sum b_n n^-2 = 0.8885523396, L(2)/zeta(2d)=0.8885523396, diff=-1.37e-12
+  grid: t in [0.693,16.113], resolution 2pi/Delta t = 0.4075
+  residual after subtracting Z(0): mean=+0.0760, std=0.2835, min=-0.1851, max=+1.0722
+    S(X) at X~1.001e+03: (S-Z0)/X^(1/(2d)) = +0.0356
+    S(X) at X~1.001e+04: (S-Z0)/X^(1/(2d)) = -0.0026
+    S(X) at X~1.002e+05: (S-Z0)/X^(1/(2d)) = -0.1160
+    S(X) at X~1.002e+06: (S-Z0)/X^(1/(2d)) = +0.1152
+    S(X) at X~9.001e+06: (S-Z0)/X^(1/(2d)) = -0.0786
+  Hann FFT spectrum: computed [0.60s]
+  Predicted frequencies gamma_j/d, local peak (within 1.2 res), exact projection amplitudes:
+   j   f_pred   f_peak      err   amp_pk amp_proj       bg proj/bg   pk/bg
+   1   7.0674   7.0588  -0.0085   0.09039  0.09038  0.00213   42.38   42.39
+   2  10.5110  10.4996  -0.0114   0.02954  0.02952  0.00139   21.30   21.32
+   3  12.5054  12.5045  -0.0010   0.02348  0.02348  0.00140   16.82   16.82
+   4  15.2124  15.2273  +0.0148   0.01382  0.01382  0.00293    4.71    4.71
+   5  16.4675  16.4302  -0.0374   0.00893  0.00888  0.00248    3.58    3.60
+   6  18.7931  18.7800  -0.0131   0.00638  0.00638  0.00081    7.88    7.88
+   7  20.4594  20.4958  +0.0364   0.00576  0.00573  0.00392    1.46    1.47
+   8  21.6635  21.6520  -0.0115   0.00996  0.00995  0.00225    4.43    4.43
+  Null tests f32 d=2 (gamma/2) (K=7 predicted frequencies):
+    single-frequency empirical p: 0.0006 0.0670 0.1035 0.1860 0.2805 0.3577 0.3989
+    Fisher T=34.588; random-freq p=0.00143 (200k draws); translation p=0.007493; shuffle p=0.001996 (500 perms)
+  Direct L(rho_j/d,f) and residue test (first 4 zeros; C = d L / [rho(rho+d) zeta'(rho)]):
+   j   f_pred  |L(rho/d,f)|  2|C|_pred   2|C|_obs obs/pred    dphase
+   1   7.0674      3.665168    0.09105    0.09038   0.9927   +0.0086
+   2  10.5110      3.784238    0.02991    0.02952   0.9870   +0.0129
+   3  12.5054      5.159762    0.02393    0.02348   0.9812   +0.0053
+   4  15.2124      4.280757    0.01414    0.01382   0.9773   -0.0059
+  raised-triangular sensitivity w2(y)=y(1-y)_+: mean=-0.01588, std=0.10832
+   j   f_pred   f_peak      err   amp_pk amp_proj proj/bg
+   1   7.0674   7.0588  -0.0085   0.08609  0.08608   39.90
+   2  10.5110  10.4996  -0.0114   0.02887  0.02885   20.95
+   3  12.5054  12.5045  -0.0010   0.02311  0.02311   16.71
+   4  15.2124  15.2273  +0.0148   0.01367  0.01366    4.70
+  done f32 d=2 [2.49s]
+
+==============================================================================
+3. f32 (32.2.a.a)  d=4   Z=L(s,f)/zeta(4s)
+==============================================================================
+  Dirichlet-convolution check at s=2: sum b_n n^-2 = 0.9577955678, L(2)/zeta(2d)=0.9577955678, diff=-3.11e-13
+  grid: t in [0.693,16.113], resolution 2pi/Delta t = 0.4075
+  residual after subtracting Z(0): mean=+0.1988, std=0.3770, min=-0.1781, max=+1.2626
+    S(X) at X~1.001e+03: (S-Z0)/X^(1/(2d)) = +0.0097
+    S(X) at X~1.001e+04: (S-Z0)/X^(1/(2d)) = -0.0875
+    S(X) at X~1.002e+05: (S-Z0)/X^(1/(2d)) = +0.0731
+    S(X) at X~1.002e+06: (S-Z0)/X^(1/(2d)) = +0.1249
+    S(X) at X~9.001e+06: (S-Z0)/X^(1/(2d)) = -0.0216
+  Hann FFT spectrum: computed [0.57s]
+  Predicted frequencies gamma_j/d, local peak (within 1.2 res), exact projection amplitudes:
+   j   f_pred   f_peak      err   amp_pk amp_proj       bg proj/bg   pk/bg
+   1   3.5337   3.5434  +0.0097   0.06908  0.06905  0.00741    9.32    9.32
+   2   5.2555   5.2591  +0.0036   0.06103  0.06103  0.02046    2.98    2.98
+   3   6.2527   6.2476  -0.0051   0.03514  0.03514  0.02221    1.58    1.58
+   4   7.6062   7.7302  +0.1240   0.02311  0.02256  0.01523    1.48    1.52
+   5   8.2338   7.7489  -0.4849*  0.02311  0.02127  0.01275    1.67    1.81
+   6   9.3965   9.3807  -0.0159   0.01814  0.01811  0.01784    1.02    1.02
+   7  10.2297  10.2479  +0.0182   0.02614  0.02612  0.00962    2.72    2.72
+   8  10.8318  10.3504  -0.4813*  0.02496  0.01058  0.01683    0.63    1.48
+  Null tests f32 d=4 (gamma/4) (K=7 predicted frequencies):
+    single-frequency empirical p: 0.0021 0.0398 0.1688 0.3742 0.4235 0.4979 0.2610
+    Fisher T=30.105; random-freq p=0.006585 (200k draws); translation p=0.003996; shuffle p=0.001996 (500 perms)
+  Direct L(rho_j/d,f) and residue test (first 4 zeros; C = d L / [rho(rho+d) zeta'(rho)]):
+   j   f_pred  |L(rho/d,f)|  2|C|_pred   2|C|_obs obs/pred    dphase
+   1   3.5337      1.436151    0.06904    0.06905   1.0001   -0.0100
+   2   5.2555      3.868499    0.06022    0.06103   1.0135   +0.0123
+   3   6.2527      3.715591    0.03409    0.03514   1.0309   -0.0292
+   4   7.6062      3.263521    0.02139    0.02256   1.0543   +0.1171
+  raised-triangular sensitivity w2(y)=y(1-y)_+: mean=-0.01595, std=0.09905
+   j   f_pred   f_peak      err   amp_pk amp_proj proj/bg
+   1   3.5337   3.5341  +0.0004   0.05934  0.05934   12.13
+   2   5.2555   5.2591  +0.0036   0.05662  0.05662    3.05
+   3   6.2527   6.2476  -0.0051   0.03331  0.03331    1.57
+   4   7.6062   7.7489  +0.1426   0.02242  0.02179    1.47
+  done f32 d=4 [2.30s]
+
+==============================================================================
+3. f32 (32.2.a.a)  d=6   Z=L(s,f)/zeta(6s)
+==============================================================================
+  Dirichlet-convolution check at s=2: sum b_n n^-2 = 0.9614642380, L(2)/zeta(2d)=0.9614642380, diff=-2.88e-13
+  grid: t in [0.693,16.113], resolution 2pi/Delta t = 0.4075
+  residual after subtracting Z(0): mean=+0.3225, std=0.4271, min=-0.2697, max=+1.3501
+    S(X) at X~1.001e+03: (S-Z0)/X^(1/(2d)) = +0.3478
+    S(X) at X~1.001e+04: (S-Z0)/X^(1/(2d)) = +0.3382
+    S(X) at X~1.002e+05: (S-Z0)/X^(1/(2d)) = +0.0827
+    S(X) at X~1.002e+06: (S-Z0)/X^(1/(2d)) = -0.0731
+    S(X) at X~9.001e+06: (S-Z0)/X^(1/(2d)) = -0.0942
+  Hann FFT spectrum: computed [0.57s]
+  Predicted frequencies gamma_j/d, local peak (within 1.2 res), exact projection amplitudes:
+   j   f_pred   f_peak      err   amp_pk amp_proj       bg proj/bg   pk/bg
+   1   2.3558   2.3498  -0.0060   0.16429  0.16428  0.03012    5.45    5.45
+   2   3.5037   3.4315  -0.0722   0.03554  0.03442  0.04546    0.76    0.78
+   3   4.1685   4.2987  +0.1302   0.03616  0.03376  0.03722    0.91    0.97
+   4   5.0708   5.1939  +0.1231   0.05161  0.04999  0.02109    2.37    2.45
+   5   5.4892   5.1939  -0.2953*  0.05161  0.04207  0.03045    1.38    1.69
+   6   6.2644   6.7511  +0.4867*  0.02460  0.01201  0.03092    0.39    0.80
+   7   6.8198   6.9842  +0.1644   0.03235  0.02847  0.02021    1.41    1.60
+   8   7.2212   6.9842  -0.2370*  0.03235  0.02709  0.01440    1.88    2.25
+  Null tests f32 d=6 (gamma/6) (K=7 predicted frequencies):
+    single-frequency empirical p: 0.0014 0.3958 0.4224 0.1958 0.2629 0.9133 0.5413
+    Fisher T=24.064; random-freq p=0.04407 (200k draws); translation p=0.004995; shuffle p=0.001996 (500 perms)
+  Direct L(rho_j/d,f) and residue test (first 4 zeros; C = d L / [rho(rho+d) zeta'(rho)]):
+   j   f_pred  |L(rho/d,f)|  2|C|_pred   2|C|_obs obs/pred    dphase
+   1   2.3558      2.421901    0.16652    0.16428   0.9865   -0.0005
+   2   3.5037      1.689265    0.03854    0.03442   0.8931   +0.0820
+   3   4.1685      2.791577    0.03778    0.03376   0.8936   -0.0629
+   4   5.0708      4.558440    0.04431    0.04999   1.1281   +0.2677
+  raised-triangular sensitivity w2(y)=y(1-y)_+: mean=-0.01873, std=0.12663
+   j   f_pred   f_peak      err   amp_pk amp_proj proj/bg
+   1   2.3558   2.3592  +0.0034   0.12429  0.12430    6.62
+   2   3.5037   3.4315  -0.0722   0.03039  0.02950    0.73
+   3   4.1685   4.3080  +0.1395   0.03239  0.03025    0.89
+   4   5.0708   5.2032  +0.1324   0.04830  0.04659    2.41
+  done f32 d=6 [2.10s]
+
+==============================================================================
+3. f9 (9.4.a.a)  d=2   Z=L(s,f)/zeta(2s)
+==============================================================================
+  Dirichlet-convolution check at s=2: sum b_n n^-2 = 0.8825059285, L(2)/zeta(2d)=0.8825059285, diff=+2.96e-13
+  grid: t in [0.693,16.113], resolution 2pi/Delta t = 0.4075
+  residual after subtracting Z(0): mean=+0.1581, std=0.3692, min=-0.1232, max=+1.4569
+    S(X) at X~1.001e+03: (S-Z0)/X^(1/(2d)) = +0.0310
+    S(X) at X~1.001e+04: (S-Z0)/X^(1/(2d)) = +0.0036
+    S(X) at X~1.002e+05: (S-Z0)/X^(1/(2d)) = -0.0248
+    S(X) at X~1.002e+06: (S-Z0)/X^(1/(2d)) = +0.0590
+    S(X) at X~9.001e+06: (S-Z0)/X^(1/(2d)) = -0.1130
+  Hann FFT spectrum: computed [0.62s]
+  Predicted frequencies gamma_j/d, local peak (within 1.2 res), exact projection amplitudes:
+   j   f_pred   f_peak      err   amp_pk amp_proj       bg proj/bg   pk/bg
+   1   7.0674   7.0681  +0.0008   0.07367  0.07367  0.00113   64.99   64.99
+   2  10.5110  10.5090  -0.0020   0.02557  0.02557  0.00058   44.03   44.03
+   3  12.5054  12.4951  -0.0103   0.01437  0.01437  0.00042   34.40   34.41
+   4  15.2124  15.1993  -0.0131   0.00880  0.00880  0.00313    2.81    2.81
+   5  16.4675  16.4675  -0.0001   0.01340  0.01340  0.00334    4.01    4.01
+   6  18.7931  18.7987  +0.0056   0.00564  0.00564  0.00054   10.39   10.39
+   7  20.4594  20.4585  -0.0009   0.00924  0.00924  0.00258    3.58    3.58
+   8  21.6635  21.6240  -0.0395   0.00356  0.00354  0.00102    3.46    3.48
+  Null tests f9 d=2 (gamma/2) (K=7 predicted frequencies):
+    single-frequency empirical p: 0.0006 0.0634 0.1256 0.2500 0.1453 0.3678 0.2267
+    Fisher T=36.108; random-freq p=0.00084 (200k draws); translation p=0.000999; shuffle p=0.001996 (500 perms)
+  Direct L(rho_j/d,f) and residue test (first 4 zeros; C = d L / [rho(rho+d) zeta'(rho)]):
+   j   f_pred  |L(rho/d,f)|  2|C|_pred   2|C|_obs obs/pred    dphase
+   1   7.0674      2.962249    0.07358    0.07367   1.0012   +0.0009
+   2  10.5110      3.240792    0.02561    0.02557   0.9981   +0.0004
+   3  12.5054      3.097926    0.01437    0.01437   1.0001   +0.0005
+   4  15.2124      2.660589    0.00879    0.00880   1.0010   -0.0020
+  raised-triangular sensitivity w2(y)=y(1-y)_+: mean=-0.01869, std=0.08647
+   j   f_pred   f_peak      err   amp_pk amp_proj proj/bg
+   1   7.0674   7.0681  +0.0008   0.07019  0.07019   65.40
+   2  10.5110  10.5090  -0.0020   0.02502  0.02502   42.52
+   3  12.5054  12.4951  -0.0103   0.01415  0.01415   35.89
+   4  15.2124  15.1993  -0.0131   0.00871  0.00871    2.81
+  done f9 d=2 [2.62s]
+
+==============================================================================
+3. f9 (9.4.a.a)  d=4   Z=L(s,f)/zeta(4s)
+==============================================================================
+  Dirichlet-convolution check at s=2: sum b_n n^-2 = 0.9512779712, L(2)/zeta(2d)=0.9512779712, diff=-3.80e-14
+  grid: t in [0.693,16.113], resolution 2pi/Delta t = 0.4075
+  residual after subtracting Z(0): mean=+0.3654, std=0.5263, min=-0.1397, max=+1.6639
+    S(X) at X~1.001e+03: (S-Z0)/X^(1/(2d)) = +0.0358
+    S(X) at X~1.001e+04: (S-Z0)/X^(1/(2d)) = -0.0581
+    S(X) at X~1.002e+05: (S-Z0)/X^(1/(2d)) = +0.0524
+    S(X) at X~1.002e+06: (S-Z0)/X^(1/(2d)) = +0.0029
+    S(X) at X~9.001e+06: (S-Z0)/X^(1/(2d)) = -0.1171
+  Hann FFT spectrum: computed [0.59s]
+  Predicted frequencies gamma_j/d, local peak (within 1.2 res), exact projection amplitudes:
+   j   f_pred   f_peak      err   amp_pk amp_proj       bg proj/bg   pk/bg
+   1   3.5337   3.5247  -0.0089   0.08965  0.08963  0.00566   15.84   15.84
+   2   5.2555   5.2498  -0.0057   0.02115  0.02115  0.02129    0.99    0.99
+   3   6.2527   6.2569  +0.0042   0.03317  0.03317  0.01436    2.31    2.31
+   4   7.6062   7.5903  -0.0159   0.01512  0.01510  0.00897    1.68    1.69
+   5   8.2338   7.7489  -0.4849*  0.01393  0.00999  0.00695    1.44    2.00
+   6   9.3965   9.3714  -0.0252   0.00809  0.00806  0.00837    0.96    0.97
+   7  10.2297  10.1546  -0.0750   0.00909  0.00870  0.00570    1.53    1.59
+   8  10.8318  10.9193  +0.0875   0.01096  0.01051  0.00722    1.45    1.52
+  Null tests f9 d=4 (gamma/4) (K=7 predicted frequencies):
+    single-frequency empirical p: 0.0010 0.2128 0.1090 0.3386 0.4906 0.6143 0.5786
+    Fisher T=26.908; random-freq p=0.01854 (200k draws); translation p=0.007493; shuffle p=0.001996 (500 perms)
+  Direct L(rho_j/d,f) and residue test (first 4 zeros; C = d L / [rho(rho+d) zeta'(rho)]):
+   j   f_pred  |L(rho/d,f)|  2|C|_pred   2|C|_obs obs/pred    dphase
+   1   3.5337      1.876338    0.09020    0.08963   0.9937   +0.0046
+   2   5.2555      1.416108    0.02204    0.02115   0.9593   -0.0150
+   3   6.2527      3.678266    0.03374    0.03317   0.9830   -0.0081
+   4   7.6062      2.376947    0.01558    0.01510   0.9693   +0.1075
+  raised-triangular sensitivity w2(y)=y(1-y)_+: mean=-0.02093, std=0.08940
+   j   f_pred   f_peak      err   amp_pk amp_proj proj/bg
+   1   3.5337   3.5341  +0.0004   0.07723  0.07723   25.96
+   2   5.2555   5.2405  -0.0150   0.01963  0.01962    0.99
+   3   6.2527   6.2569  +0.0042   0.03138  0.03138    2.28
+   4   7.6062   7.5903  -0.0159   0.01457  0.01455    1.68
+  done f9 d=4 [2.06s]
+
+==============================================================================
+3. f9 (9.4.a.a)  d=6   Z=L(s,f)/zeta(6s)
+==============================================================================
+  Dirichlet-convolution check at s=2: sum b_n n^-2 = 0.9549216770, L(2)/zeta(2d)=0.9549216770, diff=+1.34e-13
+  grid: t in [0.693,16.113], resolution 2pi/Delta t = 0.4075
+  residual after subtracting Z(0): mean=+0.5698, std=0.5850, min=-0.1785, max=+1.7627
+    S(X) at X~1.001e+03: (S-Z0)/X^(1/(2d)) = +0.5768
+    S(X) at X~1.001e+04: (S-Z0)/X^(1/(2d)) = +0.2268
+    S(X) at X~1.002e+05: (S-Z0)/X^(1/(2d)) = +0.2672
+    S(X) at X~1.002e+06: (S-Z0)/X^(1/(2d)) = +0.0019
+    S(X) at X~9.001e+06: (S-Z0)/X^(1/(2d)) = -0.0538
+  Hann FFT spectrum: computed [0.58s]
+  Predicted frequencies gamma_j/d, local peak (within 1.2 res), exact projection amplitudes:
+   j   f_pred   f_peak      err   amp_pk amp_proj       bg proj/bg   pk/bg
+   1   2.3558   2.3405  -0.0153   0.10405  0.10399  0.03312    3.14    3.14
+   2   3.5037   3.4222  -0.0815   0.04525  0.04406  0.01991    2.21    2.27
+   3   4.1685   3.6833  -0.4852*  0.03484  0.01958  0.01894    1.03    1.84
+   4   5.0708   5.5296  +0.4588*  0.01899  0.01505  0.01875    0.80    1.01
+   5   5.4892   5.5296  +0.0404   0.01899  0.01898  0.01668    1.14    1.14
+   6   6.2644   5.7813  -0.4830*  0.01877  0.01299  0.01530    0.85    1.23
+   7   6.8198   6.9376  +0.1178   0.01860  0.01740  0.01281    1.36    1.45
+   8   7.2212   6.9376  -0.2836*  0.01860  0.01463  0.01176    1.24    1.58
+  Null tests f9 d=6 (gamma/6) (K=7 predicted frequencies):
+    single-frequency empirical p: 0.0042 0.1594 0.3301 0.6462 0.3636 0.7413 0.5483
+    Fisher T=21.534; random-freq p=0.08835 (200k draws); translation p=0.02198; shuffle p=0.001996 (500 perms)
+  Direct L(rho_j/d,f) and residue test (first 4 zeros; C = d L / [rho(rho+d) zeta'(rho)]):
+   j   f_pred  |L(rho/d,f)|  2|C|_pred   2|C|_obs obs/pred    dphase
+   1   2.3558      1.539397    0.10584    0.10399   0.9825   +0.0084
+   2   3.5037      1.949087    0.04446    0.04406   0.9909   -0.0375
+   3   4.1685      1.614792    0.02185    0.01958   0.8962   +0.2586
+   4   5.0708      1.234832    0.01200    0.01505   1.2537   +0.5545
+  raised-triangular sensitivity w2(y)=y(1-y)_+: mean=-0.02261, std=0.09022
+   j   f_pred   f_peak      err   amp_pk amp_proj proj/bg
+   1   2.3558   2.3592  +0.0034   0.07933  0.07932    4.36
+   2   3.5037   3.4408  -0.0628   0.03842  0.03778    2.17
+   3   4.1685   3.6833  -0.4852*  0.03002  0.01743    0.98
+   4   5.0708   5.5016  +0.4308*  0.01785  0.01414    0.83
+  done f9 d=6 [1.91s]
+
+==============================================================================
+5. Summary of nulls and Selberg-cancellation arithmetic
+==============================================================================
+  Delta d=2: Fisher p=0.00084, trans p=0.000999, shuffle p=0.08583; pvals=[0.000598,0.0634,0.0915,0.147,0.221,0.423,0.318]
+  Delta d=4: Fisher p=0.04388, trans p=0.01399, shuffle p=0.1198; pvals=[0.00314,0.101,0.197,0.353,0.503,0.886,0.604]
+  Delta d=6: Fisher p=0.1607, trans p=0.05195, shuffle p=0.06786; pvals=[0.0126,0.151,0.302,0.421,0.582,0.697,0.727]
+    f32 d=2: Fisher p=0.00143, trans p=0.007493, shuffle p=0.001996; pvals=[0.000598,0.067,0.103,0.186,0.281,0.358,0.399]
+    f32 d=4: Fisher p=0.006585, trans p=0.003996, shuffle p=0.001996; pvals=[0.0021,0.0398,0.169,0.374,0.423,0.498,0.261]
+    f32 d=6: Fisher p=0.04407, trans p=0.004995, shuffle p=0.001996; pvals=[0.0014,0.396,0.422,0.196,0.263,0.913,0.541]
+     f9 d=2: Fisher p=0.00084, trans p=0.000999, shuffle p=0.001996; pvals=[0.000598,0.0634,0.126,0.25,0.145,0.368,0.227]
+     f9 d=4: Fisher p=0.01854, trans p=0.007493, shuffle p=0.001996; pvals=[0.00105,0.213,0.109,0.339,0.491,0.614,0.579]
+     f9 d=6: Fisher p=0.08835, trans p=0.02198, shuffle p=0.001996; pvals=[0.0042,0.159,0.33,0.646,0.364,0.741,0.548]
+
+Selberg cancellation algebra (aligned product F_{f,d}(s)=L(s,f) Z_S((d/2)s)/zeta(ds)):
+  s=1/d   : zero of 1/zeta(ds) cancels pole of Z_S((d/2)s) at u=1/2 -> finite nonzero (unless L(1/d,f)=0)
+  s=2/d   : simple zero from Z_S(u=1), not cancelled (no geometric pole in cusp quotient)
+  s=r/d   : zero of Z_S((d/2)s) at u=rho/2 cancels pole of 1/zeta(ds); leaves ord L(rho/d,f)
+  s=1/d +- 2 i r_j/d : Maass zeros become zeros (multiplicity m_j), not poles
+  s=-2m/d : pole of 1/zeta(ds) cancelled by Selberg zero u=-m, order mu_m-1+ord L
+  s=-(2k-1)/d (k>=1): simple poles from Z_S((d/2)s) at u=1/2-k (unless L zero)
+  s=0     : boundary pole from Z_S(0); outside Re s>0
+
+All done in 97.36 s. ~/lean was not modified.

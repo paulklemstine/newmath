@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "6874fb20-ce0f-48c4-b9ab-ad0fd08086e8",
+      "theorem_id": "fb451f8d-6e7d-4548-bead-36fb1b7dc088",
+      "user_id": "a9c5687f-bf1a-4250-b67a-cad2d27a67f1",
+      "username": "Nickrobbins95",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "fb451f8d-6e7d-4548-bead-36fb1b7dc088/a9c5687f-bf1a-4250-b67a-cad2d27a67f1/6874fb20-ce0f-48c4-b9ab-ad0fd08086e8.lean",
+      "created_at": "2026-11-14T00:12:40.250912+00:00",
+      "updated_at": "2026-11-14T00:13:39.657765+00:00",
+      "accepted_at": "2026-11-14T00:13:39.657765+00:00",
+      "vote_count": 0,
+      "explanation": "# BinaryQuadraticForm.existsUnique_reduced_and_finite\n\n**Key idea.** Lagrange-Gauss reduction. Existence: induct on a. If c < a, apply S = [[0,-1],[1,0]], which swaps a and c (and negates b), lowering a; otherwise apply a power of T = [[1,1],[0,1]], which changes b by multiples of 2a without changing a, to bring b into (-a, a]; finally fix the boundary cases b = -a (apply T) and a = c with b < 0 (apply S). Uniqueness: for a reduced form, a is the minimum of f over nonzero vectors, c is the minimum over vectors independent of (1, 0), and the minima are attained only at a few explicit vectors (f(x,y) >= (a - |b| + c) for x, y both nonzero). If f and f o gamma are both reduced, comparing these minima forces gamma to be +-1, +-S or +-T-type matrices, and the boundary conventions then give f o gamma = f. Finiteness: for a reduced form 3a <= -D, |b| <= a, and c = (b^2 - D)/(4a), so there are finitely many.\n\n**Proof file.** `Sol_fb451f8d_Hurwitz.lean` imports Mathlib and the public definition `Definitions.Def_RPLib_S3_HurwitzA` (forms `BQF`, the substitution action `act`, `exists_act_isReduced`, `BQF.IsReduced.eq_of_mem_orbit`, `finite_reduced`; proved lemmas only, no sorry, imports Mathlib only). Three bridge lemmas in namespace `UploadHurwitz` translate between the target's textbook reducedness on triples (|b| <= a <= c, b >= 0 if |b| = a or a = c) and the library's `IsReduced` (-a < b <= a <= c, a = c -> 0 <= b), and turn the pointwise identity f'(x,y) = f(gamma(x,y)) into `f' = act gamma f` by evaluating at (1,0), (0,1), (1,1). `UploadHurwitz.main` proves the statement; `theorem solution` is top level, in tactic form, and closes the goal with `exact UploadHurwitz.main a b c ha hdisc`.\n\n**Gates.** RCHECK OK on the laptop (first try). Axioms are [propext, Classical.choice, Quot.sound]. METACHECK OK.\n",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

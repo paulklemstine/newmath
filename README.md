@@ -1,0 +1,425 @@
+# ~/newmath — research workspace
+
+Started **2026-12-29**.
+**▶ Read `FINAL_REPORT.md` first** — the round-6 synthesis (discoveries, audit, plain-language
+significance, applications, sci-fi brainstorm). Round-6 agent reports live in `round6/`.
+
+**Round 7 execution:** Lean 4 formalization in `lean/berggren-zeta/` (sorry-free;
+theorem `BerggrenZeta.berggren_closed_form`), paper drafts in `paper/short-paper.md`
+and `paper/explicit-formula-note.md`; see `round7/EXECUTION_REPORT.md`.
+
+**Latest — Round 37 (`round37/SUMMARY.md`):** **47-module Lean 4 milestone (all 4 Intermission Cross-Era Bridges complete!)** (`ArtinTraceFactorization.lean` completing Bridge 4 on $S_3, D_5$, `B2C2SpinorEulerFactor.lean` certifying rank-2 palindromic self-duality & refuting the false $\tau(p)$ substitution, `FloquetUnitarySpectrum.lean` certifying $U^\dagger U=I \implies |\lambda|=1$; `29+18=47` zero-sorry modules, 16,884 lines, 1,049 theorems/lemmas, builds `8056/8737` jobs, standard axioms only); `[[72,12,6]]` Bivariate-Bicycle qLDPC + $E_8/\Lambda_{24}$ GKP (`4.17×` mode-overhead reduction vs $d=5$ surface code, `38/39` soft$\le$hard BP+OSD-0, 8D/24D MacWilliams ceilings PASS); higher-genus irrational Brandt–Ihara Graph RH for $N\in\{23,29,37\}$ (`max||u|-p^{-1/2}|=1.11e-16`) & mixed-shell genus-4 $J_8$ integrality (`9/9` up to $\det(2T_4)=32$); 6-prime $\mathrm{SL}_2\times\mathrm{SL}_2$ product gap through $p=17,19$ ($\Delta_{17}^{\mathrm{prod}}=0.17635, \Delta_{19}^{\mathrm{prod}}=0.17468$, `diag_null=4.44e-16`) & exact classical Berggren Lyapunov exponent $\chi_{\mathrm{cl}}=1.69612602$ (`|FD-HF|=5.82e-11`); and open CPTP Lindblad Floquet QED (`|tr rho-1|<=3.56e-15`, full 144-site physical EP negative, tuned 2-mode EP dimer $\alpha=0.50008$). Mandatory `round37_audit.py`: **43/43 PASS** (`ERRATA.md` §20).
+
+### Round 37 deliverable table
+
+| Track / area | Script / code | Output / data | Report / Lean |
+|---|---|---|---|
+| 1. Lean 4 (47 modules) | `lean/prove2me-bridge/Prove2meBridge/{ArtinTraceFactorization,FloquetUnitarySpectrum}.lean`, `lean/berggren-zeta/BerggrenZeta/B2C2SpinorEulerFactor.lean` | `experiments/output_round37_audit.txt`, `intermission/output_lean_inventory.txt` | **47 modules** (8056/8737 jobs, std axioms, Bridge 4 complete) |
+| 2. `[[72,12,6]]` BB qLDPC + GKP | `experiments/pythagorean_zeta_round37_qldpc_gkp.py` | `experiments/output_round37_qldpc_gkp.txt` | H2A/H2B PASS (`4.17×` mode gain, `38/39` soft$\le$hard) |
+| 3. Brandt $N=23,29,37$ & $J_8$ | `experiments/pythagorean_zeta_round37_brandt_siegel.py` | `experiments/output_round37_brandt_siegel.txt` | H3A/H3B PASS (`1.11e-16` Ihara RH, `9/9` mixed-shell $J_8$) |
+| 4. $\mathrm{SL}_2\times\mathrm{SL}_2$ $p=17,19$ & $\chi_{\mathrm{cl}}$ | `experiments/pythagorean_zeta_round37_product_lyapunov.py` | `experiments/output_round37_product_lyapunov.txt`, `experiments/round37_product_lyapunov.json` | H4A PASS (`diag_null=4.44e-16`); $\chi_{\mathrm{cl}}=1.696126$ |
+| 5. Lindblad Floquet & EP | `experiments/round37_floquet_nonhermitian_ep.py` | `experiments/output_round37_floquet_nonhermitian_ep.txt`, `experiments/round37_floquet_nonhermitian_ep.json` | Lindblad PASS (`3.56e-15`); 144-site EP neg, 2-mode EP PASS |
+| Mandatory audit | `experiments/round37_audit.py` | `experiments/output_round37_audit.txt` (43/43 PASS) | `round37/SUMMARY.md`, `ERRATA.md` §20, `intermission/CROWN_JEWELS.md` |
+
+**Round 36 (`round36/SUMMARY.md`):** **44-module Lean 4 breakthrough milestone** (`BrandtLevel15Commutativity.lean`, `BrandtIharaRamanujanBridge.lean` certifying Ihara Graph RH across all 7 cuspidal Brandt eigenvalues at levels 11/14/15, `MacWilliams24DCertificate.lean` certifying normalized 24D Leech fidelity `< 3/10`, `BottIndexUnitaryInvariance.lean`; `28+16=44` zero-sorry modules, builds `8055/8735` jobs, standard axioms only); $B_2 \cong C_2 / \mathrm{Sp}_4$ Rosetta Bridge, Ikeda $I_4(\Delta)=J_8$ eigenvalue $\lambda_{J_8}(2)=8640$, and sharp 4-loop Leech spectral gap (`min det(2T4)=64` vs. `4`, ratio `16`, $r_{\Lambda_{24}}^{(4)}(2T_{D_4})=33{,}836{,}074{,}272{,}000$); soft-syndrome rotated surface code ($d=3,5$, `48/48` soft$\le$hard, 8D/24D ceilings PASS) & `[[15,1,3]]` magic-state distillation (`35p^3` calibrated, $\Lambda_{24}$ drops 3→2 rounds at $\gamma=0.08$); product-group $\mathrm{SL}_2(\mathbb{F}_p)\times\mathrm{SL}_2(\mathbb{F}_p)$ super-approximation ($\Delta_p^{\mathrm{prod}}\in[0.1383,0.1810]$ for $p=5..13$, Goursat & `<1e-13` null controls; OTOC negative); and non-equilibrium quench/Floquet 2D Cavity-QED (unitarity `<6.6e-14`, Bott quantized `<3.6e-15`, 3-ap specificity negative). Mandatory `round36_audit.py`: **49/49 PASS** (`ERRATA.md` §19).
+
+### Round 36 deliverable table
+
+| Track / area | Script / code | Output / data | Report / Lean |
+|---|---|---|---|
+| 1. Lean 4 (44 modules) | `lean/berggren-zeta/BerggrenZeta/{BrandtLevel15Commutativity,BrandtIharaRamanujanBridge}.lean`, `lean/prove2me-bridge/Prove2meBridge/{MacWilliams24DCertificate,BottIndexUnitaryInvariance}.lean` | `experiments/output_round36_audit.txt`, `intermission/output_lean_inventory.txt` | **44 modules** (8055/8735 jobs, std axioms) |
+| 2. $B_2\cong C_2$, $J_8$ & 4-Loop Leech | `experiments/pythagorean_zeta_round36_genus4_hecke_ikeda.py` | `experiments/output_round36_genus4_hecke_ikeda.txt` | H2A/H2B/H2C PASS ($\lambda_{J_8}(2)=8640$, gap `64`) |
+| 3. Surface Code & `[[15,1,3]]` | `experiments/pythagorean_zeta_round36_gkp_surface_magic.py` | `experiments/output_round36_gkp_surface_magic.txt` | H3A/H3B PASS (`48/48` soft$\le$hard) |
+| 4. $\mathrm{SL}_2\times\mathrm{SL}_2$ & OTOC | `experiments/pythagorean_zeta_round36_product_otoc.py` | `experiments/output_round36_product_otoc.txt`, `experiments/round36_product_otoc.json` | H4A PASS ($\Delta_p^{\mathrm{prod}}\ge 0.138$); H4B negative |
+| 5. Floquet & Quench 2D QED | `experiments/round36_cavity_qed_floquet_quench.py` | `experiments/output_round36_cavity_qed_floquet_quench.txt`, `experiments/round36_cavity_qed_floquet_quench.json` | Unitarity/Bott PASS; H5A/H5B negative |
+| Mandatory audit | `experiments/round36_audit.py` | `experiments/output_round36_audit.txt` (49/49 PASS) | `round36/SUMMARY.md`, `ERRATA.md` §19, `intermission/CROWN_JEWELS.md` |
+
+**Round 35 (`round35/SUMMARY.md`):** baseline audit (`103/103` PASS); **40-module Lean 4 milestone** (`MacWilliamsDualCertificate.lean`, `SchottkyGenus4Gram.lean`, `BrandtLevel14Commutativity.lean`; `26+14=40` zero-sorry modules, builds `8053/8733` jobs, standard axioms only); genus-4 Schottky $J_8$ multi-Gram verification (`1,-1,2,6,-12,40`, `16/16` $\mathrm{GL}_4(\mathbb{Z})$ invariance, `33/33` $g\le 3$ vanishing) & 24D genus-3 Miyawaki $F_{12}$ (`1,18,164`) + 3-loop Leech spectral gap (`min det(2T3)=32` vs rootful `4`, ratio `8`); 12-mode $\Lambda_{24}$-GKP + Steane (`50,000` shots/point, `96/96` soft$\le$hard, `32/32` single-block MacWilliams ceiling pass, exact $\Lambda_{24}$/$E_8$ crossover $\sigma^*=0.2155/0.2136$); long-range SFF (no GUE ramp over shuffled null) & affine $\mathrm{SL}_2(\mathbb{Z})\ltimes\mathbb{Z}^2$ gap at $p=23$ ($\Delta_{23}^{\mathrm{aff}}=0.15483$, coboundary null exact); and topological Hofstadter-Chern + Hubbard 2D Cavity-QED (Bott/Kubo quantized to $\le 3.33\times 10^{-15}$, H5A/H5B 3-aperture specificity negative `<5%`). Mandatory `round35_audit.py`: **74/74 PASS** (`ERRATA.md` §18).
+
+### Round 35 deliverable table
+
+| Track / area | Script / code | Output / data | Report / Lean |
+|---|---|---|---|
+| Baseline & corrections | `experiments/round35_baseline_audit.py` | `experiments/output_round35_baseline_audit.txt`, `experiments/round35_baseline_audit.json` | `round35/baseline-audit.md` (103/103 PASS) |
+| 1. Lean 4 (40 modules) | `lean/prove2me-bridge/Prove2meBridge/MacWilliamsDualCertificate.lean`, `lean/berggren-zeta/BerggrenZeta/{SchottkyGenus4Gram,BrandtLevel14Commutativity}.lean` | `round35/output_round35_lean_track1_{berggren,bridge}_{build,axioms}.txt` | `round35/lean-track1.md` (8053/8733 jobs, std axioms) |
+| 2. Genus-4 $J_8$ & Miyawaki | `experiments/pythagorean_zeta_round35_schottky_miyawaki.py` | `experiments/output_round35_schottky_miyawaki.txt` | `round35/track2-schottky-miyawaki.md` |
+| 3. $\Lambda_{24}$-GKP + Steane | `experiments/pythagorean_zeta_round35_leech_concat_qec.py` | `experiments/output_round35_leech_concat_qec.txt` | Crossover $\sigma^*=0.2155/0.2136$; `ERRATA.md` §18 |
+| 4. SFF & Affine $p=23$ | `experiments/pythagorean_zeta_round35_sff_affine.py` | `experiments/output_round35_sff_affine.txt`, `experiments/round35_sff_affine.json` | H4A negative; H4B $\Delta_{23}^{\mathrm{aff}}=0.15483$ |
+| 5. Topological 2D QED | `experiments/round35_cavity_qed_topological.py` | `experiments/output_round35_cavity_qed_topological.txt`, `experiments/round35_cavity_qed_topological.json` | H5A/H5B negative (`<5%` vs matched single) |
+| Mandatory audit | `experiments/round35_audit.py` | `experiments/output_round35_audit.txt` (74/74 PASS) | `round35/SUMMARY.md`, `ERRATA.md` §18 |
+
+**Round 34 (`round34/SUMMARY.md`):** baseline audit (133/133 checks); Lean `BrandtHeckeCommutativity.lean`, `Gegenbauer24DTower.lean`, `AffineCoboundaryInvariance.lean` (builds 8051/8732 jobs, standard axioms; 34→37 modules); genus-4 Schottky separation of \(E_8^{\oplus2}\) vs \(D_{16}^+\) (exact zero g=1,2,3; g=4 \(D_4\) difference `5,160,960`, ratios `1,-1,2,6,-12,40` matching Cléry–van der Geer) and genus-3 Miyawaki/χ12; 24D Leech MacWilliams LP (20/20, primal-dual gap ≤9.895e-15, min margin `4.49513e-5`, exact `Fraction` dual certificates, mean relative gap 0.232689 vs E8 0.102133); Faure RMT (`W_AC` 137 levels `<r>=0.535991` GOE-consistent, `W_no_run` 37 levels `<r>=0.558580` cannot separate GOE/GUE, affine \(p=17,19\) gaps `0.18358,0.15772`, null control exact) and 2D Cavity-QED/Kubo (3-aperture-specific switch not established; spatial focusing dominates). Mandatory `round34_audit.py`: **72/72 PASS**.
+
+**Round 33 (`round33/SUMMARY.md`):** baseline audit (95/95 checks); regularized finite-energy MacWilliams LP bounds for \(E_8\) GKP (20-point grid \(F_{\rm LP}\ge F_{E_8}\), primal-dual gap 2.723e-9, min gap 1.089e-3); Lean `QuaternionX015.lean`, `QuaternionNormBounds.lean`, `SiegelGramInvariance.lean` (builds 8049/8731, standard axioms; 34 modules total); gauge-covariant affine super-approximation on \(\mathcal W_{\text{no-run}}\) (`Δ_p^{\rm aff}∈[0.1058,0.1721]`, coboundary null control exact; H3B falsified: \(W_{AC}\) cleaner); genus-2 Niemeier theta/\(\chi_{12}\) extractions and SK Hecke audit (`2784, 107352`, not \(	au(p)\) formula; Leech min Gram det 12); Cavity-QED H5A null/falsified (max shift 5.317% at one point, randomized nulls <1.25%). Mandatory `round33_audit.py`: 70/70 PASS.
+
+**Round 32 (`round32/SUMMARY.md`):** baseline audit (163/163 checks), cusp-free vs parabolic Weyl/BGS (H1A/H1B falsified: δ_AC=0.82895, δ_AB=0.71950, δ_no-run=0.39807; no-run β≈0.826 not δ; BGS gaps shrink), Lean `NonAbelianTraceCancellation.lean`, `QuaternionX014.lean`, `SymplecticHermiteLadder.lean` (builds 8047/8730, standard axioms), soft-syndrome E8/A2-GKP+Steane (H3A threshold shifts all negative) and genus-2 Siegel theta (weight-8 vanishing; χ10/χ12 extracted), and high-k scattering (unitarity 2.4e-14; H4A falsified; pole stability ~1e-5). Mandatory `round32_audit.py`: 71/71 PASS.
+
+**Round 31 (`round31/SUMMARY.md`):** baseline audit (130/130), Weyl/BGS completion (51 accepted / 90 stability failures; Weyl exponent range-dependent/not established; Δ17/19/23 = 0.2364/0.2323/0.2402), Lean `FiniteAbelianPoleCancellation.lean` + `QuaternionX011.lean` (builds 8045/8729, standard axioms), finite-energy/lossy GKP (H3A falsified for E8; Leech conditional on loss; H3B f14/f15 confirmed), and 3-aperture 2D cavity (H4A falsified). Mandatory audit 58/58 PASS. Round 30 completed with Track 3 (`round30_audit.py` 36/36 PASS). See `ERRATA.md` §§11–12.
+
+**Round 30 (`round30/SUMMARY.md`):** baseline audit (217 pass/3 known directive errors), Lean Track 1 (`DihedralForestD71.lean`, `GenericPoleCancellation.lean`, `E8Lattice` links; builds 8044/8728, standard axioms), Track 2 Leech-24 vector DB/router (global-scale H2A fails; per-24D-scale +54.3% relative; router wins at τ=2 only), Track 4 `S28`/`X0(11)`/GKP (H4A/H4B confirmed; GKP suppression normalization-dependent), Track 5 cavity/acoustic (H5A falsified; H5B chirp recovery PASS). Track 3 completed (51 accepted/90 stability failures; Weyl exponent not established; Δ17/19/23 = 0.2364/0.2323/0.2402); `round30_audit.py` 36/36 PASS.
+
+**Round 29 (`round29/SUMMARY.md`):** six track/audit agents plus three Prove2me agents; `experiments/round29_audit.py` passes **58/58** checks. Highlights: complex Pollicott–Ruelle atlas (24 nonleading zeros, `Δ_ess=0.355511067`, principal family dominates `Δ_p∈[0.202,0.236]`); exact 8D `S_{24}` Wronskian and `D=-71` (`71.1.b.a`) confirmation; bit-exact uint24 Leech shell-3 codec (85,900-byte tables, all 16,773,120 indices, 50,000/50,000 roundtrips) with hybrid shell2+3 falsified; lossy acoustic TMM/OpenSCAD and negative 2D open-cavity gap test; Lean `InducedJumpMap.lean` and `E8HarmonicTower.lean`; and Prove2me access/mining plus a compiled `lean/prove2me-bridge/` integrating six accepted platform theorems.
+
+### Round 29 deliverable table
+
+| Track / area | Script / code | Output / data | Report / Lean |
+|---|---|---|---|
+| Baseline & corrections | `experiments/round29_baseline_audit.py` | `experiments/output_round29_baseline_audit.txt` | `round29/baseline-audit.md` |
+| 1. Induced jump / E8 tower | `lean/berggren-zeta/BerggrenZeta/{InducedJumpMap,E8HarmonicTower}.lean` | build log `round29/lean-track1.md` | `round29/lean-track1.md` |
+| 2. Complex Ruelle atlas | `experiments/pythagorean_zeta_round29_complex_ruelle.py` | `experiments/output_round29_complex_ruelle.txt`, `experiments/round29_resonance_table.json` | `round29/track2-complex-ruelle.md` |
+| 3. `S_{24}` + `D=-71` | `experiments/pythagorean_zeta_round29_e8_s24_d71.py` | `experiments/output_round29_e8_s24_d71.txt` | `round29/track3-e8-s24-d71.md` |
+| 4. uint24 codec / Hessian | `experiments/round29_llm_turyn_hessian.py` | `experiments/output_round29_llm_turyn_hessian.txt` | `round29/track4-turyn-hessian.md` |
+| 5. Lossy acoustics / 2D / OpenSCAD | `experiments/round29_acoustic_lossy_2d.py`, `experiments/berggren_n2_acoustic_tube.scad` | `experiments/output_round29_acoustic_lossy_2d.txt` | `round29/track5-acoustic-2d.md` |
+| Prove2me access/mining | `round29/round29_p2m_{query,fetch_candidates,fetch_sources}.py` | `round29/prove2me_index_curated.json`, `prove2me_index.json.gz`, `prove2me_raw_archive.tar.gz` | `round29/prove2me-mining.md`, `prove2me-opportunities.md` |
+| Prove2me Lean bridge | `lean/prove2me-bridge/` (v4.33.1) | build log `round29/output_round29_prove2me_bridge.txt` | `round29/prove2me-lean-integration.md` |
+| Mandatory audit | `experiments/round29_audit.py` | `experiments/output_round29_audit.txt` (58/58 PASS) | `round29/SUMMARY.md`, `ERRATA.md` §9 |
+
+**Latest — Round 28 (`round28/SUMMARY.md`):** five tracks + two application audits.
+Induced congruence Ruelle operator (corrected p≥7 resonance error; Δ_p∈[0.202,0.287]);
+Lean `DihedralForestD47.lean` and `E8HarmonicDelta.lean` (corrected C8, Laplacian theorem,
+8041 jobs); E8 harmonic tower P12/P14/P18/P20 (exact E4Δ, E6Δ, E4E6Δ, weight24 eigenforms);
+LLM quantization falsification (Leech shell3 +1.082 dB <1.5 dB criterion, E8 2-bit gains);
+TMM fractal filter (no consistent advantage, acoustic low-hum claim falsified); Application
+2/3 audits; 36/36 mandatory audit checks pass.
+
+**Round 27 (`round27/SUMMARY.md`):** audit and scientific tests of the Round-26 paper/plan (`paper/pythagorean-trees-rational-scaling-audited-v26.tex`, 503 lines). Results: \(D=23\) raw cosine sums give dips resolving 15 zeros (offset 2e-5 at X=1e6), \(D=47\) exact cos-weighted \(L_1,L_2\) match `47.1.b.a`, \(D=31\) matches `31.1.b.a`; BGS misapplied to \(\Gamma_\theta\) (phase diagrams corrected), Tunnell theorem verified (0 mismatches n≤2000) but quadruple-shell BSD claim falsified; exact 8D harmonic \(P_8\) gives \(\theta_{E_8,P_8}=34560\Delta\); Maass \(r_2\)/group/length claims corrected; Lean `CubicForestD23.lean` added and parabolic bound improved to 19/20.
+
+**Round 26 (`round26/SUMMARY.md`):** audit/correction of the latest synthesis paper
+(`paper/pythagorean-trees-rational-scaling-audited-v25.tex`, 421 lines) and the five
+Frontier tests: exact \(D=-23,h=3\) class-character identity \(Z_{Q_1}-\frac12(Z_{Q_2}+Z_{Q_3})=2L(s,\eta\eta_{23})\); harmonic \(k=4\) quadruple cusp identity \(\theta_{H_4}=12f_{11/2}\); exact \(\delta_{AC}=0.8289509287\pm2e-9\) plus Ruelle resonance/phase diagram; Leech–\(E_8^3\) primitive difference \(-720L(\Delta,s)/\zeta(2s)\); and Lean `ParabolicSubmonoid.lean` proving summability of \(\{A,C\}^*\) at \(49/50\) (no sorry, standard axioms).
+
+**Round 25 (`round25/SUMMARY.md`):** audit of the revised synthesis paper and five-track
+stress test. Core norm-indexed identities confirmed; Corollary 3.2 missing `ζ(2s)`,
+spectral section, area=Witten (`B₂/C₂`, not `su(3)`), class-number forest, and
+quadruple/BSD claims corrected in **`paper/pythagorean-trees-rational-scaling-audited.tex`**.
+Hurwitz zeta equals `D4` theta and `θ3³` is pure Eisenstein (no BSD link); `D=5` has no
+two-tree forest but class-labelled differences isolate a genus Hecke L-function; `{A,C}*`
+semigroup attractor has dimension `δ≈0.828` while its group limit set is the full circle;
+Berggren transfer operator gives no new Maass eigenvalues; Lean
+`BoundaryCorrection.lean` + `PerronKernel.lean` formalized (build 8036, standard axioms).
+
+**Round 24 (`round24/SUMMARY.md`):** full audit of the submitted Berggren–Riemann paper
+(scaling errors corrected; true square-root-height pole theorem salvaged); exploratory
+results on generalized quadratic-form trees, depth/branch-restricted zetas, Pythagorean
+quadruple zetas (no BSD link), corrected spectral detector (6/6 zero peaks), and negative
+ML/GUE test. **Errata:** non-simply-laced `B/C/G₂` formulas in the Round-22/23 PGL paper
+and `RootSystemHeightZeta.lean` are superseded by `round23/audit-roadmap.md`; see `ERRATA.md`.
+
+**Round 22 (`round22/SUMMARY.md`):** generalized Bruhat–Tits/root-system face theorem for
+adjoint height zetas with explicit `A,B,C,D,G₂` formulas and general cusp-tail identity
+(non-simply-laced entries superseded by Round-23 audit); exact numerical PGL verification
+and residue-divisor correction; Lean `PGLHeightZeta.lean`; standalone Lean v4.34.1
+`gln-artin` project (Hilbert class fields `Q(√-5),Q(√-23),Q(ζ₃)`); MZV certificates and
+Lean `mzv` project.
+
+**Round 21 (`round21/SUMMARY.md`):** PGL Bruhat–Tits height zeta rational-scale family with
+all-rank rational formula, vertical pole lattices, exact log-periodic cusp-tail identity,
+and automatic non-cancellation for `Z_d/ζ(ds)`; plus standalone Lean extension formalizing
+formal Dirichlet-series inverse/quotient algebra, number-field ideal-pair character
+inversion, abstract `ArtinTransport`, Hilbert-class-field interface/models, and unit-ideal
+model. See `paper/round21-addendum.md`.
+
+**Round 20 (`round20/SUMMARY.md`):** Catalog and AI-lab mining sweep:
+compiled/usable Catalog assets vs broken modules, 15+ hidden gems, `gln`/`formal-papers`
+formal class-field/Perron/Selberg/MZV resources, a formalization audit/blueprint, and
+top new theorem candidates (Berggren zero-collapse, PGL height zeta cusp-tail identity,
+Hilbert class field Dedekind factorization, primitive E8 formula, graph/tropical
+Jacobians, and more).
+
+**Round 19 (`round19/SUMMARY.md`):** unconditional mean-square bound improved to
+`∫|A(1/4+it)|² ≪ T^{165/119+ε}`; rigorous `C_c^∞` zero-sum theorem with complete residue
+bookkeeping and 60 nonzero `A(ρ_j/4)` values (97–99% variance explained); conditional
+Maass asymptotic theorem with new Mayer eigenvalues/residues and parity statistics;
+number-field unweighted ceiling `X^{1/2+ε}` under ERH+Lindelöf with 81 nonzero residues
+and exact main constants; level-2 MZV relation-dimension formulas and corrections;
+`paper/round19-addendum.md`.
+
+**Round 18 (`round18/SUMMARY.md`):** unconditional mean-square bound
+`∫|A(1/4+it)|² ≪ T^{3/2} log^4 T` (superseded by Round 19); numerical detection of
+rescaled Maass frequencies `r_j/d`; number-field rational-scale Hecke-zero theorem;
+rigorous explicit zero-sum + 40 nonzero `A(ρ_j/4)` values; colored level-2 MZV relation
+analysis; exact special values/companion matrix; Lean II; papers updated.
+
+**Round 17 (`round17/SUMMARY.md`):** general twisted class-group inverse theorem
+(including ray classes and a new genus-2 `C3` curve) and number-field ideal-pair theorem
+linked to Hilbert class fields; unconditional mean-square bound
+`∫|A(1/4+it)|² ≪ T^{419/273+ε}` (superseded by Round 18); exact positive generalized
+Maass expansion with first 10 Maass eigenvalues/residues; corrections and full rank-6
+kernel at `D=6` for B₂ multiple Witten relations; three drafted papers in `paper/`; and
+extended Lean formalization.
+
+**Round 16 (`round16/SUMMARY.md`):** twisted class-group function-field inverse
+theorem with class-group character recovery; primitive cusp-form quotients as pure
+scaled-zero waves with numerical `γ_j/d` detection; rescaled Maass zeros realized via a
+positive generalized closed-geodesic expansion; refutation at `D=6` of the relation-module
+conjecture; converse polarity theorem and exact zero-sum formula; mean-square at
+`σ=1/4` reduced to a signed additive-energy estimate and numerically consistent with
+`2.91 T log T`; and a standalone Lean project `lean/rational-scale/` formalizing the
+seed-splitting identities and exact rational values.
+
+**Round 15 (`round15/SUMMARY.md`):** function-field inverse theorem recovering `P_C`
+from primitive Pythagorean counts and proof that only the `F₃` elliptic example has
+class number one in positive genus; root-lattice primitive theta family `A₂,D₄,E₆,E₇,E₈`
+(with universal `Z^prim(0)=2` and E₈ Perron growth obstruction); complete `A₂` cubic seed
+theorem and exact primitive/multiple values; exact analytic-continuation area–angle values
+(including `4πG/(9ζ(3))`, `π²ζ(3)/(15ζ(5))`, `Γ(1/4)^16`); Maass-isolating Selberg quotient
+`N_d` and derivatives; and the universal Perron growth barrier for sharp unweighted
+rational-scale asymptotics.
+
+**Round 14 (`round14/SUMMARY.md`):** direct numerical non-cancellation for `A₂/B₂/G₂`
+(first 20/8/8 zero values, amplitude/phase matches); rigorous Selberg-zeta cancellation with
+numerical `Z_S(2/3), Z_S(3/5)` and residues; a general function-field Pythagorean theorem
+with quarter-scaled Frobenius poles; exact degree-9 `G₂` multiple Witten values at `s=4`;
+all-`r` area–angle moment identities and the complete twisted Gaussian tower; the new
+primitive `E₈` Dirichlet series `240ζ(s)ζ(s−3)/ζ(2s)`; and further evidence that `(L*)`
+remains the central open growth gap.
+
+**Round 13 (`round13/SUMMARY.md`):** family-384 ERH/RH kernel-checked in Lean 4.34.1
+(standard axioms only), making the smoothed `O_{w,ε}(X^{1/8+ε})` theorem unconditional
+(modulo published Zhai/Titchmarsh growth bounds); detection of scaled-zero frequencies
+`γ_j/4, γ_j/6, γ_j/3`; Selberg-zeta cancellation; new exact multiple-Witten rational
+families; twisted `η(3z)^8` area–angle identities; real-quadratic primitive zeta; and an
+exact function-field model with quarter-scaled Frobenius eigenvalues. All newer Lean
+artifacts live under `~/newmath/lean/`; `~/lean` remains untouched.
+
+This directory collects everything known from this research session: six parallel
+research briefs (each comparing the user's Lean catalog `~/lean/Catalog` against the
+external formal-math repositories and checking the literature), plus the analysis and
+new identities derived while assembling them.
+
+> **Honesty note.** These documents distinguish three things throughout:
+> (a) results **already machine-checked** in `~/lean/Catalog` (sorry-free Lean files),
+> (b) results **proved in another repo** (e.g. deepmind's Lehmer asymptotic, openai/math's
+> zero-free half-plane), and (c) **new derivations** from this session that are not yet
+> formalized or peer-reviewed (especially the Berggren-zeta closed form).
+> Nothing here has been built/compiled in this session unless stated otherwise.
+
+---
+
+## The headline results
+
+### 1. Berggren tree zeta function — exact closed form (NEW)
+For the Berggren / Barning–Hall tree of primitive Pythagorean triples with hypotenuse
+`c(w)`, the Dirichlet series `Z(s) = Σ_w c(w)^{-s}` satisfies, for `Re s > 1`,
+
+```
+Z(s) = ½ · ( ζ(s)·L(s,χ₄) / ((1 + 2^{-s})·ζ(2s)) − 1 )
+```
+
+where `χ₄` is the non-principal character mod 4. Equivalently
+`2·Z(s) + 1 = ζ_{ℚ(i)}(s) / ((1 + 2^{-s})·ζ(2s))`, the Dedekind zeta function of the
+Gaussian field divided by `ζ(2s)` and a 2-adic factor.
+Consequences: residue `1/(2π)`, asymptotic `Z(s) ~ 1/(2π(s−1))`, unconditional meromorphic
+continuation to `Re s > 1/2` with a single simple pole at `s = 1`.
+
+Later refinements (2026-12-29, second session):
+- **Character twists** `Z_ψ(s) = ½(L(s,ψ)L(s,ψχ₄)/((1+ψ(2)2^{−s})L(2s,ψ²)) − 1)`;
+- **Angle twists are Hecke L-functions**: for `4 ∣ k`,
+  `Σ_w cos(kθ(w)) c(w)^{−s} = ½(L(s,ψ_k)(1−e^{iπk/4}2^{−s})/((1−2^{−2s})ζ(2s)) − 1)`;
+- **`d=2` cousin** `½ζ(s)L(s,χ_{−8})/ζ(2s) − ½ − ½2^{−s}`;
+- **`gln` bridge**: gln's `entireZeta_ne_zero` gives the continuation, and its
+  `HeckeCharacter.InfinityType` / `hecke_functional_equation` host the angle twists.
+→ `results/berggren-zeta-closed-form.md`, `results/gln-bridge.md`,
+`experiments/`, `essays/pythagorean-tree-and-the-langlands-door.md`
+(full brief: `briefs/02-berggren-zeta.md`)
+
+Round 2 (third session) — the family extends:
+- **Universal primitive-element zeta**: for any imaginary quadratic field of class
+  number 1, `P_K(s) = w_K ζ_K(s)/ζ(2s)` (verified for `D = −4, −8, −3, −7`).
+- **Residue**: `Res_{s=1} P_K = 12/(π√|D_K|)` — independent of `h_K` and `w_K`
+  (corrected in round 3; for `h=1` this equals `12h/(π√D)`, and for `D=−20, h=2`
+  we verified `12/(π√20)=0.8541`). The class number lives in the finite parts.
+- **Eisensteinian forest zeta** (Zimhoni's 60° triangles):
+  `W_E(s) = ½(ζ(s)L(s,χ_{−3})/((1+3^{−s})ζ(2s)) − 1)` (verified).
+- **ℚ(√−3) Hecke angle twist** (infinity type 6): verified at `s = 2`.
+→ `results/eisenstein-and-class-number-bridges.md`,
+`experiments/pythagorean_zeta_round2.py` (+ `output_round2.txt`),
+`essays/the-forest-next-door.md`
+
+Round 3 (fourth session) — zeros and class groups:
+- **Residue correction**: `Res P_K = 12/(π√|D|)` independent of `h`.
+- **Class number 2**: `P_K(s) = [ζ_K(s) + L(s,χ_{d1})L(s,χ_{d2})]/ζ(2s)` for
+  `D = d1·d2`; verified for `D = −20, −15, −24` (genus theory).
+- **Half-scaled zeros**: poles of `Z(s)` at `s = ρ/2` for zeros `ρ` of ζ;
+  RH ⟺ non-trivial poles on `Re = 1/4` (modulo cancellations); hence
+  `A(X) = Σ_{c≤X} a(c) = X/(2π) + O(X^{1/4+ε})` under RH. Numerics at `X=10^6`:
+  error −15.94 vs `X^{1/4}=31.6`.
+- **Two extremal lattices**: square (ℤ[i]) and hexagonal (ℤ[ω]) — the two equality
+  cases of `covRad_eq_third_iff` — are the two tree rings.
+→ `results/riemann-zeros-and-class-groups.md`,
+`experiments/pythagorean_zeta_round3.py` (+ `output_round3.txt`),
+`essays/half-scaled-zeros.md`
+
+Round 4 (fifth session) — all sides + class number 3:
+- **Leg zeta functions also collapse** (correction): with seeds `(m,n)`,
+  `Z_a(s) = Σ(m²−n²)^{−s} = ½((1−2^{−s})/(1+2^{−s})·ζ(s)²/ζ(2s) − 1)`,
+  `Z_b(s) = Σ(2mn)^{−s} = 2^{−2s}ζ(s)²/((1+2^{−s})ζ(2s))`; both double poles at 1
+  with leading coefficient `1/π²`.
+- **Class number 3** (`D=−23`, class group C₃, order-3 Hecke character):
+  `P_K(s) = (2/3)(ζ_K + 2L(s,χ))/ζ(2s)` verified at s = 2, 3.
+- **Class-number ladder** `P_K = (w/h)Σ_χ L_K(s,χ)/ζ(2s)` verified for h = 1, 2, 3.
+- **Structure**: hypotenuse = anisotropic norm form ↔ Dedekind zeta; legs = split
+  quadratic forms ↔ `ζ(s)²/ζ(2s)`; angle ↔ Hecke L-functions.
+→ `results/all-sides-and-class-number-three.md`,
+`experiments/pythagorean_zeta_round4.py` (+ `output_round4.txt`),
+`essays/all-three-sides.md`
+
+Round 5 (sixth session) — the area is a Witten B₂ zeta; the general proof:
+- **Theorem (proved)**: for every imaginary quadratic `K`,
+  `P_K(s) = (w_K/(h_K ζ(2s))) Σ_{χ∈Cl(K)^∨} L_K(s,χ)` (proof: character
+  orthogonality + Euler factors split/inert/ramified).
+- **Area = Witten B₂**: `Z_Δ(s) = ζ_{B₂}(s) / (6^s (1+2^{-2s}) ζ(4s))`;
+  Witten's volume formula ⇒ `Z_Δ(2k) ∈ ℚ`. Verified:
+  `Z_Δ(2)=1/34`, `Z_Δ(4)=1437/1859138`, `Z_Δ(6)=20757175/968383680827`;
+  recovers Lambek–Moser constant `Γ(1/4)²/(√2 π^{5/2})`.
+- **Perimeter** does not collapse (reduces to an alternating Euler double sum).
+- **Second moment** heuristic: `Σ a(n)² ~ (H(1)/4) X log X` (numeric trend).
+→ `results/area-witten-and-general-proof.md`,
+`experiments/pythagorean_zeta_round5.py` (+ `output_round5.txt`),
+`essays/the-area-is-a-lie-algebra.md`
+
+### 2. Pythagorean triplets and factoring — honest answer: NO complexity-class improvement
+The user's own catalog already proves the reasons: fixed polynomial invariants of `N` are
+worthless (`polyWitness_eq_gcd_const`), collision reveals need `> √N` tuples and span `≥ p`
+(`tuple_scheme_cost_gt_sqrt`, `rsum_needs_both_barriers`, `span_barrier`), and the
+Berggren tree is an information-neutral re-encoding of `p` (`node_ratio_identity`,
+`word_recovers_factorization`) — a tree walk is Fermat's `Θ(√N)` search in ternary
+clothing. Neither `openai/math` (382 families) nor `anthropics/crypto-notes` (224 notes)
+contains an integer-factoring complexity result.
+→ `results/pythagorean-factoring-frontier.md` (brief 06)
+
+### 3. Class-restricted collision-factoring barrier (3SUM–factoring synthesis)
+The originally requested conditional ("no factoring in `o(√N)` unless 3SUM fails") is
+**vacuous**: the 3SUM hypothesis was refuted by the very paper formal-math's `3sum-apsp`
+formalizes (Alman–Vassilevska Williams, arXiv:2610.06783). What survives is an
+unconditional, class-restricted barrier that can be ported into formal-math's word-RAM
+model as a Palomar project (`collision_factoring_not_subroot`), plus a three-language
+"Rosetta" packaging (arithmetic ↔ tropical ↔ complexity).
+→ `results/collision-factoring-barrier.md`, `results/rosetta-three-languages.md` (briefs 01, 05)
+
+### 4. Rank-2 lattice covering radius — exact formula, first machine-checked
+Exact covering radius `μ(Q) = ac(a−b+c)/(4ac−b²)` for reduced binary quadratic forms,
+with sharp `λ₁/3 ≤ μ`, equality iff hexagonal/rectangular, a complete enumerator.
+The formula is classical (Clark–Jagy Thm 5.1); the contribution is the first machine-checked
+exact rank-2 covering radius with equality cases. It is complementary to `openai/math`
+families 090 (triangular-lattice optimality) and 092 (covering density `Θ(n log n)`).
+→ `results/rank2-lattice-covering.md` (brief 04)
+
+### 5. Algebraic circuits → `vp-vnp`
+Three-way model comparison: catalog `AlgCircuit` ↔ formal-math `Statement.Computes`
+(primary target: exact match, `CommSemiring`, leaf-counted size) ↔ openai/math
+`Computes` (field, free leaves, subtraction — makes `size_ge_depth+1` false).
+Bridge lemmas B1–B4 identified; gate reuse does not invalidate depth/degree bounds.
+→ `results/algcircuit-vp-vnp.md` (brief 03)
+
+---
+
+## Directory map
+
+```
+~/newmath/
+  README.md                              this file
+  results/
+    berggren-zeta-closed-form.md         headline new result + all context
+    gln-bridge.md                        gln ↔ Berggren zeta: Dedekind, Hecke, CFT, pins
+    eisenstein-and-class-number-bridges.md   round 2: P_K, class number, Eisenstein forest, Hecke twist
+    riemann-zeros-and-class-groups.md    round 3: residue correction, class number 2, half-scaled zeros
+    all-sides-and-class-number-three.md  round 4: leg zetas collapse, class number 3 (D=-23)
+    area-witten-and-general-proof.md     round 5: general class-group theorem; area = Witten B2 zeta
+    pythagorean-factoring-frontier.md    honest "no" + the barrier suite
+    collision-factoring-barrier.md       3SUM/collision barrier + word-RAM statement
+    rank2-lattice-covering.md            exact rank-2 covering radius library
+    algcircuit-vp-vnp.md                 circuit-model alignment
+    rosetta-three-languages.md           one result, three languages
+  program/
+    research-program.md                  synthesis, ranking, next actions
+    open-mathematics.md                  significance + areas opened
+    whats-next.md                        roadmap; honest answer on factoring/crypto
+  experiments/
+    pythagorean_zeta_experiments.py      reproducible numerical checks (5 experiments)
+    output.txt                           captured run
+    pythagorean_zeta_round2.py           round 2: P_K fields, Eisenstein forest, Hecke twist
+    output_round2.txt                    captured run
+    pythagorean_zeta_round3.py           round 3: residue, class number 2, error table
+    output_round3.txt                    captured run
+    pythagorean_zeta_round4.py           round 4: leg zeta closed forms, class number 3 (D=-23)
+    output_round4.txt                    captured run
+    pythagorean_zeta_round5.py           round 5: area = Witten B2, counts, second moment, perimeter
+    output_round5.txt                    captured run
+    README.md                            what each experiment verified + gotchas
+  essays/
+    pythagorean-tree-and-the-langlands-door.md   Scientific American–style feature
+    the-forest-next-door.md              companion feature: Eisenstein forest + class numbers
+    half-scaled-zeros.md                 round 3 feature: Riemann zeros at half scale + class group
+    all-three-sides.md                   round 4 feature: all three sides + class number 3
+    the-area-is-a-lie-algebra.md         round 5 feature: area = Witten B2 zeta
+  reference/
+    repos-and-pins.md                    external repos, toolchain/Mathlib pins, key facts
+  round6/                               round-6 agent reports (audit, h=4, significance, apps, sci-fi)
+  round7/EXECUTION_REPORT.md            Lean formalization + paper drafts execution report
+  round8/                               HN math scan, ELI12, new connections, crypto boundary survey
+  round9/                               Witten/so(5), CM newforms, h=5, catalog links, novelty/headline
+  round10/                              Witten G2 identity, rational-scale zeros framework, B2 Lean instance
+  round11/                              scaled-zero theorem, close-gap, G2 theory, catalog experiments, repo scan
+  round12/                              md corpus scan, G2 Lean instance, paper draft, factoring/quantum md, growth/ERH
+  round13/                              ERH kernel-check, scaled-zero signal, Selberg cancellation, multiple zetas, area-angle, Pell, function-field
+  round14/                              A2/G2 direct non-cancellation, Selberg numerics, general function-field, degree-9 Witten, all-r moments, E8, growth II
+  round15/                              inverse function-field theorem, root-lattice theta family, A2 cubic tower, special values, Selberg/Maass divisor, growth barrier
+  round16/                              twisted class-group inverse, cusp waves, Maass realization, relation refutation, converse polarity, mean-square, Lean rational-scale
+  round17/                              general/ray/number-field class-group inverses, mean-square 419/273 bound, Maass II, multiple-Witten IV, papers, Lean extensions
+  round18/                              mean-square 3/2 log^4, Maass frequency detection, number-field scale theorem, explicit zero-sum/40 zeros, MZV V, Lean II, papers
+  round19/                              mean-square 165/119, full C_c^∞ zero-sum/60 zeros, Maass III, number-field unweighted 1/2, MZV relation formulas, blueprint
+  round20/                              Catalog & AI-lab mining: usable modules, hidden gems, formal audit, deep-dive theorem candidates
+  round21/                              PGL height zeta; Lean Artin transport/formal L-series inverse formalization
+  round22/                              generalized Bruhat–Tits height zeta, PGL numerics/Lean, gln-artin Lean project, MZV certificates
+  round23/                              OD-T/mean-square 4/3, (L*) attack, PGL audit/corrections, Lean root-system PGL, gln ray/real extension
+  round24/                              audit of submitted Berggren–Riemann paper, corrected detector, generalized forms, depth/branches, quadruples, ML assessment
+  round25/                              revised-paper audit/corrected LaTeX, D=5 forests, Hurwitz/Waldspurger negative, transfer/subtree dynamics, Lean boundary/Perron
+  round26/                              latest-paper audit, D=23 GL2 identity, harmonic quadruples, Ruelle resonances, E8/Leech/Delta, Lean ParabolicSubmonoid
+  round27/                              Round-26 paper/plan audit, D=23/31/47 zeros, BGS/Ruelle phase diagram, Tunnell/BSD tests, 8D E8 P8 harmonic, Maass corrections, Lean CubicForestD23/19-20 bound
+  round28/                              induced Ruelle, Lean D=47/E8 harmonic, E8 tower P12-P20, LLM lattice quant, TMM fractal filter, Application 2/3 audits
+  round29/                              baseline audit, complex Ruelle atlas, S24/D=71, uint24 codec, lossy acoustics/OpenSCAD, Prove2me mining/bridge
+  round30/                              baseline audit, Lean D71/GenericPoleCancellation, Leech-24 RAG/router, S28/X0(11)/GKP, 3-aperture cavity; Track3 Weyl/BGS
+  round31/                              Weyl/BGS completion, FiniteAbelianPoleCancellation/QuaternionX011 Lean, finite-energy/lossy GKP, 3-aperture cavity
+  round32/                              phase Weyl/BGS, NonAbelian/X014/Hermite Lean, GKP+Steane, genus-2 Siegel theta, high-k scattering
+  round33/                              MacWilliams LP, Lean X015/NormBounds/SiegelGram, affine super-approx/Faure, genus-2 Niemeier, Cavity-QED null
+  round34/                              Lean Brandt/Gegenbauer-d/affine, genus-4 Schottky/genus-3 Miyawaki, 24D Leech LP, Faure RMT, 2D Cavity-QED/Kubo
+  round30/                              baseline audit, Lean D71/GenericPoleCancellation, Leech-24 RAG/router, S28/X0(11)/GKP, 3-aperture cavity; Track3 Weyl/BGS
+  round31/                              Weyl/BGS completion, FiniteAbelianPoleCancellation/QuaternionX011 Lean, finite-energy/lossy GKP, 3-aperture cavity
+  lean/berggren-zeta/                   Lean 4 project (main theorem: berggren_closed_form; BoundaryCorrection, PerronKernel, ParabolicSubmonoid, TwinForestD5, CubicForestD23, DihedralForestD47, DihedralForestD71, E8HarmonicDelta, InducedJumpMap, E8HarmonicTower, QuaternionX011, QuaternionX014, SymplecticHermiteLadder, QuaternionX015, QuaternionNormBounds, BrandtHeckeCommutativity, Gegenbauer24DTower)
+  lean/rational-scale/                  standalone Lean project: seed-splitting, rational values, formal class-group L-series inversion, Artin transport, PGL height zeta
+  lean/gln-artin/                       Lean v4.34.1 project: gln global class field theory, Hilbert class fields and Artin transport instances
+  lean/mzv/                             Lean project: MZV double-shuffle certificate fragments
+  lean/prove2me-bridge/                Lean v4.33.1 project: accepted Prove2me definitions/theorems, GenericPoleCancellation, FiniteAbelianPoleCancellation, NonAbelianTraceCancellation, SiegelGramInvariance, AffineCoboundaryInvariance, NewmathLinks
+  lean/catalog-additions/               standalone B2/G2 Witten instances + B2 spine (Catalog untouched)
+  paper/                                quarter-scaled-zeros-paper.md, rational-scale-principle-paper.md, pgl-height-zeta-rational-scale.md, classgroup-inverse-paper.md, cusp-primitive-waves-paper.md, round17-addendum.md, round18-addendum.md, round19-addendum.md, round21-addendum.md, round26-addendum.md, round27-addendum.md, round28-addendum.md, round29-addendum.md, round30-addendum.md, round31-addendum.md, README.md, short-paper.md, explicit-formula-note.md
+  FINAL_REPORT.md                       the consolidated final report (start here)
+  briefs/                                the six raw research briefs + synthesis
+    00-synthesis.md
+    01-3sum-factoring.md                 (778 lines)
+    02-berggren-zeta.md                  (515 lines, includes the closed-form derivation)
+    03-algcircuit-vpvn.md                (308 lines)
+    04-rank2-lattice.md                  (428 lines)
+    05-rosetta-project.md                (468 lines)
+    06-pythagorean-factoring-frontier.md (457 lines)
+```
+
+The `briefs/` files are the detailed working documents (exact theorem inventories, gap
+tables, Lean-shaped `Challenge.lean` statements, porting plans, literature checks). The
+`results/` and `program/` files are the polished, self-contained summaries.
+
+---
+
+## Quick toolchain / pin facts (verified)
+
+| Project | Lean | Mathlib |
+|---|---|---|
+| `~/lean/Catalog` (user's catalog) | v4.28.0 | v4.28.0 |
+| `openai/math` (`lean/`) | v4.34.1 | rev `d13f23b7…` |
+| `constantterm/gln` | v4.34.1 | rev `d13f23b7…` |
+| `formal-math/lattices` | v4.34.1 | rev `d13f23b7…` |
+| `formal-math/3sum-apsp` | v4.33.1 | v4.33.1 |
+| `formal-math/zeta23` | v4.33.0-rc2 | — |
+| `google-deepmind/formal-papers` | — | — |
+
+Catalog is one pin behind the extraction targets; see `reference/repos-and-pins.md`.

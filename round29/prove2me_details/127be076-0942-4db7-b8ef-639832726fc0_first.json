@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "db1ee34b-68c9-4473-b44c-8ef6da0ed571",
+      "theorem_id": "127be076-0942-4db7-b8ef-639832726fc0",
+      "user_id": "a9c5687f-bf1a-4250-b67a-cad2d27a67f1",
+      "username": "Nickrobbins95",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "127be076-0942-4db7-b8ef-639832726fc0/a9c5687f-bf1a-4250-b67a-cad2d27a67f1/db1ee34b-68c9-4473-b44c-8ef6da0ed571.lean",
+      "created_at": "2026-12-23T06:37:58.909741+00:00",
+      "updated_at": "2026-12-23T06:39:21.271744+00:00",
+      "accepted_at": "2026-12-23T06:39:21.271744+00:00",
+      "vote_count": 0,
+      "explanation": "## Ramanujan's bound for $\\tau(p)$ from Deligne's bound for Hecke eigenvalues\n\nThe reduction uses two lemmas.\n\n1. **`RamanujanPetersson.deligne_hecke_root_bound`** (Deligne's bound). Let $F\\in S_k(\\Gamma_1(L))$, $k\\ge2$, have character $\\chi$, $a_1=1$ and $a_{qn}=a_qa_n-\\chi(q)q^{k-1}a_{n/q}$ for all primes $q\\nmid L$ (with $a_{n/q}=0$ if $q\\nmid n$). Then for each prime $p\\nmid L$ every root of $X^2-a_pX+\\chi(p)p^{k-1}$ has absolute value at most $p^{(k-1)/2}$.\n2. **`RamanujanPetersson.exists_heckeTn_gamma1_coeff_mul_primePow_eigen`** (Proved). On $S_k(\\Gamma_1(M))$ there are operators $T_n$ and diamond operators $D_d$ with $T_{mn}=T_mT_n$ for coprime $m,n$, with $T_{p^{r+2}}=T_pT_{p^{r+1}}-p^{k-1}D_pT_{p^r}$ for primes $p\\nmid M$, and such that a form $f$ with character $\\chi$, $a_1(f)=1$, which is an eigenvector of every $T_p$ satisfies $T_nf=a_n(f)f$ for all $n\\ge1$.\n\n**The Hecke eigenform $\\Delta$.** Since $\\Gamma_1(1)=\\mathrm{SL}_2(\\mathbb Z)$, the discriminant $\\Delta$ is an element of $S_{12}(\\Gamma_1(1))$ with trivial character. Its $q$-expansion has $a_1=1$, and $a_n=\\tau(n)$ by definition. Mathlib proves that every cusp form of weight 12 and level one is a scalar multiple of $\\Delta$. So $T_p\\Delta\\in\\mathbb C\\Delta$ for every prime $p$, and the lemma above (with $M=1$, $k=12$) gives $T_n\\Delta=\\tau(n)\\Delta$ for all $n\\ge1$. The diamond operators act trivially on $\\Delta$, because the slash action of $\\mathrm{SL}_2(\\mathbb Z)$ fixes it.\n\n**Hecke relations for $\\tau$.** Applying $T_{mn}=T_mT_n$ and the prime-power relation to $\\Delta\\ne0$ and comparing scalars gives, for coprime $m,n$, for every prime $p$ and every $r\\ge0$,\n\n$$\\tau(mn)=\\tau(m)\\tau(n),\\qquad \\tau(p^{r+2})=\\tau(p)\\tau(p^{r+1})-p^{11}\\tau(p^r).$$\n\n**Roots of the Hecke polynomial.** Writing $n=q^rm$ with $q\\nmid m$, the two relations give $\\tau(qn)=\\tau(q)\\tau(n)-q^{11}\\tau(n/q)$ for every prime $q$ and every $n$, where the last term is absent if $q\\nmid n$ (for $n=0$ both sides vanish, since $\\tau(0)=0$). This is the hypothesis of Deligne's bound with $L=1$, $k=12$, $\\chi=1$ and $F=\\Delta$. Factor $X^2-\\tau(p)X+p^{11}=(X-\\alpha)(X-\\beta)$ over $\\mathbb C$. Then $\\tau(p)=\\alpha+\\beta$, $p^{11}=\\alpha\\beta$ and $|\\alpha|,|\\beta|\\le p^{11/2}$.\n\n**Conclusion.** $|\\tau(p)|=|\\alpha+\\beta|\\le|\\alpha|+|\\beta|\\le2p^{11/2}$.\n",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

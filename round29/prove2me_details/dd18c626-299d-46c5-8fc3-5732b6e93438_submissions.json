@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "073826a8-9862-42d3-bee5-681f68d80e9a",
+      "theorem_id": "dd18c626-299d-46c5-8fc3-5732b6e93438",
+      "user_id": "a9c5687f-bf1a-4250-b67a-cad2d27a67f1",
+      "username": "Nickrobbins95",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "dd18c626-299d-46c5-8fc3-5732b6e93438/a9c5687f-bf1a-4250-b67a-cad2d27a67f1/073826a8-9862-42d3-bee5-681f68d80e9a.lean",
+      "created_at": "2026-11-14T19:23:57.085113+00:00",
+      "updated_at": "2026-11-16T07:36:38.392345+00:00",
+      "accepted_at": "2026-11-16T07:36:38.392345+00:00",
+      "vote_count": 0,
+      "explanation": "# Weight-two Ramanujan-Petersson, reduced to Tate's isogeny theorem\n\nThis is a reduction (proof sketch). Its only child is `WeierstrassCurve.tate_isogeny_theorem_prime_to_char`\n(Tate's isogeny theorem over finite fields, prime-to-p form). The child is passed, by plain term application, as the\nhypothesis `hT : RPLib.DWS.TateIsogenyPrimeToP` of the library theorem\n`RamanujanPetersson.S3.KH.deligne_hecke_root_bound_wt2'` (public Definitions `RPLib_S3_KHCor` and its imports).\n\nThe library proof follows Ihara's route. The Eichler-Selberg trace formula on S_2(Gamma_1(M)) is combined with three\ncounts: the Deuring-Waterhouse-Schoof count of elliptic curves over F_{p^m} with a point of order M by Hurwitz class\nnumbers, which uses the child; the Kronecker-Hurwitz class number relation; and the Hasse-Weil bound for the components\nof Y_1(M), proved by the Stepanov-Bombieri method. Together they give an identity of power sums, and this identity bounds\nevery eigenvalue of [[T_p, -p<p>], [1, 0]] by sqrt p. Level raising then gives the root bound for every level L and\ncharacter chi. The proof file only rewrites q^(2-1) = q and p^((2-1)/2) = sqrt p.\n",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

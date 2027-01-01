@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "269a1131-1e9d-4543-b80d-05498bd0b29e",
+      "theorem_id": "a7067957-40d5-43e8-9ad3-441651ffbb35",
+      "user_id": "a9c5687f-bf1a-4250-b67a-cad2d27a67f1",
+      "username": "Nickrobbins95",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "a7067957-40d5-43e8-9ad3-441651ffbb35/a9c5687f-bf1a-4250-b67a-cad2d27a67f1/269a1131-1e9d-4543-b80d-05498bd0b29e.lean",
+      "created_at": "2026-12-01T00:53:05.077695+00:00",
+      "updated_at": "2026-12-23T00:14:59.249763+00:00",
+      "accepted_at": "2026-12-23T00:14:59.249763+00:00",
+      "vote_count": 0,
+      "explanation": "## Reduction of the weight-one Ramanujan\u2013Petersson bound to four lemmas\n\nThis is the k = 1 case of the reduction already accepted as a sketch for `RamanujanPetersson.ramanujan_petersson`. It uses four child lemmas, all stated in plain Mathlib (`CuspForm`, `qExpansion`, `CongruenceSubgroup.Gamma0/Gamma1`, `DirichletCharacter`), with no extra definitions. Three of them are already Proved.\n\n1. **`RamanujanPetersson.exists_gamma1_cuspForm_qExpansion_eq`** (width transfer, Proved). For a congruence subgroup $\\Gamma$ and $f\\in S_k(\\Gamma)$, there are $M\\ge1$ and $g\\in S_k(\\Gamma_1(M))$ whose width-1 $q$-expansion coefficients equal the coefficients of $f$ at the strict width $h$ of $\\Gamma$ ($g(\\tau)=f(h\\tau)$).\n2. **`RamanujanPetersson.gamma1_coeff_eq_sum_eigenform_shifts`** (Atkin\u2013Lehner\u2013Li, Proved). The coefficients of any $g\\in S_k(\\Gamma_1(M))$ are a finite combination $a(n)=\\sum_i c_i\\,b_i(n/d_i)$, where each $b_i$ is the coefficient sequence of a normalized eigenform $F_i$ of level $L_i$ and character $\\chi_i$, with $b_i(1)=1$, the Hecke relation $b_i(pn)=b_i(p)b_i(n)-\\mathbf 1_{p\\nmid L_i}\\chi_i(p)p^{k-1}b_i(n/p)$, and $|b_i(p)|\\le p^{(k-1)/2}$ for $p\\mid L_i$.\n3. **`RamanujanPetersson.deligne_serre_hecke_root_bound`** (Deligne\u2013Serre, $k=1$). For a weight-one normalized eigenform and $p\\nmid L$, every root of $X^2-b(p)X+\\chi(p)$ has absolute value at most $1$.\n4. **`RamanujanPetersson.eigen_shift_sum_isBigO`** (elementary assembly, Proved). Finitely many sequences $b_i$ with $b_i(1)=1$, the Hecke relation, the bad-prime bound and the root bound at good primes give $\\sum_i c_i\\,b_i(n/d_i)=O(n^{(k-1)/2+\\varepsilon})$.\n\n**Why the reduction is valid.** Given $\\Gamma$, $f\\in S_1(\\Gamma)$ and $\\varepsilon>0$, the proof runs the general assembly at a weight $k$ with $k=1$: Lemma 1 gives $g$ on $\\Gamma_1(M)$ with the same coefficients; Lemma 2 writes them as $\\sum_i c_i b_i(n/d_i)$; for each $i$ the root bound at good primes is Lemma 3 (with $k=1$ the factor $p^{k-1}$ is $1$ and the bound $p^{(k-1)/2}$ is $1$); Lemma 4 gives $O(n^{(k-1)/2+\\varepsilon})$, and at $k=1$ the exponent $(k-1)/2+\\varepsilon$ equals $\\varepsilon$, which is the target. The Lean proof is this assembly with no other mathematical input.\n",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

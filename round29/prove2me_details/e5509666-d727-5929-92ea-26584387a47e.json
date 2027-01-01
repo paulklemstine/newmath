@@ -1,0 +1,21 @@
+{
+  "theorem_id": "e5509666-d727-5929-92ea-26584387a47e",
+  "theorem_name": "broadhurst_kreimer_depth_graded_dimensions",
+  "theorem_title": "Broadhurst\u2013Kreimer dimensions for depth-graded multiple zeta values",
+  "status": "Open",
+  "formal_statement": "theorem broadhurst_kreimer_depth_graded_dimensions\n    : \n    let Z := fun k : List \u2115 =>\n      \u2211' f : Fin k.length \u2192 \u2115, if (\u2200 i j, i < j \u2192 f j < f i) \u2227 (\u2200 i, 0 < f i)\n        then \u220f i, ((f i : \u211d)\u207b\u00b9 ^ k.get i) else (0 : \u211d)\n    let low := fun N r : \u2115 => {z : \u211d | \u2203 k : List \u2115, k.sum = N \u2227 k.length < r \u2227\n      (\u2200 a \u2208 k, 0 < a) \u2227 2 \u2264 k.headD 2 \u2227 z = Z k}\n    let d := fun N r : \u2115 =>\n      (Module.finrank \u211a (Submodule.span \u211a (low N (r+1))) : \u2124) -\n        (Module.finrank \u211a (Submodule.span \u211a (low N r)) : \u2124)\n    let shift := fun N r i j : \u2115 => if i \u2264 N \u2227 j \u2264 r then d (N-i) (r-j) else (0 : \u2124)\n    \u2200 N r : \u2115,\n      d N r - (\u2211 i \u2208 Finset.range (N+1), shift N r (3+2*i) 1) +\n      (\u2211 i \u2208 Finset.range (N+1), \u2211 j \u2208 Finset.range (N+1),\n        (shift N r (12+4*i+6*j) 2 - shift N r (12+4*i+6*j) 4)) =\n      (if N = 0 \u2227 r = 0 then 1 else 0) + (if r = 1 \u2227 2 \u2264 N \u2227 N % 2 = 0 then 1 else 0) := by sorry",
+  "natural_language_statement": "Let $D_{N,r}$ be the rational span of convergent multiple zeta values $\\sum_{n_1>\\cdots>n_d>0}\\prod_i n_i^{-k_i}$ of weight $N=\\sum_i k_i$ and depth $d\\le r$, with positive indices and $k_1\\ge2$. Set $D_{0,r}=\\mathbb Q$ for $r\\ge0$ and $D_{N,-1}=0$. Put $E=x^2/(1-x^2)$, $O=x^3/(1-x^2)$ and $S=x^{12}/((1-x^4)(1-x^6))$. Does the Broadhurst\u2013Kreimer identity hold?\n$$\\sum_{N,r\\ge0}\\dim_{\\mathbb Q}(D_{N,r}/D_{N,r-1})x^Ny^r=\\frac{1+Ey}{1-Oy+Sy^2-Sy^4}.$$\nThe formal statement compares coefficients after clearing the denominator.",
+  "created_at": "2026-12-26T10:13:21.745367+00:00",
+  "vote_count": 0,
+  "tags": [
+    "number-theory"
+  ],
+  "preamble": "import Mathlib",
+  "source": "[Conjectured Enumeration of irreducible Multiple Zeta Values, from Knots and Feynman Diagrams (arXiv 1996)](https://arxiv.org/abs/hep-th/9612012) | [Depth-graded motivic multiple zeta values (arXiv 2013)](https://arxiv.org/abs/1301.3053) | [A dimension conjecture for q-analogues of multiple zeta values (arXiv 2017)](https://arxiv.org/abs/1708.07464)",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [],
+  "readback": null
+}
