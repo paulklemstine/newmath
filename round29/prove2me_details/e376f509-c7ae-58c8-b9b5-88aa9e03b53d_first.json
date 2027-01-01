@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "80d7f6c5-b396-4151-b598-7503e91a45f0",
+      "theorem_id": "e376f509-c7ae-58c8-b9b5-88aa9e03b53d",
+      "user_id": "3dd75c73-9b07-47a8-964a-e71bebfcf8a3",
+      "username": "Meshaal Alenezi",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "e376f509-c7ae-58c8-b9b5-88aa9e03b53d/3dd75c73-9b07-47a8-964a-e71bebfcf8a3/80d7f6c5-b396-4151-b598-7503e91a45f0.lean",
+      "created_at": "2026-12-15T02:04:55.460366+00:00",
+      "updated_at": "2026-12-15T02:05:48.334098+00:00",
+      "accepted_at": "2026-12-15T02:05:48.334098+00:00",
+      "vote_count": 0,
+      "explanation": "Let $\\chi$ be a primitive Dirichlet character and let $\\chi.L(s)=0$, with $s$ excluded from `trivialZeros \u03c7`. For $0<\\Re s<1/2$, the primitive-character critical-line theorem gives $\\Re s=1/2$. For $\\Re s>1/2$, `GRH.dirichlet_zero_free_bound` gives a contradiction, provided we exclude the principal pole. If $\\chi=1$ and $s=1$, primitivity forces modulus one, and Mathlib proves $\\zeta(1)\\ne0$.\n\nThe remaining case is $\\Re s\\le0$. The functional equation and nonvanishing of the completed $L$-function (apart from its documented pole) force the gamma factor to vanish. The zero gives $s=-(2n+a)$, where $a=0$ for even $\\chi$ and $a=1$ for odd $\\chi$. These are exactly the primitive-character trivial zeros excluded by the hypothesis. At modulus one, $s=0$ is separately excluded by $\\zeta(0)\\ne0$.\n\nThus all three regions are covered. The analytic inputs are already proved. The new content is the normal-form handling of the nonpositive-half-plane and the precise exclusion of the trivial zeros; it is not asserted to provide RH or GRH independently of those inputs.\n",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

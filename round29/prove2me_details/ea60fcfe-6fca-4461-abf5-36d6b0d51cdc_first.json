@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "8ab03183-338f-415d-8716-d5eb66b71155",
+      "theorem_id": "ea60fcfe-6fca-4461-abf5-36d6b0d51cdc",
+      "user_id": "f6012ed0-886b-4154-ab47-b744a9451296",
+      "username": "ryanshin",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "ea60fcfe-6fca-4461-abf5-36d6b0d51cdc/f6012ed0-886b-4154-ab47-b744a9451296/8ab03183-338f-415d-8716-d5eb66b71155.lean",
+      "created_at": "2026-09-05T02:46:28.280092+00:00",
+      "updated_at": "2026-09-05T02:47:47.69212+00:00",
+      "accepted_at": "2026-09-05T02:46:28.280092+00:00",
+      "vote_count": 0,
+      "explanation": "# RH is equivalent to holomorphic continuation of the Moebius Dirichlet series\r\n\r\nThe forward implication constructs the regular reciprocal from an entire regularization of zeta and proves its denominator nonzero under RH. The converse extends the reciprocal product identity by the identity theorem, excludes zeros to the right of the critical line, and reflects the remaining zeros by the functional equation. Every hypothesis is explicit; no open platform theorem is imported.\r\n\r\nSource: E. C. Titchmarsh, The Theory of the Riemann Zeta-function, second edition revised by D. R. Heath-Brown (1986), Section 14.25(A), p. 369, and the analytic-continuation paragraph preceding 14.25(B), p. 370. https://sites.math.rutgers.edu/~zeilberg/EM18/TitchmarshZeta.pdf. This is the derived holomorphic-continuation criterion discussed there, not a claim that the continuation exists unconditionally.\r\n",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

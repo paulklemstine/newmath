@@ -1,0 +1,4 @@
+{
+  "content": "import Definitions.Def_ExtremalPolynomialGeometry_8ATAFT\n\nopen ExtremalPolynomialGeometry\n\ntheorem solution (n L : Int) :\n    2 * (n * (n + 2 * L)) - (n - 1) * (n - 1 + 2 * L) - (n + 1) * (n + 1 + 2 * L) = -2 := by\n  grind\n",
+  "file_path": "603984e2-0f23-58a0-8625-06907156d32d/9adc9573-bcbf-4b36-b714-087b02a3f1cc/64e42611-df24-4880-96eb-0d3a99e6ad09.lean"
+}

@@ -1,0 +1,187 @@
+==============================================================================
+ROUND 29 / TRACK 2 -- 2D COMPLEX POLLICOTT-RUELLE RESONANCE ATLAS & SL2(Fp)
+==============================================================================
+Script: experiments/pythagorean_zeta_round29_complex_ruelle.py
+Command: python3 pythagorean_zeta_round29_complex_ruelle.py > output_round29_complex_ruelle.txt
+Read-only outside ~/newmath; ~/lean and ~/newmath/lean untouched. Date: 2026-12-31.
+Settings: M0=32, Q_R=20, K_em=8, Ntail=400; workers=16.
+
+==============================================================================
+SECTION 0. BASELINE, PHYSICAL OPERATOR, AND REPRESENTATION AUDIT
+==============================================================================
+Directive baseline correction: delta_AC is NOT ~0.703 and there is NO
+certified two-sided Lean bracket.  Exact true value from the induced block
+operator: delta_AC = 0.8289509286538... (Round26 adopted 0.8289509287 +/- 2e-9).
+Lean ~/newmath/lean/.../ParabolicSubmonoid.lean proves summability at 19/20,
+which yields only the upper bound delta_AC <= 19/20 = 0.95 (its header notes
+the earlier Round-26 bound 49/50); it proves neither a lower bound nor 0.703.
+
+Independent delta_AC roots det(I-L_{s,1})=0 by N (settings above):
+   N=24: delta_AC = 0.828950928653832
+   N=32: delta_AC = 0.828950928653832
+   N=40: delta_AC = 0.828950928653831
+   N24-N40 = 2.22e-16, N32-N40 = 2.22e-16  -> leading zero is N-stable to <1e-15.
+
+p-periodic Hurwitz tail check (p=1 vs p=5, trivial rho, s=0.72+0.13i, N=12):
+   max |O_p1 - O_p5| = 4.07e-14
+
+Representations built explicitly from V=Ind_U^G(psi) (all nontrivial irreps
+with multiplicity 1) plus the two conjugate small irreps from Ind_U^G(psi^nu).
+Family identification by dimension: principal p+1, split-principal (p+1)/2,
+Steinberg p, cuspidal/discrete p-1, small (p-1)/2.
+
+   p  #irreps  dims (sum of d^2 = |G|-1)             |G|   unit_err  Ap_err
+   5      8    [2, 2, 3, 3, 4, 4, 5, 6]                 120    1.1e-15   1.7e-15
+   7     10    [3, 3, 4, 4, 6, 6, 6, 7, 8, 8]           336    1.3e-15   2.6e-15
+  11     14    [5, 5, 6, 6, 10, 10, 10, 10, 10, 11, 12, 12, 12, 12]  1320    1.3e-15   3.8e-15
+  13     16    [6, 6, 7, 7, 12, 12, 12, 12, 12, 12, 13, 14, 14, 14, 14, 14]  2184    2.1e-15   1.0e-14
+All p have the expected p+3 nontrivial irreps; adding the trivial gives p+4 classes.
+
+Round27/28 correction (p=7, d=8 principal irrep idx2):
+  The real spectral-radius crossing rho(s)=1 is NOT a determinant zero because
+  the crossing eigenvalue has nonzero phase.
+   rho(s)=1 at s=0.610320728; dominant eigenvalue = +0.137294-0.990530j, |lambda|=1.00000000, phase=-1.43307 rad
+   det(I-O(s)) at crossing = +5.470665e-01+1.202052e-15j  (NONZERO: crossing != det zero)
+
+==============================================================================
+SECTION 1. H2A -- COMPLEX ZEROS OF det(I-L_{s,1}) ON Re in [0.25,delta], Im in [0,30]
+==============================================================================
+Discovery scan: N=16, grid Re=0.25..0.72 step 0.01, Im=0..30 step 0.25
+(5808 points; plus Re=0.73..0.82 step 0.01 for completeness), all local minima
+of min|1-lambda| < 0.5 refined by eigenvalue Newton.  Every candidate root is
+then refined independently at N=24,32,40; |s32-s40|>1e-6 is discarded.
+
+Scan finished: 7018 points in 189.7 s (16 workers).
+Grid local minima (min|1-lambda|<0.5): 33 candidates.
+N=16 Newton: 30 unique roots in 10.4 s.
+N=24/32/40 refinement: 90 jobs in 71.2 s.
+
+Stabilized zeros of det(I-L_{s,1})=0 (Im>=0; conjugate zeros -Im also occur).
+Table: N40 value, |s32-s40|, |s24-s40|, min|1-lambda| at N40, rho_N40.
+  #   Re(N40)       Im(N40)      |s32-s40|  |s24-s40|  min|1-lam|  rho_N40  <1e-8(24,32,40)
+  1   0.372291568  0.000000000   0.00e+00    0.00e+00    3.90e-10    4.485559   YES
+  2   0.378808205  7.173152347   0.00e+00    0.00e+00    5.86e-10    1.000000   YES
+  3   0.258783048  9.494278752   7.20e-15    1.07e-13    3.95e-14    1.000000   YES
+  4   0.401910342 10.722357844   6.11e-16    3.80e-13    8.71e-13    1.000000   YES
+  5   0.473439862 12.138059582   5.55e-16    1.69e-12    1.53e-12    1.000000   YES
+  6   0.312792624 12.584818091   3.63e-15    5.20e-12    2.35e-12    1.548396   YES
+  7   0.315301704 13.987756483   3.83e-15    1.55e-10    8.88e-10    1.000000   YES
+  8   0.303452152 14.463812393   5.77e-15    2.71e-10    1.56e-14    1.166308   YES
+  9   0.434828267 15.273816162   6.09e-15    1.16e-09    2.02e-15    1.000000   YES
+ 10   0.424592919 16.418979976   4.17e-14    1.87e-09    2.43e-14    1.000000   YES
+ 11   0.288944351 18.000102863   8.69e-13    2.37e-08    5.80e-14    1.183177   no
+ 12   0.367764190 19.038910275   2.12e-12    7.45e-08    4.74e-10    1.455849   no
+ 13   0.278504541 19.426515747   6.96e-12    1.81e-07    4.05e-10    2.369597   no
+ 14   0.378846234 20.550312941   2.34e-11    3.39e-07    1.31e-14    1.420180   no
+ 15   0.383109608 21.500856124   3.10e-11    1.90e-06    7.32e-09    1.270343   no
+ 16   0.315897646 22.969076519   5.08e-10    3.24e-06    1.82e-14    1.261856   no
+ 17   0.443634805 24.041545674   2.26e-10    1.99e-05    9.69e-15    1.000000   no
+ 18   0.303070825 24.417310168   4.12e-10    6.49e-05    7.13e-12    3.109197   no
+ 19   0.467573252 25.002295210   3.19e-09    1.99e-05    7.80e-15    1.000000   no
+ 20   0.402284019 26.459757538   9.44e-09    6.04e-05    1.12e-11    1.308667   no
+ 21   0.437235570 27.230195069   2.50e-08    5.19e-05    9.16e-09    1.000000   no
+ 22   0.304715115 27.455524813   1.34e-07    1.70e-04    3.57e-09    2.008831   no
+ 23   0.332875906 27.882371089   1.48e-07    1.84e-04    2.90e-12    1.661513   no
+ 24   0.429136440 28.755202962   9.66e-08    2.21e-04    9.52e-15    1.160945   no
+
+Outside Re>=0.25 (near boundary, reported for completeness):
+    +0.828950929 +0.000000000j  |s32-s40|=0.00e+00 |s24-s40|=0.00e+00
+    +0.193225577 +20.985700348j  |s32-s40|=4.22e-11 |s24-s40|=1.00e-06
+    +0.177976227 +21.957390845j  |s32-s40|=1.56e-10 |s24-s40|=8.33e-06
+    +0.239791235 +26.505252398j  |s32-s40|=4.34e-08 |s24-s40|=2.26e-04
+    +0.207901346 +30.016711465j  |s32-s40|=9.73e-07 |s24-s40|=1.25e-03
+
+Counts: 24 zeros with Re in [0.25,0.72], Im>=0 (plus leading delta at 0.8289509287).
+   |s32-s40| < 1e-6 for 24/24; max |s32-s40| = 1.48e-07 (no discards).
+   strict |s32-s40| and |s24-s40| both <1e-8 for 10/24 (all low-Im roots;
+   N=24 is insufficient at high Im, up to |s24-s40| = 2.21e-04).
+Essential gap: max Re(nonleading zeros in window) = 0.4734398616 at +0.473440+12.138060j
+   Delta_ess = delta_AC - 0.4734398616 = 0.3555110670
+   No nonleading zero with Re>0.5 in the scanned window; distance to Re=1/2
+   boundary is delta_AC-1/2 = 0.3289509287.
+
+Note: Re s<=1/2 roots (all except the leading zero here) are zeros of the
+Hurwitz-zeta meromorphic continuation of the induced operator; s=1/2 is a
+pole of the truncated operator family.  The operator is compact and the
+series absolutely convergent only for Re s>1/2.  At each reported zero the
+condition is det(I-O)=0 (an eigenvalue lambda=1 to <1e-12); this is distinct
+from a spectral-radius crossing |lambda|=1 (see p=7 check above).
+
+==============================================================================
+SECTION 2. H2B -- SL2(Fp) REPRESENTATION SPLITTING p in {5,7,11,13}
+==============================================================================
+At s=delta_AC, rho_rho(delta) for every irrep (N=24).
+ p= 5: max rho(delta) by family: Steinberg=0.21962063, cuspidal=0.09660583, principal=0.22025597, small=0.08021702, split-principal=0.21282144
+      all irreps (rho desc): principal(d=6)=0.220256; Steinberg(d=5)=0.219621; split-principal(d=3)=0.212821; split-principal(d=3)=0.212821; cuspidal(d=4)=0.096606; cuspidal(d=4)=0.095706
+ p= 7: max rho(delta) by family: Steinberg=0.18472436, cuspidal=0.11228796, principal=0.25294956, small=0.09162766, split-principal=0.21945646
+      all irreps (rho desc): principal(d=8)=0.252950; split-principal(d=4)=0.219456; split-principal(d=4)=0.219456; principal(d=8)=0.207386; Steinberg(d=7)=0.184724; cuspidal(d=6)=0.112288
+ p=11: max rho(delta) by family: Steinberg=0.18063134, cuspidal=0.15637307, principal=0.26547962, small=0.14150064, split-principal=0.23448589
+      all irreps (rho desc): principal(d=12)=0.265480; principal(d=12)=0.247590; principal(d=12)=0.239353; split-principal(d=6)=0.234486; split-principal(d=6)=0.234486; principal(d=12)=0.219862
+ p=13: max rho(delta) by family: Steinberg=0.19012483, cuspidal=0.14777203, principal=0.21734029, small=0.12696171, split-principal=0.17064736
+      all irreps (rho desc): principal(d=14)=0.217340; principal(d=14)=0.213534; principal(d=14)=0.206266; principal(d=14)=0.204498; principal(d=14)=0.196413; Steinberg(d=13)=0.190125
+
+Family representative leading roots (refined at N=24,32,40; chosen as the
+largest-Re root found in the scan for that family).  Principal family uses
+all principal irreps screened; max-rep is listed.
+
+H2B root refinement: 60 jobs in 248.2 s.
+  p  family          dim  Re(sigma1)   Im(sigma1)    Delta_p    |s32-s40|
+  5  principal         6   0.626844041  0.071497204   0.2021069  0.00e+00
+  5  split-principal    3   0.591823573  0.000000000   0.2371274  0.00e+00
+  5  Steinberg         5   0.434538530  0.000000000   0.3944124  0.00e+00
+  5  cuspidal          4   0.321354360  1.807325700   0.5075966  0.00e+00
+  5  small             2   0.383254275  1.774881775   0.4456967  6.50e-16
+  7  principal         8   0.594636058  0.000000000   0.2343149  0.00e+00
+  7  split-principal    4   0.511389889  0.111749242   0.3175610  1.39e-16
+  7  Steinberg         7   0.382325240  2.095226566   0.4466257  1.05e-15
+  7  cuspidal          6   0.468881263  2.103864454   0.3600697  7.77e-16
+  7  small             3   0.322011957  1.795312915   0.5069390  1.56e-15
+ 11  principal        12   0.593204235  0.024955721   0.2357467  0.00e+00
+ 11  split-principal    6   0.458582108  1.296237128   0.3703688  3.55e-16
+ 11  Steinberg        11   0.383387630  0.000000000   0.4455633  0.00e+00
+ 11  cuspidal         10   0.445970578  1.116287222   0.3829804  9.99e-16
+ 11  small             5   0.464258719  1.910479833   0.3646922  6.66e-16
+ 13  principal        14   0.605303264  0.040592763   0.2236477  1.16e-09
+ 13  split-principal    7   0.574819034 -0.000000000   0.2541319  9.42e-10
+ 13  Steinberg        13   0.469476756  0.000000000   0.3594742  1.44e-08
+ 13  cuspidal         12   0.451920283  1.913140095   0.3770306  6.70e-09
+ 13  small             6   0.430070502  2.091666282   0.3988804  2.66e-09
+
+Per-prime maximum over all families (principal family in all four cases):
+   p= 5: max sigma1 = +0.626844041+0.071497204j  (family principal, dim 6), Delta_p=0.202106887
+   p= 7: max sigma1 = +0.594636058+0.000000000j  (family principal, dim 8), Delta_p=0.234314870
+   p=11: max sigma1 = +0.593204235+0.024955721j  (family principal, dim 12), Delta_p=0.235746694
+   p=13: max sigma1 = +0.605303264+0.040592763j  (family principal, dim 14), Delta_p=0.223647665
+
+==============================================================================
+SECTION 3. BGS / CONGRUENCE-GAP INTERPRETATION AND FALSIFICATION
+==============================================================================
+* <A,C> = Gamma_theta = <S,T^2> is an index-3 non-uniform LATTICE in
+  PSL2(Z) (contains Gamma(2)), NOT a thin Zariski-dense subgroup.
+  Its mod-p reductions are all of SL2(Fp) (BFS orders p(p^2-1));
+  hence BGS super-approximation (a thin-group theorem) is NOT the right
+  citation.  The unweighted finite-group expansion gap is Selberg 3/16 /
+  property (tau) for the lattice.
+* The weighted twisted operator L_{s,rho} (cocycle on [0,1] x SL2(Fp))
+  has a separate meromorphic determinant; a "congruence spectral gap" is
+  meaningful as Delta_p = delta_AC - max_{rho!=1} Re(sigma1(rho)), but
+  uniform positivity in p is a weighted noncommutative Dolgopyat-type
+  statement, not a consequence of BGS or Selberg, and is NOT proved here.
+* Observed Delta_p values are bounded away from 0 (see table); no drift to 0
+  is observed in p=5,7,11,13.  This is numerical evidence on a finite range,
+  not a proof of a uniform epsilon_0.
+
+FALSIFICATION VERDICTS:
+  H2A: partially CONFIRMED.  All zeros found with N=40 are stable to
+       <1e-6 between N=32 and N=40; strict <1e-8 across N=24,32,40 holds
+       only for low-Im roots, NOT for high-Im roots (N=24 fails).  A positive
+       essential gap is observed: Delta_ess = 0.3555111 (window Im<=30).
+       If one restricts to the absolutely convergent region Re>1/2 there are
+       no nonleading zeros in the scanned window; boundary gap is 0.3289509.
+  H2B: CONFIRMED numerically.  Principal family (dim p+1) attains the
+       largest Re sigma1 for p=5,7,11,13; cuspidal family (dim p-1) is far left;
+       Delta_p stays in [0.202107, 0.235747] (finite-p, finite-N evidence).
+
+Runtime: 540.5 s.  ~/lean and ~/newmath/lean untouched (read-only).
+Wrote /home/raver1975/newmath/experiments/round29_resonance_table.json
+==============================================================================

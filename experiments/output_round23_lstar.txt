@@ -1,0 +1,124 @@
+# ===== Round 23: (L*) attack for A(s)=xi_{B2}(s) =====
+# k=1.311028777146  k'=1.745916789439
+
+# 1. New rigorous mean-square envelope lambda(sigma) <= 311/119-(584/119)sigma
+# valid 23/146 < sigma <= 24/73; proof: Stieltjes+local-shell cluster+Plancherel
+sigma      lambda_new   avg_pointwise(<=(lam-1)/2)  old_R15   RH_pointwise
+0.1575      1.84034      0.42017                 2.68067         2.7397
+0.1600      1.82824      0.41412                 2.65647         2.7200
+0.1700      1.77916      0.38958                 2.55832         2.6400
+0.1800      1.73008      0.36504                 2.46017         2.5600
+0.1900      1.68101      0.34050                 2.36202         2.4800
+0.2000      1.63193      0.31597                 2.26387         2.4000
+0.2200      1.53378      0.26689                 2.06756         2.2400
+0.2500      1.38655      0.19328                 1.77311         2.0000
+0.3288      1.00000      0.00000                 1.00000         2.3425
+# limits: sigma->1/8+: lambda_new->2 (avg exponent->1/2); sigma=1/4: lambda=165/119
+# CHECK: lambda_new(1/4)=165/119, lambda_new(24/73)=1, lambda_new(23/146)=219/119
+
+# 2a. PGL rational height zeta F_d(w), q=2: bounded on Re s=1/(2d)
+d=2 q=2 sigma=1/(2d)=0.2500: max_t |Z_d(sigma+it)|=0.766181 (periodic in t, period 18.1294)
+d=3 q=2 sigma=1/(2d)=0.1667: max_t |Z_d(sigma+it)|=0.052220 (periodic in t, period 27.1942)
+d=4 q=2 sigma=1/(2d)=0.1250: max_t |Z_d(sigma+it)|=0.000646 (periodic in t, period 36.2589)
+
+# 2b. Function-field model: elliptic curve over F_2, q=2, a_p=0, P(w)=1+2w^2, d=2
+# zeta_C(s)=P(w)/((1-w)(1-2w)), w=2^{-s}; G(w)=zeta_C(s)/zeta_C(2s) rational
+G(w) = (w + 1)*(2*w**2 - 1)*(2*w**2 + 1)/((2*w - 1)*(2*w**4 + 1))
+first 25 coefficients a_n: [1, 3, 6, 12, 18, 30, 60, 120, 252, 516, 1032, 2064, 4104, 8184, 16368, 32736, 65520, 131088, 262176, 524352, 1048608, 2097120, 4194240, 8388480, 16777152]
+all coefficients n<=40 nonnegative? True
+partial fractions: 1 + (4*w**3 + 2*w**2 + w - 1)/(2*w**4 + 1) - 1/(2*w - 1)
+main pole coefficients: c1(at w=1)=0, c2(at w=1/2)=1
+n, a_n, main=c1+c2*2^n, e_n, |e_n|/2^{n/4}
+ 4            18              16               2    1.0000
+ 8           252             256              -4    1.0000
+12          4104            4096               8    1.0000
+16         65520           65536             -16    1.0000
+20       1048608         1048576              32    1.0000
+25      33554496        33554432              64    0.8409
+30    1073741568      1073741824            -256    1.4142
+35   34359739392     34359738368            1024    2.3784
+40  1099511626752   1099511627776           -1024    1.0000
+N, sum a_n, main_A*N+B*2^N+const, residual, |res|/2^{N/4}
+ 4                39                      30               9    4.5000
+ 8               501                     510              -9    2.2500
+12              8217                    8190              27    3.3750
+16            131025                  131070             -45    2.8125
+20           2097249                 2097150              99    3.0938
+25          67108737                67108862            -125    1.6424
+30        2147483649              2147483646               3    0.0166
+35       68719477761             68719476734            1027    2.3854
+40     2199023252481           2199023255550           -3069    2.9971
+# => exact rational model with nonnegative coefficients and sharp unweighted O(X^{1/(2d)}) at d=2
+# scaled zeros lie on Re s=1/(2d)=1/4; Weil/curve RH holds unconditionally in function fields.
+
+# 5. Reflection obstruction for pole set of A(s)
+# Au's poles: s=1/2 and s=k/3 (k<=1, k=1 or 5 mod 6), simple
+alpha with both 1/2 and 1/3 mapped into pole set: [Fraction(5, 6)]
+alpha=5/6 full reflection invariant on sampled poles? False; witness (Fraction(-199, 3), Fraction(403, 6))
+# No alpha makes the pole set reflection-invariant (even ignoring gamma-zero cancellations).
+
+# 4a. Enumeration for Stieltjes cutoff
+X=1e+14 N=13029220 N/sqrt(X)=1.30292 t=0.49s MB=104
+X=1e+15 N=41283775 N/sqrt(X)=1.30551 t=1.16s MB=330
+X=1e+16 N=130726717 N/sqrt(X)=1.30727 t=4.33s MB=1046
+
+# 4b. Growth scan (Stieltjes; finite range) X=1e15 main, X=1e14 drift; 22 t in [30,8000]
+main+drift evals=440 wall=60.5s
+X=1e16 subset evals=35 wall=25.2s
+
+sigma | p_cand p_Z p_RH13 | p_avg_bound | drift(med,max) | OLS+-se   RMS4+-se | local RMS(4)
+0.126 |  0.496  0.997   0.996 |   0.4975 | 3.00e-02 4.85e-01 | 0.6117+-0.112 0.5666+-0.145 | +0.99,-0.59,+0.05,+0.21
+0.128 |  0.488  0.992   0.988 |   0.4926 | 2.91e-02 4.61e-01 | 0.6057+-0.112 0.5584+-0.144 | +0.98,-0.60,+0.02,+0.20
+0.130 |  0.480  0.987   0.980 |   0.4877 | 2.83e-02 4.36e-01 | 0.5997+-0.112 0.5502+-0.143 | +0.98,-0.60,-0.01,+0.19
+0.132 |  0.472  0.981   0.972 |   0.4828 | 2.75e-02 4.09e-01 | 0.5935+-0.112 0.5420+-0.142 | +0.97,-0.61,-0.04,+0.18
+0.135 |  0.460  0.973   0.960 |   0.4755 | 2.64e-02 3.67e-01 | 0.5842+-0.112 0.5297+-0.140 | +0.96,-0.62,-0.09,+0.17
+0.140 |  0.440  0.960   0.940 |   0.4632 | 2.47e-02 2.93e-01 | 0.5683+-0.112 0.5094+-0.138 | +0.95,-0.63,-0.16,+0.16
+0.150 |  0.400  0.933   0.900 |   0.4387 | 2.28e-02 1.43e-01 | 0.5342+-0.112 0.4692+-0.133 | +0.92,-0.66,-0.32,+0.13
+0.175 |  0.300  0.867   0.800 |   0.3773 | 1.64e-02 8.27e-02 | 0.4316+-0.109 0.3735+-0.122 | +0.85,-0.74,-0.73,+0.13
+0.200 |  0.200  0.800   0.700 |   0.3160 | 1.11e-02 1.23e-01 | 0.3123+-0.109 0.2886+-0.113 | +0.78,-0.81,-1.12,+0.25
+0.250 |  0.000  0.667   0.500 |   0.1933 | 3.49e-03 2.94e-01 | 0.1306+-0.099 0.1710+-0.107 | +0.64,-0.84,-1.56,+0.80
+# X=1e16 drift check on subset
+sigma=0.126  max rel 1e15->1e16 = 6.28e-02 at t=148
+sigma=0.130  max rel 1e15->1e16 = 5.82e-02 at t=148
+sigma=0.135  max rel 1e15->1e16 = 5.25e-02 at t=148
+sigma=0.140  max rel 1e15->1e16 = 4.72e-02 at t=148
+sigma=0.200  max rel 1e15->1e16 = 8.04e-03 at t=148
+
+2-D RMS4 fit over 0.126<=sigma<=0.200: p_fit=1.0413 -3.7877*sigma (slope se 0.047)
+RMS4 fit restricted to t<=3000 (n=18):
+  sigma=0.126 RMS3(t<=3000)=0.580+-0.329
+  sigma=0.130 RMS3(t<=3000)=0.562+-0.324
+  sigma=0.140 RMS3(t<=3000)=0.519+-0.312
+  sigma=0.175 RMS3(t<=3000)=0.374+-0.270
+  sigma=0.200 RMS3(t<=3000)=0.285+-0.244
+
+# 3a. Stieltjes validation values at t=10 (X=1e13)
+sigma=0.130 t=10: Stieltjes X=1e13 = -1.2197100503 +0.5431768407i
+sigma=0.200 t=10: Stieltjes X=1e13 = -0.7217517969 +0.3506741677i
+sigma=0.300 t=10: Stieltjes X=1e13 = -0.3030773193 +0.2188137371i
+
+# 3b. Au/BBBF Mellin-Barnes values at t=10 across Re s=1/8
+MB evals=15 wall=9.9s (dps=18, ymax=2t+14)
+sigma=0.050 t=10 c=0.050: A_MB=-2.121196581+0.941990632i |A|=2.320953
+sigma=0.080 t=10 c=0.080: A_MB=-1.728476441+0.759858325i |A|=1.888125
+sigma=0.100 t=10 c=0.100: A_MB=-1.504488923+0.660674665i |A|=1.643161  (Stieltjes diff 1.24e-02)
+sigma=0.120 t=10 c=0.120: A_MB=-1.306667082+0.576395967i |A|=1.428150
+sigma=0.125 t=10 c=0.125: A_MB=-1.260935337+0.557401823i |A|=1.378642
+sigma=0.128 t=10 c=0.128: A_MB=-1.234170895+0.546376073i |A|=1.349705
+sigma=0.130 t=10 c=0.130: A_MB=-1.216603295+0.539176131i |A|=1.330727  (Stieltjes diff 5.07e-03)
+sigma=0.140 t=10 c=0.140: A_MB=-1.131969788+0.504915149i |A|=1.239474
+sigma=0.160 t=10 c=0.160: A_MB=-0.977716841+0.444405291i |A|=1.073977
+sigma=0.200 t=10 c=0.200: A_MB=-0.721369652+0.350182062i |A|=0.801874  (Stieltjes diff 6.23e-04)
+sigma=0.250 t=10 c=0.250: A_MB=-0.479364884+0.270139656i |A|=0.550242
+sigma=0.300 t=10 c=0.300: A_MB=-0.303058172+0.218789080i |A|=0.373782  (Stieltjes diff 3.12e-05)
+sigma=0.400 t=10 c=0.400: A_MB=-0.083387542+0.165574367i |A|=0.185387
+c-independence checks:
+  sigma=0.20 t=10 c=0.20 vs c=0.12: diff=0.00e+00
+  sigma=0.08 t=10 c=0.08 vs c=0.05: diff=0.00e+00
+
+# 3c. Numerical test for symmetry about sigma=1/8 at t=10
+delta=0.005: |A(1/8-d)|=1.428150 |A(1/8+d)|=1.330727 ratio=1.0732
+delta=0.075: |A(1/8-d)|=2.320953 |A(1/8+d)|=0.801874 ratio=2.8944
+# |A| increases monotonically as sigma decreases through 1/8; no reflection plateau.
+
+Done. total wall=104.6s

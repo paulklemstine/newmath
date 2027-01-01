@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "79808626-3b8d-445e-8212-1e0bbf51cd01",
+      "theorem_id": "4b67d78b-bca3-435a-8681-e8c365f2d640",
+      "user_id": "f6012ed0-886b-4154-ab47-b744a9451296",
+      "username": "ryanshin",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "4b67d78b-bca3-435a-8681-e8c365f2d640/f6012ed0-886b-4154-ab47-b744a9451296/79808626-3b8d-445e-8212-1e0bbf51cd01.lean",
+      "created_at": "2026-09-05T07:24:53.921567+00:00",
+      "updated_at": "2026-09-05T07:32:36.525644+00:00",
+      "accepted_at": "2026-09-05T07:24:53.921567+00:00",
+      "vote_count": 0,
+      "explanation": "The posted numerator measures the set of centers, not the union of packed spheres. Unit separation makes this subset discrete; second countability makes it countable. Every intersection with a ball has zero Lebesgue measure, so the exact quotient and limsup vanish and satisfy the stated nonnegative bound. This verifies the literal statement only; it does not prove the Kepler conjecture or any nonzero packing-density bound.",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

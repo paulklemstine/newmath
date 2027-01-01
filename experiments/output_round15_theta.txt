@@ -1,0 +1,152 @@
+
+==============================================================================
+1. General theta primitive framework
+==============================================================================
+For an even positive-definite lattice L of rank r, theta_L(q)=sum r_L(n)q^n,
+(v,v)=2n, primitivity v=d*w gives
+  r_L^prim(n) = sum_{d^2|n} mu(d) r_L(n/d^2),
+  Z_L^prim(s) = Z_L(s)/zeta(2s),   Z_L(s)=sum_{n>=1} r_L(n)n^{-s}.
+Theta modularity: theta_L in M_{r/2}(Gamma_0(N),chi_D); completed
+(2pi)^{-s}Gamma(s)Z_L(s) gives meromorphic continuation, main pole r/2,
+residue (2pi)^{r/2}/(Gamma(r/2) sqrt(det L)); quotient has poles at
+s=rho/2 (nontrivial zeros of zeta, Re=1/4 under RH), unless cancelled.
+[1.1] theta formulas vs qfrep enumeration n<= 40: A2,D4,E6,E7,E8 mismatches=0
+      coefficient relation r(n)=sum_{d^2|n} r^prim(n/d^2) on all five lattices: mismatches=0
+[1.2] Universal origin value: near y->0, theta_L(iy) has constant 1
+      term whose subtraction in theta_L-1 produces a pole -1/s in the
+      completed Mellin transform, hence Z_L(0)=-1 for EVERY even lattice;
+      since zeta(0)=-1/2, Z_L^prim(0)=Z_L(0)/zeta(0)=2 universally.
+      explicit Z_L(0): A2=-1, D4=-1, E6=-1, E8=-1; all divided by zeta(0) give 2.
+[1.3] Perron/vertical-growth exponents.
+      On Re s=sigma=1/4+eps, suppose |Z_L^prim(s)| <= C t^A. Truncated
+      Perron + contour shift (c=k+1/log X, k=r/2) balances X^sigma T^A
+      with X^k/T, giving exponent  e = sigma + A(k-sigma)/(A+1).
+      Under RH/Lindelof: A_RH=k-2sigma=k-1/2 (zeta/Dirichlet factors);
+      convexity replaces the critical factor exponents by standard bounds.
+        L  r    k   A_RH      e_RH  A_conv    e_conv  target
+       A2  2  1.0  0.500   0.50000   0.750   0.57143    0.25
+       D4  4  2.0  1.500   1.30000   1.625   1.33333    0.25
+       E6  6  3.0  2.500   2.21429   2.625   2.24138    0.25
+       E8  8  4.0  3.500   3.16667   3.625   3.18919    0.25
+      Rank-1 A1 (k=1/2): Z=2 zeta(2s) cancels denominator exactly, Z^prim=2,
+      no scaled zeros; this is the only A=0 theta numerator, and cancellation
+      removes all zeta zeros (it does not prove a sharp-zero theorem).
+
+==============================================================================
+2. Explicit root lattices A2, D4, F4, E6, E7, E8
+==============================================================================
+[2.1] Exact theta formulas (all checked against qfrep for n<=60):
+  A2: r(n)=6 sum_{d|n} chi_{-3}(d),       Z=6 zeta(s)L(s,chi_{-3})
+  D4: r(n)=24 sum_{d|n,d odd} d,          Z=24(1-2^{1-s})zeta(s)zeta(s-1)
+  E6: r(n)=81 sum chi_{-3}(n/d)d^2 - 9 sum chi_{-3}(d)d^2,
+      Z=81 zeta(s-2)L(s,chi_{-3}) - 9 zeta(s)L(s-2,chi_{-3})
+  E7: theta_{E7}=b0+126 b1 in M_{7/2}(Gamma_0(4));
+      b0 is Cohen Eisenstein (b0 = -252 mfEH(7/2) in PARI convention),
+      b1 is the other Eisenstein basis element; cusp space dim=0.
+  E8: r(n)=240 sigma_3(n),               Z=240 zeta(s)zeta(s-3)
+  F4: odd root lattice (short roots norm^2=1); sqrt(2)F4 is even
+      and theta_{sqrt(2)F4}=theta_{D4}, same coefficients as D4.
+      A2: qfrep vs formula mismatches n<= 60: 0; first coeffs n=1..8=[6, 0, 6, 6, 0, 0, 12, 0]
+      D4: qfrep vs formula mismatches n<= 60: 0; first coeffs n=1..8=[24, 24, 96, 24, 144, 96, 192, 24]
+      E6: qfrep vs formula mismatches n<= 60: 0; first coeffs n=1..8=[72, 270, 720, 936, 2160, 2214, 3600, 4590]
+      E7: qfrep vs formula mismatches n<= 60: 0; first coeffs n=1..8=[126, 756, 2072, 4158, 7560, 11592, 16704, 24948]
+      E8: qfrep vs formula mismatches n<= 60: 0; first coeffs n=1..8=[240, 2160, 6720, 17520, 30240, 60480, 82560, 140400]
+      E7 Cohen check b0 == -252*mfEH(7/2): mismatches=0
+      F4 Hurwitz enumeration norm^2=1..8 = [24, 24, 96, 24, 144, 96, 192, 24] ; vs D4 formula mismatches=0
+[2.2] Exact primitive representation formulas checked by Mobius inversion:
+  A2: r^prim(n)=6*2^{omega_1(n)} if no p=2 mod3 | n and 3^2 not| n, else 0;
+      mismatches n<= 200: 0
+  D4: r^prim(n)=24*m*prod_{p|m}(1+1/p) for n=2^eps m, m odd, eps<=1, else 0;
+      mismatches n<= 200: 0
+  E8: r^prim(n)=240 n^3 prod_{p|n}(1+p^{-3});
+      mismatches n<= 200: 0
+  E6: r^prim(n)=81 A_prim(n)-9 C_prim(n), A_prim,C_prim multiplicative;
+      A_prim(p^a)=A(p^a)-A(p^{a-2}), C_prim(p^a)=C(p^a)-C(p^{a-2}),
+      A(p^a)=sum_{j=0}^a chi_{-3}(p)^{a-j}p^{2j}, C(p^a)=sum chi_{-3}(p)^j p^{2j}
+      (with chi(3)=0; local values at 3: A(3^a)=9^a, C(3^a)=1); mismatches n<= 200: 0
+      A2 r^prim(1..12) = [6, 0, 6, 0, 0, 0, 12, 0, 0, 0, 0, 0]
+      D4 r^prim(1..12) = [24, 24, 96, 0, 144, 96, 192, 0, 288, 144, 288, 0]
+      E6 r^prim(1..12) = [72, 270, 720, 864, 2160, 2214, 3600, 4320, 6480, 5184, 10800, 8640]
+      E8 r^prim(1..12) = [240, 2160, 6720, 17280, 30240, 60480, 82560, 138240, 181440, 272160, 319680, 483840]
+  E7: no single Euler product (not multiplicative); r^prim=sum mu(d)r(n/d^2),
+      r^prim(1..20) = [126, 756, 2072, 4032, 7560, 11592, 16704, 24192, 31752, 39816, 55944, 64512, 76104, 99792, 116928, 129024, 160272, 176904, 205128, 241920]
+[2.3] Dirichlet series summary:
+  Z_A2^prim = 6 zeta(s)L(s,chi_{-3})/zeta(2s)
+  Z_D4^prim = 24(1-2^{1-s})zeta(s)zeta(s-1)/zeta(2s)
+  Z_E6^prim = [81 zeta(s-2)L(s,chi_{-3}) - 9 zeta(s)L(s-2,chi_{-3})]/zeta(2s)
+  Z_E7^prim = (sum (b0(n)+126 b1(n)) n^{-s})/zeta(2s)
+  Z_E8^prim = 240 zeta(s)zeta(s-3)/zeta(2s) = sum 240 n^3 prod(1+p^{-3}) n^{-s}
+  F4 (rescaled even) primitive series = D4 primitive series.
+
+==============================================================================
+3. Exact special values, residues and E8 summatory/vertical tests
+==============================================================================
+[3.1] Exact values of primitive zetas (mpmath 45 dps):
+  Z_A2^prim(2) = 7.12462367315578489789746
+      exact 40 sqrt(3)/pi^2 * Cl_2(pi/3); |diff| = 0.0
+  Z_D4^prim(1) = -5.05659547963316710144358
+      exact -72 log(2)/pi^2; |diff| = 0.0
+  Z_D4^prim(3) = 34.9847358627736656910273
+      exact 2835 zeta(3)/pi^4; |diff| = 0.0
+  Z_D4^prim(4) = 27.210350115490628870799
+      exact 2205 zeta(3)/pi^4; |diff| = 2.8026e-45
+  Z_E6^prim(0) = 2.0
+      exact 2; |diff| = 0.0
+  Z_E6^prim(2) = -33.7954030585049563654324
+      exact -45(81 L(2,chi_{-3})+pi^2)/pi^4; |diff| = 0.0
+  Z_E8^prim(0) = 2.0
+      exact 2; |diff| = 0.0
+  Z_E8^prim(2) = -30.3963550927013314331638
+      exact -300/pi^2; |diff| = 5.6052e-45
+  Z_E8^prim(5) = 408.955932032615203231443
+      exact 3742200 zeta(5)/pi^8; |diff| = 4.4842e-44
+  Z_E8^prim(6) = 293.424812228885797680042
+      exact (162162000/691) zeta(3)/pi^6; |diff| = 4.4842e-44
+[3.2] Main poles/residues and summatory leading constants:
+  A2: rank=2, pole s=1.0, Res Z_L=3.6275987284684357, Res Z_L^prim=Res/zeta(2)=2.2053155816871682,
+      summatory constant Res_prim/(r/2) = 2.2053155816871682
+  D4: rank=4, pole s=2.0, Res Z_L=19.7392088021787172, Res Z_L^prim=Res/zeta(4)=18.2378130556207989,
+      summatory constant Res_prim/(r/2) = 9.11890652781039943
+  E6: rank=6, pole s=3.0, Res Z_L=71.6059287517564684, Res Z_L^prim=Res/zeta(6)=70.3852332880518719,
+      summatory constant Res_prim/(r/2) = 23.461744429350624
+  E7: rank=7, pole s=3.5, Res Z_L=132.293447169279233, Res Z_L^prim=Res/zeta(7)=131.198038355088449,
+      summatory constant Res_prim/(r/2) = 37.4851538157395569
+  E8: rank=8, pole s=4.0, Res Z_L=259.757576090673166, Res Z_L^prim=Res/zeta(8)=258.702752818045247,
+      summatory constant Res_prim/(r/2) = 64.6756882045113117
+      E7 exact Res Z_E7 = 64 pi^3/15; Res prim = 64 pi^3/(15 zeta(7));
+      E8 summatory constant 6300/pi^4 = 64.6756882045...
+[3.3] E8 primitive summatory test N(X)=sum_{n<=X} r^prim(n) vs (6300/pi^4) X^4:
+           X               N(X)   N(X)/(main)         residual     res/X^3
+          10             791520     1.2238293        144763.12    144.7631
+          20           11454240     1.1068920       1106129.89    138.2662
+          50          421282560     1.0422032      17059508.72    136.4761
+         100         6605898240     1.0213882     138329419.55    138.3294
+         200       104562606240     1.0104512    1081505112.78    135.1881
+         500      4059104094720     1.0041743   16873581938.04    134.9887
+        1000     64812750213600     1.0021192  137062009088.69    137.0620
+        2000   1035887289140160     1.0010401 1076277867979.00    134.5347
+      Ratio -> 1; residual is dominated at finite X by the Euler-Maclaurin
+      boundary term (Res_prim/2) X^3 = (12600/pi^4) X^3 = 129.351 X^3.
+      The scaled-zero X^{1/4} oscillation is hidden until this polynomial
+      boundary/trivial error is removed (and Perron's A=7/2 obstruction).
+[3.4] E8 vertical growth on the scaled-zero line Re s=1/4:
+      Z_E8^prim(1/4+it), ratio |Z|/t^{7/2} (RH/Lindelof predicts O(t^{7/2+eps}));
+      t=   10: |Z|=   1744.0248913875 |Z|/t^(7/2)=0.5515090953
+      t=   20: |Z|=   11015.870453847 |Z|/t^(7/2)=0.3079029396
+      t=   50: |Z|=   47028.136930789 |Z|/t^(7/2)=0.05320626325
+      t=  100: |Z|=   1467770.6553582 |Z|/t^(7/2)=0.1467770655
+      t=  200: |Z|=   1839711863.9841 |Z|/t^(7/2)=16.26090918
+      t=  500: |Z|=   1276814869.5424 |Z|/t^(7/2)=0.4568071749
+      t= 1000: |Z|=   13339522750.699 |Z|/t^(7/2)=0.4218327479
+      Growth is not subpolynomial; on Re=1/4 the factors are
+      zeta(s)~t^{1/4+o(1)} and zeta(s-3)~t^{13/4+o(1)}, product t^{7/2+o(1)}.
+      Convexity instead gives zeta(s)~t^{3/8} -> A_conv=29/8=3.625.
+[3.5] Consequence of Perron exponents for E8:
+      e_RH=19/6=3.1667, e_conv=118/37=3.1892, far above target 1/4;
+      the vertical growth A=7/2 (not just zeta zeros) blocks the sharp
+      unweighted O(X^{1/4+eps}) bound. A=0 would be required, impossible
+      for rank>=2 theta L-functions (rank1 A1 cancels zeta(2s) exactly).
+
+==============================================================================
+Done. All claims checked above; ~/lean untouched.
+==============================================================================

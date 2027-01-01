@@ -1,0 +1,147 @@
+
+==============================================================================
+1. E8 theta, sigma_s Hecke convolution, and Witten leading residues
+==============================================================================
+[1.1] sigma_s(m) sigma_s(n) = sum_{d|gcd(m,n)} d^s sigma_s(mn/d^2)
+  s=0: tested m,n<= 60, failures=0
+  s=1: tested m,n<= 60, failures=0
+  s=2: tested m,n<= 60, failures=0
+  s=3: tested m,n<= 60, failures=0
+  s=4: tested m,n<= 60, failures=0
+  s=5: tested m,n<= 60, failures=0
+  s=6: tested m,n<= 60, failures=0
+  s=7: tested m,n<= 60, failures=0
+  Hecke recurrence sigma_s(p)sigma_s(n)=sigma_s(pn)+[p|n]p^s sigma_s(n/p): failures=0
+  growth bound n^s <= sigma_s(n) tested: True
+
+[1.2] E8 theta = E4 = 1 + 240 sum sigma_3(n) q^n
+  n   r_E8(n) enum   240 sigma3(n)   match
+   1         240           240   True
+   2        2160          2160   True
+   3        6720          6720   True
+   4       17520         17520   True
+   5       30240         30240   True
+
+[1.3] Primitive E8 vectors: r_prim(n) = 240 * sum_{d^2|n} mu(d) sigma_3(n/d^2)
+  formula r_prim(n)=240*n^3*prod_{p|n}(1+p^-3) mismatches n<=299: 0
+  first r_prim(n): [240, 2160, 6720, 17280, 30240, 60480, 82560, 138240]
+  Dirichlet series: sum r_prim(n)n^-s = 240 zeta(s) zeta(s-3) / zeta(2s)
+  main pole s=4, residue=258.702752818045247, summatory leading coeff=64.6756882045113117
+  scaled-zero pole residues at s=rho/2 (should be nonzero):
+    j=1 gamma=14.13472514 |Res|=281.383206457
+    j=2 gamma=21.02203964 |Res|=1022.71500148
+    j=3 gamma=25.01085758 |Res|=940.946290459
+
+[1.4] Universal Witten leading residues (gem 1) and root data
+  A2: rank=2 h= 3 |W|=        6 detC=3 pole=2/h=0.666667 Res=1.76663875028545
+  B2: rank=2 h= 4 |W|=        8 detC=2 pole=2/h=0.5      Res=0.65551438857303
+  G2: rank=2 h= 6 |W|=       12 detC=1 pole=2/h=0.333333 Res=0.1854854457537176
+  F4: rank=4 h=12 |W|=     1152 detC=1 pole=2/h=0.166667 Res=0.02466017286742424
+  E6: rank=6 h=12 |W|=    51840 detC=3 pole=2/h=0.166667 Res=0.02966711114374297
+  E7: rank=7 h=18 |W|=  2903040 detC=2 pole=2/h=0.111111 Res=0.001352218996034787
+  E8: rank=8 h=30 |W|=696729600 detC=1 pole=2/h=0.0666667 Res=1.117471954450993e-5
+  B2 residue diff vs Gamma(1/4)^2/(8 sqrt(2pi)): -8.7581e-47
+  G2 residue diff vs Gamma(1/3)^3/(2^(8/3)3^(3/2)pi): -8.7581e-47
+
+[1.5] CM trace identities and eta(3z)^8 = q prod(1-q^{3n})^8
+  Gaussian identity 4p^3-a_p^2=4b^2(3a^2-b^2)^2 (a_p=2a(a^2-3b^2)): 29 primes checked, failures=0
+  Eisenstein eta(3z)^8 CM formula a_p=3pL-L^3 and quartic trace identity:
+    split primes <= 220: 22 checked, total failures=0
+  eta(3z)^8 first coefficients: [(1, 1), (4, -8), (7, 20), (10, 0), (13, -70), (16, 64), (19, 56), (22, 0)]
+
+==============================================================================
+2. Complete twisted Gaussian tree dictionary k mod 4; eta products
+==============================================================================
+[2.0] k=1: computed odd coefficients up to n<=4000; max |Im(thetasum)|=0.00e+00; first: [(1, 1), (5, -2), (9, -3), (13, 6), (17, 2), (25, -1), (29, -10)]
+[2.0] k=2: computed odd coefficients up to n<=4000; max |Im(thetasum)|=0.00e+00; first: [(1, 1), (5, -6), (9, 9), (13, 10), (17, -30), (25, 11), (29, 42)]
+[2.0] k=3: computed odd coefficients up to n<=4000; max |Im(thetasum)|=0.00e+00; first: [(1, 1), (5, 22), (9, -27), (13, -18), (17, -94), (25, 359), (29, -130)]
+[2.1] Theta series for k=2 equals eta(4z)^6 through n<=1000: mismatches=0
+      eta(4z)^6 = q*prod(1-q^(4n))^6 first coeffs: [(1, 1), (5, -6), (9, 9), (13, 10), (17, -30), (21, 0), (25, 11), (29, 42)]
+[2.1b] Theta series for k=1 equals eta(4z)^2 eta(8z)^2 through n<=1000: mismatches=0
+       eta(4z)^2 eta(8z)^2 first coeffs: [(1, 1), (5, -2), (9, -3), (13, 6), (17, 2), (21, 0), (25, -1), (29, -10)]
+[2.2] k=3 form (a_p from theta) Gaussian quartic identity failures (21 primes p<=200 checked): 0
+      k=1 form coefficients at primes 5,13,17,29: [(5, -2), (13, 6), (17, 2), (29, -10)] (elliptic curve 32.a)
+[2.3] k=1: level=32, weight=2; direct Lambda(s=3.7)=2.8120862915328; |diff w=+1|=4.487e-13, |diff w=-1|=0.2029 (truncation-limited)
+[2.3] k=2: level=16, weight=3; direct Lambda(s=4.7)=1.8425681106278; |diff w=+1|=5.761e-15, |diff w=-1|=0.1106 (truncation-limited)
+[2.3] k=3: level=32, weight=4; direct Lambda(s=5.7)=39.94817690127; |diff w=+1|=1.033e-14, |diff w=-1|=0.226 (truncation-limited)
+
+[2.4] Twisted dictionary: sum_seeds Re(chi_k z^k) N^{-(u+k/2)} = 1/2 ( L(u+k/2,f_k)/D_k(u) - 1 )
+  k=1, u=3, M=320: direct=-0.0032164532360430396628 formula=(-0.0032164532360439867659 + 0.0j) diff=(-9.471e-16 + 0.0j)
+  k=1, u=4, M=220: direct=-0.00068612835279434005458 formula=(-0.00068612835279433985499 + 0.0j) diff=(1.996e-19 + 0.0j)
+  k=2, u=3, M=320: direct=-0.0048062987115005054253 formula=(-0.0048062987114881749725 + 0.0j) diff=(1.233e-14 + 0.0j)
+  k=2, u=4, M=220: direct=-0.00095716686113514317274 formula=(-0.00095716686113513831836 + 0.0j) diff=(4.8544e-18 + 0.0j)
+  k=3, u=3, M=320: direct=0.0076990306717674379999 formula=(0.0076990306717693749796 + 0.0j) diff=(1.937e-15 + 0.0j)
+  k=3, u=4, M=220: direct=0.0015614682901857334886 formula=(0.0015614682901857332392 + 0.0j) diff=(-2.4937e-19 + 0.0j)
+
+[2.5] First seed values Re(chi_k(z) z^k) for k=1,2,3:
+  seed (2,1) N=5: k=1,2,3 -> [-1, -3, 11]
+  seed (3,2) N=13: k=1,2,3 -> [3, 5, -9]
+  seed (4,1) N=17: k=1,2,3 -> [1, -15, -47]
+  seed (5,2) N=29: k=1,2,3 -> [-5, 21, -65]
+  seed (6,1) N=37: k=1,2,3 -> [-1, -35, 107]
+  Note: Re(chi_2 z^2)/N is a rational-type sign times (m^2-n^2,2mn); Re(chi_3 z^3)/N^{3/2} is a piecewise harmonic cubic.
+
+==============================================================================
+3. Anti-Fibonacci x^2+7 / D=-7 and Q(sqrt2) spine boundary
+==============================================================================
+[3.1] Anti-Fibonacci: a_n = C(n,2)+1, 8a_n=(2n-1)^2+7
+  master identity n<=199: True
+  prime divisor law p=7 or p mod 7 in {1,2,4} (p<=300): failures=0
+
+[3.2] A(s)=sum_{n>=1} a_n^{-s} = 2^{s-1} sum_{n in Z} ((n-1/2)^2+7/4)^{-s}
+  s=2: direct(N=30000)=1.350836675010490601613837 epstein=1.350836675010539984329743 diff=4.9383e-14
+  s=3: direct(N=12000)=1.14471607183880998663434 epstein=1.14471607183880998664077 diff=6.43e-21
+  s=4: direct(N=6000)=1.066912954663708325301857 epstein=1.066912954663708325301857 diff=8.1651e-27
+  residue at s=1/2: eps*A(1/2+eps) -> 1/sqrt(2):
+    eps=1e-3: 0.7081808154528 vs 0.70710678118655
+    eps=1e-4: 0.70721421585674 vs 0.70710678118655
+    eps=1e-5: 0.70711752496631 vs 0.70710678118655
+  non-multiplicativity e.g. a_2=2,a_3=4,a_6=16, a_2*a_3=8 != a_6
+  poles at s=1/2, -1/2, -3/2, ... (Gamma(s-1/2)); no Hecke/Dedekind Euler product
+
+[3.3] Q(sqrt2) Berggren B2 spine: c_n=(eps^{2n+1}+eps^{-(2n+1)})/(2 sqrt2)
+  check c_n formula: [5, 29, 169, 985]
+  S_B2(2)=0.0412251353714014600969574275843
+  S_B2(3)=0.00804121031901393984000509509951
+  P_Qsqrt2(2)=15 sqrt2/16=1.32582521472477661, S/P=0.0310939442949
+  P_Qsqrt2(3)~=1.13238875292826967, S/P=0.00710110401416, S/Z_Delta(2)=1.40165460263, S/Z_Delta(3)=1.72062533389
+  poles at s=2*pi*i*m/log(3+2sqrt2)-2k (Re=0,-2,...), no pole s=1 -> no Dirichlet identity
+
+==============================================================================
+4. Gu-Martin/newform counts, class groups, Cohen-Lenstra boundary
+==============================================================================
+[4.1] Oldspace divisor identity A(k,N)=sum_{M|N} tau(N/M) B(k,M)
+  k=2: verified N<=30: True
+  B(2,N) N=1..20: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 1]
+  k=4: verified N<=30: True
+  B(4,N) N=1..20: [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 2, 1, 3, 2, 2, 1, 4, 1, 4, 1]
+  => computing B(k,N) from the closed form requires the divisor set of N;
+     computing A(k,N) cheaply is Gu-Martin's open poly(log N) problem.
+
+[4.2] Weight-1 dihedral cusp newforms: (h_K - |Cl(K)[2]|)/2
+  D      h  Cl invariants       2rank  dihedral cusp count
+    -23   3  [3]                  1      1
+    -47   5  [5]                  1      2
+   -103   5  [5]                  1      2
+   -120   4  [2, 2]               4      0
+   -136   4  [4]                  2      1
+   -104   6  [6]                  2      2
+   -152   6  [6]                  2      2
+  For D=-47 (h=5) this gives 2 cusp forms, matching 47.1.b.a trace pairs.
+  This is the only exact newform-count relation found; it is classical
+  class field theory, not a Witten-zeta identity.
+
+[4.3] Class-group character identity residue 12/(pi sqrt|D|) independent of h:
+  D=  -23 h=3: predicted residue=0.79646639287425
+  D=  -47 h=5: predicted residue=0.55716322610273
+  D= -103 h=5: predicted residue=0.37636806046324
+  D= -120 h=4: predicted residue=0.34869100987953
+  D= -136 h=4: predicted residue=0.32753817070436
+  D= -104 h=6: predicted residue=0.37455422792784
+
+[4.4] Cohen-Lenstra sanity (negative fundamental discriminants |D|<=2000)
+  p=3: discs=611, empirical trivial p-part=0.7021, CL product=0.56012608 (finite-size biased; no claim)
+  p=5: discs=611, empirical trivial p-part=0.8216, CL product=0.7603328 (finite-size biased; no claim)
+  (standard heuristic sanity only; no new statistical or algorithmic claim)
+
+DONE.

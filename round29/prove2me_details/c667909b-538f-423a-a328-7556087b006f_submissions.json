@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "f67ed694-d646-459b-8db3-b59b0f9cd395",
+      "theorem_id": "c667909b-538f-423a-a328-7556087b006f",
+      "user_id": "a9c5687f-bf1a-4250-b67a-cad2d27a67f1",
+      "username": "Nickrobbins95",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "c667909b-538f-423a-a328-7556087b006f/a9c5687f-bf1a-4250-b67a-cad2d27a67f1/f67ed694-d646-459b-8db3-b59b0f9cd395.lean",
+      "created_at": "2026-11-14T15:19:34.744918+00:00",
+      "updated_at": "2026-11-14T15:23:11.564197+00:00",
+      "accepted_at": "2026-11-14T15:23:11.564197+00:00",
+      "vote_count": 0,
+      "explanation": "# Eichler-Selberg trace formula on S_2(\u0393\u2081(M)), M \u2265 4\n\nThe proof imports the public Definitions chain `RPLib_S3_EichlerSelbergWt2` (a formalization of the weight-two\nEichler-Selberg / Cohen-Oesterl\u00e9 trace formula by Zagier's kernel method with Hecke's regularisation `|cz+d|^{-2s}`,\n`s \u2192 0+`), whose theorem `RamanujanPetersson.EllW2.trace_heckeTn_diamond_wt2` gives\n`Tr(T_n \u27e8\u03b4\u27e9 | S_2(\u0393\u2081(M))) = traceFormulaG1 M 2 n \u03b4` for the library operators `heckeTn`, `diamond` on the library cusp-form\nspace `S1 M 2` (Mathlib's `CuspForm` for `\u0393\u2081(M)`).\n\n1. `UploadESWt2.mainGen` (any weight `k \u2265 2`, given the trace identity): the operator `T = heckeTn k n * diamond k \u03b4`\n   is the unique linear map with the stated q-expansion coefficients. The diamond operators are reached through any family\n   `\u03b3_d \u2208 \u0393\u2080(M)` with lower-right entry `\u2261 d\u03b4`, the coefficient formula comes from the library's per-character formula\n   `coeff_heckeTn_chi'` after decomposing `f` into nebentypus components, and uniqueness from injectivity of q-expansions.\n   The library terms `scalarG1`, `ellG1`, `hypG1` are rewritten into the explicit Mathlib expressions of the statement\n   (companion matrix powers for `U_{k-2}`, reduced forms as a filter of an integer box, level counts via `addOrderOf`,\n   closed-form character sums).\n2. `UploadESWt2.mainWt2`: specialise to `k = 2` with the weight-two trace identity, simplify (`U_0 = 1`, `1/12`,\n   `(-1)^2 = 1`, `min^1`), and evaluate the Eisenstein term `eisG1 M 2 n = \u03a3_{e | n} e`, since every `n/e` is coprime to `M`.\n",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

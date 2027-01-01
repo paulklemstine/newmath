@@ -1,0 +1,19 @@
+import Pythagorean.NumberTheory.HilbertClassField
+import Applications.BSD.FunctionalEquation
+import Applications.WeilDualitySign.AnalyticBridge
+import Combinatorics.EllipticSecondMoment
+import Novelty.CyclotomicGL1Langlands
+import Novelty.SiegelWeilE8Theta
+import Novelty.IharaZetaRamanujanRH
+import Novelty.GraphZetaGlobalRH
+import Algebra.ClassGroupResidueDial
+#print axioms Catalog.Pythagorean.HilbertClassField.IsHilbertClassField.finrank_eq_classNumber
+#print axioms Catalog.Pythagorean.HilbertClassField.IsHilbertClassField.mul_comm
+#print axioms Applications.BSD.FunctionalEquation.analyticRank_parity
+#print axioms Applications.WeilDualitySign.completedL_functional_equation
+#print axioms Combinatorics.EllipticSecondMoment.second_moment_frobTrace
+#print axioms CyclotomicGL1.correspondence
+#print axioms SiegelWeilE8Theta.rE8_hecke_Tp
+#print axioms Novelty.IharaZetaRamanujanRH.ihara_RH_iff_ramanujan
+#print axioms Novelty.GraphZetaGlobalRH.zetaInv_global_RH
+#print axioms ResidueDial.dial20_readout

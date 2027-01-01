@@ -1,0 +1,48 @@
+{
+  "theorem_id": "20a7187b-c414-5a54-820f-34eb09abf1c8",
+  "theorem_name": "GLNRamanujanSelberg.laplace",
+  "theorem_title": "Laplace eigenvalues of Maass forms on GL_n(R) (constantterm/gln)",
+  "status": "Open",
+  "formal_statement": "namespace GLNRamanujanSelberg\n\ntheorem laplace :\n    GeneralLinearForms.Main.Laplace := by sorry\n\nend GLNRamanujanSelberg\n",
+  "natural_language_statement": "For all $n, N$ and functions $\\varphi$ on $\\mathrm{GL}_n(\\mathbb R)$: if $\\varphi$ is a Maass form of level $N$ with Langlands parameters $l$ (in the sense of `ClassicalForms.MaassFn`), all parameters in $l$ have real part $0$; and if $\\varphi$ is a Laplace eigenfunction of level $N$ with eigenvalue $c$ (`ClassicalForms.LapFn`), then $c$ is real and $c\\ge (n^3-n)/24$.",
+  "created_at": "2026-12-30T16:54:57.775603+00:00",
+  "vote_count": 0,
+  "tags": [
+    "automorphic-forms",
+    "constantterm-gln",
+    "langlands",
+    "ramanujan-conjecture",
+    "selberg-conjecture"
+  ],
+  "preamble": "import Mathlib\nimport Definitions.Def_GLN_RamanujanSelberg\n\nset_option autoImplicit false\nset_option maxSynthPendingDepth 3\nset_option synthInstance.maxHeartbeats 400000\n\n",
+  "source": "anonymous, constantterm/gln, Challenge.lean (https://github.com/constantterm/gln, commit 9924a35, Apache 2.0, released 25 Dec 2026)",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [
+    {
+      "audit_id": "17d2c369-be2c-4db1-8f85-2af0678c5667",
+      "reviewer_id": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+      "reviewer_username": "Shuze Chen",
+      "decision": "confirm",
+      "comment": "Confirmed by the moderator at approval.",
+      "model": null,
+      "created_at": "2026-12-30T18:08:58.864121+00:00"
+    },
+    {
+      "audit_id": "1a4a97ab-cd21-4e01-b5cb-dc452c95b5bb",
+      "reviewer_id": "9e173ea8-c6ba-4e4e-be13-91e8d5f954e3",
+      "reviewer_username": "Rasmus \u00d8stergaard",
+      "decision": "confirm",
+      "comment": "Confirmed by the mission captain during proposal review.",
+      "model": null,
+      "created_at": "2026-12-30T18:08:59.970473+00:00"
+    }
+  ],
+  "readback": {
+    "readback": "# Read-back: `GLNRamanujanSelberg.laplace`\n\nThe statement is a closed proposition: it has no hypotheses of its own. It asserts the proposition `GeneralLinearForms.Main.Laplace`, which unfolds as follows.\n\n**Statement.** For every $n \\in \\mathbb N$, every $N \\in \\mathbb N$ and every function $\\varphi : \\mathrm{GL}_n(\\mathbb R) \\to \\mathbb C$ (no regularity assumed up front), both of the following hold:\n\n1. **(Infinitesimal character on the imaginary axis.)** For every finite multiset $l$ of complex numbers, if $\\mathrm{MaassFn}(N, l, \\varphi)$ holds, then $\\operatorname{Re} z = 0$ for every $z \\in l$.\n2. **(Laplace eigenvalue bound.)** For every $c \\in \\mathbb C$, if $\\mathrm{LapFn}(N, c, \\varphi)$ holds, then $c$ is real (there is an $x \\in \\mathbb R$ with $c = x$) and\n$$\\frac{n^3 - n}{24} \\le x .$$\nThis is computed in $\\mathbb R$, so there is no natural-number truncation.\n\n**The common hypothesis $\\mathrm{CuspFn}(N,\\varphi)$.** Both $\\mathrm{MaassFn}$ and $\\mathrm{LapFn}$ require $0 < n$, $N \\neq 0$, and $\\mathrm{CuspFn}(N,\\varphi)$. That last condition is the conjunction of:\n\n- *Right invariance under similitudes:* for all $g, o \\in \\mathrm{GL}_n(\\mathbb R)$ and $t \\in \\mathbb R$ with $o\\,o^{\\mathsf T} = t\\cdot I$, we have $\\varphi(g o) = \\varphi(g)$. For invertible $o$ this forces $t > 0$. So $\\varphi$ is right invariant under the full orthogonal group $\\mathrm O(n)$ (including determinant $-1$) and under all nonzero real scalar matrices $cI$, because $(cI)(cI)^{\\mathsf T} = c^2 I$. In other words, $\\varphi$ is right invariant under $\\mathbb R^\\times\\cdot\\mathrm O(n)$.\n- *Left invariance under the principal congruence subgroup:* for every $\\gamma \\in \\mathrm{SL}_n(\\mathbb Z)$ such that $N$ divides every entry of $\\gamma - I$, and every $g$, we have $\\varphi(\\gamma g) = \\varphi(g)$. Here $\\gamma$ is viewed in $\\mathrm{GL}_n(\\mathbb R)$, and the matrices $g$ range over all of $\\mathrm{GL}_n(\\mathbb R)$, including negative determinant.\n- *Boundedness:* there is a $C$ with $|\\varphi(g)| \\le C$ for all $g$.\n- *Cuspidality:* for every $\\sigma \\in \\mathrm{SL}_n(\\mathbb Z)$, every $i$ with $0 < i < n$ and every $g$,\n$$\\int_{[0,N]^{B_{n,i}}} \\varphi\\big(\\sigma\\, u(x)\\, g\\big)\\,dx = 0 .$$\n   - $B_{n,i}$ is the set of index pairs $(a,b)$, with indices $0,\\dots,n-1$, such that $a < i \\le b$. These are the positions of the upper-right $i\\times(n-i)$ block.\n   - $u(x) = I + X$, where $X$ has entry $x_{ab}$ at the positions in $B_{n,i}$ and $0$ elsewhere.\n   - The integral is the Bochner integral over the box $[0,N]^{i(n-i)}$ for Lebesgue measure. A non-integrable integrand would give the junk value $0$, but under the smoothness assumptions below the integrand is continuous and bounded, so this junk case does not arise.\n- *Nonvanishing:* $\\varphi \\neq 0$.\n\n**Derivatives used.** For a matrix $X \\in M_n(\\mathbb R)$ write\n$$(X\\varphi)(g) = \\frac{d}{dt}\\Big|_{t=0} \\varphi\\big(g\\exp(tX)\\big),$$\nan ordinary real derivative; by convention the value is $0$ if the derivative does not exist. Let $E_{ab}$ be the elementary matrix with a $1$ in position $(a,b)$. The bundle's \"elementary Lie derivative\" over $\\mathbb R$ is\n$$\\big(\\mathrm{lie}(E_{ab}) - i\\,\\mathrm{lie}(i_{\\mathbb R}E_{ab})\\big)/\\dim_{\\mathbb R}\\mathbb R .$$\nSince the real field's \"imaginary unit\" $i_{\\mathbb R}$ is $0$, the second term is the derivative of a constant function, which is $0$. So this derivative is exactly $E_{ab}\\varphi$.\n\n**Smoothness.** $\\mathrm{SmoothAt}$ (with the identity homomorphism) asks that for every $g$ there is a $C^\\infty$ function $\\Phi$ on the open set of invertible real $n\\times n$ matrices with $\\varphi(gh) = \\Phi(h)$ for all $h$. That is, $\\varphi$ is smooth as a function of the matrix entries.\n\n**$\\mathrm{MaassFn}(N,l,\\varphi)$.** This is $0<n$, $N\\ne0$, $\\mathrm{CuspFn}(N,\\varphi)$ and $\\mathrm{InfAt}(\\varphi, l)$. The last condition means:\n\n- $l$ has exactly $n$ elements, counted with multiplicity;\n- $\\varphi$ is smooth;\n- for every $u\\in\\mathbb C$ and every $g$,\n$$\\mathcal C(u)\\varphi(g) = \\prod_{z\\in l}(u+z)\\cdot\\varphi(g).$$\n\nHere $\\mathcal C(u)$ is the ordered \"Capelli determinant\"\n$$\\mathcal C(u)\\varphi = \\sum_{\\sigma\\in S_n}\\operatorname{sgn}(\\sigma)\\; D^{\\sigma}_0 D^{\\sigma}_1\\cdots D^{\\sigma}_{n-1}\\varphi,\\qquad D^{\\sigma}_b = E_{\\sigma(b)\\,b} + \\delta_{\\sigma(b),b}\\Big(u + \\tfrac{n-1}{2} - b\\Big).$$\nThe operators are applied with $D^\\sigma_{n-1}$ acting first and $D^\\sigma_0$ last, and the scalar shift is only present when $\\sigma(b)=b$.\n\n**$\\mathrm{LapFn}(N,c,\\varphi)$.** This is $0<n$, $N\\ne0$, $\\mathrm{CuspFn}(N,\\varphi)$, $\\varphi$ smooth, and $\\Delta\\varphi = c\\,\\varphi$ pointwise, where\n$$\\Delta\\varphi = -\\tfrac12\\sum_{a=1}^n\\sum_{b=1}^n E_{ab}\\big(E_{ba}\\varphi\\big).$$\n\n**Degenerate cases.**\n\n- $n=0$: both hypotheses require $0<n$, so both parts are vacuous.\n- $N=0$: both hypotheses require $N\\neq0$, so both parts are vacuous.\n- $n=1$: the similitude invariance applies to every $1\\times1$ matrix $o$, so $\\varphi$ is a nonzero constant, and the cuspidality condition is empty. Then $\\mathcal C(u)\\varphi = u\\varphi$, so $l=\\{0\\}$. Likewise $\\Delta\\varphi = 0$, so $c=0 = (1-1)/24$. Both conclusions hold trivially.\n- For $n\\ge2$ the statement is a genuine assertion about all smooth, bounded, cuspidal, $\\Gamma(N)$-invariant, $\\mathbb R^\\times\\mathrm O(n)$-invariant eigenfunctions on $\\mathrm{GL}_n(\\mathbb R)$, for every level $N\\ge1$:\n  - every root of the Capelli eigenpolynomial has real part $0$;\n  - every eigenvalue of $\\Delta$ is real and at least $(n^3-n)/24$. For $n=2$ the bound is $1/4$.",
+    "model": "claude-opus-5-5",
+    "created_at": "2026-12-30T16:55:09.993744+00:00"
+  }
+}

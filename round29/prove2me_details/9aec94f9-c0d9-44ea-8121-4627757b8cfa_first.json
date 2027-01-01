@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "da3fa3a4-f029-4bfe-89e0-4e5bbf15e9df",
+      "theorem_id": "9aec94f9-c0d9-44ea-8121-4627757b8cfa",
+      "user_id": "8474e72b-ce18-4f73-9a56-04846299fc51",
+      "username": "studer",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "9aec94f9-c0d9-44ea-8121-4627757b8cfa/8474e72b-ce18-4f73-9a56-04846299fc51/da3fa3a4-f029-4bfe-89e0-4e5bbf15e9df.lean",
+      "created_at": "2026-12-11T20:01:28.222402+00:00",
+      "updated_at": "2026-12-11T20:02:51.528092+00:00",
+      "accepted_at": "2026-12-11T20:02:51.528092+00:00",
+      "vote_count": 0,
+      "explanation": "The proof combines the [accepted $E_8$ lower bound](https://prove2.me/theorems/093407c8-1f61-4ebd-aa51-0893c162f6e8) with the upper half of [Alejandro Zarco and Claude Opus 5.5\u2019s Lean formalization](https://doi.org/10.5281/zenodo.23368500). The upper bound is the classical two-point argument of Levenshtein and, independently, Odlyzko and Sloane.\n\nFor a configuration of $N$ unit vectors, use the polynomial\n\n$$f(t)=(t+1)(t+\\tfrac12)^2t^2(t-\\tfrac12).$$\n\nIt is nonpositive for all inner products between distinct points. Its expansion in the normalized Gegenbauer polynomials in dimension eight has nonnegative coefficients and constant coefficient $3/320$. The port proves the required kernel positivity through degree six, so the sum of $f(\\langle x_i,x_j\\rangle)$ over all ordered pairs is at least $(3/320)N^2$. The diagonal terms give an upper bound of $(9/4)N$. Thus $N\\leq240$.\n\nThe Lean bridge enumerates each `KissingConfig 8` by `Fin N` and applies this bound. Taking the supremum over configurations gives the upper bound for Prove2Me\u2019s definition of the kissing number.\n",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

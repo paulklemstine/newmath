@@ -1,0 +1,4 @@
+{
+  "content": "import Mathlib\n\ntheorem solution (\u03c4 : UpperHalfPlane) :\n    jacobiTheta ((ModularGroup.S \u2022 \u03c4 : UpperHalfPlane) : \u2102) = (-Complex.I * \u03c4) ^ (1 / 2 : \u2102) * jacobiTheta \u03c4 :=\n  jacobiTheta_S_smul \u03c4\n",
+  "file_path": "6cd7c2a6-7a83-46e3-9cff-703ab28b2fa1/e4289c6c-f34f-42b6-94ec-56aaa6b89a2b/3341ade2-3bc8-4132-88cc-18e877c6e870.lean"
+}

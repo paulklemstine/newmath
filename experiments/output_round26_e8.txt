@@ -1,0 +1,128 @@
+==============================================================================
+ROUND 26 / FRONTIER 4: E8, LEECH, RAMANUJAN DELTA, OCTONION LADDER
+==============================================================================
+
+[1] E8 THETA, DIRECT ENUMERATION, PRIMITIVE SIEVE, RATIONAL SCALE
+------------------------------------------------------------------------------
+Direct E8 enumeration in standard coordinates vs 240*sigma_3(n):
+  n=1: enumerated=240, 240*sigma3=240, match=True
+  n=2: enumerated=2160, 240*sigma3=2160, match=True
+  n=3: enumerated=6720, 240*sigma3=6720, match=True
+  n=4: enumerated=17520, 240*sigma3=17520, match=True
+  n=5: enumerated=30240, 240*sigma3=30240, match=True
+  n=6: enumerated=60480, 240*sigma3=60480, match=True
+  n=7: enumerated=82560, 240*sigma3=82560, match=True
+  n=8: enumerated=140400, 240*sigma3=140400, match=True
+  All n<=8 matched: True
+
+q-expansion check theta_E8 = E4 = 1 + 240 sum sigma_3(n) q^n:
+  E4 coefficients n=0..10: [1, 240, 2160, 6720, 17520, 30240, 60480, 82560, 140400, 181680, 272160]
+
+Primitive sieve r_prim(n)=sum_{d^2|n} mu(d) r(n/d^2) = 240 n^3 prod_{p|n}(1+p^-3): match n<= 300: True
+  r_prim(n) n=1..12: [240, 2160, 6720, 17280, 30240, 60480, 82560, 138240, 181440, 272160, 319680, 483840]
+
+Special values Z_E8(s)=240 zeta(s) zeta(s-3), Z_E8^prim(s)=Z_E8(s)/zeta(2s):
+  Z_prim(0)                  = 2.0                                diff=0.0
+  Z_prim(2)                  = -30.3963550927013314331638389629   diff=0.0
+  Z_prim(5)                  = 408.955932032615203231443270523    diff=0.0
+  Z_prim(6)                  = 293.424812228885797680041960032    diff=6.84228e-49
+  Z_all(1)=240*zeta'(-2)     = -7.30762969401438498726036731308   diff=-1.06911e-50
+  Z_prim(1)                  = -4.44250614130459246870187511446   diff=0.0
+  Res_(s=4) Z_E8        = 240*zeta(4) = (8/3)pi^4 = 259.7575760906731659638409
+  Res_(s=4) Z_E8^prim   = 25200/pi^4                = 258.7027528180452467666501
+  summatory constant primitive Res/4 = 6300/pi^4    = 64.67568820451131169166253
+  Note: at s=1 the factor zeta(s) pole is cancelled by the trivial zero zeta(-2)=0;
+  the only pole of Z_E8 is s=4 (simple); trivial zeros of zeta(2s) are cancelled in Z_prim.
+
+Direct primitive coefficient partial sums (N=5000) vs closed formula:
+  s=5: partial=408.904196882080, closed=408.955932032615, diff=-5.174e-02 (tail O(N^(1-s)))
+  s=6: partial=293.424807055911, closed=293.424812228886, diff=-5.173e-06 (tail O(N^(1-s)))
+
+Rational scale alpha (height H = norm^alpha, Z_alpha(s)=Z_E8(alpha s)):
+  alpha | conv.Re s | main pole | Res all | Res prim | zeta-pole line Re s | Z_prim(0)
+  1/4   |   16.000 |    16.000 | 1039.030304 | 1034.811011 |   1.000 | 2.0
+  1/2   |    8.000 |     8.000 | 519.5151522 | 517.4055056 |   0.500 | 2.0
+  1     |    4.000 |     4.000 | 259.7575761 | 258.7027528 |   0.250 | 2.0
+  Here s=rho/(2*alpha) are poles of the primitive quotient; under RH they lie on Re(s)=1/(4 alpha).
+  alpha=1/2 -> poles at s=rho (line Re=1/2); alpha=1/4 -> poles at s=2*rho (line Re=1).
+
+[2/3] LEECH vs E8^3, DELTA COEFFICIENTS, PRIMITIVE QUOTIENT
+------------------------------------------------------------------------------
+Identity E4^3 - E6^2 = 1728*Delta verified coefficientwise n<=300: True
+Identity E4^3 = E12 + (432000/691) Delta (exact fractions n<=30): True
+Identity E12 = 1 + (65520/691) sum sigma_11(n) q^n; Leech = E12 - (65520/691) Delta.
+
+Theta Leech = E4^3 - 720 Delta = 1 + 0 q + 196560 q^2 + 16773120 q^3 + ...
+  coefficients n=0..8: [1, 0, 196560, 16773120, 398034000, 4629381120, 34417656000, 187489935360, 814879774800]
+  Check rootless r_Leech(1)=0: True  r_Leech(2)=196560: True  r_Leech(3)=16773120: True
+
+Tau recovered as tau(n) = (theta_E8^3(n) - theta_Leech(n))/720: match exact eta^24 tau n<= 300: True
+  First 20 tau(n) vs known Ramanujan values:
+   n : tau(n)        known        match
+   1 :            1            1 True
+   2 :          -24          -24 True
+   3 :          252          252 True
+   4 :        -1472        -1472 True
+   5 :         4830         4830 True
+   6 :        -6048        -6048 True
+   7 :       -16744       -16744 True
+   8 :        84480        84480 True
+   9 :      -113643      -113643 True
+  10 :      -115920      -115920 True
+  11 :       534612       534612 True
+  12 :      -370944      -370944 True
+  13 :      -577738      -577738 True
+  14 :       401856       401856 True
+  15 :      1217160      1217160 True
+  16 :       987136       987136 True
+  17 :     -6905934     -6905934 True
+  18 :      2727432      2727432 True
+  19 :     10661420     10661420 True
+  20 :     -7109760     -7109760 True
+
+Tau multiplicative on coprime products (a*b<=300): True
+Hecke recurrence tau(p^{e+1})=tau(p)tau(p^e)-p^11 tau(p^{e-1}) for p=2,3,5,7,11,13: True
+
+Ramanujan-Petersson / Deligne checks:
+  |tau(p)| <= 2 p^(11/2) exact check for all primes p<=300: True
+  max_p |tau(p)|/(2 p^(11/2)) = 0.959407 at p=103
+  |tau(n)| <= d(n) n^(11/2) for all n<=300: True
+
+Primitive theta-difference quotient Q(s) = (Z_Leech - Z_E8^3)/zeta(2s) = -720 L(Delta,s)/zeta(2s):
+  Primitive coefficient identity b(n) = sum_{d^2|n} mu(d) diff(n/d^2) = -720 sum mu(d) tau(n/d^2): True
+  b(n) n=1..8: [-720, 17280, -181440, 1060560, -3477600, 4354560, 12055680, -60842880]
+  diff(n)=theta_Leech(n)-theta_E8^3(n) = -720 tau(n); tauprim(n) n=1..8: [1, -24, 252, -1473, 4830, -6048, -16744, 84504]
+
+Numeric evaluation of Q(s) at s=12 and s=10 (N=300 exact coefficients):
+  s=12: sum b_n n^-s = -716.071416217559, -720 L_un(s)/zeta(2s) = -716.071416217559, diff=0.000e+00
+         L_un(s)=sum tau(n)n^-s = 0.994543692918
+  s=10: sum b_n n^-s = -705.461870552798, -720 L_un(s)/zeta(2s) = -705.461870552799, diff=4.547e-13
+         L_un(s)=sum tau(n)n^-s = 0.979809088245
+
+Divisor / singularity dictionary for Q(s) = -720 L_un(Delta,s)/zeta(2s):
+  - L_un(Delta,s)=sum tau(n)n^-s is entire (Hecke, weight 12); FE s <-> 12-s;
+    trivial zeros at s=0,-1,-2,...; nontrivial zeros in 0<Re s<12 (Re=6 under RH).
+  - 1/zeta(2s) has simple poles at s=rho/2, rho a nontrivial zeta zero (Re=1/4 under RH),
+    a zero at s=1/2, and trivial-zero cancellations at s=-k (k>=1): both L_un and zeta(2s)
+    vanish to order 1 at s=-k, so Q is regular there; at s=0, L_un(0)=0 and zeta(0)=-1/2,
+    so Q(0)=0 (simple zero).
+  - Therefore Q is meromorphic, has NO main pole, poles at rho/2 (Re=1/4 under RH),
+    zeros at Delta zeros (Re=6 unnormalized), at s=0, and at s=1/2.
+  - Relation to Round-16 normalized quotient: with L_norm(s)=L_un(s+11/2),
+    Z_{Delta,2}(s)=L_norm(s)/zeta(2s)=L_un(s+11/2)/zeta(2s); Q(s) != shift of Z_{Delta,2}
+    because Q(s+11/2) = -720 L_norm(s)/zeta(2s+11), denominator shifted by 11 as well.
+
+[4] HURWITZ QUATERNIONS, E8 = H^2 CONGRUENCE, OCTONIONS
+------------------------------------------------------------------------------
+  Hurwitz units (norm 1): 24 -> D4 theta / binary tetrahedral 2T
+  E8 model {(a,b) in H^2 : a = b mod (1+i)H}; shell counts:
+    n=1: pairs=240, 240*sigma3=240, match=True
+    n=2: pairs=2160, 240*sigma3=2160, match=True
+    n=3: pairs=6720, 240*sigma3=6720, match=True
+    n=4: pairs=17520, 240*sigma3=17520, match=True
+    n=5: pairs=30240, 240*sigma3=30240, match=True
+    n=6: pairs=60480, 240*sigma3=60480, match=True
+  E8=H^2 congruence model matched n<=6: True
+  Octonions: Cayley-Dickson double of H; nonassociative, norm multiplicative
+  (composition algebra). Integral octonions / Coxeter-Kirmse rings model E8 roots
+  (240 units), but there is no associative 'maximal order' zeta independent of E8.

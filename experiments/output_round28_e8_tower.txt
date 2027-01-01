@@ -1,0 +1,173 @@
+==============================================================================
+ROUND 28 / TRACK 3: HIGHER W(E8) ZONAL HARMONIC TOWER P12,P14,P18,P20
+==============================================================================
+Exact rational/integer arithmetic throughout; ~/lean untouched.
+
+[1] GEGENBAUER C_k^(3), ZONAL FORMULA, POLYNOMIALS, HARMONICITY
+------------------------------------------------------------------------------
+  E8 roots: 240, all norm^2=2: True
+  Zonal formula: P_k(v) = sum_{r in Phi(E8)} ||v||^k C_k^(3)( r.v / (sqrt(2)||v||) )
+  Gegenbauer: (1-2tz+z^2)^(-3) = sum_{k>=0} C_k^(3)(t) z^k.
+  Direct formula C_k^(3)(t) = sum_j (-1)^j (3)_{k-j}/(k-j)! C(k-j,j) (2t)^(k-2j).
+  Checked against the standard recurrence (n+1)C_{n+1}=2(n+3)t C_n-(n+5)C_{n-1}:
+    k= 8: formula==recurrence True; C_k(1)=1287
+    k=12: formula==recurrence True; C_k(1)=6188
+    k=14: formula==recurrence True; C_k(1)=11628
+    k=18: formula==recurrence True; C_k(1)=33649
+    k=20: formula==recurrence True; C_k(1)=53130
+  all Gegenbauer checks exact: True
+
+  Normalization audit of the Round-28 directive quote:
+    quoted: C8^(3)(t) = 1/2(3003 t^8 -5460 t^6 +3150 t^4 -588 t^2 +21).
+    value at t=1 of quoted polynomial: 63 (but C_8^(3)(1)=(6)_8/8!=1287).
+    Correct standard C8^(3)(t) = (11520)*t^8 + (-16128)*t^6 + (6720)*t^4 + (-840)*t^2 + (15)*t^0
+    quoted == C_8^(3): False (DISCREPANCY in quoted coefficient formula)
+  Correct C_k^(3) polynomials:
+    C_8^(3)(t) = (11520)*t^8 + (-16128)*t^6 + (6720)*t^4 + (-840)*t^2 + (15)*t^0
+    C_12^(3)(t) = (372736)*t^12 + (-878592)*t^10 + (760320)*t^8 + (-295680)*t^6 + (50400)*t^4 + (-3024)*t^2 + (28)*t^0
+    C_14^(3)(t) = (1966080)*t^14 + (-5591040)*t^12 + (6150144)*t^10 + (-3294720)*t^8 + (887040)*t^6 + (-110880)*t^4 + (5040)*t^2 + (-36)*t^0
+    C_18^(3)(t) = (49807360)*t^18 + (-190513152)*t^16 + (300810240)*t^14 + (-253460480)*t^12 + (123002880)*t^10 + (-34594560)*t^8 + (5381376)*t^6 + (-411840)*t^4 + (11880)*t^2 + (-55)*t^0
+    C_20^(3)(t) = (242221056)*t^20 + (-1045954560)*t^18 + (1905131520)*t^16 + (-1905131520)*t^14 + (1140572160)*t^12 + (-418209792)*t^10 + (92252160)*t^8 + (-11531520)*t^6 + (720720)*t^4 + (-17160)*t^2 + (66)*t^0
+
+  Equivalently (no square roots), with Q(v)=v.v and S_m(v)=sum_{r in R}(r.v)^m:
+    P_k(v) = sum_{j=0}^{k/2} d_{k,j} Q(v)^j S_{k-2j}(v),
+    d_{k,j} = (-1)^j * ((k-j+2)(k-j+1)/2) * C(k-j,j) * 2^(k/2-j).
+    d_8, j=0..4: 720, -2016, 1680, -420, 15
+    d_12, j=0..6: 5824, -27456, 47520, -36960, 12600, -1512, 28
+    d_14, j=0..7: 15360, -87360, 192192, -205920, 110880, -27720, 2520, -36
+    d_18, j=0..9: 97280, -744192, 2350080, -3960320, 3843840, -2162160, 672672, -102960, 5940, -55
+    d_20, j=0..10: 236544, -2042880, 7441920, -14883840, 17821440, -13069056, 5765760, -1441440, 180180, -8580, 66
+
+  Exact polynomial build in y_i=x_i^2 / e8 representation:
+    P_8: monomials=331, Laplacian==0: True, P_8(e1+e2)=103680, build/lap 0.04s
+    P_12: monomials=1752, Laplacian==0: True, P_12(e1+e2)=1053696, build/lap 0.14s
+    P_14: monomials=3552, Laplacian==0: True, P_14(e1+e2)=3041280, build/lap 0.50s
+    P_18: monomials=12224, Laplacian==0: True, P_18(e1+e2)=31309824, build/lap 3.21s
+    P_20: monomials=21164, Laplacian==0: True, P_20(e1+e2)=126959616, build/lap 7.50s
+  Exact identity P8_zonal == 720 * (S8 - 30 Q^4) == 720 P8_Round27: True
+  P8_Round27 root value = 144; zonal root value = 103680
+  W(E8) invariance: exact evaluation under all 8 simple reflections on generic rational v:
+    P_8: invariant under s_1,...,s_8: True
+    P_12: invariant under s_1,...,s_8: True
+    P_14: invariant under s_1,...,s_8: True
+    P_18: invariant under s_1,...,s_8: True
+    P_20: invariant under s_1,...,s_8: True
+  all W(E8) checks: True
+  Dimension check (Hilbert series of invariant ring degrees {2,8,12,14,18,20,24,30}):
+  By Fischer decomposition I_k = H_k^W + Q*I_{k-2}, so dim H_k^W = dim I_k - dim I_{k-2}.
+    dim I_8=2, dim I_6=1, dim H_8^W=1
+    dim I_12=3, dim I_10=2, dim H_12^W=1
+    dim I_14=4, dim I_12=3, dim H_14^W=1
+    dim I_18=6, dim I_16=5, dim H_18^W=1
+    dim I_20=8, dim I_18=6, dim H_20^W=2
+  Note: k=8,12,14,18 have a 1-dimensional invariant harmonic space (unique up to scale);
+  k=20 has a 2-dimensional invariant harmonic space, so P20 is NOT unique up to scale.
+  The zonal P20 is one distinguished rational element; its theta is a rational linear
+  combination of the two weight-24 Hecke eigenforms (both coefficients nonzero).
+
+[2] E8 SHELL ENUMERATION AND INNER-PRODUCT HISTOGRAMS n=1..10
+------------------------------------------------------------------------------
+  direct 8-coordinate enumeration of all E8 vectors n<= 10 done (0.63s)
+    n= 1: r_E8(n)=    240, 240*sigma_3(n)=    240, match=True, t-range=[-2,2]
+    n= 2: r_E8(n)=   2160, 240*sigma_3(n)=   2160, match=True, t-range=[-2,2]
+    n= 3: r_E8(n)=   6720, 240*sigma_3(n)=   6720, match=True, t-range=[-3,3]
+    n= 4: r_E8(n)=  17520, 240*sigma_3(n)=  17520, match=True, t-range=[-4,4]
+    n= 5: r_E8(n)=  30240, 240*sigma_3(n)=  30240, match=True, t-range=[-4,4]
+    n= 6: r_E8(n)=  60480, 240*sigma_3(n)=  60480, match=True, t-range=[-4,4]
+    n= 7: r_E8(n)=  82560, 240*sigma_3(n)=  82560, match=True, t-range=[-5,5]
+    n= 8: r_E8(n)= 140400, 240*sigma_3(n)= 140400, match=True, t-range=[-5,5]
+    n= 9: r_E8(n)= 181680, 240*sigma_3(n)= 181680, match=True, t-range=[-6,6]
+    n=10: r_E8(n)= 272160, 240*sigma_3(n)= 272160, match=True, t-range=[-6,6]
+  total explicit vectors n<= 10: 794160; all shell counts match: True
+  Histogram n=1 (r0=e1+e2): {-2: 1, -1: 56, 0: 126, 1: 56, 2: 1}
+  Histogram n=2: {-2: 126, -1: 576, 0: 756, 1: 576, 2: 126}
+  By W(E8)-transitivity on roots, L_m(n)=sum_{v in shell n} S_m(v)=240*H_m(n),
+  where H_m(n)=sum_{v in shell n} (r0.v)^m is read from these histograms.
+
+[3] SHELL SUMS c_{P_k}(n)=sum_{(v,v)=2n} P_k(v), n=1..10
+------------------------------------------------------------------------------
+  Cross-check k=8 zonal: c_zonal(n) == 720*34560*tau(n) for n<= 10: True
+    c_zonal(1)=24883200 = 720*34560; ratios n=1..5 = 1, -24, 252, -1472, 4830
+  k= 8: c(1)=24883200, c(1)/240=103680, polynomial P_k(root)=103680, match=True
+  k=12: c(1)=252887040, c(1)/240=1053696, polynomial P_k(root)=1053696, match=True
+  k=14: c(1)=729907200, c(1)/240=3041280, polynomial P_k(root)=3041280, match=True
+  k=18: c(1)=7514357760, c(1)/240=31309824, polynomial P_k(root)=31309824, match=True
+  k=20: c(1)=30470307840, c(1)/240=126959616, polynomial P_k(root)=126959616, match=True
+
+  k=12 -> weight 16: expected E4*Delta (weight 16)
+    c(1)=252887040, c(1)/240=1053696
+    c(1..10) = [252887040, 54623600640, -846665809920, 3512095211520, 13177943654400, -182879814942720, 713762543370240, -1031293580083200, -794015486853120, 2846435829350400]
+    q-form coefficients n=1..10: [1, 216, -3348, 13888, 52110, -723168, 2822456, -4078080, -3139803, 11255760]
+    all c(n)/c(1) == form coeffs n<= 10: True
+    mismatches n<= 10: []
+
+  k=14 -> weight 18: expected E6*Delta (weight 18)
+    c(1)=729907200, c(1)/240=3041280
+    c(1..10) = [729907200, -385391001600, -3126922444800, 107816052326400, -748775301120000, 1651015050854400, 2354674787942400, -6412906266624000, -80864599029350400, 395353358991360000]
+    q-form coefficients n=1..10: [1, -528, -4284, 147712, -1025850, 2261952, 3225992, -8785920, -110787507, 541648800]
+    all c(n)/c(1) == form coeffs n<= 10: True
+    mismatches n<= 10: []
+
+  k=18 -> weight 22: expected E4*E6*Delta (weight 22)
+    c(1)=7514357760, c(1)/240=31309824
+    c(1..10) = [7514357760, -2164135034880, -968179911229440, -15135479515054080, 162617840566272000, 278835814434078720, -5771618951186350080, 8897538217004236800, 46141336219142062080, -46833938083086336000]
+    q-form coefficients n=1..10: [1, -288, -128844, -2014208, 21640950, 37107072, -768078808, 1184071680, 6140423133, -6232593600]
+    all c(n)/c(1) == form coeffs n<= 10: True
+    mismatches n<= 10: []
+
+[4] k=20 -> WEIGHT 24 CUSP SPACE S24 (DIMENSION 2), HECKE EIGENFORMS
+------------------------------------------------------------------------------
+  c_{P20}(1)=30470307840 (nonzero); c(1..10) = [30470307840, 10505567600640, 5457553187143680, 379431231915294720, 1202681681923276800, -28426146244429086720, -14843309405723688960, 724618988935446528000, -436291763565731512320, -9081784105980080947200]
+  Ratios c(n)/c(1), n=1..10:
+    1:1, 2:14136/41, 3:7343532/41, 4:510552128/41, 5:1618295070/41, 6:-38249432928/41, 7:-19972744904/41, 8:975027187200/41, 9:-14318587323, 10:-12220196471280/41
+  Basis of S24: B1=E4^3*Delta (q coeff 1), B2=Delta^2 (q coeff 0).
+    B1 q1..10 = [1, 696, 162252, 12831808, 34188270, -882400608, -833380744, 25487347200, -20041723323, -288074404080]
+    B2 q1..10 = [0, 1, -48, 1080, -15040, 143820, -985824, 4857920, -16295040, 28412910]
+  theta_(E8,P20) = 30470307840*B1 + (-10701766656000)*B2; exact n<= 10: True
+  Hecke T2 matrix in basis (B1,B2): [[696, 1], [20736000, 384]]
+    trace=1080, determinant=-20468736, discriminant=83041344
+    disc = 24^2 * 144169: True; sqrt(disc)=24*sqrt(144169)
+    144169 between 379^2=143641 and 380^2=144400: so sqrt irrational.
+  Characteristic polynomial lambda^2 - 1080 lambda + (-20468736) = 0
+  Eigenvalues a2(f24^+-) = 540 +- 12*sqrt(144169) = 540 +- 12*sqrt(144169).
+  Normalized eigenforms in (B1,B2) basis: f24^+- = B1 + (-156 +- 12 sqrt(D0)) B2.
+  First eigenform coefficients (a_n,b_n) for a_n+b_n*sqrt(144169):
+    n=1: f+ (1, 0), f- (1, 0)
+    n=2: f+ (540, 12), f- (540, -12)
+    n=3: f+ (169740, -576), f- (169740, 576)
+    n=4: f+ (12663328, 12960), f- (12663328, -12960)
+    n=5: f+ (36534510, -180480), f- (36534510, 180480)
+  T2 f24+ = (540+12 sqrt(D0)) f24+ verified n=1..5: True
+  T3 f24+ = a3(f24+) f24+ with a3=169740+-576*sqrt(D0), verified n=1..3: True
+  Exact decomposition theta_(E8,P20) = A*f24+ + B*f24-, B=conj(A):
+    A = 15235153920 + (-247849943040/144169)*sqrt(144169)
+    B = 15235153920 - (-247849943040/144169)*sqrt(144169)
+    alpha=c(1)/2=15235153920; beta=(c(2)-540 c(1))/(24*144169)=-247849943040/144169
+    A*f24+(n)+B*f24-(n) == c_{P20}(n) for all n<= 10: True
+  Rational trace form: theta = alpha(f24+ + f24-) + beta*sqrt(D0)(f24+ - f24-)
+
+[5] NORMALIZATION VS ROUND 26/27 AND LEECH/E8^3
+------------------------------------------------------------------------------
+  Canonical root-zonal normalization (used above):
+    P_k(v) = sum_r ||v||^k C_k^(3)(r.v/(sqrt2||v||)); P_k(root) = c(1)/240.
+    theta_(E8,P_k) = c(1) * F_k, where F_k is the level-one cusp form with q-coeff 1.
+    Normalized-root polynomial P_k/P_k(root): theta = 240*F_k.
+  k=8 (weight 12): P8_zonal = 720*P8_Round27 (P8_Round27=S8-30Q^4, root value 144).
+    theta_(E8,P8_zonal) = 24883200 Delta = 720*34560 Delta.
+    theta_E8^3 - theta_Leech = 720 Delta = (theta_(E8,P8_zonal))/34560 = theta_(E8,P8_Round27)/48.
+    Thus the Round27 conversion 48 and the zonal conversion 720 match exactly.
+  k=12,14,18 (weights 16,18,22): normalized cusp forms are E4*Delta, E6*Delta, E4*E6*Delta;
+    these are standard level-one cusp forms, no direct rank-24 Leech identity (weight>12).
+  k=20 (weight 24): theta = A f24+ + conj(A) f24-; standard normalized level-one weight-24
+    eigenforms over Q(sqrt(144169)); its q1-normalized rational combination is not an eigenform.
+    The ratios c(n)/c(1) need not be integers (here reduced denominators 41 occur);
+    the underlying c(n) are integers and the eigenform decomposition is exact.
+  Falsification: all c_k(1) nonzero: True
+    k=12/14/18 exact agreement n<=10: True, 0 mismatches; k=20 exact eigen decomposition n<=10: True
+    Baseline discrepancies/corrections:
+      (i) quoted C8^(3) polynomial in directive is not the standard Gegenbauer polynomial; corrected above.
+      (ii) k=20 invariant harmonic space is 2-dimensional (not unique); zonal P20 gives a
+           canonical rational element whose theta is the exact non-eigen combination above.
+    No shell-sum mismatch at n<=6 or any n<=10; no c_k(1)=0.
+
+Done in 17.73s.

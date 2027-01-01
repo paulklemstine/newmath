@@ -1,0 +1,45 @@
+{
+  "theorem_id": "4a6cb6f9-090d-4132-969f-fdda3bb2cf55",
+  "theorem_name": "BroughanRH.zagier",
+  "theorem_title": "Zagier\u2019s horocycle averages on the modular surface",
+  "status": "Open",
+  "formal_statement": "namespace BroughanRH\n\ntheorem zagier :\n    \u2200 f : \u211d \u00d7 \u211d \u2192 \u211d, ContDiffOn \u211d (\u22a4 : \u2115\u221e) f {z | 0 < z.2} \u2192\n      (\u2200 x y : \u211d, 0 < y \u2192 f (x+1,y) = f (x,y)) \u2192\n      (\u2200 x y : \u211d, 0 < y \u2192 f (-x/(x^2+y^2),y/(x^2+y^2)) = f (x,y)) \u2192\n      (\u2203 Y : \u211d, 1 \u2264 Y \u2227 \u2200 x y : \u211d, Y \u2264 y \u2192 f (x,y) = 0) \u2192\n      let mean := (3/Real.pi) * (\u222b x in (-(1/2 : \u211d))..(1/2 : \u211d),\n        \u222b y in Set.Ici (Real.sqrt (1-x^2)), f (x,y)/y^2)\n      \u2200 \u03b5 : \u211d, 0 < \u03b5 \u2192 Asymptotics.IsLittleO (nhdsWithin 0 (Set.Ioi 0))\n        (fun y : \u211d => (\u222b x in (0 : \u211d)..1, f (x,y)) - mean) (fun y : \u211d => y^(3/4-\u03b5)) := by sorry\n\nend BroughanRH",
+  "natural_language_statement": "For every smooth compactly supported function on the modular surface, the average along a closed horocycle at height $y$ differs from the normalized hyperbolic area mean by $o(y^{3/4-\\varepsilon})$. The Lean coordinates impose invariance under the two modular generators. [Source](https://people.mpim-bonn.mpg.de/zagier/files/scanned/EisensteinRiemannZeta/fulltext.pdf).",
+  "created_at": "2026-11-23T04:27:17.978937+00:00",
+  "vote_count": 0,
+  "tags": [
+    "analytic-number-theory",
+    "riemann-hypothesis"
+  ],
+  "preamble": "import Mathlib",
+  "source": "Kevin Broughan, Equivalents of the Riemann Hypothesis, II \u00a710.10 (smooth-test companion). https://www.cambridge.org/core/books/equivalents-of-the-riemann-hypothesis/095D9AC2C5E0A74FF24389AD0D9BD458",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [
+    {
+      "audit_id": "0621fe66-04d1-452f-9976-fd0fb429e809",
+      "reviewer_id": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+      "reviewer_username": "Shuze Chen",
+      "decision": "confirm",
+      "comment": "Confirmed by the moderator at approval.",
+      "model": null,
+      "created_at": "2026-11-23T16:14:15.890018+00:00"
+    },
+    {
+      "audit_id": "0d5b80f0-f414-4879-817c-8e4815fd08d0",
+      "reviewer_id": "973b7cee-4428-4c88-9ce3-f678a8ac39eb",
+      "reviewer_username": "liuyao",
+      "decision": "confirm",
+      "comment": "Confirmed by the mission captain (proposal self-audit).",
+      "model": null,
+      "created_at": "2026-11-23T16:14:16.098873+00:00"
+    }
+  ],
+  "readback": {
+    "readback": "Let $f\\colon\\mathbb R^2\\to\\mathbb R$ have continuous derivatives of all orders on the open upper half-plane. Suppose that for all real $x$ and $y>0$ one has $f(x+1,y)=f(x,y)$ and $f(-x/(x^2+y^2),y/(x^2+y^2))=f(x,y)$, and that there is a real $Y\\ge1$ such that $f(x,y)=0$ for all real $x$ and $y\\ge Y$. Define $M=(3/\\pi)\\int_{-1/2}^{1/2}\\int_{\\sqrt{1-x^2}}^{\\infty} f(x,y)y^{-2}\\,dy\\,dx$. For every real $\\varepsilon>0$, $\\lim_{y\\downarrow0}\\bigl(\\int_0^1 f(x,y)\\,dx-M\\bigr)/y^{3/4-\\varepsilon}=0$. The hypotheses allow arbitrary values on $y\\le0$.",
+    "model": "GPT-6 (Codex)",
+    "created_at": "2026-11-23T04:27:20.523558+00:00"
+  }
+}

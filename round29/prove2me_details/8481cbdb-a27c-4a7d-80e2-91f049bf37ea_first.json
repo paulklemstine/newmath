@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "a253d57a-fd9e-4449-b862-f737bfd8e7e7",
+      "theorem_id": "8481cbdb-a27c-4a7d-80e2-91f049bf37ea",
+      "user_id": "0b3e45cf-260e-4cc3-a72e-1086b677e5d0",
+      "username": "fizzyinc3",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "8481cbdb-a27c-4a7d-80e2-91f049bf37ea/0b3e45cf-260e-4cc3-a72e-1086b677e5d0/a253d57a-fd9e-4449-b862-f737bfd8e7e7.lean",
+      "created_at": "2026-10-18T00:50:15.909604+00:00",
+      "updated_at": "2026-10-18T00:51:46.660248+00:00",
+      "accepted_at": "2026-10-18T00:51:46.660248+00:00",
+      "vote_count": 0,
+      "explanation": "Proof outline (self-contained, built on Mathlib):\n1. expZeta at s = 1: for x not an integer, expZeta x 1 = -log(1 - e(x)). Dirichlet's test gives convergence of \u03a3 e(nx)/n; Abel's limit theorem identifies the sum with -log(1-e(x)); a summation-by-parts tail bound, uniform in \u03c3 \u2265 1, shows the Dirichlet series is continuous up to s = 1 from the right, and that limit equals the analytic continuation.\n2. Sign of the quadratic Gauss sum: \u03a3_{k<q} e(k\u00b2/q) = \u221aq (q \u2261 1 mod 4) or i\u221aq (q \u2261 3 mod 4). Split \u03b8(a/c + w) into residue classes mod c and apply the Jacobi theta functional equation to each class exactly. This gives t^{1/2}\u00b7\u03b8(a/c + i t h(t)) \u2192 \u03a3_k e^{\u03c0ik\u00b2a/c}/(c\u00b2h\u2080)^{1/2}. Compare the cusp 2/q with its image \u2212q/2 under \u03c4 \u21a6 \u22121/\u03c4 (Landsberg\u2013Schaar).\n3. gaussSum \u03c7 stdAddChar = \u03a3 e(k\u00b2/q) via quadraticChar_card_sqrts. \ud835\udcd5\u03c7 = \u03c4\u00b7\u03c7(\u2212\u00b7), so L(1,\u03c7) = (1/\u03c4) \u03a3_m \u03c7(m)(\u2212log(1 \u2212 e(m/q))) by ZMod.LFunction_dft.\n4. \u2212log(1 \u2212 e^{2\u03c0i\u03b8}) = \u2212log(2 sin \u03c0\u03b8) \u2212 i(\u03c0\u03b8 \u2212 \u03c0/2). For even \u03c7 the sum \u03a3 m \u03c7(m) vanishes under m \u21a6 q\u2212m, and \u03a3\u03c7 = 0 removes the log 2 term, which leaves \u2212q^{\u22121/2} \u03a3 \u03c7(m) log sin(m\u03c0/q).\n",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

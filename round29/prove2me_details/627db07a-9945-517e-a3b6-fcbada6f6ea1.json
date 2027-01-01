@@ -1,0 +1,21 @@
+{
+  "theorem_id": "627db07a-9945-517e-a3b6-fcbada6f6ea1",
+  "theorem_name": "regularized_double_shuffle_implies_pentagon",
+  "theorem_title": "Does the infinitesimal regularized double shuffle imply the pentagon?",
+  "status": "Open",
+  "formal_statement": "theorem regularized_double_shuffle_implies_pentagon\n    (n : \u2115) (hn : 1 \u2264 n) :\n    let W := List Bool \u2192\u2080 \u211a\n    let ev := fun (A : Type) [Ring A] [Algebra \u211a A] (p : W) (x y : A) =>\n      p.sum (fun w c => c \u2022 (w.map (fun b => if b then y else x)).prod)\n    let lie := fun p : W => (\u2200 w \u2208 p.support, w.length = n) \u2227\n      \u2200 (A : Type) [Ring A] [Algebra \u211a A] (x y u v : A),\n        Commute x u \u2192 Commute x v \u2192 Commute y u \u2192 Commute y v \u2192\n        ev A p (x+u) (y+v) = ev A p x y + ev A p u v\n    let pent := fun p : W => \u2200 (A : Type) [Ring A] [Algebra \u211a A] (t : Fin 4 \u2192 Fin 4 \u2192 A),\n      (\u2200 i j, t i j = t j i) \u2192\n      (\u2200 i j k, i \u2260 j \u2192 j \u2260 k \u2192 i \u2260 k \u2192 Commute (t i j) (t i k + t j k)) \u2192\n      (\u2200 i j k l, i \u2260 j \u2192 k \u2260 l \u2192 i \u2260 k \u2192 i \u2260 l \u2192 j \u2260 k \u2192 j \u2260 l \u2192 Commute (t i j) (t k l)) \u2192\n      ev A p (t 0 1) (t 1 2 + t 1 3) + ev A p (t 0 2 + t 1 2) (t 2 3) =\n        ev A p (t 1 2) (t 2 3) + ev A p (t 0 1 + t 0 2) (t 1 3 + t 2 3) + ev A p (t 0 1) (t 1 2)\n    \u2200 p : W, lie p \u2192 p [false] = 0 \u2192 p [true] = 0 \u2192 p [false,true] = 0 \u2192\n      (\u2200 (A : Type) [Ring A] [Algebra \u211a A] (u v : \u2115 \u2192 A),\n        u 0 = 1 \u2192 v 0 = 1 \u2192 (\u2200 i j, Commute (u i) (v j)) \u2192\n        let star := fun Y : \u2115 \u2192 A =>\n          p.sum (fun w c =>\n            let r := w.foldl (fun (q : \u2115 \u00d7 A) b =>\n              if b then (0, -(q.2 * Y (q.1+1))) else (q.1+1,q.2)) (0,1)\n            c \u2022 (if r.1 = 0 then r.2 else 0)) +\n          ((-1:\u211a)^n / n * p (List.replicate (n-1) false ++ [true])) \u2022 (Y 1)^n\n        star (fun k => \u2211 i \u2208 Finset.range (k+1), u i * v (k-i)) = star u + star v) \u2192\n      pent p := by sorry",
+  "natural_language_statement": "In the completed free Lie algebra on two generators over $\\mathbb Q$, does every normalized solution of the infinitesimal regularized double shuffle equations satisfy the infinitesimal pentagon? Equivalently, is $\\mathfrak{grt}_1=\\mathfrak{dmr}_0$? The formalization works degree by degree, uses commuting copies to test primitivity, and follows the signed projection and correction term of equations (1.4)\u2013(1.5) in the first reference.",
+  "created_at": "2026-12-26T10:50:11.349728+00:00",
+  "vote_count": 0,
+  "tags": [
+    "algebra"
+  ],
+  "preamble": "import Mathlib",
+  "source": "[Double shuffle relation for associators (arXiv 2008)](https://arxiv.org/abs/0808.0319) | [AGZT-Lectures on formal multiple zeta values (arXiv 2024)](https://arxiv.org/abs/2406.13630) | [Double shuffle relations and double antipodes (arXiv 2026)](https://arxiv.org/abs/2607.28163)",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [],
+  "readback": null
+}

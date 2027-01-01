@@ -1,0 +1,73 @@
+
+==============================================================================
+0. Exact harmonic-polynomial identities
+==============================================================================
+seed (2, 1): Im((m+in)^4)=24.000000, 4*Delta=24; Im((m-nw)^6)=-311.769145, -(3sqrt3/2)R=-311.769145
+seed (3, 1): Im((m+in)^4)=96.000000, 4*Delta=96; Im((m-nw)^6)=-2182.384018, -(3sqrt3/2)R=-2182.384018
+seed (5, 2): Im((m+in)^4)=840.000000, 4*Delta=840; Im((m-nw)^6)=-58924.368473, -(3sqrt3/2)R=-58924.368473
+seed (7, 3): Im((m+in)^4)=3360.000000, 4*Delta=3360; Im((m-nw)^6)=-482306.867876, -(3sqrt3/2)R=-482306.867876
+Exact: Delta = (1/4) Im(z^4) for z=m+in.
+Exact: R = -(2/(3sqrt3)) Im((m-n omega)^6);  Delta*D = -(1/6) Im((m-n omega)^6).
+
+==============================================================================
+1. Theta-series identities for CM newforms
+==============================================================================
+Theta_4(z)=sum Re(z^4)q^N first coefficients: [4, -16, 0, 64, -56, 0, 0, -256, 324, 224, 0, 0, -952, 0, 0]
+Theta_4 / 4 matches normalized 4.5.b.a Euler-coefficient formula below.
+Theta_6(z)=sum Re(z^6)q^N first coefficients: [6, 0, -162, 384, 0, 0, -1716, 0, 4374, 0, 0, -10368, 3036, 0, 0]
+Twisted cubic theta = sum_{pi not| z} chi_pi(z)Re(z^3)q^N:
+  first coeffs: [6, 0, 0, -48, 0, 0, 120, 0, 0, 0, 0, 0, -420, 0, 0]
+  equals 6*eta(3z)^8 for every n<= 100: mismatches = 0
+CM prime coefficient checks for primes p<=200:
+  4.5.b.a a_p=pi^4+pi^4: True;  3.7.b.a a_p=pi^6+pi^6: True; eta8 a_p=3pL-L^3: True
+  quadratic CM trace identities 4p^3-a_p^2=... for p<=150: failures=0
+47.1.b.a: a_p local formula and prime trace Tr(a_p) for p<=30: mismatches=0
+  (round 9 additionally matched full trace sequence n<=2000, 0 mismatches)
+
+==============================================================================
+2. Angle-twist dictionary (tree series) numerical checks
+==============================================================================
+Q(i), k=4, u=4: direct = -0.000467966543910171996240048
+                 formula= -0.000467966543906562438706948  diff= -3.6096e-15
+Q(sqrt-3), k=6, u=4: direct = -0.000175297792967856476661834
+                      formula= -0.000175297792964938306594118  diff= -2.9182e-15
+Twisted Eisenstein k=3, u=2, M=600: direct=0.008048178805572113805877
+   formula (eta8) = 0.008048178776875844963736, diff=2.8696e-11
+Twisted Eisenstein k=3, u=3, M=250: direct=0.001304202690349567407557
+   formula (eta8) = 0.001304202690350084207818, diff=-5.168e-16
+Twisted Eisenstein k=3, u=4, M=150: direct=0.0002021018174605394672472
+   formula (eta8) = 0.0002021018174605368685725, diff=2.5987e-18
+General theorem: sum_seeds chi_pi(m-n) cos(k theta) N^-u =
+  1/2 [ L(u+k/2, f_{k,9}) / L(2u, chi_-3) - 1 ], k == 3 mod 6,
+  where f_{3,9}=eta(3z)^8 (weight 4, level 9, trivial char);
+  for k=9,15: normalized CM newforms of weights 10,16, level 9.
+
+==============================================================================
+3. Joint area-angle zeta: special values and symmetric-square pieces
+==============================================================================
+Z_G(0,4;0) hypotenuse primitive sum: direct= 0.0016523096467182857119  formula= 0.0016523096467268600203  diff= -8.5743e-15
+Gaussian Z(-2,8;0)=sum Delta^2 c^-8: direct= 0.0000939464521470150941554  formula= 0.00009394645214728906710266  diff= -2.7397e-16
+Gaussian Re Z(-2,8;4): direct= -0.00002632048190194321248003  formula= -0.00002632048190188804523853  diff= -5.5167e-17
+Gaussian Im Z(-1,6;4): direct= 0.0003757858085880604066619  formula= 0.0003757858085891562684106  diff= -1.0959e-15
+  symmetric-square form = 0.00009394645214728906710266  diff= -2.7397e-16
+Eisenstein S_R(-2,10;0)=sum R^2 c^-10: direct= 0.00005673463531408691656814  formula= 0.0000567346353143072297128  diff= -2.2031e-16
+Eisenstein Re S_R(-2,10;6): direct= -0.00002096531045797312283323  formula= -0.00002096531045787636636636  diff= -9.6756e-17
+  symmetric-square form = 0.0000567346353143072297128  diff= -2.2031e-16
+Eisenstein twisted Re S_R(-2,10;3;chi): direct= 0.00002392796717853561675642
+  formula (eta8 + weight10 + weight16 level9) = (0.00002392796717853225553956 + 0.0j)  diff= (3.3612e-18 + 0.0j)
+  compact: 1/(27 L(2u,chi_-3)) [L(u+3/2,eta8) - 1/2(L(u+9/2,f10)+L(u+15/2,f16))]
+
+==============================================================================
+4. Asymptotic / non-automorphy checks and structural summary
+==============================================================================
+Interior s>0: Delta^{-s} c^{-t} is a Shintani/cone collection of four linear
+forms; the angular Fourier coefficients of |sin 4theta|^{-s} decay only
+like j^{s-1}, while the lattice angular moments P_{4j}(w)-4 do not tend to 0.
+Hence termwise Fourier-Hecke expansion is NOT absolutely convergent for Re s>0;
+no Euler product/finite Hecke L factorization is expected for interior points.
+Exact automorphic identities occur on the boundary s=0 (single Hecke L/ζ(2u))
+and at non-positive integers (finite Hecke-L combinations = positive moments).
+
+Runtime: 9.21 s
+
+All numerical checks completed.

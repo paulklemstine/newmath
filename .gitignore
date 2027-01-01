@@ -1,0 +1,11 @@
+# Lean build artifacts and dependencies
+.lake/
+**/.lake/
+
+# Python caches
+__pycache__/
+*.pyc
+
+# OS/editor
+.DS_Store
+*.swp

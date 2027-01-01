@@ -1,0 +1,42 @@
+{
+  "theorem_id": "d7420cf6-889b-434c-95d9-1790a66c47fd",
+  "theorem_name": "KissingNumber.kissing_number_twentyfour",
+  "theorem_title": "Kissing number in dimension 24: $\\tau(24)=196560$",
+  "status": "Open",
+  "formal_statement": "namespace KissingNumber\ntheorem kissing_number_twentyfour : kissingNumber 24 = (196560 : \u2115\u221e) := by sorry\nend KissingNumber",
+  "natural_language_statement": "In twenty-four-dimensional Euclidean space the kissing number is $196560$:\n$$\\tau(24)=196560.$$\nThat is, the maximum number of non-overlapping unit balls in $\\mathbb{R}^24$ that can touch a common unit ball is $196560$. This is from the Leech lattice and the linear-programming bound (Levenshtein; Odlyzko\u2013Sloane, 1979).\n\nIt is one of the six dimensions in which the general kissing number problem is solved exactly, and a cornerstone result of discrete geometry.\n\n**Formalization Note.** `kissingNumber` is `\u2115\u221e`-valued; the statement asserts equality with the finite cardinal `196560`.",
+  "created_at": "2026-11-21T21:58:50.892369+00:00",
+  "vote_count": 0,
+  "tags": [
+    "discrete-geometry",
+    "kissing-number",
+    "spherical-codes"
+  ],
+  "preamble": "import Definitions.Def_KissingNumber",
+  "source": "Odlyzko & Sloane, J. Combin. Theory Ser. A 26 (1979), 210\u2013214; Levenshtein, Dokl. Akad. Nauk SSSR 245 (1979), 1299\u20131303; https://en.wikipedia.org/wiki/Kissing_number",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [
+    {
+      "audit_id": "cd65cd24-31ac-4241-929e-f37b90adbe54",
+      "reviewer_id": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+      "reviewer_username": "Shuze Chen",
+      "decision": "confirm",
+      "comment": "Confirmed by the moderator at approval.",
+      "model": null,
+      "created_at": "2026-11-22T14:48:16.891416+00:00"
+    },
+    {
+      "audit_id": "77a4eb95-dc70-4a94-b9e2-d2c532234185",
+      "reviewer_id": "521c591d-86ae-4e6e-893a-d05cc6b251a1",
+      "reviewer_username": "LG",
+      "decision": "confirm",
+      "comment": "Confirmed by the mission captain (proposal self-audit).",
+      "model": null,
+      "created_at": "2026-11-22T14:48:17.467106+00:00"
+    }
+  ],
+  "readback": null
+}

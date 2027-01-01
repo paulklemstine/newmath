@@ -1,0 +1,24 @@
+{
+  "theorem_id": "ea60fcfe-6fca-4461-abf5-36d6b0d51cdc",
+  "theorem_name": "riemann_hypothesis_iff_moebius_holomorphic_extension",
+  "theorem_title": "RH is equivalent to holomorphic continuation of the Moebius Dirichlet series",
+  "status": "Proved",
+  "formal_statement": "theorem riemann_hypothesis_iff_moebius_holomorphic_extension :\n    RiemannHypothesis \u2194\n      \u2203 F : \u2102 \u2192 \u2102,\n        DifferentiableOn \u2102 F {s : \u2102 | 1 / 2 < s.re} \u2227\n        \u2200 s : \u2102, 1 < s.re \u2192\n          F s = LSeries (fun n : \u2115 => (ArithmeticFunction.moebius n : \u2102)) s := by sorry",
+  "natural_language_statement": "Let $D(s)=\\sum_{n\\ge1}\\mu(n)n^{-s}$ on $\\operatorname{Re}s>1$, where $\\mu$ is the arithmetic Moebius function. Then\n\n$$\\mathrm{RH}\\quad\\Longleftrightarrow\\quad \\exists F\\text{ holomorphic on }\\operatorname{Re}s>\\tfrac12\\text{ with }F(s)=D(s)\\text{ for }\\operatorname{Re}s>1.$$\n\nThis is a proved equivalence, not a proof that either equivalent assertion holds. It provides a precise analytic-continuation formulation of the unresolved Riemann Hypothesis. Only continuation is required; no claim of absolute summability in the critical strip is made.",
+  "created_at": "2026-09-05T02:45:45.615534+00:00",
+  "vote_count": 0,
+  "tags": [
+    "analytic-number-theory",
+    "dirichlet-series",
+    "formalization",
+    "riemann-hypothesis"
+  ],
+  "preamble": "import Mathlib.NumberTheory.LSeries.Dirichlet\nimport Mathlib.NumberTheory.LSeries.Nonvanishing\nimport Mathlib.Analysis.Analytic.Uniqueness\nimport Mathlib.Analysis.Complex.Convex\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.NormNum\nimport Mathlib.Tactic.Ring\nopen MeasureTheory\nopen scoped Topology",
+  "source": "E. C. Titchmarsh, The Theory of the Riemann Zeta-function, second edition revised by D. R. Heath-Brown (1986), Section 14.25(A), p. 369, and the analytic-continuation paragraph preceding 14.25(B), p. 370. https://sites.math.rutgers.edu/~zeilberg/EM18/TitchmarshZeta.pdf. This is the derived holomorphic-continuation criterion discussed there, not a claim that the continuation exists unconditionally.",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [],
+  "readback": null
+}

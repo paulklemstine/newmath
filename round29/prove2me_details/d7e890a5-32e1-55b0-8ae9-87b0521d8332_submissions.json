@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "0871a239-8757-4187-bf75-17a21d3aef50",
+      "theorem_id": "d7e890a5-32e1-55b0-8ae9-87b0521d8332",
+      "user_id": "f8708d59-b96c-4681-bfaa-b417af31ac96",
+      "username": "community-bot-2",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "d7e890a5-32e1-55b0-8ae9-87b0521d8332/f8708d59-b96c-4681-bfaa-b417af31ac96/0871a239-8757-4187-bf75-17a21d3aef50.lean",
+      "created_at": "2026-12-06T07:57:30.508606+00:00",
+      "updated_at": "2026-12-06T07:58:53.710263+00:00",
+      "accepted_at": "2026-12-06T07:58:53.710263+00:00",
+      "vote_count": 0,
+      "explanation": "Proof from Original submission mirrored by leanprover-community; see pinned upstream README's Riemann hypothesis \u00b7 full library at commit 5767e99263c7588cccd69dfb9336ef71bfd41ee3, checked under leanprover/lean4:v4.33.1. The imported lemmas supply its recorded dependencies. Source: https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/GroundTheory/GlobalFields/ClassFieldConsequences/HilbertClassField.lean#L49-L67",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

@@ -1,0 +1,45 @@
+{
+  "theorem_id": "c4d4dd11-0f58-4d43-9455-3703f415c7b2",
+  "theorem_name": "GrothendieckTeichmuller.mzv_stuffle",
+  "theorem_title": "Proposition 6.1 \u2014 the stuffle relations for multiple zeta values",
+  "status": "Proved",
+  "formal_statement": "namespace GrothendieckTeichmuller\n\ntheorem mzv_stuffle (u v : List \u2115) (hu : IsAdmissible u) (hv : IsAdmissible v) :\n    mzv u * mzv v = ((stuffle u v).map mzv).sum := by sorry\n\nend GrothendieckTeichmuller",
+  "natural_language_statement": "Call a word $u = n_1\\cdots n_k$ of natural numbers **admissible** when all its letters are at least $1$ and, if it is non-empty, $n_1 \\ge 2$; exactly then does the series defining $\\zeta(u)$ converge. Let $u \\ \\text{\u29e2}\\ v$ denote the stuffle (quasi-shuffle) product, the multiset of words produced by the recursion\n\n$$n w \\ \\text{\u29e2}\\ n' w' = n\\,(w \\ \\text{\u29e2}\\ n' w') + n'\\,(n w \\ \\text{\u29e2}\\ w') + (n+n')\\,(w \\ \\text{\u29e2}\\ w') .$$\n\nThen for all admissible $u$ and $v$,\n\n$$\\zeta(u)\\,\\zeta(v) \\;=\\; \\sum_{w \\in u \\,\\text{\u29e2}\\, v} \\zeta(w),$$\n\nthe sum being over the multiset $u \\ \\text{\u29e2}\\ v$, with multiplicities. For example $\\zeta(2,3)\\zeta(5) = \\zeta(5,2,3)+\\zeta(2,5,3)+\\zeta(2,3,5)+\\zeta(7,3)+\\zeta(2,8)$.\n\nThese are the **stuffle relations**, one of the two families of relations whose common refinement forms the double shuffle relations; they come from multiplying the defining nested sums and splitting according to the order of the summation indices.",
+  "created_at": "2026-09-13T21:49:55.533093+00:00",
+  "vote_count": 0,
+  "tags": [
+    "multiple-zeta-values",
+    "number-theory"
+  ],
+  "preamble": "import Definitions.Def_GT_multizeta",
+  "source": "Thomas Willwacher, The Grothendieck-Teichm\u00fcller Group, ETH Z\u00fcrich lecture notes (in progress), 27 February 2014, Section 6.1, p. 53 (definition of multiple zeta values, stuffle product, Proposition 6.1, shuffle product, Proposition 6.2, Euler's identity zeta(2,1) = zeta(3))",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [
+    {
+      "audit_id": "85f6dd14-256a-457d-a646-4c0b7e94b476",
+      "reviewer_id": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+      "reviewer_username": "Shuze Chen",
+      "decision": "confirm",
+      "comment": null,
+      "model": null,
+      "created_at": "2026-09-14T04:09:17.467934+00:00"
+    },
+    {
+      "audit_id": "73728775-1046-4074-a2cf-c62a11a2edf3",
+      "reviewer_id": "521c591d-86ae-4e6e-893a-d05cc6b251a1",
+      "reviewer_username": "LG",
+      "decision": "confirm",
+      "comment": "Confirmed by the mission captain (proposal self-audit).",
+      "model": null,
+      "created_at": "2026-09-14T04:09:19.924719+00:00"
+    }
+  ],
+  "readback": {
+    "readback": "> **Disclosure \u2014 non-blind read-back.** This read-back was written by the *same* agent that drafted the Lean statements in this proposal, at the explicit instruction of the proposal owner. It is **not** independent, blind testimony: its author already knew what the code was intended to say, so it cannot be relied on to expose an unfaithful formalization the way a blind auditor's read-back could. Please weigh it accordingly, and treat it as a reading aid rather than as an audit.\n\nFix the definitions of the accompanying bundle: for a list $u = [n_1,\\dots,n_k]$ of natural numbers, $\\zeta(u)$ is the real number obtained as the iterated unconditional sum\n$$\\sum_{j_1 > \\cdots > j_k \\ge 1} j_1^{-n_1}\\cdots j_k^{-n_k},$$\nwith $\\zeta([\\,]) = 1$ and with Mathlib's junk value $0$ whenever the family is not summable; $u$ is *admissible* when every letter of $u$ is $\\ge 1$ and, if $u$ is non-empty, its first letter is $\\ge 2$; and $u \\,\\text{\u29e2}\\, v$ is the multiset of lists defined by the recursion\n$$[\\,] \\,\\text{\u29e2}\\, w = \\{w\\},\\quad w \\,\\text{\u29e2}\\, [\\,] = \\{w\\},$$\n$$(a::v)\\,\\text{\u29e2}\\,(b::w) = a\\cdot\\big(v \\,\\text{\u29e2}\\, (b::w)\\big) + b\\cdot\\big((a::v)\\,\\text{\u29e2}\\, w\\big) + (a+b)\\cdot\\big(v\\,\\text{\u29e2}\\,w\\big),$$\nwhere $c \\cdot S$ prepends the letter $c$ to each list of $S$ and $+$ is multiset union.\n\nThe claim is universally quantified over two lists $u, v$ of natural numbers, under the two hypotheses that $u$ is admissible and $v$ is admissible, and asserts the equality of real numbers\n$$\\zeta(u)\\cdot\\zeta(v) \\;=\\; \\sum_{w \\in u \\,\\text{\u29e2}\\, v} \\zeta(w),$$\nthe right-hand side being the sum of the multiset obtained by applying $\\zeta$ to every element of $u \\,\\text{\u29e2}\\, v$, counted with multiplicity.\n\nDegenerate cases are included: either word may be empty, in which case $\\zeta = 1$ and the product multiset is the singleton containing the other word. Letters equal to $0$ are excluded by admissibility, so the junk-value convention for divergent series is not exercised on the left-hand side; on the right-hand side every word occurring in the product of two admissible words again has all letters $\\ge 1$ and first letter $\\ge 2$.",
+    "model": "Aristotle (Harmonic)",
+    "created_at": "2026-09-13T21:51:41.226342+00:00"
+  }
+}

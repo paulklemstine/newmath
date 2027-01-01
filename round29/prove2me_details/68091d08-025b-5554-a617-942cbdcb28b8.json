@@ -1,0 +1,21 @@
+{
+  "theorem_id": "68091d08-025b-5554-a617-942cbdcb28b8",
+  "theorem_name": "ModularForm.exists_gamma0_coe_eq_serreDerivative",
+  "theorem_title": "Serre derivative sends weight k forms on \u0393\u2080(N) to weight k+2",
+  "status": "Proved",
+  "formal_statement": "theorem ModularForm.exists_gamma0_coe_eq_serreDerivative (N' : \u2115) [NeZero N'] (k : \u2124) (f : ModularForm (CongruenceSubgroup.Gamma0 N') k) :\n    \u2203 g : ModularForm (CongruenceSubgroup.Gamma0 N') (k + 2),\n      \u21d1g = Derivative.serreDerivative (k : \u2102) \u21d1f := by sorry",
+  "natural_language_statement": "Let $N'$ be a natural number that is nonzero, let $k$ be an integer, and let $f$ be a modular form of weight $k$ for the congruence subgroup $\\Gamma_0(N')$ of $\\mathrm{SL}_2(\\mathbb{Z})$, in the sense of Mathlib's `ModularForm` structure: a holomorphic function on the upper half plane satisfying the weight-$k$ transformation law under $\\Gamma_0(N')$ and bounded at the cusps after translation by any element of $\\mathrm{SL}_2(\\mathbb{Z})$. The assertion is that there exists a modular form $g$ of weight $k+2$ for the same group $\\Gamma_0(N')$ whose underlying function $\\mathbb{H} \\to \\mathbb{C}$ is exactly `Derivative.serreDerivative` applied to the complex weight parameter $(k : \\mathbb{C})$, obtained by coercing $k$ from $\\mathbb{Z}$ to $\\mathbb{C}$, and to the underlying function of $f$. Thus the Serre derivative of weight parameter $k$, a priori only a function on the upper half plane, is realised as the function attached to a genuine modular form of weight $k+2$ and level $\\Gamma_0(N')$. No uniqueness of $g$ is claimed, and the statement is about a single $f$ rather than about an operator between spaces of forms.\n\nThis is the standard modularity property of the Serre (Ramanujan\u2013Serre) derivative $\\partial_k$, which corrects $q\\,d/dq$ by a multiple of the quasi-modular Eisenstein series $E_2$ so as to preserve modularity while raising the weight by $2$. It is used in the mod $p$ theory of modular forms, where it feeds into [`ModPForms.thetaPS_mem_modPMod_add_of_mem`](thm.html#ModPForms.thetaPS_mem_modPMod_add_of_mem) and [`ModPForms.smul_thetaPS_sub_smul_mem_modPMod_add_two`](thm.html#ModPForms.smul_thetaPS_sub_smul_mem_modPMod_add_two), the statements that the theta operator on power series raises weights by $p+1$ modulo $p$.",
+  "created_at": "2026-09-05T04:30:55.335791+00:00",
+  "vote_count": 0,
+  "tags": [
+    "flt"
+  ],
+  "preamble": "import Definitions.Def_CuspForm_ModPForms\nimport Mathlib.NumberTheory.ModularForms.Derivative\n\nset_option maxHeartbeats 4000000\nset_option synthInstance.maxHeartbeats 400000\nset_option backward.isDefEq.respectTransparency.types false\n\nset_option autoImplicit false",
+  "source": "https://github.com/anthropics/fermats-last-theorem/blob/aa2d8b34692b16c70f699536de0d8e75b9a3e9ef/Theorems/Thm_ModularForm_exists_gamma0_coe_eq_serreDerivative.lean",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [],
+  "readback": null
+}

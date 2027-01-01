@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "b6dc2b28-dd27-46e4-8eb5-4cd1074b1252",
+      "theorem_id": "551fe5e4-dc41-5f74-be55-23008de99336",
+      "user_id": "33e693a5-09f2-4d46-b359-e8790846cbd9",
+      "username": "dbenbenn",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "551fe5e4-dc41-5f74-be55-23008de99336/33e693a5-09f2-4d46-b359-e8790846cbd9/b6dc2b28-dd27-46e4-8eb5-4cd1074b1252.lean",
+      "created_at": "2026-12-16T11:23:25.5573+00:00",
+      "updated_at": "2026-12-16T15:31:05.837615+00:00",
+      "accepted_at": "2026-12-16T15:31:05.837615+00:00",
+      "vote_count": 0,
+      "explanation": "$$\\mathtt{OAI.NumberTheory.Transcendence.MixedTate.ZagierMZV.zagier\\_conjecture}$$\n\nThis file proves the published statement `OAI.NumberTheory.Transcendence.MixedTate.ZagierMZV.zagier_conjecture`, Zagier's dimension conjecture: for every weight $n$, the $\\mathbb Q$-span of the multiple zeta values of weight $n$ has dimension $d_n$, where $d_0=1$, $d_1=0$, $d_2=1$ and $d_n=d_{n-2}+d_{n-3}$. In Lean (namespace `OAI.NumberTheory.Transcendence.MixedTate.ZagierMZV`):\n\n```lean\ntheorem zagier_conjecture :\n    \u2200 n : \u2115, Module.finrank \u211a (mzvSpanOfWeight n) = zagierDim n\n```\n\n**Hypotheses used.** None beyond the statement. The file contains no `sorry` and declares no `axiom`.\n\n**Proof idea.** The proof is OpenAI's (OpenAI, *Algebraic independence of odd zeta values*, OpenAI Math Release, December 9, 2026, result family 382). The file is the top piece of a split of OpenAI's openai/math development into published definition bundles and intermediate statements: it imports the bundles and the intermediate statements its proof reaches, and keeps OpenAI's own proof of the theorem; `theorem solution` is that theorem. OpenAI's proof derives the dimension from the Hoffman basis over $\\mathbb Q$: the Hoffman words of weight $n$ are counted by $d_n$. In this port the file imports the published statement `OAI.NumberTheory.Transcendence.MixedTate.Hoffman.hoffman_basis_rat` and uses it where OpenAI's proof used the first component of its combined `hoffman_basis` theorem (the same fact), so the mission's graph shows that dependency.\n\n**What the port changed.** OpenAI's development was ported to Lean 4.33.1 and our Mathlib. OpenAI's project tactics (`scl`, `diag_bound`, `generic_point` and others) were replaced by the terms they elaborate to in OpenAI's own environment (checked declaration by declaration there); Mathlib drift since OpenAI's Mathlib d13f23b was repaired proof by proof (renamed lemmas, the new `zero` case of tensor-product induction, `MvPolynomial.coeff`, simp no longer unfolding structure-instance homomorphisms); every statement is unchanged. OpenAI's copy of the theorem is renamed so that `solution` is the only declaration matching the published statement, and linters are turned off in each module section (they only emit warnings).\n\n**Source and credit.** The mathematics and the Lean code are OpenAI's: *Algebraic independence of odd zeta values*, OpenAI Math Release, December 9, 2026, in the repository [github.com/openai/math](https://github.com/openai/math) (result family 382; Lean in lean/OAI/NumberTheory at [commit 0a7d702](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1), Apache License 2.0).\n",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

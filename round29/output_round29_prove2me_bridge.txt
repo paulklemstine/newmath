@@ -1,0 +1,198 @@
+$ cd /home/raver1975/newmath/lean/prove2me-bridge
+$ rm -rf .lake/build
+$ lake build
+✔ [8706/8727] Built Definitions.Def_FractionalTorusHeatTrace_Lattice (5.5s)
+✔ [8707/8727] Built Prove2meBridge.FractionalTorusHeatTraceShortest (6.8s)
+✔ [8708/8727] Built Definitions.Def_RationalLargeSieve_pairs (11s)
+✔ [8709/8727] Built Definitions.Def_FractionalCalc_mittagLeffler (12s)
+⚠ [8710/8727] Built Definitions.Def_RPLib_S3_DWSTateQ1 (15s)
+warning: Definitions/Def_RPLib_S3_DWSTateQ1.lean:176:10: This simp argument is unused:
+  im_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [re_add, re_mul, im_mul, re_sub, im_sub, re_intCast, im_intCast, re_neg, im_neg, Int.cast_id]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Definitions/Def_RPLib_S3_DWSTateQ1.lean:178:19: This simp argument is unused:
+  re_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [re_mul, im_mul, re_sub, im_sub, re_intCast, im_intCast, re_neg, im_neg, im_add, Int.cast_id]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [8711/8727] Built Definitions.Def_FractionalTorusHeatTrace_Resurgence (7.0s)
+⚠ [8712/8727] Built Definitions.Def_RPLib_S3_HurwitzA (21s)
+warning: Definitions/Def_RPLib_S3_HurwitzA.lean:142:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Definitions/Def_RPLib_S3_HurwitzA.lean:335:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Definitions/Def_RPLib_S3_HurwitzA.lean:370:53: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Definitions/Def_RPLib_S3_HurwitzA.lean:429:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Definitions/Def_RPLib_S3_HurwitzA.lean:439:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Definitions/Def_RPLib_S3_HurwitzA.lean:455:19: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Definitions/Def_RPLib_S3_HurwitzA.lean:457:19: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Definitions/Def_RPLib_S3_HurwitzA.lean:578:71: This simp argument is unused:
+  Finset.mem_coe
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Set.mem_image, SetLike.mem_coe, mem_stabilizer_iff_act]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [8713/8727] Built Prove2meBridge.RationalLargeSieve (10s)
+✔ [8714/8727] Built Prove2meBridge.BinaryQuadraticFormExistsUnique_reduced_and_finite (13s)
+✔ [8715/8727] Built Definitions.Def_RPLib_S3_DWSTateQ2 (14s)
+✔ [8716/8727] Built Definitions.Def_RPLib_S3_HurwitzB (18s)
+⚠ [8717/8727] Built Prove2meBridge.FractionalTorusHeatTrace (21s)
+warning: Prove2meBridge/FractionalTorusHeatTrace.lean:74:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Prove2meBridge/FractionalTorusHeatTrace.lean:81:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Prove2meBridge/FractionalTorusHeatTrace.lean:219:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Prove2meBridge/FractionalTorusHeatTrace.lean:220:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Prove2meBridge/FractionalTorusHeatTrace.lean:230:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Prove2meBridge/FractionalTorusHeatTrace.lean:297:8: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [8718/8727] Built Definitions.Def_RPLib_S3_DWSTateQ3 (11s)
+warning: Definitions/Def_RPLib_S3_DWSTateQ3.lean:41:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [8719/8727] Built Prove2meBridge.BinaryQuadraticFormCard_automorphs (30s)
+⚠ [8720/8727] Built Definitions.Def_RPLib_S3_DWSTateQ4 (9.0s)
+warning: Definitions/Def_RPLib_S3_DWSTateQ4.lean:116:57: This simp argument is unused:
+  Int.cast_id
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [im_sub, im_intCast_mul, im_intCast, hm, hz0im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Definitions/Def_RPLib_S3_DWSTateQ4.lean:144:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Definitions/Def_RPLib_S3_DWSTateQ4.lean:263:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [8721/8727] Built Definitions.Def_RPLib_S3_DWSTateQ5 (17s)
+warning: Definitions/Def_RPLib_S3_DWSTateQ5.lean:201:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [8722/8727] Built Definitions.Def_RPLib_S3_DWSTateQ6 (18s)
+✔ [8723/8727] Built Prove2meBridge.BinaryQuadraticForm (10s)
+⚠ [8724/8727] Built Prove2meBridge.NewmathLinks (9.8s)
+warning: Prove2meBridge/NewmathLinks.lean:83:2: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+✔ [8725/8727] Built Prove2meBridge.Basic (8.7s)
+✔ [8726/8727] Built Prove2meBridge (7.7s)
+Build completed successfully (8727 jobs).
+LAKE_BUILD_EXIT=0
+$ lake env lean scripts/check_axioms.lean
+'BinaryQuadraticForm.formClasses_equiv_idealClasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryQuadraticForm.card_automorphs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryQuadraticForm.existsUnique_reduced_and_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FractionalTorusHeatTrace.shortestNonzeroLength_pos_and_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FractionalTorusHeatTrace.epsteinZeta_summable_and_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RationalLargeSieve.primitive_detector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NewmathBridge.gaussDedekind_D_neg20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NewmathBridge.gaussDedekind_D_neg23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NewmathBridge.reducedForms_D_neg20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NewmathBridge.reducedForms_D_neg23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NewmathBridge.mobius_coprime_detector_2_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NewmathBridge.mobius_coprime_detector_2_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NewmathBridge.epsteinZeta_stdLattice2_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHECK_AXIOMS_EXIT=0
+$ grep -rnE "\\b(sorry|admit)\\b" Definitions Prove2meBridge Prove2meBridge.lean scripts
+SORRY_GREP_EXIT=1
+$ git -C /home/raver1975/prove2me_workspace/.lake/packages/mathlib rev-parse HEAD
+0df444a360eaa60ab8c11dca51a86af692955474

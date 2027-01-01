@@ -1,0 +1,288 @@
+
+==============================================================================
+0. HURWITZ ORDER DEFINITION AND CONVENTIONS
+==============================================================================
+H = { (A+Bi+Cj+Dk)/2 : A,B,C,D in Z, A==B==C==D (mod 2) } = D4*.
+Rank 4; norm N(q)=q qbar=(A^2+B^2+C^2+D^2)/4 in Z_{>=0}; 24 units.
+Two cosets over the Lipschitz order L=Z[1,i,j,k] (all A even);
+D4 = {integer coords with even coordinate sum} is an index-4 sublattice of H;
+H_even (even norm) is exactly D4, and H/D4 = (Z/2)^2.
+
+==============================================================================
+1. HURWITZ THETA, EXACT ZETA, PRIMITIVE COUNT, COSET / BOUNDARY FORMULA
+==============================================================================
+Enumerated all Hurwitz quaternions of norm <= 30.
+Units of norm 1: 24 (expected 24).
+First r_H(n) versus 24*sigma_1^{odd}(n):
+  n= 1: r_H(n)=  24, 24*sigma_odd(n)=  24, 24*sum_{d|n,d odd}d
+  n= 2: r_H(n)=  24, 24*sigma_odd(n)=  24, 24*sum_{d|n,d odd}d
+  n= 3: r_H(n)=  96, 24*sigma_odd(n)=  96, 24*sum_{d|n,d odd}d
+  n= 4: r_H(n)=  24, 24*sigma_odd(n)=  24, 24*sum_{d|n,d odd}d
+  n= 5: r_H(n)= 144, 24*sigma_odd(n)= 144, 24*sum_{d|n,d odd}d
+  n= 6: r_H(n)=  96, 24*sigma_odd(n)=  96, 24*sum_{d|n,d odd}d
+  n= 7: r_H(n)= 192, 24*sigma_odd(n)= 192, 24*sum_{d|n,d odd}d
+  n= 8: r_H(n)=  24, 24*sigma_odd(n)=  24, 24*sum_{d|n,d odd}d
+  n= 9: r_H(n)= 312, 24*sigma_odd(n)= 312, 24*sum_{d|n,d odd}d
+  n=10: r_H(n)= 144, 24*sigma_odd(n)= 144, 24*sum_{d|n,d odd}d
+  n=11: r_H(n)= 288, 24*sigma_odd(n)= 288, 24*sum_{d|n,d odd}d
+  n=12: r_H(n)=  96, 24*sigma_odd(n)=  96, 24*sum_{d|n,d odd}d
+  n=13: r_H(n)= 336, 24*sigma_odd(n)= 336, 24*sum_{d|n,d odd}d
+  n=14: r_H(n)= 192, 24*sigma_odd(n)= 192, 24*sum_{d|n,d odd}d
+  n=15: r_H(n)= 576, 24*sigma_odd(n)= 576, 24*sum_{d|n,d odd}d
+  n=16: r_H(n)=  24, 24*sigma_odd(n)=  24, 24*sum_{d|n,d odd}d
+  theta coefficient identity r_H(n)=24*sigma_1^odd(n) for n<=30: True
+  Exact theta: theta_H(q) = 1 + 24 sum_{n>=1} sigma_1^odd(n) q^n
+               = 2 E_2(2z) - E_2(z) in M_2(Gamma_0(2)) (weight 2 Eisenstein).
+  It is isospectral to the round-15 D4 theta: theta_H = theta_D4 (same q-series);
+  H = D4* is the dual lattice, not E8; E8 is a different rank-8 lattice.
+
+Primitive Hurwitz counts r_H^prim(n) (not divisible by integer k>=2 in H):
+  n= 1: direct=  24, formula=  24
+  n= 2: direct=  24, formula=  24
+  n= 3: direct=  96, formula=  96
+  n= 4: direct=   0, formula=   0
+  n= 5: direct= 144, formula= 144
+  n= 6: direct=  96, formula=  96
+  n= 7: direct= 192, formula= 192
+  n= 8: direct=   0, formula=   0
+  n= 9: direct= 288, formula= 288
+  n=10: direct= 144, formula= 144
+  n=11: direct= 288, formula= 288
+  n=12: direct=   0, formula=   0
+  primitive formula for n<=30: True
+  Formula: r_H^prim(2^a m)=0 for a>=2, and for a<=1 (m odd)
+           r_H^prim(2^a m)=24 * m * prod_{p|m}(1+1/p) = 24 prod_{p^k||m} p^{k-1}(p+1).
+  Hence r_H^prim(2m)=r_H^prim(m) for odd m and
+     Z_H^prim(s)=(1+2^{-s}) Z_{H,odd}^prim(s),  Z_{H,even}^prim(s)=2^{-s}Z_{H,odd}^prim(s).
+
+Coset decomposition of H/D4 (additive):
+  n= 1: coset counts {1: 8, 2: 8, 3: 8}
+  n= 2: coset counts {0: 24}
+  n= 3: coset counts {1: 32, 2: 32, 3: 32}
+  n= 4: coset counts {0: 24}
+  n= 5: coset counts {1: 48, 2: 48, 3: 48}
+  n= 6: coset counts {0: 96}
+  n= 7: coset counts {1: 64, 2: 64, 3: 64}
+  n= 8: coset counts {0: 24}
+  n= 9: coset counts {1: 104, 2: 104, 3: 104}
+  n=10: coset counts {0: 144}
+  coset theta identity for n<=30: True
+  Each of the 3 nonzero cosets has theta 8 sum_{n odd} sigma_1(n) q^n;
+  coset 0 (=D4) has theta theta_D4(q^2). Thus
+    theta_H(q) = theta_D4(q^2) + 24 sum_{n odd} sigma_1(n) q^n = theta_D4(q).
+  Primitive odd elements split equally 8*n*prod(1+1/p) into the 3 nonzero cosets.
+
+Exact Dirichlet series:
+  Z_H(s) = sum_{q in H\0} N(q)^{-s} = 24(1-2^{1-s}) zeta(s) zeta(s-1).
+  Z_H^prim(s) = Z_H(s)/zeta(2s)
+              = 24(1-2^{1-s}) zeta(s) zeta(s-1) / zeta(2s).
+  Even/odd norm: Z_{H,even}=2^{-s}Z_H, Z_{H,odd}=(1-2^{-s})Z_H.
+  Primitive boundary shells: 24 units (norm 1) + 24 norm-2 D4 roots:
+     Z_H^prim(s) = 24(1+2^{-s}) + interior,  interior starts at odd norm 3.
+     (Gaussian analog in the revised paper: 4 + 4*2^{-s} + tree interior.)
+  Residues: Res_{s=2} Z_H = 2*pi^2;
+            Res_{s=2} Z_H^prim = 2*pi^2/zeta(4) = 180/pi^2;
+            summatory primitive constant = (180/pi^2)/2 = 90/pi^2.
+  Special values: Z_H(3)=3*pi^2*zeta(3); Z_H(4)=(7/30)*pi^4*zeta(3).
+
+Partial-sum checks to n<=30000:
+  Z_H(4): partial=27.321296394216, exact=27.321296405182, diff=1.097e-8
+  Z_H^prim(4): partial=27.210350105358, exact=27.210350115491, diff=1.013e-8 (tail ~ N^-1)
+
+Comparison with round-24 Pythagorean quadruple zeta:
+  F_quad(s) = sum r_3(d^2) d^{-s} = 6 zeta(s-1) zeta(s)(1-2^{1-s})/beta(s).
+  Z_quad(s) = sum_{d odd} P(d)d^{-s} = 6 zeta(s-1)(1-2^{1-s})/beta(s).
+  Exact ratio: Z_quad(s) = Z_H^prim(s) * zeta(2s)/(4*zeta(s)*beta(s)).
+  They are genuinely different Euler products: H has zeta(s)zeta(s-1)/zeta(2s)
+  (weight-2 Eisenstein D4/Hurwitz theta), quadruple has zeta(s-1)/beta(s)
+  (odd Dirichlet character chi_{-4} in denominator).
+  No new L-function or new primitive-count law arises beyond round-15 D4:
+  r_D4^prim(n)=r_H^prim(n) identically; coset split is the only refinement.
+
+==============================================================================
+2. theta_3^3 MODULAR FORM, SHIMURA LIFT, AND SQUARE-INDEX SERIES
+==============================================================================
+theta_3(q)^3 = sum_{n>=0} r_3(n) q^n; first coefficients:
+   [1, 6, 12, 8, 6, 24, 24, 0, 12, 30, 24, 24, 8, 24, 48, 0, 6, 48, 36, 24, 24]
+
+Dimension audit (PARI mfdim):
+  M_{3/2}(Gamma_0(4)): dim M=1, dim S=0, dim E=1.
+  PARI basis coefficient vector in M_{3/2}(Gamma_0(4)):
+     [[1, 6, 12, 8, 6, 24, 24, 0, 12, 30, 24, 24, 8, 24, 48, 0, 6]~]
+  Matches r_3(n) to n=16, so theta_3^3 is the unique normalized
+  weight-3/2 level-4 form; it is purely Eisenstein (S_{3/2}=0).
+
+Shimura t=1 convolution identity:
+  A_1(n)=sum_{d|n} chi_{-4}(d) r_3(n^2/d^2).
+  n= 1: A_1(n)=   6, 6*sigma_1^odd(n)=   6
+  n= 2: A_1(n)=   6, 6*sigma_1^odd(n)=   6
+  n= 3: A_1(n)=  24, 6*sigma_1^odd(n)=  24
+  n= 4: A_1(n)=   6, 6*sigma_1^odd(n)=   6
+  n= 5: A_1(n)=  36, 6*sigma_1^odd(n)=  36
+  n= 6: A_1(n)=  24, 6*sigma_1^odd(n)=  24
+  n= 7: A_1(n)=  48, 6*sigma_1^odd(n)=  48
+  n= 8: A_1(n)=   6, 6*sigma_1^odd(n)=   6
+  n= 9: A_1(n)=  78, 6*sigma_1^odd(n)=  78
+  n=10: A_1(n)=  36, 6*sigma_1^odd(n)=  36
+  n=11: A_1(n)=  72, 6*sigma_1^odd(n)=  72
+  n=12: A_1(n)=  24, 6*sigma_1^odd(n)=  24
+  n=13: A_1(n)=  84, 6*sigma_1^odd(n)=  84
+  n=14: A_1(n)=  48, 6*sigma_1^odd(n)=  48
+  n=15: A_1(n)= 144, 6*sigma_1^odd(n)= 144
+  n=16: A_1(n)=   6, 6*sigma_1^odd(n)=   6
+  identity A_1(n)=6*sigma_1^odd(n) for n<=31: True
+  Equivalently: sum_{d|n} chi_{-4}(d) r_3(n^2/d^2) = 6 sigma_1^odd(n).
+  The Shimura lift is therefore the weight-2 Eisenstein series
+    S_1(theta_3^3)(z) = sum_{n>=1} A_1(n) q^n = (1/4) theta_H(z)
+                      = (1/4)(2 E_2(2z)-E_2(z)),  coefficient at q^0 = 1/4.
+  Its Dirichlet series is (1/4) Z_H(s) = 6(1-2^{1-s})zeta(s)zeta(s-1),
+  a weight-2 Eisenstein L-series, NOT a cusp form or elliptic curve L-function.
+  PARI mfshimura check for squarefree D (all lifts are scalar multiples of theta_H):
+    D= 1: constant term=  1/4, q-coeff=   6, proportional to theta_H: True
+    D= 2: constant term= -1/2, q-coeff= -12, proportional to theta_H: True
+    D= 3: constant term=  1/3, q-coeff=   8, proportional to theta_H: True
+    D= 5: constant term=    1, q-coeff=  24, proportional to theta_H: True
+    D= 6: constant term=   -1, q-coeff= -24, proportional to theta_H: True
+    D= 7: constant term=    0, q-coeff=   0, proportional to theta_H: True
+    D=10: constant term=   -1, q-coeff= -24, proportional to theta_H: True
+    D=11: constant term=    1, q-coeff=  24, proportional to theta_H: True
+    D=13: constant term=    1, q-coeff=  24, proportional to theta_H: True
+    D=17: constant term=    2, q-coeff=  48, proportional to theta_H: True
+    D=19: constant term=    1, q-coeff=  24, proportional to theta_H: True
+    D=23: constant term=    0, q-coeff=   0, proportional to theta_H: True
+    D=29: constant term=    3, q-coeff=  72, proportional to theta_H: True
+    D=31: constant term=    0, q-coeff=   0, proportional to theta_H: True
+
+Square-index series F(s)=sum_{d>=1} r_3(d^2) d^{-s}:
+  r_3(d^2)=6 f(d), F(s)=6 zeta(s-1) zeta(s)(1-2^{1-s})/beta(s).
+  Local Euler coefficients of F(s)/6 at good primes p:
+    p=1 mod 4: coefficient of p^{-s} is p;  p=3 mod 4: coefficient is p+2.
+    p= 3: a_p= 5, Ramanujan/Deligne bound 2sqrt(p)= 3.464, violates: True
+    p= 5: a_p= 5, Ramanujan/Deligne bound 2sqrt(p)= 4.472, violates: True
+    p= 7: a_p= 9, Ramanujan/Deligne bound 2sqrt(p)= 5.292, violates: True
+    p=13: a_p=13, Ramanujan/Deligne bound 2sqrt(p)= 7.211, violates: True
+    p=17: a_p=17, Ramanujan/Deligne bound 2sqrt(p)= 8.246, violates: True
+  Therefore F(s) (and F/6) is NOT the L-series of a normalized weight-2
+  cusp form (which would require |a_p|<=2sqrt(p) and Euler factor
+  1-a_p p^{-s}+p^{1-2s}). It also has a pole at s=2 and poles at zeros of beta(s).
+
+==============================================================================
+3. HURWITZ CLASS NUMBERS, WALDSPURGER, AND CONCRETE BSD TEST
+==============================================================================
+Known small Hurwitz class numbers H(N):
+  H(  3) = 1/3
+  H(  4) = 1/2
+  H(  7) = 1
+  H(  8) = 1
+  H( 11) = 1
+  H( 12) = 4/3
+  H( 15) = 2
+  H( 16) = 3/2
+  H( 20) = 2
+  H( 36) = 5/2
+  H(100) = 5/2
+  H(196) = 9/2
+  H(324) = 17/2
+
+Classical three-square / class-number formulas r_3(n)=12H(4n) (n=1,2 mod4),
+  r_3(n)=24H(n) (n=3 mod8), r_3(n)=0 (n=7 mod8), r_3(4n)=r_3(n): verified n<=80: True
+Hurwitz class number on squared conductors: H(4d^2)=f(d)/2 for odd d<=59: True
+  samples d, H(4d^2)=f(d)/2, r_3(d^2)=6f(d):
+    d= 1: H(4d^2)=1/2, r_3(d^2)=6
+    d= 3: H(4d^2)=5/2, r_3(d^2)=30
+    d= 5: H(4d^2)=5/2, r_3(d^2)=30
+    d= 7: H(4d^2)=9/2, r_3(d^2)=54
+    d= 9: H(4d^2)=17/2, r_3(d^2)=102
+    d=11: H(4d^2)=13/2, r_3(d^2)=78
+    d=15: H(4d^2)=25/2, r_3(d^2)=150
+    d=21: H(4d^2)=45/2, r_3(d^2)=270
+    d=25: H(4d^2)=25/2, r_3(d^2)=150
+    d=27: H(4d^2)=53/2, r_3(d^2)=318
+    d=45: H(4d^2)=85/2, r_3(d^2)=510
+  Consequence: F(s) = 12/(1-2^{-s}) * sum_{m odd>=1} H(4m^2) m^{-s}.
+  For even d, r_3(d^2)=r_3(m^2) with m=odd part of d; H(4d^2) is not f(d)/2
+  (e.g. H(16)=3/2 vs f(2)/2=1/2), so the odd restriction is essential.
+
+Concrete elliptic-curve / BSD test:
+  E: y^2=x^3-x, conductor 32:
+    L(E,1) = 0.65551438857303
+    Gamma(1/4)^2/(8 sqrt(2 pi)) = 0.6555143885730299526162098975 (diff 4.738e-17)
+    This CM period matches BSD period, not any value/residue of Z_H or Z_quad.
+
+  Quadratic twists E^D: y^2=x^3-D^2 x vs r_3(D^2)=6f(D):
+    D   L(E^D,1)                r_3(D^2)   ratio L/r_3^2
+     1  0.65551438857303           6     0.018208733
+     2  0.92703733865069           6     0.025751037
+     3  1.5138456348012           30     0.0016820507
+     5  0.0                       30     0.0
+     6  0.0                       30     0.0
+     7  0.0                       54     0.0
+    10  1.6583348055227           30     0.0018425942
+    11  0.7905800987549           78     0.00012994413
+    13  0.0                       78     0.0
+    17  2.5437694712459          102     0.00024449918
+    19  0.60154125806878         126     3.7889976e-5
+  Twists with L(E^D,1)=0 (root number -1): [5, 6, 7, 13].
+  For a genuine Waldspurger pair a cusp coefficient c(D) would vanish exactly
+  when L(E^D,1)=0 and satisfy c(D)^2 proportional to sqrt(D)L(E^D,1).
+  Here r_3(D^2)>0 for every D, and the displayed ratios are wildly nonconstant;
+  in addition E has conductor 32, whereas weight-3/2 cusp forms matching level
+  32 live at level 4*32=128, not level 4. No fit exists.
+
+Waldspurger/BSD verdict (corrected Track 1):
+  theta_3^3 in M_{3/2}(Gamma_0(4)) is pure Eisenstein, dim S_{3/2}(Gamma_0(4))=0.
+  Its Shimura lift is (1/4)theta_H, weight-2 Eisenstein. Central L-values of
+  weight-2 cusp forms (BSD) require a half-integral-weight CUSP form at level 4N
+  (N = conductor); no such component exists in theta_3^3. The square-index series
+  collapses to nonfundamental class numbers H(4d^2) and Dirichlet beta; there is
+  no elliptic-curve L-value or BSD rank information in this identity.
+
+==============================================================================
+4. HURWITZ UNITS, ORBITS, AND ROUND-24 SL_2(Z[i]) GRAPH / TREE TEST
+==============================================================================
+Unit group of H: 24 units (binary tetrahedral group 2T).
+  element orders: {1: 1, 2: 1, 3: 8, 4: 6, 6: 8}
+
+Primitive Hurwitz quaternions of norm <= 18: 3120
+  right-unit orbits: all size 24 (free action), number of orbits = 130.
+  intersection sizes with Lipschitz L (all doubled coords even): {8: 99, 24: 31}
+  Orbits per norm vs r_H^prim(n)/24:
+    n= 1: orbits=  1, r_H^prim(n)/24=  1
+    n= 2: orbits=  1, r_H^prim(n)/24=  1
+    n= 3: orbits=  4, r_H^prim(n)/24=  4
+    n= 4: orbits=  0, r_H^prim(n)/24=  0
+    n= 5: orbits=  6, r_H^prim(n)/24=  6
+    n= 6: orbits=  4, r_H^prim(n)/24=  4
+    n= 7: orbits=  8, r_H^prim(n)/24=  8
+    n= 8: orbits=  0, r_H^prim(n)/24=  0
+    n= 9: orbits= 12, r_H^prim(n)/24= 12
+    n=10: orbits=  6, r_H^prim(n)/24=  6
+    n=11: orbits= 12, r_H^prim(n)/24= 12
+    n=12: orbits=  0, r_H^prim(n)/24=  0
+  Interpretation: right multiplication by the 24 units is a free finite-group
+  action; each norm shell is a disjoint union of 24-element group orbits.
+  The subgroup of units preserving L as a set is the 8 Lipschitz units;
+  among the 130 orbits, 99 meet L in 8 elements and 31 lie wholly in L
+  (e.g. norm-2 elements divisible by 1+i). Thus the full 24-unit group does
+  not act on the Z^4 parameter lattice of Pythagorean quadruples; no
+  unit-generated cross-norm tree exists.
+
+Round-24 Lorentz graph on all primitive quadruples with d <= 15:
+  vertices=414, unique undirected generator edges=9227, self-loop incidences=592.
+  connected components=1, cycle rank E-V+components=8814.
+  max distinct-neighbour degree=55.
+  Explicit nontrivial cycles already come from signed permutations, e.g.
+    (1,0,0,1) -> (0,1,0,1) -> (0,0,1,1) -> (1,0,0,1).
+  Shear-only subgraph (16 Gaussian shears, no signed permutations):
+    edges=1178, components=3, cycle rank=767.
+  Both the shear-only and full actions have multiple cycles; the full action
+  is one component with thousands of independent cycles.
+  NO free Berggren-type tree: the action of the arithmetic lattice SL_2(Z[i])
+  (real rank one, not higher rank) has stabilizers/relations and cycles; a
+  spanning tree exists only after arbitrary choice of edge deletions.
+  Congruence/unit structure: 24 Hurwitz units act freely by orbits of size 24;
+  this is only a finite symmetry, not a norm-changing tree.
+
+PARI modular form / Shimura checks completed successfully.
+
+DONE.

@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "db2125cf-12e4-4968-8854-fce693bdda13",
+      "theorem_id": "f609780b-91c2-4dee-9c55-760e459f14d6",
+      "user_id": "f6012ed0-886b-4154-ab47-b744a9451296",
+      "username": "ryanshin",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "f609780b-91c2-4dee-9c55-760e459f14d6/f6012ed0-886b-4154-ab47-b744a9451296/db2125cf-12e4-4968-8854-fce693bdda13.lean",
+      "created_at": "2026-09-04T22:28:12.84169+00:00",
+      "updated_at": "2026-09-04T22:32:22.476635+00:00",
+      "accepted_at": "2026-09-04T22:28:12.84169+00:00",
+      "vote_count": 0,
+      "explanation": "**Statement.** Let $k \\in \\mathbb{Z}$ with $k < 12$ and let $f$ be a cusp form of weight $k$ for the full modular group $\\mathrm{SL}_2(\\mathbb{Z})$. Then $f = 0$:\n\n$$S_k(\\mathrm{SL}_2(\\mathbb{Z})) = 0 \\qquad \\text{for all } k < 12.$$\n\n**Idea.** Division by the discriminant form $\\Delta \\in S_{12}(\\mathrm{SL}_2(\\mathbb{Z}))$ identifies weight-$k$ cusp forms with weight-$(k-12)$ modular forms, and there are no non-zero modular forms of negative weight for $\\mathrm{SL}_2(\\mathbb{Z})$.\n\n**Argument.** The discriminant $\\Delta$ is a cusp form of weight $12$ with no zeros on the upper half-plane and a simple zero at the cusp. Consequently, for every cusp form $f$ of weight $k$, the quotient $f/\\Delta$ is holomorphic on the upper half-plane, transforms like a modular form of weight $k - 12$, and stays bounded at the cusp (the zero of $f$ at infinity cancels the simple zero of $\\Delta$). This produces a $\\mathbb{C}$-linear isomorphism\n\n$$S_k(\\mathrm{SL}_2(\\mathbb{Z})) \\;\\xrightarrow{\\;\\sim\\;}\\; M_{k-12}(\\mathrm{SL}_2(\\mathbb{Z})), \\qquad f \\mapsto f/\\Delta,$$\n\nwith inverse $g \\mapsto g \\cdot \\Delta$. For $k < 12$ the target weight $k - 12$ is negative, and a holomorphic modular form of negative weight for $\\mathrm{SL}_2(\\mathbb{Z})$ vanishes (its absolute value times $\\operatorname{Im}(\\tau)^{(k-12)/2}$ is $\\mathrm{SL}_2(\\mathbb{Z})$-invariant and bounded on the fundamental domain, hence attains a maximum; the maximum principle then forces the form to be zero). Hence $M_{k-12}(\\mathrm{SL}_2(\\mathbb{Z})) = 0$, so the isomorphic space $S_k(\\mathrm{SL}_2(\\mathbb{Z}))$ is zero as well, and in particular $f = 0$.\n\n**Lean.** Mathlib packages the isomorphism as `CuspForm.discriminantEquiv` and the resulting dimension count as `CuspForm.rank_eq_zero_of_weight_lt_twelve : Module.rank \u2102 (CuspForm \ud835\udcae\u2112 k) = 0` for $k < 12$. A module of rank zero has only the zero element (`rank_zero_iff_forall_zero`), which gives $f = 0$.\n",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

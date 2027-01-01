@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "e33e5777-949b-4faa-b143-5a1b57baf83a",
+      "theorem_id": "96ba5204-297e-4607-9280-5e934a948a0d",
+      "user_id": "6bc30dfe-9595-4080-b69f-638d280b32e1",
+      "username": "marozols",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "96ba5204-297e-4607-9280-5e934a948a0d/6bc30dfe-9595-4080-b69f-638d280b32e1/e33e5777-949b-4faa-b143-5a1b57baf83a.lean",
+      "created_at": "2026-11-20T22:42:18.234431+00:00",
+      "updated_at": "2026-11-29T05:49:08.734995+00:00",
+      "accepted_at": "2026-11-29T05:49:08.734995+00:00",
+      "vote_count": 0,
+      "explanation": "Assume the ordinary partial sums of the M\u00f6bius Dirichlet series converge at each real exponent greater than $1/2$. Then for every $\\varepsilon>0$,\n$$M(N)=\\sum_{n=1}^{N}\\mu(n)=o\\!\\left(N^{1/2+\\varepsilon}\\right).$$\nThis implies the stated big-$O$ bound. The convergence assertion is the open dependency in this reduction.\n\nFix $\\sigma=1/2+\\varepsilon$. By hypothesis, the real sums\n$$S_N=\\sum_{n=1}^{N}\\mu(n)n^{-\\sigma}$$\ntend to a finite limit. The inclusion of the reals into the complex numbers preserves this limit. For every positive integer $n$, its complex power at $\\sigma$ agrees with the embedded real power. Hence the ordered complex partial sums with terms $\\mu(n)/n^\\sigma$ converge as well.\n\nThe proved ordered Dirichlet convergence lemma applies Kronecker's lemma with increasing weights $n^\\sigma$. It gives\n$$\\frac{M(N)}{N^\\sigma}\\longrightarrow 0.$$\nThe corresponding big-$O$ estimate gives the claim for the chosen $\\varepsilon$.",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

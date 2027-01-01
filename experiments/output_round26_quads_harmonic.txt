@@ -1,0 +1,193 @@
+PARI stack size set to 268435456 bytes, maximum size set to 268435456
+
+==============================================================================
+1. SPHERICAL HARMONICS ON Z^3 AND OCTAHEDRAL SYMMETRY
+==============================================================================
+Harmonic polynomials used:
+  P2(a,b,c) = a^2 - b^2           (degree 2)
+  P3(a,b,c) = a*b*c               (degree 3)
+  H4(a,b,c) = 5(a^4+b^4+c^4) - 3(a^2+b^2+c^2)^2  (degree 4)
+Laplacian checks: 0 0 0
+
+Octahedral average argument (signed permutations O_h, |O_h|=48):
+  The shell S_n={v in Z^3 : |v|^2=n} is O_h-invariant, so
+    sum_{v in S_n} P(v) = sum_{v in S_n} avg_{g in O_h} P(gv).
+  An O_h-invariant homogeneous polynomial involves only even powers
+  a^2,b^2,c^2.  Harmonic O_h-invariants exist in degrees:
+    degree 0: 1;  degree 2: none (a^2+b^2+c^2 not harmonic);
+    degree 3: none (all monomials have odd total degree);
+    degree 4: 1-dimensional, spanned by H4.
+  Therefore shell sums vanish identically for every harmonic P of
+  degree 2 or 3, and every degree-4 harmonic gives a scalar multiple
+  of the H4 shell sum.  In particular theta_P2 = theta_P3 = 0 identically.
+  (Also P3 is odd under v -> -v, which alone forces sum=0.)
+
+==============================================================================
+2. MODULAR-FORM DIMENSIONS FOR HARMONIC THETA SERIES (PARI)
+==============================================================================
+For P of degree k on Z^3: theta_P(tau)=sum_v P(v) q^{|v|^2} has
+weight k+3/2 on Gamma_0(4) (standard half-integral multiplier;
+trivial nebentypus for the even k realised here).
+
+Dimensions of M, S, E for weight k+3/2 on Gamma_0(4):
+  k    weight    dim M   dim S   dim E
+  0    3/2           1       0       1
+  1    5/2           2       0       2
+  2    7/2           2       0       2
+  3    9/2           3       1       2
+  4    11/2          3       1       2
+  5    13/2          4       2       2
+
+Consequences for Z^3 harmonic theta series:
+  k=2, weight 7/2: dim S=0; moreover theta_P2=0 by octahedral symmetry.
+  k=3, weight 9/2: dim S=1, but theta_P3=0 on Z^3 (parity/cubic symmetry).
+  k=4, weight 11/2: dim S=1; theta_H4 is a nonzero pure cusp form.
+  k=0, weight 3/2: dim M=1, dim S=0; theta_{Z^3}=theta_3^3 is Eisenstein.
+
+PARI basis forms (nonzero q-coefficients):
+  weight 7/2: cusp dim 0
+  weight 9/2: cusp dim 1
+    normalized cusp form coeffs q^0..q^16: [0, 1, -6, 12, -8, 0, 12, -48, 48, -15, 60, -12, -96, 0, -120, 240, 64]
+  weight 11/2: cusp dim 1
+    normalized cusp form coeffs q^0..q^16: [0, 1, -2, -8, 16, 20, -36, 0, -32, -75, 220, 104, -128, -44, -392, 0, 256]
+  weight 7/2 full-space basis (both Eisenstein):
+    [1, 0, 0, 56, 126, 0, 0, 576, 756, 0, 0]
+    [0, 1, 6, 16, 32, 60, 92, 128, 192, 253, 316]
+
+==============================================================================
+3. DIRECT QUADRUPLE / LATTICE ENUMERATION AND PRIMITIVE SHELLS
+==============================================================================
+Direct lattice theta series for |v|^2 <= 400:
+  theta_P2 identically zero: True
+  theta_P3 identically zero: True
+  max |theta_H4(n) - 12*f_{11/2}(n)|: 0
+  theta_H4 coefficients q^0..q^12: [0, 12, -24, -96, 192, 240, -432, 0, -384, -900, 2640, 1248, -1536]
+  12*f_{11/2} q^0..q^12:           [0, 12, -24, -96, 192, 240, -432, 0, -384, -900, 2640, 1248, -1536]
+
+Direct ordered-signed enumeration of a^2+b^2+c^2=d^2 for d<=120:
+  all-shell and primitive P2 sums zero: True
+  all-shell and primitive P3 sums zero: True
+  max |c_H4(d) - 12*b(d)| (all shells): 0
+  max |c_H4^prim(d) - 12*b_prim(d)|:   0
+  primitive count equals 6*g(d) for odd d, 0 for even d: True
+  sample d, all c_H4(d), primitive c_H4^prim(d), primitive count P(d):
+    d=  1: c_H4=          12, c_H4^prim=          12, P(d)=     6
+    d=  2: c_H4=         192, c_H4^prim=           0, P(d)=     0
+    d=  3: c_H4=        -900, c_H4^prim=       -1872, P(d)=    24
+    d=  4: c_H4=        3072, c_H4^prim=           0, P(d)=     0
+    d=  5: c_H4=        2940, c_H4^prim=       -4560, P(d)=    24
+    d=  7: c_H4=       17388, c_H4^prim=      -11424, P(d)=    48
+    d=  9: c_H4=      -95796, c_H4^prim=      -22896, P(d)=    72
+    d= 11: c_H4=     -498084, c_H4^prim=     -673776, P(d)=    72
+    d= 15: c_H4=     -220500, c_H4^prim=      711360, P(d)=    96
+    d= 21: c_H4=    -1304100, c_H4^prim=     1782144, P(d)=   192
+    d= 25: c_H4=   -20879700, c_H4^prim=   -22717200, P(d)=   120
+    d= 45: c_H4=   -23470020, c_H4^prim=     8700480, P(d)=   288
+    d= 63: c_H4=  -138808404, c_H4^prim=    21796992, P(d)=   576
+    d= 75: c_H4=  1565977500, c_H4^prim=  3543883200, P(d)=   480
+    d= 99: c_H4=  3976204572, c_H4^prim=  1285564608, P(d)=   864
+
+Diagnostic: restricting to the c-odd coordinate sector is NOT
+O_h-invariant and breaks the shell cancellation (not a lattice theta):
+  d=3: sum_{a,b,c in Z, c odd} (a^2-c^2) = 6  vs full shell sum 0
+  d=5: sum_{a,b,c in Z, c odd} (a^2-c^2) = -58  vs full shell sum 0
+  d=7: sum_{a,b,c in Z, c odd} (a^2-c^2) = 78  vs full shell sum 0
+
+Exact check b(d)=a_f(d^2) for 1<=d<=100 (d^2<=10000): True
+Primitive harmonic coefficients vanish at every even d (2..10000): True
+
+==============================================================================
+4. SHIMURA LIFT, EXACT DIRICHLET SERIES, PRIMITIVE LOCAL FACTORS
+==============================================================================
+lift wt 9/2 -> weight 8 coeffs [0, 1, -8, 12, 64, -210, -96, 1016, -512, -2043, 1680, 1092, 768]
+lift wt 11/2 -> weight 10 coeffs [0, 1, 16, -156, 256, 870, -2496, -952, 4096, 4653, 13920, -56148, -39936]
+Shimura D-scalars for f_{11/2} (lift q^1 vs a_f(D)):
+  D= 1 lift q^1=    1 a_f(D)=    1
+  D= 2 lift q^1=   -2 a_f(D)=   -2
+  D= 3 lift q^1=   -8 a_f(D)=   -8
+  D= 5 lift q^1=   20 a_f(D)=   20
+  D= 6 lift q^1=  -36 a_f(D)=  -36
+  D= 7 lift q^1=    0 a_f(D)=    0
+  D=10 lift q^1=  220 a_f(D)=  220
+  D=1 lift equals the weight-10 level-2 newform g to q^40: True
+
+Exact Shimura-convolution identity (verified for 1<=d<=100):
+  A_g(n) = sum_{e|n, e odd} chi_{-4}(e) e^4 a_f((n/e)^2)
+  b(d)   = a_f(d^2) = sum_{e|d, e odd} mu(e) chi_{-4}(e) e^4 A_g(d/e)
+  c_H4(d) = 12 b(d)  for all d (theta_H4 = 12 f_{11/2}).
+
+Exact Dirichlet series over height d:
+  C_H4(s)     = sum_{d>=1} c_H4(d) d^{-s} = 12 L(g,s) / L(s-4, chi_{-4})
+  C_H4^prim(s)= sum_{d>=1} c_H4^prim(d) d^{-s} = 12 L(g,s) / [zeta(s-4) L(s-4, chi_{-4})]
+  where g is the unique normalized weight-10 level-2 newform.
+  Primitive sieve: c_H4^prim(d)=sum_{k|d} mu(k) k^4 c_H4(d/k).
+
+Local Euler factor audit (coefficients of b and b_prim at p^e):
+  p= 2, chi= 0, A_p=      16, e=0..13: match=True
+  p= 3, chi=-1, A_p=    -156, e=0..8: match=True
+  p= 5, chi= 1, A_p=     870, e=0..5: match=True
+  p= 7, chi=-1, A_p=    -952, e=0..4: match=True
+  p=11, chi=-1, A_p=  -56148, e=0..3: match=True
+  p=13, chi= 1, A_p=  178094, e=0..3: match=True
+  p=2 nonprimitive: 1/(1-16*2^{-s}) = 1/(1-2^{4-s}); primitive factor 1.
+  p odd nonprimitive: (1-chi(p)p^{4-s})/(1-A_p p^{-s}+p^{9-2s}).
+  p odd primitive:   (1-p^{4-s})(1-chi(p)p^{4-s})/(1-A_p p^{-s}+p^{9-2s}).
+
+Numerical partial-sum check at s=9, d<=10000:
+  partial C_H4(9)      = 12.34157102955402
+  12 L(g,9)/beta(5)    = 12.34157102955402
+  difference           = 4.64257e-17 (tail ~ D^{-3.5})
+  partial C_H4^prim(9) = 11.9020548619104359
+  target / (zeta(5)beta(5)) = 11.9020548619104359
+  difference           = 3.00737e-17
+
+Central value of weight-10 newform g (unnormalized center s=5):
+  L(g,5) = 1.14116278578073
+  (PARI lfunmf; no elliptic curve enters.)
+
+==============================================================================
+5. WEIGHT-2 NEWFORM / WALSPURGER / BSD AUDIT
+==============================================================================
+Shimura weight formula: weight k+3/2=(k+1)+1/2 lifts to weight 2(k+1)=2k+2.
+  k=2 -> weight 6 (no cusp from Z^3 since theta_P2=0)
+  k=3 -> weight 8 (theta_P3=0; S_{9/2} cusp abstractly nonzero)
+  k=4 -> weight 10 (theta_H4=12 f_{11/2}, lift g of level 2)
+  k=0 -> weight 2 but theta_3^3 is Eisenstein, lift is weight-2 Eisenstein.
+Therefore k>0 never yields an elliptic-curve (weight 2) L-function.
+
+Known weight-2 newforms (PARI):
+  N=11: coeffs=[0, 1, -2, -1, 2, 1, 2, -2, 0], L(1)=0.253841860855911
+  N=14: coeffs=[0, 1, -1, -2, 1, 0, 2, 1, -1], L(1)=0.330223659344481
+  N=15: coeffs=[0, 1, -1, -1, -1, 1, 1, 0, 3], L(1)=0.350150760583151
+  N=32: coeffs=[0, 1, 0, 0, 0, -2, 0, 0, 0], L(1)=0.655514388573030
+
+Growth comparison c_H4(p) vs weight-2 bound 2 sqrt(p):
+  p=   3: c_H4(p)=                  -900, 2sqrt(p)=   3.4641, |c|/(2sqrt(p))=     259.808
+  p=   5: c_H4(p)=                  2940, 2sqrt(p)=   4.4721, |c|/(2sqrt(p))=     657.404
+  p=   7: c_H4(p)=                 17388, 2sqrt(p)=   5.2915, |c|/(2sqrt(p))=    3286.023
+  p=  11: c_H4(p)=               -498084, 2sqrt(p)=   6.6332, |c|/(2sqrt(p))=   75088.988
+  p=  13: c_H4(p)=               1794396, 2sqrt(p)=   7.2111, |c|/(2sqrt(p))=  248837.953
+  p=  17: c_H4(p)=              -3974196, 2sqrt(p)=   8.2462, |c|/(2sqrt(p))=  481942.055
+  p=  19: c_H4(p)=               5348412, 2sqrt(p)=   8.7178, |c|/(2sqrt(p))=  613504.932
+  p=  23: c_H4(p)=               5812140, 2sqrt(p)=   9.5917, |c|/(2sqrt(p))=  605957.483
+  p=  29: c_H4(p)=             -54572772, 2sqrt(p)=  10.7703, |c|/(2sqrt(p))= 5066954.676
+  p=  31: c_H4(p)=              -4630644, 2sqrt(p)=  11.1355, |c|/(2sqrt(p))=  415844.107
+  p=  97: c_H4(p)=           -9144736116, 2sqrt(p)=  19.6977, |c|/(2sqrt(p))=464253637.327
+  p= 997: c_H4(p)=      -523456928740356, 2sqrt(p)=  63.1506, |c|/(2sqrt(p))=8289023633696.037
+  Growth is ~p^{9/2} (coefficient of weight-10 L-function),
+  wildly beyond the weight-2 Deligne bound; no scaling can match
+  a weight-2 newform (N=11,14,15,32) coefficientwise.
+  The natural numerator center is Re s=5 (weight 10; normalized u=s-9/2
+  has center 1/2), while L(s-4,chi_{-4}) has center Re s=9/2;
+  the quotient has no single functional-equation center.
+  There is no scaling to an elliptic-curve center or L-function.
+
+Waldspurger: for f_{11/2}, coefficients at fundamental discriminants
+(e.g. a_f(D), with mfshimura(f,D)=a_f(D)*g verified above) relate
+to central values of quadratic twists of the weight-10 form g at
+center s=5 (normalized 1/2).  This is weight-10 Waldspurger, not
+weight-2 BSD.  The quadruple heights d^2 are square (nonfundamental)
+arguments; the square-index series is a Shimura convolution quotient.
+No elliptic curve L-value or BSD rank statement arises.
+
+Done.  Round 26 Frontier 2; ~/lean untouched.

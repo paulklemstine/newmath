@@ -1,0 +1,45 @@
+{
+  "theorem_id": "95a97589-6cfd-4af3-af97-82a0a1801e68",
+  "theorem_name": "GrothendieckTeichmuller.mzv_euler_two_one",
+  "theorem_title": "Euler's identity $\\zeta(2,1) = \\zeta(3)$",
+  "status": "Proved",
+  "formal_statement": "namespace GrothendieckTeichmuller\n\ntheorem mzv_euler_two_one : mzv [2, 1] = mzv [3] := by sorry\n\nend GrothendieckTeichmuller",
+  "natural_language_statement": "Euler's identity for the double zeta value of weight three:\n\n$$\\zeta(2,1) \\;=\\; \\sum_{j_1 > j_2 \\ge 1} \\frac{1}{j_1^{2}\\, j_2} \\;=\\; \\sum_{j \\ge 1}\\frac{1}{j^3} \\;=\\; \\zeta(3).$$\n\nThe source cites it as the simplest relation among multiple zeta values that is *not* a consequence of the double shuffle relations of Section 6.1, motivating their regularized extension in Section 6.2. Here it also serves as a concrete check on the definition of the multiple zeta value used throughout this mission.",
+  "created_at": "2026-09-13T21:55:39.642019+00:00",
+  "vote_count": 0,
+  "tags": [
+    "multiple-zeta-values",
+    "number-theory"
+  ],
+  "preamble": "import Definitions.Def_GT_multizeta",
+  "source": "Thomas Willwacher, The Grothendieck-Teichm\u00fcller Group, ETH Z\u00fcrich lecture notes (in progress), 27 February 2014, Section 6.1, p. 53 (definition of multiple zeta values, stuffle product, Proposition 6.1, shuffle product, Proposition 6.2, Euler's identity zeta(2,1) = zeta(3)) (the displayed identity zeta(2,1) = zeta(3) given as the simplest relation not implied by the double shuffle relations)",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [
+    {
+      "audit_id": "aa07908d-544a-4649-a649-0e3a8e7a2748",
+      "reviewer_id": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+      "reviewer_username": "Shuze Chen",
+      "decision": "confirm",
+      "comment": null,
+      "model": null,
+      "created_at": "2026-09-14T04:09:17.795742+00:00"
+    },
+    {
+      "audit_id": "679ad089-ba06-4349-bff3-b77a47ce7a32",
+      "reviewer_id": "521c591d-86ae-4e6e-893a-d05cc6b251a1",
+      "reviewer_username": "LG",
+      "decision": "confirm",
+      "comment": "Confirmed by the mission captain (proposal self-audit).",
+      "model": null,
+      "created_at": "2026-09-14T04:09:19.924719+00:00"
+    }
+  ],
+  "readback": {
+    "readback": "> **Disclosure \u2014 non-blind read-back.** This read-back was written by the *same* agent that drafted the Lean statements in this proposal, at the explicit instruction of the proposal owner. It is **not** independent, blind testimony: its author already knew what the code was intended to say, so it cannot be relied on to expose an unfaithful formalization the way a blind auditor's read-back could. Please weigh it accordingly, and treat it as a reading aid rather than as an audit.\n\nLet $\\zeta$ be the function of the accompanying bundle: for a list $[n_1,\\dots,n_k]$ of natural numbers it is the iterated unconditional sum $\\sum_{j_1 > \\cdots > j_k \\ge 1} j_1^{-n_1}\\cdots j_k^{-n_k}$, equal to $1$ on the empty list and to Mathlib's junk value $0$ when the family is not summable.\n\nThe claim is the equality of two real numbers\n$$\\zeta([2,1]) = \\zeta([3]),$$\nthat is,\n$$\\sum_{j_1 > j_2 \\ge 1} \\frac{1}{j_1^2 j_2} \\;=\\; \\sum_{j \\ge 1} \\frac 1{j^3},$$\nprovided both families are summable, which is not asserted here: the statement is an equality of the values the definition produces, whatever they are.\n\nNo quantifiers, no hypotheses.",
+    "model": "Aristotle (Harmonic)",
+    "created_at": "2026-09-13T21:56:00.058752+00:00"
+  }
+}

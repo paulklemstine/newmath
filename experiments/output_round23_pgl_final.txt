@@ -1,0 +1,205 @@
+==============================================================================
+ROUND 23: GENERAL PGL/ROOT-SYSTEM HEIGHT ZETA — FINAL CHECKS
+==============================================================================
+
+[1] FACE THEOREM: A-case recovery and explicit formulas
+    A_1 omega_1: D=2, p=[1], H=[1], sigma=2; matches (q-1)F_d: True
+    A_2 omega_1: D=3, p=[2, 1], H=[2, 2], sigma=3; matches (q-1)F_d: True
+    A_3 omega_1: D=4, p=[3, 2, 1], H=[3, 4, 3], sigma=4; matches (q-1)F_d: True
+    A_4 omega_1: D=5, p=[4, 3, 2, 1], H=[4, 6, 6, 4], sigma=5; matches (q-1)F_d: True
+    A_5 omega_1: D=6, p=[5, 4, 3, 2, 1], H=[5, 8, 9, 8, 5], sigma=6; matches (q-1)F_d: True
+
+    Explicit data (D, p, H, sigma, numerator/denominator):
+    A3 omega_2: D=2, p=[1, 2, 1], H=[3, 4, 3], sigma=4
+        num = (w + 1)*(q**2*w + q**2 + 2*q*w + w**2 + w)
+        den = (q - 1)**3*(q + 1)**2*(q**2 + 1)*(q**2 - w)*(q**3 - w)**2*(q**2 + q + 1)
+    C2 omega_1: D=2, p=[2, 1], H=[3, 4], sigma=3
+        num = q**3*w**2 + q**3 + q**2*w**2 + q**2*w + q*w**2 + q*w + w**3 + w
+        den = (q - 1)**2*(q + 1)**2*(q**2 + 1)*(q**3 - w**2)*(q**4 - w)
+    C2 omega_2: D=1, p=[1, 1], H=[3, 4], sigma=3
+        num = q**3*w + q**3 + 2*q**2*w + 2*q*w + w**2 + w
+        den = (q - 1)**2*(q + 1)**2*(q**2 + 1)*(q**3 - w)*(q**4 - w)
+    G2 omega_1: D=1, p=[2, 1], H=[6, 10], sigma=3
+        num = q**10 + q**9*w**2 + q**8*w**2 + q**7*w**2 + q**6*w**2 + q**5*w**2 + q**5*w + q**4*w + q**3*w + q**2*w + q*w + w**3
+        den = (q - 1)**2*(q + 1)**2*(q**3 - w)*(q**3 + w)*(q**10 - w)*(q**2 - q + 1)*(q**2 + q + 1)
+    G2 omega_2: D=1, p=[3, 2], H=[6, 10], sigma=2
+        num = q**10 + q**9*w**3 + q**8*w**3 + q**7*w**3 + q**6*w**3 + q**5*w**3 + q**5*w**2 + q**4*w**2 + q**3*w**2 + q**2*w**2 + q*w**2 + w**5
+        den = (q - 1)**2*(q + 1)**2*(q**2 - w)*(q**5 - w)*(q**5 + w)*(q**2 - q + 1)*(q**2 + q + 1)*(q**4 + q**2*w + w**2)
+    D4 omega_1: D=2, p=[2, 2, 1, 1], H=[6, 10, 6, 6], sigma=6
+        num = (q**3 + w)*(w + 1)*(q**5*w + q**5 + 2*q**4*w + 2*q**3*w + 2*q**2*w + 2*q*w + w**2 + w)
+        den = (q - 1)**4*(q + 1)**4*(q**2 + 1)**2*(q**3 - w)*(q**5 - w)*(q**6 - w)**2*(q**2 - q + 1)*(q**2 + q + 1)
+    B3 omega_3: D=2, p=[1, 2, 3], H=[6, 10, 6], sigma=4
+        num = q**8*w**3 + q**8 + q**7*w**3 + q**7*w + q**6*w**3 + q**6*w + 2*q**5*w**3 + q**5*w**2 + q**5*w + q**4*w**4 + q**4*w**3 + q**4*w**2 + q**4*w + q**3*w**4 + q**3*w**3 + 2*q**3*w**2 + q**2*w**4 + q**2*w**2 + q*w**4 + q*w**2 + w**5 + w**2
+        den = (q - 1)**3*(q + 1)**3*(q**2 + 1)*(q**2 - w)*(q**5 - w)*(q**6 - w)*(q**2 - q + 1)*(q**2 + q + 1)*(q**4 + q**2*w + w**2)
+    C3 omega_1: D=2, p=[2, 2, 1], H=[5, 8, 9], sigma=5
+        num = q**13*w**2 + q**13 + 2*q**12*w**2 + 2*q**11*w**2 + 3*q**10*w**2 + q**10*w + 3*q**9*w**2 + q**9*w + q**8*w**4 + 2*q**8*w**2 + q**8*w + q**7*w**4 + q**7*w**3 + 2*q**7*w**2 + 2*q**7*w + 2*q**6*w**4 + 2*q**6*w**3 + q**6*w**2 + q**6*w + q**5*w**4 + 2*q**5*w**3 + q**5*w + q**4*w**4 + 3*q**4*w**3 + q**3*w**4 + 3*q**3*w**3 + 2*q**2*w**3 + 2*q*w**3 + w**5 + w**3
+        den = (q - 1)**3*(q + 1)**3*(q**2 + 1)*(q**4 - w)*(q**4 + w)*(q**5 - w**2)*(q**9 - w)*(q**2 - q + 1)*(q**2 + q + 1)
+
+    Direct coweight-sum check at q=2,w=0.5:
+        A3 omega_2: |rational-direct|=5.913e-13
+        C2 omega_1: |rational-direct|=4.29e-14
+        G2 omega_1: |rational-direct|=2.839e-22
+
+[2] PRIMITIVE QUOTIENT AT VERTICAL POLES: divisor zeta(d*s_{k,m})
+    s_{k,m}=d*k+2*pi*i*m*d/log(q); d*s_{k,m}=d^2*k+2*pi*i*m*d^2/log(q).
+      d=2,q=2,k=1,m=0: Re(d*s)=4.0, |zeta(d*s)|=1.0823232, rel.diff vs zeta(d^2 k)=0.0
+      d=2,q=2,k=1,m=1: Re(d*s)=4.0, |zeta(d*s)|=1.0593206, rel.diff vs zeta(d^2 k)=0.024465
+      d=2,q=2,k=1,m=0: Re(d*s)=4.0, |zeta(d*s)|=1.0823232, rel.diff vs zeta(d^2 k)=0.0
+      d=2,q=2,k=1,m=1: Re(d*s)=4.0, |zeta(d*s)|=1.0593206, rel.diff vs zeta(d^2 k)=0.024465
+      d=2,q=3,k=1,m=0: Re(d*s)=4.0, |zeta(d*s)|=1.0823232, rel.diff vs zeta(d^2 k)=0.0
+      d=2,q=3,k=1,m=1: Re(d*s)=4.0, |zeta(d*s)|=0.9548052, rel.diff vs zeta(d^2 k)=0.11818
+      d=2,q=3,k=1,m=0: Re(d*s)=4.0, |zeta(d*s)|=1.0823232, rel.diff vs zeta(d^2 k)=0.0
+      d=2,q=3,k=1,m=1: Re(d*s)=4.0, |zeta(d*s)|=0.9548052, rel.diff vs zeta(d^2 k)=0.11818
+      d=3,q=2,k=1,m=0: Re(d*s)=9.0, |zeta(d*s)|=1.0020084, rel.diff vs zeta(d^2 k)=0.0
+      d=3,q=2,k=1,m=1: Re(d*s)=9.0, |zeta(d*s)|=1.0019527, rel.diff vs zeta(d^2 k)=7.4988e-5
+      d=3,q=2,k=2,m=0: Re(d*s)=18.0, |zeta(d*s)|=1.0000038, rel.diff vs zeta(d^2 k)=0.0
+      d=3,q=2,k=2,m=1: Re(d*s)=18.0, |zeta(d*s)|=1.0000038, rel.diff vs zeta(d^2 k)=3.8145e-9
+      d=3,q=3,k=1,m=0: Re(d*s)=9.0, |zeta(d*s)|=1.0020084, rel.diff vs zeta(d^2 k)=0.0
+      d=3,q=3,k=1,m=1: Re(d*s)=9.0, |zeta(d*s)|=0.99920049, rel.diff vs zeta(d^2 k)=0.003306
+      d=3,q=3,k=2,m=0: Re(d*s)=18.0, |zeta(d*s)|=1.0000038, rel.diff vs zeta(d^2 k)=0.0
+      d=3,q=3,k=2,m=1: Re(d*s)=18.0, |zeta(d*s)|=0.99999834, rel.diff vs zeta(d^2 k)=6.4626e-6
+    Note: Re(d*s_{k,m})=d^2 k >= 4 > 1, so zeta(d*s_{k,m}) != 0 unconditionally.
+
+[3] ROOT-FREE ANNULUS 1<|w|<q^{1/(D*sigma)}
+    C2 omega_1, q=2: annulus upper=1.122462, num root moduli=[np.float64(0.76905), np.float64(0.76905), np.float64(13.52621)], in_annulus=0
+    C2 omega_1, q=3: annulus upper=1.200937, num root moduli=[np.float64(0.83546), np.float64(0.83546), np.float64(38.68197)], in_annulus=0
+    C2 omega_1, q=5: annulus upper=1.307660, num root moduli=[np.float64(0.89859), np.float64(0.89859), np.float64(154.80496)], in_annulus=0
+    C2 omega_1, q=7: annulus upper=1.383088, num root moduli=[np.float64(0.92734), np.float64(0.92734), np.float64(398.85925)], in_annulus=0
+      -> root-free annulus for all tested q: True
+    C2 omega_2, q=2: annulus upper=1.259921, num root moduli=[np.float64(0.38813), np.float64(20.61187)], in_annulus=0
+    C2 omega_2, q=3: annulus upper=1.442250, num root moduli=[np.float64(0.52452), np.float64(51.47548)], in_annulus=0
+    C2 omega_2, q=5: annulus upper=1.709976, num root moduli=[np.float64(0.67449), np.float64(185.32551)], in_annulus=0
+    C2 omega_2, q=7: annulus upper=1.912931, num root moduli=[np.float64(0.75344), np.float64(455.24656)], in_annulus=0
+      -> root-free annulus for all tested q: True
+    D4 omega_1, q=2: annulus upper=1.059463, num root moduli=[np.float64(0.34537), np.float64(1.0), np.float64(8.0), np.float64(92.65463)], in_annulus=0
+    D4 omega_1, q=3: annulus upper=1.095873, num root moduli=[np.float64(0.50259), np.float64(1.0), np.float64(27.0), np.float64(483.49741)], in_annulus=0
+    D4 omega_1, q=5: annulus upper=1.143530, num root moduli=[np.float64(0.66698), np.float64(1.0), np.float64(125.0), np.float64(4685.33302)], in_annulus=0
+    D4 omega_1, q=7: annulus upper=1.176047, num root moduli=[np.float64(0.75007), np.float64(1.0), np.float64(343.0), np.float64(22407.24993)], in_annulus=0
+      -> root-free annulus for all tested q: True
+    B3 omega_3, q=2: annulus upper=1.090508, num root moduli=[np.float64(0.63469), np.float64(0.87046), np.float64(0.87046), np.float64(23.07223), np.float64(23.07223)], in_annulus=0
+    B3 omega_3, q=3: annulus upper=1.147203, num root moduli=[np.float64(0.75714), np.float64(0.92781), np.float64(0.92781), np.float64(100.33186), np.float64(100.33186)], in_annulus=0
+    B3 omega_3, q=5: annulus upper=1.222845, num root moduli=[np.float64(0.85799), np.float64(0.96257), np.float64(0.96257), np.float64(700.97693), np.float64(700.97693)], in_annulus=0
+    B3 omega_3, q=7: annulus upper=1.275373, num root moduli=[np.float64(0.90019), np.float64(0.97459), np.float64(0.97459), np.float64(2596.60215), np.float64(2596.60215)], in_annulus=0
+      -> root-free annulus for all tested q: True
+    C3 omega_1, q=2: annulus upper=1.071773, num root moduli=[np.float64(0.56447), np.float64(0.56447), np.float64(6.7317), np.float64(6.7317), np.float64(567.36668)], in_annulus=0
+    C3 omega_1, q=3: annulus upper=1.116123, num root moduli=[np.float64(0.69926), np.float64(0.69926), np.float64(17.57477), np.float64(17.57477), np.float64(10556.60493)], in_annulus=0
+    C3 omega_1, q=5: annulus upper=1.174619, num root moduli=[np.float64(0.81398), np.float64(0.81398), np.float64(60.46896), np.float64(60.46896), np.float64(503874.7732)], in_annulus=0
+    C3 omega_1, q=7: annulus upper=1.214814, num root moduli=[np.float64(0.86496), np.float64(0.86496), np.float64(137.56576), np.float64(137.56576), np.float64(6843192.8419)], in_annulus=0
+      -> root-free annulus for all tested q: True
+    A3 omega_2, q=2: annulus upper=1.090508, num root moduli=[np.float64(0.46887), np.float64(1.0), np.float64(8.53113)], in_annulus=0
+    A3 omega_2, q=3: annulus upper=1.147203, num root moduli=[np.float64(0.5838), np.float64(1.0), np.float64(15.4162)], in_annulus=0
+    A3 omega_2, q=5: annulus upper=1.222845, num root moduli=[np.float64(0.70838), np.float64(1.0), np.float64(35.29162)], in_annulus=0
+    A3 omega_2, q=7: annulus upper=1.275373, num root moduli=[np.float64(0.77501), np.float64(1.0), np.float64(63.22499)], in_annulus=0
+      -> root-free annulus for all tested q: True
+
+    C2 omega_1 Rouché certificate (all q>=2):
+      min_{|w|=1}|Q(w)|^2 = (q + 1)**2*(4*q**4 - q**2 - q - 1)/(4*q**2) (>1 for q>=2)
+      Q(-1) = 2*q**3 - 1 ; vertex > -1: 2*a2-a1 = (2*q - 1)*(q**2 + q + 1)
+      t=q^(1/6); a2*r^2 - (r^3+a1*r+a0) = t*(t**19 - t**17 + t**13 - t**12 + t**7 - t**6 - t**2 - 1)
+      h(1.12) = 0.22030024054050557 (h increasing on t>1)
+
+    B3 omega_3: Schur-Cohn root count of Q=a0+a1*w+a2*w^2+a3*w^3
+      Schur step 1: sign at q=2,3,5,7,10 = [1, 1, 1, 1, 1]
+      Schur step 2: sign at q=2,3,5,7,10 = [1, 1, 1, 1, 1]
+      Schur step 3: sign at q=2,3,5,7,10 = [1, 1, 1, 1, 1]
+      -> Q has 3 roots inside |w|<1 for q>=2 (all Schur differences keep sign).
+      q=2: Sturm roots of H(c) in [-1,1] = 0
+      q=3: Sturm roots of H(c) in [-1,1] = 0
+      q=5: Sturm roots of H(c) in [-1,1] = 0
+      q=7: Sturm roots of H(c) in [-1,1] = 0
+      q=10: Sturm roots of H(c) in [-1,1] = 0
+      q=50: Sturm roots of H(c) in [-1,1] = 0
+      At r=q^(1/8): monomial a3*r^3 dominates other terms; checked numerically:
+        q=2: a3*r^3=695.1060 > other sum=646.1242: True
+        q=3: a3*r^3=15205.2325 > other sum=11002.3548: True
+        q=5: a3*r^3=898518.0553 > other sum=517626.9615: True
+        q=7: a3*r^3=13986953.2312 > other sum=7029532.6388: True
+
+    C3 omega_1 Rouché certificate (all q>=2):
+      |w|=1: (b2-b0)-sum(rest) = 2*(q + 1)*(q**2 + 1)*(q**9 - q**4 - q**3 - 1) (>0 for q>=2)
+      r=q^(1/10), q=2: b2*r^2=29774.2614 > other sum=11739.3905: True
+      r=q^(1/10), q=3: b2*r^2=4068457.5903 > other sum=1718100.7976: True
+      r=q^(1/10), q=5: b2*r^2=2542496833.6577 > other sum=1236282924.1998: True
+      r=q^(1/10), q=7: b2*r^2=191124458946.6319 > other sum=97307232178.3826: True
+
+[4] G2 NUMERATOR ROOTS, ANNULUS, AND SCALED ZETA ZEROS
+  G2 omega_1: D=1, sigma=3, D*sigma=3.0
+    q=2: roots in annulus=2, upper=1.2599, critical=1.1225, moduli=[np.float64(1.01603), np.float64(1.01603)]
+        candidate rho=(0.06883962 + 6.9294703j), |Im|=6.92947, |zeta|=1.10724
+        candidate rho=(0.06883962 - 6.9294703j), |Im|=6.92947, |zeta|=1.10724
+    q=3: roots in annulus=2, upper=1.4422, critical=1.2009, moduli=[np.float64(1.41713), np.float64(1.41713)]
+        candidate rho=(0.95202555 + 4.3012302j), |Im|=4.30123, |zeta|=0.701729
+        candidate rho=(0.95202555 - 4.3012302j), |Im|=4.30123, |zeta|=0.701729
+    q=4: roots in annulus=0, upper=1.5874, critical=1.2599, moduli=[]
+    q=5: roots in annulus=0, upper=1.7100, critical=1.3077, moduli=[]
+    q=7: roots in annulus=0, upper=1.9129, critical=1.3831, moduli=[]
+    q=11: roots in annulus=0, upper=2.2240, critical=1.4913, moduli=[]
+    universal bound |Im rho| <= D*sigma*pi/log 2 = 13.5971 < gamma_1=14.134725
+    q=2: |Z_G2(rho_j/sigma)| for j=1..3 = 0.000179682, 3.60648e-5, 0.000168533
+  G2 omega_2: D=1, sigma=2, D*sigma=2.0
+    q=2: roots in annulus=3, upper=1.4142, critical=1.1892, moduli=[np.float64(1.03152), np.float64(1.00035), np.float64(1.00035)]
+        candidate rho=(0.089553651 + 9.0647203j), |Im|=9.06472, |zeta|=1.5922
+        candidate rho=(0.0010214638 + 3.071765j), |Im|=3.07177, |zeta|=0.446757
+        candidate rho=(0.0010214638 - 3.071765j), |Im|=3.07177, |zeta|=0.446757
+    q=3: roots in annulus=3, upper=1.7321, critical=1.3161, moduli=[np.float64(1.26576), np.float64(1.25961), np.float64(1.25961)]
+        candidate rho=(0.4290366 + 5.7192017j), |Im|=5.7192, |zeta|=0.851154
+        candidate rho=(0.42016502 + 1.9115066j), |Im|=1.91151, |zeta|=0.519462
+        candidate rho=(0.42016502 - 1.9115066j), |Im|=1.91151, |zeta|=0.519462
+    q=4: roots in annulus=3, upper=2.0000, critical=1.4142, moduli=[np.float64(1.44402), np.float64(1.44207), np.float64(1.44207)]
+        candidate rho=(0.53009046 + 4.5323601j), |Im|=4.53236, |zeta|=0.67811
+        candidate rho=(0.5281408 + 1.5119113j), |Im|=1.51191, |zeta|=0.605813
+        candidate rho=(0.5281408 - 1.5119113j), |Im|=1.51191, |zeta|=0.605813
+    q=5: roots in annulus=3, upper=2.2361, critical=1.4953, moduli=[np.float64(1.5881), np.float64(1.5873), np.float64(1.5873)]
+        candidate rho=(0.57478509 + 3.9039625j), |Im|=3.90396, |zeta|=0.614797
+        candidate rho=(0.57415943 + 1.3016819j), |Im|=1.30168, |zeta|=0.676642
+        candidate rho=(0.57415943 - 1.3016819j), |Im|=1.30168, |zeta|=0.676642
+    q=7: roots in annulus=3, upper=2.6458, critical=1.6266, moduli=[np.float64(1.8173), np.float64(1.81709), np.float64(1.81709)]
+        candidate rho=(0.6139537 + 3.2289185j), |Im|=3.22892, |zeta|=0.571495
+        candidate rho=(0.61383595 + 1.0763742j), |Im|=1.07637, |zeta|=0.784038
+        candidate rho=(0.61383595 - 1.0763742j), |Im|=1.07637, |zeta|=0.784038
+    q=11: roots in annulus=3, upper=3.3166, critical=1.8212, moduli=[np.float64(2.15446), np.float64(2.15443), np.float64(2.15443)]
+        candidate rho=(0.64017892 + 2.6202918j), |Im|=2.62029, |zeta|=0.559924
+        candidate rho=(0.6401657 + 0.87343823j), |Im|=0.873438, |zeta|=0.924292
+        candidate rho=(0.6401657 - 0.87343823j), |Im|=0.873438, |zeta|=0.924292
+    universal bound |Im rho| <= D*sigma*pi/log 2 = 9.06472 < gamma_1=14.134725
+    q=2: |Z_G2(rho_j/sigma)| for j=1..3 = 0.0001099, 5.74195e-5, 0.00019845
+
+[5] EXACT CUSP TAIL: corrected rightmost-pole prefactor and averages
+  C2 omega_2 (q=2): D=1, sigma=3, rightmost |alpha|=8.0
+    rightmost pole alpha=8.0, s=3.0, Res=-0.120224587, C/(alpha-1)=0.0119047619, -Res/sigma=0.0400748622
+  C2 omega_1 (q=2): D=2, sigma=3, rightmost |alpha|=2.82843
+    rightmost pole alpha=-2.828427, s=(3.0 + 9.06472j), Res=-0.016510944, C/(alpha-1)=-0.00149467574, -Res/sigma=0.005503648
+    rightmost pole alpha=2.828427, s=3.0, Res=-0.0494186681, C/(alpha-1)=0.00936717958, -Res/sigma=0.0164728894
+  G2 omega_2 (q=2): D=1, sigma=2, rightmost |alpha|=4.0
+    rightmost pole alpha=4.0, s=2.0, Res=-0.00262394931, C/(alpha-1)=0.000606261023, -Res/sigma=0.00131197466
+    rightmost pole alpha=(-2.0 - 3.464102j), s=(2.0 - 3.02157j), Res=(-0.00244508667 - 0.000100088965j), C/(alpha-1)=(-0.000253559126 + 0.000269659398j), -Res/sigma=(0.00122254334 + 5.00444827e-5j)
+    rightmost pole alpha=(-2.0 + 3.464102j), s=(2.0 + 3.02157j), Res=(-0.00244508667 + 0.000100088965j), C/(alpha-1)=(-0.000253559126 - 0.000269659398j), -Res/sigma=(0.00122254334 - 5.00444827e-5j)
+  A_1 q=2: |M_pf-M_dir|=4.14e-25, T^d*M_lead = C/(q-1)*q^u = 0.7225
+  A_1 q=3: |M_pf-M_dir|=8.46e-40, T^d*M_lead = C/(q-1)*q^u = 0.12041667
+  A_2 q=2: |M_pf-M_dir|=3.45e-26, T^d*M_lead = C/(q-1)*q^u = 0.10235417
+  A_2 q=3: |M_pf-M_dir|=5.87e-42, T^d*M_lead = C/(q-1)*q^u = 0.0014215856
+  A_3 q=2: |M_pf-M_dir|=4.1e-28, T^d*M_lead = C/(q-1)*q^u = 0.0020714534
+  A_3 q=3: |M_pf-M_dir|=9.41e-45, T^d*M_lead = C/(q-1)*q^u = 3.8729096e-6
+
+[6] RECIPROCALZEROHARMONICS: scaled pair / window / vertical lattice
+  sigma=3/2: pair identity error=1.044e-53
+  sigma=4/3: pair identity error=1.044e-53
+  sigma=3: pair identity error=2.088e-53
+  sigma=4: pair identity error=0.0
+  sigma=6: pair identity error=4.176e-53
+  vertical lattice identity: sum_m 1/(sig0+i*m*tau) = (pi/tau)coth(pi*sig0/tau)
+    sig0=3.0, tau=9.0647: error(M=400)=0.0001823
+    sig0=5.0, tau=9.0647: error(M=400)=0.0003039
+    sig0=4.0, tau=6.0431: error(M=400)=0.000547
+
+[7] SELBERG/MAASS COMPARISON
+    compact surface Selberg zeta: entire, simple zero at s=1; no cusps => no cusp tail.
+    noncompact PSL(2,Z) Mayer/scattering: Z_S'(1)=4.258578701325428, Res_(1/2)Z_S=-1.88760427334141, R1=zeta(2)/Z_S'(1)=0.3862636297730653
+    PGL/root-system tail: exact quasi-periodic finite sum from arithmetic pole lattice.
+    Maass divisor poles 1/2+ir_j are irregular => almost-periodic, not finite-periodic.
+
+==============================================================================
+SUMMARY: face theorem, corrected primitive residues, non-cancellation
+(root-free annulus for A/A3w2/C2/B2/D4/B3/C3; first-zero-height argument for G2),
+exact cusp tail, RZH identities, Selberg/Maass comparison all checked.
+==============================================================================

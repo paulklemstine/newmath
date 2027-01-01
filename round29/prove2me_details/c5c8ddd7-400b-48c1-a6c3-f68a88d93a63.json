@@ -1,0 +1,26 @@
+{
+  "theorem_id": "c5c8ddd7-400b-48c1-a6c3-f68a88d93a63",
+  "theorem_name": "Congruent_Number_Tunnell_Odd_Converse",
+  "theorem_title": null,
+  "status": "Open",
+  "formal_statement": "theorem Congruent_Number_Tunnell_Odd_Converse (n : \u2115) (hsqf : Squarefree n) (hodd : Odd n) :\n    2 * (A_DM n).ncard = (B_DM n).ncard \u2192 congruentNumberDM n := by sorry",
+  "natural_language_statement": "**Tunnell's theorem \u2014 converse, odd case (conditional on BSD).** For squarefree odd $n$: if $2\\,|A_n| = |B_n|$, where $A_n=\\{(x,y,z)\\in\\mathbb{Z}^3 : n=2x^2+y^2+32z^2\\}$ and $B_n=\\{(x,y,z) : n=2x^2+y^2+8z^2\\}$, then $n$ is a congruent number (the area of a rational right triangle). (Statement following the DeepMind formal-conjectures library.)",
+  "created_at": "2026-06-25T18:46:29.494697+00:00",
+  "vote_count": 0,
+  "tags": [
+    "bsd",
+    "congruent-number",
+    "conjecture",
+    "diophantine",
+    "elliptic-curves",
+    "number-theory"
+  ],
+  "preamble": "import Mathlib\n\ndef congruentNumberDM (n : \u2115) : Prop :=\n  \u2203 a b c : \u211a, a ^ 2 + b ^ 2 = c ^ 2 \u2227 (n : \u211a) = (2\u207b\u00b9 : \u211a) * a * b\n\ndef A_DM (n : \u2115) : Set (\u2124 \u00d7 \u2124 \u00d7 \u2124) := {(x, y, z) | (n : \u2124) = 2 * x ^ 2 + y ^ 2 + 32 * z ^ 2}\ndef B_DM (n : \u2115) : Set (\u2124 \u00d7 \u2124 \u00d7 \u2124) := {(x, y, z) | (n : \u2124) = 2 * x ^ 2 + y ^ 2 + 8 * z ^ 2}",
+  "source": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/CongruentNumber.lean",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [],
+  "readback": null
+}

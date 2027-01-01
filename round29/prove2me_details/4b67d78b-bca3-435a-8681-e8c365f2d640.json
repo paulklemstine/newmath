@@ -1,0 +1,23 @@
+{
+  "theorem_id": "4b67d78b-bca3-435a-8681-e8c365f2d640",
+  "theorem_name": "optimal_sphere_packing_d3",
+  "theorem_title": null,
+  "status": "Proved",
+  "formal_statement": "import Mathlib\n\ntheorem optimal_sphere_packing_d3 :\n    \u2200 (centers : Set (EuclideanSpace \u211d (Fin 3))),\n      (\u2200 x \u2208 centers, \u2200 y \u2208 centers, x \u2260 y \u2192 dist x y \u2265 1) \u2192\n      Filter.limsup (fun R : \u211d =>\n        (MeasureTheory.volume (centers \u2229 Metric.ball 0 R)).toReal /\n        (MeasureTheory.volume (Metric.ball (0 : EuclideanSpace \u211d (Fin 3)) R)).toReal)\n      Filter.atTop \u2264 Real.pi / (3 * Real.sqrt 2) := by\n  sorry",
+  "natural_language_statement": "Kepler conjecture (proved by Hales-Ferguson 2005, formal proof 2017): The FCC/HCP lattice gives the densest sphere packing in \u211d\u00b3 with density \u03c0/(3\u221a2) \u2248 0.7405. The formal Lean proof is part of the Flyspeck project.",
+  "created_at": "2026-06-01T03:40:16.898093+00:00",
+  "vote_count": 0,
+  "tags": [
+    "geometry",
+    "proved",
+    "sphere-packing"
+  ],
+  "preamble": "import Mathlib",
+  "source": "https://en.wikipedia.org/wiki/Kepler_conjecture",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [],
+  "readback": null
+}

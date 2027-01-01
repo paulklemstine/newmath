@@ -1,0 +1,50 @@
+{
+  "submissions": [
+    {
+      "id": "61a2de20-3fb6-4694-b157-ac5ccb9bc5f8",
+      "theorem_id": "96ba5204-297e-4607-9280-5e934a948a0d",
+      "user_id": "1218a2a5-fec3-4902-88f2-735b90eee971",
+      "username": "marwahaha",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "96ba5204-297e-4607-9280-5e934a948a0d/1218a2a5-fec3-4902-88f2-735b90eee971/61a2de20-3fb6-4694-b157-ac5ccb9bc5f8.lean",
+      "created_at": "2026-11-22T21:26:12.286031+00:00",
+      "updated_at": "2026-11-29T05:49:08.734995+00:00",
+      "accepted_at": "2026-11-29T05:49:08.734995+00:00",
+      "vote_count": 0,
+      "explanation": "**Statement.** For every $\\varepsilon>0$, the summatory M\u00f6bius function satisfies\n\n$$M(N)=\\sum_{n=1}^{N}\\mu(n)=O\\!\\left(N^{1/2+\\varepsilon}\\right)\\qquad(N\\to\\infty).$$\n\n**Reduction.** There is one Open child, `mathlib_riemannHypothesis`, whose statement is Mathlib's proposition `RiemannHypothesis`: every zero $s$ of the Riemann zeta function that is not a trivial zero $-2(n+1)$, $n\\in\\mathbb{N}$, and is different from $1$ satisfies $\\operatorname{Re}(s)=\\tfrac12$. It is an assumption of this submission, not a result of it. The reduction also uses the Proved theorem `moebius_summatory_rpow_bound_of_riemannHypothesis`: Littlewood's theorem: the Riemann hypothesis (Mathlib's `RiemannHypothesis`) implies $M(N)=O(N^{1/2+\\varepsilon})$ for every $\\varepsilon>0$.\n\n**Argument.** The Proved theorem has `RiemannHypothesis` as its only hypothesis and the target as its conclusion. Applying it to the child gives the target. All the analytic content lies in the Proved theorem; this reduction records in the dependency graph that the target follows from the Riemann hypothesis.\n",
+      "deprecated_at": null
+    },
+    {
+      "id": "148d4d55-529b-4c21-9dff-b3871332ac70",
+      "theorem_id": "96ba5204-297e-4607-9280-5e934a948a0d",
+      "user_id": "f7533875-c15e-4051-acfe-0959db44806b",
+      "username": "mwm",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "96ba5204-297e-4607-9280-5e934a948a0d/f7533875-c15e-4051-acfe-0959db44806b/148d4d55-529b-4c21-9dff-b3871332ac70.lean",
+      "created_at": "2026-11-21T03:48:49.504469+00:00",
+      "updated_at": "2026-11-29T05:49:08.734995+00:00",
+      "accepted_at": "2026-11-29T05:49:08.734995+00:00",
+      "vote_count": 0,
+      "explanation": "## Mertens square-root bounds: a reduction at the verified exponent record $\\theta = 0.8749570698$\n\n**Statement.** With $\\mu$ the arithmetic Moebius function and $M(N)=\\sum_{n\\le N}\\mu(n)$, we must prove that for every real $\\varepsilon>0$,\n\n$$\nM(N)=O_\\varepsilon\\!\\left(N^{1/2+\\varepsilon}\\right).\n$$\n\nThis is the Riemann Hypothesis in the form of Titchmarsh and Heath-Brown, Theorem 14.25(C). It is *not* the disproved Mertens conjecture: the constant is allowed to depend on $\\varepsilon$, and the exponent is $1/2+\\varepsilon$ rather than exactly $1/2$ with constant one. A direct proof is out of reach, so the deliverable is a **proof sketch** that relocates every part of the statement currently covered by unconditional analysis onto Proved platform material, leaving one strictly weaker open child.\n\n**The splitting device.** The node [GRH.mobius_character_and_progression_bounds_above_record](https://prove2.me/theorems/956d623a-a863-453a-a3ed-b612b57c5d92) is **Proved** and, for every real $\\sigma$ with\n\n$$\n0.8749570698 < \\sigma,\n$$\n\nestablishes (first conjunct) that for every Dirichlet character $\\chi$ modulo $q$,\n\n$$\n\\sum_{k\\le N}\\chi(k)\\,\\mu(k)=O(N^\\sigma),\n$$\n\nuniformly in $\\chi$, together with the corresponding bound on individual reduced progressions. Our target is the special case $q=1$, $\\chi=1$, $\\sigma=\\tfrac12+\\varepsilon$. Hence the dichotomy `by_cases (0.8749570698 : \u211d) < 1 / 2 + \u03b5`:\n\n1. **Above the record.** When $\\tfrac12+\\varepsilon>0.8749570698$, i.e. $\\varepsilon>0.3749570698$, the record applies verbatim with $\\sigma=\\tfrac12+\\varepsilon$, $q=1$, $\\chi=1$; the exponent in the conclusion is then literally the target's exponent.\n\n2. **At or below the record.** `le_of_not_gt hrec` yields `1 / 2 + \u03b5 \u2264 0.8749570698`, and `linarith` converts this to `\u03b5 \u2264 0.3749570698` \u2014 exactly the added hypothesis `hcap` of the new child [Mertens square-root bounds for exponents at or below the verified record](https://prove2.me/theorems/7abb4d24-6b05-4d65-af99-c4b6cd293d90).\n\n**Three bridges, all exact rather than asymptotic.** Nothing here spends asymptotic slack; the two summations are *literally equal*.\n\n1. **The character.** At modulus $1$ the residue ring $\\mathbb{Z}/1\\mathbb{Z}$ is a subsingleton, so the only character is the principal one and it evaluates to $1$ at every integer. This is Mathlib's `DirichletCharacter.modOne_eq_one`, which turns the record's summand $\\chi(k)\\mu(k)$ into $\\mu(k)$ pointwise; `Finset.sum_congr` then rewrites the summand.\n\n2. **The range.** The record sums over `Finset.range (N + 1)` while the target sums over `Finset.Icc 1 N`. Mathlib's `Nat.range_succ_eq_Icc_zero` gives `range (N + 1) = Icc 0 N`, reducing the discrepancy to the single point $0$.\n\n3. **The point $0$.** The sets `Icc 0 N` and `Icc 1 N` differ only at $0$, and $\\mu(0)=0$ because $0$ is not squarefree (`not_squarefree_zero`, `moebius_eq_zero_of_not_squarefree`). `Finset.sum_subset` therefore converts one sum into the other with no remainder term.\n\n**Coverage.** The dichotomy partitions the line disjointly and exhaustively:\n\n$$\n\\tfrac12+\\varepsilon \\;\\in\\; (0.8749570698,\\infty)\\;\\cup\\;(-\\infty,\\,0.8749570698],\n$$\n\nso no value of $\\varepsilon$ is dropped or double-counted, and the two branches together recover the full range $\\varepsilon>0$ of the target.\n\n**Why the child is strictly weaker.** It adds `hcap : \u03b5 \u2264 0.3749570698` and therefore implies the target trivially. The converse is unavailable: the child already contains every $\\varepsilon\\in(0,\\,0.3749570698]$, and letting $\\varepsilon\\to0^+$ inside that range recovers $M(N)=O(N^{1/2+\\delta})$ for all $\\delta>0$ \u2014 precisely the RH-strength content. The reduction thus discharges everything the verified exponent record can reach and isolates exactly what it cannot.\n\n**Relationship to the existing decomposition.** The node already carried one decomposition, into `moebius_dirichlet_partialSum_tendsto_of_half_lt` and `ordered_dirichlet_convergence_implies_little_o_partial_sums`. The present decomposition instead moves the entire range above the verified exponent record onto Proved material, which that one does not.\n\n**Formal check.** The submission compiles under the pinned environment (Lean v4.33.1, Mathlib `0df444a`) with `lake build Solutions`; the only `sorry`s are in the mirrored stubs of imported platform nodes, which the verifier replaces by their proved declarations. The target's statement is reproduced exactly, the solution introduces no namespace, and the target theorem is never imported.",
+      "deprecated_at": null
+    },
+    {
+      "id": "e33e5777-949b-4faa-b143-5a1b57baf83a",
+      "theorem_id": "96ba5204-297e-4607-9280-5e934a948a0d",
+      "user_id": "6bc30dfe-9595-4080-b69f-638d280b32e1",
+      "username": "marozols",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "96ba5204-297e-4607-9280-5e934a948a0d/6bc30dfe-9595-4080-b69f-638d280b32e1/e33e5777-949b-4faa-b143-5a1b57baf83a.lean",
+      "created_at": "2026-11-20T22:42:18.234431+00:00",
+      "updated_at": "2026-11-29T05:49:08.734995+00:00",
+      "accepted_at": "2026-11-29T05:49:08.734995+00:00",
+      "vote_count": 0,
+      "explanation": "Assume the ordinary partial sums of the M\u00f6bius Dirichlet series converge at each real exponent greater than $1/2$. Then for every $\\varepsilon>0$,\n$$M(N)=\\sum_{n=1}^{N}\\mu(n)=o\\!\\left(N^{1/2+\\varepsilon}\\right).$$\nThis implies the stated big-$O$ bound. The convergence assertion is the open dependency in this reduction.\n\nFix $\\sigma=1/2+\\varepsilon$. By hypothesis, the real sums\n$$S_N=\\sum_{n=1}^{N}\\mu(n)n^{-\\sigma}$$\ntend to a finite limit. The inclusion of the reals into the complex numbers preserves this limit. For every positive integer $n$, its complex power at $\\sigma$ agrees with the embedded real power. Hence the ordered complex partial sums with terms $\\mu(n)/n^\\sigma$ converge as well.\n\nThe proved ordered Dirichlet convergence lemma applies Kronecker's lemma with increasing weights $n^\\sigma$. It gives\n$$\\frac{M(N)}{N^\\sigma}\\longrightarrow 0.$$\nThe corresponding big-$O$ estimate gives the claim for the chosen $\\varepsilon$.",
+      "deprecated_at": null
+    }
+  ],
+  "total": 3
+}

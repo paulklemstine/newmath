@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "5d9978ed-76f2-424d-ae03-aced8bfb028c",
+      "theorem_id": "3e02cdc9-a574-4e27-91b4-657972735f82",
+      "user_id": "0b3e45cf-260e-4cc3-a72e-1086b677e5d0",
+      "username": "fizzyinc3",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "3e02cdc9-a574-4e27-91b4-657972735f82/0b3e45cf-260e-4cc3-a72e-1086b677e5d0/5d9978ed-76f2-424d-ae03-aced8bfb028c.lean",
+      "created_at": "2026-10-17T14:20:58.04323+00:00",
+      "updated_at": "2026-10-17T14:22:15.494734+00:00",
+      "accepted_at": "2026-10-17T14:22:15.494734+00:00",
+      "vote_count": 0,
+      "explanation": "By definition $\\tau(n)$ is the $n$-th coefficient of `qExpansion 1 ModularForm.discriminant`. Mathlib proves $\\Delta = (E_4^3 - E_6^2)/1728$ pointwise (`discriminant_eq_E\u2084_cube_sub_E\u2086_sq`). We realise the right side as the modular form $G = \\tfrac1{1728}\\,(E_4^3 - E_6^2) \\in M_{12}(\\mathrm{SL}_2\\mathbb Z)$, so $\\Delta = G$ as functions, and the $q$-expansion is a ring homomorphism on modular forms (`ModularForm.qExpansion_smul/sub/pow`), giving\n$$\\sum \\tau(n) q^n = \\tfrac1{1728}\\Big(\\big(1 + 240\\sum \\sigma_3(n)q^n\\big)^3 - \\big(1 - 504\\sum\\sigma_5(n)q^n\\big)^2\\Big),$$\nwith the Eisenstein coefficients from `E_qExpansion_coeff` and $B_4=-1/30$, $B_6=1/42$. The values $\\sigma_3(1..5) = 1,9,28,73,126$ and $\\sigma_5(1..5)=1,33,244,1057,3126$ are checked by `decide`, and the Cauchy products of the first six coefficients are expanded and evaluated with `norm_num`, giving $0, 1, -24, 252, -1472, 4830$.\n",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

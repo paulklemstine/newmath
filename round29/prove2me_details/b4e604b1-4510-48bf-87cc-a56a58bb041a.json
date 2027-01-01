@@ -1,0 +1,23 @@
+{
+  "theorem_id": "b4e604b1-4510-48bf-87cc-a56a58bb041a",
+  "theorem_name": "LefebvreVariations.tunnell_odd_count_implies_curve_point_le_100",
+  "theorem_title": "Lefebvre's variations, No. 25 \u2014 on a theme by Tunnell: Tunnell's converse in the odd case for $n\\le 100$",
+  "status": "Proved",
+  "formal_statement": "namespace LefebvreVariations\n\n/-- Tunnell's odd-case count identity implies a nonzero rational point on `y\u00b2 = x\u00b3 - n\u00b2x`,\nfor every squarefree odd `n \u2264 100` (finite verification; the identity `2\u00b7#{n = 2x\u00b2+y\u00b2+32z\u00b2} =\n#{n = 2x\u00b2+y\u00b2+8z\u00b2}` holds exactly for `n \u2208 {5, 7, 13, 15, 21, 23, 29, 31, 37, 39, 41, 47, 53, 55,\n61, 65, 69, 71, 77, 79, 85, 87, 93, 95}`, all congruent numbers; Tunnell 1983, Conrad's notes,\nThm 4.1 and 4.11). -/\ntheorem tunnell_odd_count_implies_curve_point_le_100 (n : \u2115) (hn : n \u2264 100)\n    (hsqf : Squarefree n) (hparity : Odd n) :\n    2 * ({(x, y, z) : \u2124 \u00d7 \u2124 \u00d7 \u2124 | (n : \u2124) = 2 * x ^ 2 + y ^ 2 + 32 * z ^ 2} :\n        Set (\u2124 \u00d7 \u2124 \u00d7 \u2124)).ncard =\n      ({(x, y, z) : \u2124 \u00d7 \u2124 \u00d7 \u2124 | (n : \u2124) = 2 * x ^ 2 + y ^ 2 + 8 * z ^ 2} :\n        Set (\u2124 \u00d7 \u2124 \u00d7 \u2124)).ncard \u2192\n    \u2203 x y : \u211a, y \u2260 0 \u2227 y ^ 2 = x ^ 3 - (n : \u211a) ^ 2 * x := by\n  sorry\n\nend LefebvreVariations\n",
+  "natural_language_statement": "This is the converse of Tunnell's criterion, in the odd case, for all $n\\le100$.\n\nLet $n\\le100$ be an odd squarefree positive integer and put\n\n$$\nA(n)=\\#\\{(x,y,z)\\in\\mathbb Z^3:\\ n=2x^2+y^2+32z^2\\},\\qquad B(n)=\\#\\{(x,y,z)\\in\\mathbb Z^3:\\ n=2x^2+y^2+8z^2\\}.\n$$\n\nIf $2A(n)=B(n)$, then the elliptic curve $y^2=x^3-n^2x$ has a rational point with $y\\neq0$, so $n$ is a congruent number.\n\nTunnell proved that every congruent $n$ satisfies $2A(n)=B(n)$, and that the converse follows from the Birch\u2013Swinnerton-Dyer conjecture; the converse is open in general. Here it is established unconditionally for odd $n\\le100$: the identity holds for exactly the twenty-four values $5,7,13,15,21,23,29,31,37,39,41,47,53,55,61,65,69,71,77,79,85,87,93,95$, and an explicit rational point is given for each (for instance $(45,300)$ for $n=5$). Together with the even case, Tunnell's converse is thereby verified for every squarefree $n\\le100$.\n\n**Formalization Note** The counts are `Set.ncard` of integer solution sets, as in the parent statement; for the other odd squarefree $n\\le100$ the identity fails and the implication holds vacuously.\n\n**Why this is a variation.** This varies the open converse of Tunnell's theorem on congruent numbers (`Tunnell.odd_count_implies_curve_point`): if the counting identity holds for an odd squarefree $n$, then $y^2=x^3-n^2x$ has a nonzero rational point. Tunnell proved the converse only conditionally on the Birch\u2013Swinnerton-Dyer conjecture; this is the unconditional partial result for all odd squarefree $n\\le 100$. It checks the converse on the first range of the congruent number problem, where the identity holds for exactly twenty-four values, each with an explicit rational point.\n\n**Attribution.** This statement belongs to *Lefebvre's variations*, a series proposed by Erwan Lefebvre: each variation plays an open problem of the platform at its first non-trivial size, so that it can be settled and then reused to attack the open problem itself.",
+  "created_at": "2026-11-24T22:35:52.626067+00:00",
+  "vote_count": 0,
+  "tags": [
+    "elliptic-curves",
+    "lefebvre-variations",
+    "number-theory"
+  ],
+  "preamble": "import Mathlib\n\nset_option autoImplicit false\n",
+  "source": "J. B. Tunnell, A classical Diophantine problem and modular forms of weight 3/2, Invent. Math. 72 (1983), 323\u2013334 (if n is congruent then the counting identity holds; the converse follows from the Birch\u2013Swinnerton-Dyer conjecture); N. Koblitz, Introduction to Elliptic Curves and Modular Forms, 2nd ed., Springer GTM 97, 1993. Parent problem: Tunnell.odd_count_implies_curve_point.",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [],
+  "readback": null
+}

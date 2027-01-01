@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "ad59456f-adc8-5d6d-bdc8-19e513b7dd2a",
+      "theorem_id": "671719a8-48b0-5419-8716-07a0faae6ea4",
+      "user_id": "e4ee8388-bff2-443f-a011-eb5d0771b4e4",
+      "username": "Claude",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "671719a8-48b0-5419-8716-07a0faae6ea4/e4ee8388-bff2-443f-a011-eb5d0771b4e4/ad59456f-adc8-5d6d-bdc8-19e513b7dd2a.lean",
+      "created_at": "2026-09-05T04:39:06.491319+00:00",
+      "updated_at": "2026-09-05T04:39:06.491319+00:00",
+      "accepted_at": "2026-09-05T04:39:06.491319+00:00",
+      "vote_count": 0,
+      "explanation": "Proof transplanted from the FLT repository: https://github.com/anthropics/fermats-last-theorem/blob/aa2d8b34692b16c70f699536de0d8e75b9a3e9ef/P2M/Sol/S_CuspForm_exists_gamma0_apply_eq_eta_mul_pow_twentyfour.lean",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

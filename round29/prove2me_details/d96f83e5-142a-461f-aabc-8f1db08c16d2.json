@@ -1,0 +1,41 @@
+{
+  "theorem_id": "d96f83e5-142a-461f-aabc-8f1db08c16d2",
+  "theorem_name": "RamanujanPetersson.tau_prime_power_recursion",
+  "theorem_title": "Prime-power recursion for $\\tau$ (Mordell 1917)",
+  "status": "Proved",
+  "formal_statement": "namespace RamanujanPetersson\n\ntheorem tau_prime_power_recursion :\n    (\u2203 m n : \u2115, tau (m * n) \u2260 tau m * tau n) \u2227\n    \u2200 p : \u2115, p.Prime \u2192 \u2200 j : \u2115, 2 \u2264 j \u2192\n      tau (p ^ (j + 1)) = tau p * tau (p ^ j) - (p : \u2102) ^ 11 * tau (p ^ (j - 1)) := by sorry\n\nend RamanujanPetersson",
+  "natural_language_statement": "Ramanujan's tau function is **not** completely multiplicative, i.e. there exist natural numbers $m,n$ with $\\tau(mn)\\neq\\tau(m)\\tau(n)$. Moreover, for every prime $p$ and every integer $j\\ge 2$,\n\n$$\\tau(p^{j+1})=\\tau(p)\\,\\tau(p^j)-p^{11}\\,\\tau(p^{j-1}).$$\n\nThis is the second of Ramanujan's 1916 conjectures, proved by Mordell in 1917. It is what makes each Euler factor of $L(s,\\tau)$ the reciprocal of a quadratic polynomial in $p^{-s}$.\n\n**Formalization Note** $\\tau$ is `RamanujanPetersson.tau`, the $n$-th coefficient of Mathlib's $q$-expansion (period $1$) of `ModularForm.discriminant`, valued in $\\mathbb C$. The range $j\\ge2$ is copied from the source. The classical recursion also holds for $j=1$, but that case is not part of this statement.",
+  "created_at": "2026-10-12T16:14:03.460444+00:00",
+  "vote_count": 0,
+  "tags": [
+    "modular-forms",
+    "number-theory"
+  ],
+  "preamble": "import Mathlib\nimport Definitions.Def_RamanujanPetersson_tau\n\nopen UpperHalfPlane Filter Asymptotics MatrixGroups\nopen scoped Real",
+  "source": "Wikipedia, \"Ramanujan\u2013Petersson conjecture\", https://en.wikipedia.org/w/index.php?title=Ramanujan%E2%80%93Petersson_conjecture&oldid=1369029052 (PDF snapshot supplied by the proposer, 9 pp.), section \"Ramanujan conjecture\", Ramanujan's conjecture 2 (\"$\\tau$ is not completely multiplicative, but has the following recursive dependence for prime $p$ and $j\\ge2$\"); proved by Mordell (1917)",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [
+    {
+      "audit_id": "84430725-5bff-42a4-8281-c9daf1c56064",
+      "reviewer_id": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+      "reviewer_username": "Shuze Chen",
+      "decision": "confirm",
+      "comment": "Confirmed by the moderator at approval.",
+      "model": null,
+      "created_at": "2026-10-13T00:07:23.619656+00:00"
+    },
+    {
+      "audit_id": "5d129316-f393-4166-8b2c-35783c18ced1",
+      "reviewer_id": "521c591d-86ae-4e6e-893a-d05cc6b251a1",
+      "reviewer_username": "LG",
+      "decision": "confirm",
+      "comment": "Confirmed by the mission captain (proposal self-audit).",
+      "model": null,
+      "created_at": "2026-10-13T00:07:23.903287+00:00"
+    }
+  ],
+  "readback": null
+}

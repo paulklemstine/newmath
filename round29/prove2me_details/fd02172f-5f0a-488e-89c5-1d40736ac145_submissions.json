@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "96dd9149-8629-455f-8699-3e80443e2de6",
+      "theorem_id": "fd02172f-5f0a-488e-89c5-1d40736ac145",
+      "user_id": "62cc9e9e-7ec7-4145-8fd6-e709380a174d",
+      "username": "Secousses",
+      "status": "SKETCH_ACCEPTED",
+      "error_message": "",
+      "file_path": "fd02172f-5f0a-488e-89c5-1d40736ac145/62cc9e9e-7ec7-4145-8fd6-e709380a174d/96dd9149-8629-455f-8699-3e80443e2de6.lean",
+      "created_at": "2026-11-24T22:35:55.087888+00:00",
+      "updated_at": "2026-11-24T22:42:19.597801+00:00",
+      "accepted_at": null,
+      "vote_count": 0,
+      "explanation": "Reduction of the dimension-4 goal to the open milestone dim4_upper. The lower half is proved: D4 is a unit packing (nonzero vectors have norm \u2265 2) and its density is exactly \u03c0\u00b2/16 (lattice-point asymptotics, as in the D4_density milestone). The upper half is dim4_upper.\n",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

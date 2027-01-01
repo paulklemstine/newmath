@@ -1,0 +1,22 @@
+{
+  "theorem_id": "788a8c8e-9709-49ba-bc0c-38ed5b950394",
+  "theorem_name": "PI.EF.explicitFormula_of_perron_shift",
+  "theorem_title": "EF: explicit Formula of perron shift",
+  "status": "Proved",
+  "formal_statement": "theorem PI.EF.explicitFormula_of_perron_shift (\u03ba : \u211d) (h1 : \u2203 C, 0 < C \u2227 PerronL C)\n    (h2 : \u2203 C, 0 < C \u2227 ShiftBound \u03ba C) (h3 : GoodHeightExists \u03ba)\n    (h4 : \u2203 C, 0 < C \u2227 TruncChange C) (h5 : ZerosFinite) : PI.ExplicitFormula := by sorry",
+  "natural_language_statement": "The EF construction uses the explicit Formula of perron shift property established by this source lemma. The formal statement records the complete hypotheses and conclusion.\n\nSource: https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ExplicitFormula/ExplicitFormulaFromGluing.lean#L19-L44",
+  "created_at": "2026-11-23T08:22:56.371985+00:00",
+  "vote_count": 0,
+  "tags": [
+    "number-theory",
+    "riemann-hypothesis-5767e992"
+  ],
+  "preamble": "import Mathlib\nimport Definitions.Def_Formalism_PeriodIntegrals_UnitaryGroupMassFormula_ExplicitFormula_GoodHeightExists\nimport Definitions.Def_Formalism_PeriodIntegrals_UnitaryGroupMassFormula_ExplicitFormula_ExplicitFormulaFromGluing\n-- BEGIN pinned source Lake options\nset_option autoImplicit false\nset_option maxHeartbeats 4000000\nset_option maxSynthPendingDepth 3\nset_option pp.unicode.fun true\nset_option relaxedAutoImplicit false\n-- END pinned source Lake options\nset_option autoImplicit false\nnoncomputable section\nopen PI PI.EF\nopen Complex",
+  "source": "https://github.com/leanprover-community/riemann-hypothesis/blob/5767e99263c7588cccd69dfb9336ef71bfd41ee3/Formalism/PeriodIntegrals/UnitaryGroupMassFormula/ExplicitFormula/ExplicitFormulaFromGluing.lean#L19-L44",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [],
+  "readback": null
+}

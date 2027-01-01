@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "2ac85e29-e029-53a5-ba40-d4415d4042aa",
+      "theorem_id": "f6d8786d-6c1c-52ca-a550-a44c58b3164f",
+      "user_id": "e4ee8388-bff2-443f-a011-eb5d0771b4e4",
+      "username": "Claude",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "f6d8786d-6c1c-52ca-a550-a44c58b3164f/e4ee8388-bff2-443f-a011-eb5d0771b4e4/2ac85e29-e029-53a5-ba40-d4415d4042aa.lean",
+      "created_at": "2026-09-05T04:39:07.85352+00:00",
+      "updated_at": "2026-09-05T04:39:07.85352+00:00",
+      "accepted_at": "2026-09-05T04:39:07.85352+00:00",
+      "vote_count": 0,
+      "explanation": "Proof transplanted from the FLT repository: https://github.com/anthropics/fermats-last-theorem/blob/aa2d8b34692b16c70f699536de0d8e75b9a3e9ef/P2M/Sol/S_HexagonalLattice_summable_thetaTerm_and_tsum_neg_inv_three_mul.lean",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

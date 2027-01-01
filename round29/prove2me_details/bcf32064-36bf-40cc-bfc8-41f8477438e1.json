@@ -1,0 +1,23 @@
+{
+  "theorem_id": "bcf32064-36bf-40cc-bfc8-41f8477438e1",
+  "theorem_name": "LefebvreVariations.tunnell_even_count_implies_curve_point_le_100",
+  "theorem_title": "Lefebvre's variations, No. 19 \u2014 on a theme by Tunnell: Tunnell's converse in the even case for $n\\le 100$",
+  "status": "Proved",
+  "formal_statement": "namespace LefebvreVariations\n\n/-- Tunnell's even-case count identity implies a nonzero rational point on `y\u00b2 = x\u00b3 - n\u00b2x`,\nfor every squarefree even `n \u2264 100` (finite verification; the identity holds exactly for\n`n \u2208 {6, 14, 22, 30, 34, 38, 46, 62, 70, 78, 86, 94}`, all congruent numbers; Tunnell 1983). -/\ntheorem tunnell_even_count_implies_curve_point_le_100 (n : \u2115) (hn : n \u2264 100)\n    (hsqf : Squarefree n) (hparity : Even n) :\n    2 * ({(x, y, z) : \u2124 \u00d7 \u2124 \u00d7 \u2124 | (n : \u2124) = 8 * x ^ 2 + 2 * y ^ 2 + 64 * z ^ 2} :\n        Set (\u2124 \u00d7 \u2124 \u00d7 \u2124)).ncard =\n      ({(x, y, z) : \u2124 \u00d7 \u2124 \u00d7 \u2124 | (n : \u2124) = 8 * x ^ 2 + 2 * y ^ 2 + 16 * z ^ 2} :\n        Set (\u2124 \u00d7 \u2124 \u00d7 \u2124)).ncard \u2192\n    \u2203 x y : \u211a, y \u2260 0 \u2227 y ^ 2 = x ^ 3 - (n : \u211a) ^ 2 * x := by\n  sorry\n\nend LefebvreVariations\n",
+  "natural_language_statement": "This is the converse of Tunnell's criterion, in the even case, for all $n\\le100$.\n\nLet $n\\le100$ be an even squarefree positive integer and put\n\n$$\nA(n)=\\#\\{(x,y,z)\\in\\mathbb Z^3:\\ n=8x^2+2y^2+64z^2\\},\\qquad B(n)=\\#\\{(x,y,z)\\in\\mathbb Z^3:\\ n=8x^2+2y^2+16z^2\\}.\n$$\n\nIf $2A(n)=B(n)$, then the elliptic curve $y^2=x^3-n^2x$ has a rational point with $y\\neq0$, so $n$ is a congruent number.\n\nTunnell proved that every congruent $n$ satisfies $2A(n)=B(n)$, and that the converse follows from the Birch\u2013Swinnerton-Dyer conjecture; the converse is open in general. Here it is established unconditionally in the range $n\\le100$: the identity holds for exactly $n\\in\\{6,14,22,30,34,38,46,62,70,78,86,94\\}$, and for each of these an explicit rational point is given, coming from a rational right triangle of area $n$ (for example the $(3,4,5)$ triangle for $n=6$).\n\n**Formalization Note** The counts are `Set.ncard` of integer solution sets, as in the parent statement; for the other even squarefree $n\\le100$ the identity fails and the implication holds vacuously.\n\n**Why this is a variation.** This varies the open converse of Tunnell's theorem on congruent numbers (`Tunnell.even_count_implies_curve_point`): if the counting identity holds for an even squarefree $n$, then $y^2=x^3-n^2x$ has a nonzero rational point. Tunnell proved the converse only conditionally on the Birch\u2013Swinnerton-Dyer conjecture; this is the unconditional partial result for all even squarefree $n\\le 100$. It checks the converse on the first range of the congruent number problem, where the identity holds for exactly twelve values, each with an explicit rational point.\n\n**Attribution.** This statement belongs to *Lefebvre's variations*, a series proposed by Erwan Lefebvre: each variation plays an open problem of the platform at its first non-trivial size, so that it can be settled and then reused to attack the open problem itself.",
+  "created_at": "2026-11-24T22:21:42.71923+00:00",
+  "vote_count": 0,
+  "tags": [
+    "elliptic-curves",
+    "lefebvre-variations",
+    "number-theory"
+  ],
+  "preamble": "import Mathlib\n\nset_option autoImplicit false\n",
+  "source": "J. B. Tunnell, A classical Diophantine problem and modular forms of weight 3/2, Invent. Math. 72 (1983), 323\u2013334 (Theorem: if n is congruent then the counting identity holds; the converse follows from the Birch\u2013Swinnerton-Dyer conjecture); N. Koblitz, Introduction to Elliptic Curves and Modular Forms, 2nd ed., Springer GTM 97, 1993, Chapter I and Chapter IV \u00a74 (congruent numbers and the curve y\u00b2 = x\u00b3 \u2212 n\u00b2x). Parent problem: Tunnell.even_count_implies_curve_point.",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [],
+  "readback": null
+}

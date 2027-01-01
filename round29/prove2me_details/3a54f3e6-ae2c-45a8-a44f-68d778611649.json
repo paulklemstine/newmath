@@ -1,0 +1,42 @@
+{
+  "theorem_id": "3a54f3e6-ae2c-45a8-a44f-68d778611649",
+  "theorem_name": "SpherePackingBeyond.dim6_optimal",
+  "theorem_title": "Sphere packing in dimension $6$: $\\Delta_6 = \\pi^3/(48\\sqrt{3})$ ($E_6$ conjecture)",
+  "status": "Open",
+  "formal_statement": "namespace SpherePackingBeyond\ntheorem dim6_optimal : spherePackingConstant 6 = ENNReal.ofReal (Real.pi ^ 3 / (48 * Real.sqrt 3)) := by sorry\nend SpherePackingBeyond",
+  "natural_language_statement": "The sphere-packing constant in dimension $6$ equals the density of the $E_6$ root lattice packing:\n$$\\Delta_6 = \\frac{\\pi^3}{48\\sqrt{3}} \\approx 0.37295,$$\nconjectured optimal in $\\mathbb{R}^6$ (Conway-Sloane 1995). The optimal candidate here is $E_6$, **not** $D_6$: $E_6$ has center density $2^{-3}3^{-1/2} = 1/(8\\sqrt{3})$ and $V_6 = \\pi^3/6$.\n\n**Formalization Note.** $\\Delta_6$ is `spherePackingConstant 6`.",
+  "created_at": "2026-11-21T22:41:17.982304+00:00",
+  "vote_count": 0,
+  "tags": [
+    "discrete-geometry",
+    "open-problem",
+    "sphere-packing"
+  ],
+  "preamble": "import Mathlib\nimport Definitions.Def_TenChallenges_SpherePacking\nimport Definitions.Def_SpherePackingBeyond_D4\nopen scoped BigOperators",
+  "source": "Conway & Sloane, 'What are all the best sphere packings in low dimensions?', Discrete Comput. Geom. 13 (1995), 383-403, https://doi.org/10.1007/BF02574051; Cohn, sphere packing density table (dimensions 1-48), https://cohn.mit.edu/sphere-packing/ (d=6 center density $2^{-3}\\cdot 3^{-1/2}$)",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [
+    {
+      "audit_id": "51cea854-be81-49e8-8116-962283023940",
+      "reviewer_id": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+      "reviewer_username": "Shuze Chen",
+      "decision": "confirm",
+      "comment": "Confirmed by the moderator at approval.",
+      "model": null,
+      "created_at": "2026-11-22T14:48:18.453697+00:00"
+    },
+    {
+      "audit_id": "e054ecc7-308b-4308-8352-89e4d98517ff",
+      "reviewer_id": "521c591d-86ae-4e6e-893a-d05cc6b251a1",
+      "reviewer_username": "LG",
+      "decision": "confirm",
+      "comment": "Confirmed by the mission captain (proposal self-audit).",
+      "model": null,
+      "created_at": "2026-11-22T14:48:19.024953+00:00"
+    }
+  ],
+  "readback": null
+}

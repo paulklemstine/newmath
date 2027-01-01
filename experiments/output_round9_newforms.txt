@@ -1,0 +1,63 @@
+==============================================================================
+Round 9 - harmonic theta series, CM newforms, and tree angle series
+==============================================================================
+
+[1] Gaussian integers: Theta_k = sum_{z in Z[i]} Re(z^k) q^{N(z)}
+    Claim: Theta_k = 4 * f_k, f_k = LMFDB 4.(k+1).b.a (CM by Q(i)).
+  k=4 (weight 5, LMFDB 4.5.b.a), Nmax=60, b_1=4
+    Theta_4/4 vs 4.5.b.a: compared n<= 50: OK; a_1..a_10 = [1, -4, 0, 16, -14, 0, 0, -64, 81, 56]
+  k=8 (weight 9, LMFDB 4.9.b.a), Nmax=45, b_1=4
+    Theta_8/4 vs 4.9.b.a: compared n<= 41: OK; a_1..a_10 = [1, 16, 0, 256, -1054, 0, 0, 4096, 6561, -16864]
+  k=12 (weight 13, LMFDB 4.13.b.a), Nmax=60, b_1=4
+    Theta_12/4 vs 4.13.b.a: compared n<= 60: OK; a_1..a_10 = [1, -64, 0, 4096, 23506, 0, 0, -262144, 531441, -1504384]
+  k=16 (weight 17, LMFDB 4.17.b.a), Nmax=30, b_1=4
+    Theta_16/4 vs 4.17.b.a: compared n<= 8: OK; a_1..a_10 = [1, 256, 0, 65536, 329666, 0, 0, 16777216, 43046721, 84394496]
+
+[2] Eisenstein integers: Theta_k = sum_{z in Z[w]} Re(z^k) q^{N(z)}
+    Claim: Theta_k = 6 * f_k, f_k = LMFDB 3.(k+1).b.a (CM by Q(sqrt-3)).
+  k=6 (weight 7, LMFDB 3.7.b.a), Nmax=60, b_1=6
+    Theta_6/6 vs 3.7.b.a: compared n<= 37: OK; a_1..a_10 = [1, 0, -27, 64, 0, 0, -286, 0, 729, 0]
+  k=12 (weight 13, LMFDB 3.13.b.a), Nmax=60, b_1=6
+    Theta_12/6 vs 3.13.b.a: compared n<= 60: OK; a_1..a_10 = [1, 0, 729, 4096, 0, 0, -153502, 0, 531441, 0]
+  k=18 (weight 19, LMFDB 3.19.b.a), Nmax=24, b_1=6
+    Theta_18/6 vs 3.19.b.a: compared n<= 7: OK; a_1..a_10 = [1, 0, -19683, 262144, 0, 0, 77549186, 0, 387420489, 0]
+
+[3] Newform L-function vs Hecke L-function:
+    L(s,f_k) = Re L(s-k/2, psi_k),  psi_k((z))=(z/|z|)^k.
+  Q(i), k=4, u=2: L(u+k/2,f)=0.78780300099103  Re L(u,psi)=0.78780300099103  diff=-3.26e-28
+  Q(i), k=4, u=3: L(u+k/2,f)=0.885729972033  Re L(u,psi)=0.885729972033  diff=-3.99e-28
+  Q(i), k=8, u=2: L(u+k/2,f)=1.2576665541621  Re L(u,psi)=1.2576665541621  diff=-5.32e-28
+  Q(i), k=8, u=3: L(u+k/2,f)=1.1288788587593  Re L(u,psi)=1.1288788587593  diff=-3.43e-28
+  Q(i), k=12, u=2: L(u+k/2,f)=0.86047173112884  Re L(u,psi)=0.86047173112884  diff=-3.56e-28
+  Q(i), k=12, u=3: L(u+k/2,f)=0.90108388951927  Re L(u,psi)=0.90108388951927  diff=-3.9e-28
+  Q(sqrt-3), k=6, u=2: L(u+k/2,f)=0.94280047924064  Re L(u,psi)=0.94280047924064  diff=-2.38e-28
+  Q(sqrt-3), k=6, u=3: L(u+k/2,f)=0.97717194890423  Re L(u,psi)=0.97717194890423  diff=-2.75e-28
+  Q(sqrt-3), k=12, u=2: L(u+k/2,f)=1.1579353518587  Re L(u,psi)=1.1579353518587  diff=-2.81e-28
+  Q(sqrt-3), k=12, u=3: L(u+k/2,f)=1.0501312036124  Re L(u,psi)=1.0501312036124  diff=-2.56e-28
+
+[4] Tree angle-twisted series vs newform L-function:
+    Q(i): T_k(u) = 1/2 [ L(u+k/2,f_k)/((1+eps_k 2^{-u}) zeta(2u)) - 1 ]
+          eps_k = (-1)^{k/4}.
+  k= 4 u=2: direct=  -0.0147457026432  formula=  -0.0147457022983  diff=-3.45e-10
+  k= 4 u=3: direct= -0.00249681596785  formula= -0.00249681596784  diff=-1.31e-15
+  k= 8 u=2: direct=  -0.0351974291211  formula=  -0.0351974290158  diff=-1.05e-10
+  k= 8 u=3: direct= -0.00682915530217  formula= -0.00682915530217  diff=-4.53e-16
+  k=12 u=2: direct=   0.0300152512623  formula=   0.0300152513456  diff=-8.33e-11
+  k=12 u=3: direct=  0.00612728288618  formula=  0.00612728288618  diff=-6.18e-16
+
+    Q(sqrt-3): T_k(u) = 1/2 [ L(u+k/2,f_k)/((1+eta 3^{-u}) zeta(2u)) - 1 ]
+               eta = (-1)^{k/6}.
+  k= 6 u=2: direct=  -0.0100121169059  formula=  -0.0100121174019  diff=4.96e-10
+  k= 6 u=3: direct= -0.00127173255541  formula= -0.00127173255542  diff=4.75e-15
+  k=12 u=2: direct=  -0.0185625767096  formula=  -0.0185625771427  diff=4.33e-10
+  k=12 u=3: direct= -0.00231806968149  formula=  -0.0023180696815  diff=3.76e-15
+
+[5] First q-series coefficients of the theta series (exact integers):
+  Theta_4 = 4q - 16q^2 + 64q^4 - 56q^5 - 256q^8 + 324q^9 + 224q^10 - 952q^13 + ...
+  check coeffs b_n (k=4, n=1..12): [4, -16, 0, 64, -56, 0, 0, -256, 324, 224, 0, 0]
+  Theta_8 = 4q + 64q^2 + 1024q^4 - 4216q^5 + 26244q^8 - 67456q^10 - 1912q^13 + ...
+  check coeffs b_n (k=8, n=1..12): [4, 64, 0, 1024, -4216, 0, 0, 16384, 26244, -67456, 0, 0]
+  Theta_6 = 6q - 162q^3 + 384q^4 - 1716q^7 + 4374q^9 - 10368q^12 + ...
+  check coeffs b_n (k=6, n=1..12): [6, 0, -162, 384, 0, 0, -1716, 0, 4374, 0, 0, -10368]
+
+All exact coefficient checks passed.

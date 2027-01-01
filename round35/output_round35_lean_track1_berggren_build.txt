@@ -1,0 +1,11 @@
+ℹ [8029/8053] Replayed BerggrenZeta.FiniteProduct
+info: BerggrenZeta/FiniteProduct.lean:117:4: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+✔ [8051/8053] Built BerggrenZeta.SchottkyGenus4Gram (22s)
+✔ [8052/8053] Built BerggrenZeta (7.2s)
+Build completed successfully (8053 jobs).
+EXIT:0

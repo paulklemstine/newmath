@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "150df5be-712a-4aaa-8f96-9883cfb11313",
+      "theorem_id": "eae5c491-1ea3-4b61-b002-da8de7700631",
+      "user_id": "1218a2a5-fec3-4902-88f2-735b90eee971",
+      "username": "marwahaha",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "eae5c491-1ea3-4b61-b002-da8de7700631/1218a2a5-fec3-4902-88f2-735b90eee971/150df5be-712a-4aaa-8f96-9883cfb11313.lean",
+      "created_at": "2026-10-19T11:36:36.020426+00:00",
+      "updated_at": "2026-10-19T11:36:36.020426+00:00",
+      "accepted_at": "2026-10-19T11:36:36.020426+00:00",
+      "vote_count": 0,
+      "explanation": "External validation import from OpenAI Ten Proofs. Lean 4.33.1; Mathlib 0df444a360eaa60ab8c11dca51a86af692955474. Full solution checked on dedicated server, not production judge. Bundle SHA256 71efd718b78c759bacc3930a694e994b71f3298c205f9195221b6370cac788b3; validation SHA256 a670e64464a03394fd7ea9e2455b0eb59d930a576189f1ed7ab892ad38796064; source MetricCodes.lean:30690-30777.",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}

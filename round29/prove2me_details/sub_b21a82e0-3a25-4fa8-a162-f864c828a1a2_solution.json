@@ -1,0 +1,4 @@
+{
+  "content": "import Mathlib\n\ntheorem solution (K : Type*) [Field K] [NumberField K] :\n    Filter.Tendsto (fun s : \u211d => ((s : \u2102) - 1) * NumberField.dedekindZeta K s) (nhdsWithin 1 (Set.Ioi 1))\n      (nhds ((((2 : \u211d) ^ NumberField.InfinitePlace.nrRealPlaces K * (2 * Real.pi) ^ NumberField.InfinitePlace.nrComplexPlaces K *\n          NumberField.Units.regulator K * NumberField.classNumber K) /\n        (NumberField.Units.torsionOrder K * Real.sqrt |(NumberField.discr K : \u211d)|) : \u211d) : \u2102)) :=\n  NumberField.tendsto_sub_one_mul_dedekindZeta_nhdsGT K\n",
+  "file_path": "815bd729-ffec-4726-a2cf-0332ee8a236e/e4289c6c-f34f-42b6-94ec-56aaa6b89a2b/b21a82e0-3a25-4fa8-a162-f864c828a1a2.lean"
+}

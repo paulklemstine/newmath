@@ -1,0 +1,91 @@
+==============================================================================
+PART A. Exact identity checks (mpmath 30 dps; direct sums finite cutoff)
+==============================================================================
+
+A1. Lattice sums at s=4, |m|,|n|<=350 (s/2=2 on norm):
+  direct all      = 6.0267911134796
+  correct all     = 4 zeta(s/2)L(s/2) = 6.0268120396919  (diff -2.09e-5)
+  paper all       = 4 zeta(s)L(s)     = 4.2814306608058  (diff 1.75)
+  direct prim     = 5.5683903646892
+  correct prim    = 4 zeta(s/2)L(s/2)/zeta(s) = 5.5684030906616  (diff -1.27e-5)
+  paper prim      = 4 L(s) = 3.9557782069644  (diff 1.61)
+  ratio correct prim/all = zeta(s) = 1.082323234 ; paper claims L(s)=0.9889445517
+
+A2. Berggren tree nodes with c<=200000: 31819 (asymptotic c/(2pi)=31831.0)
+  matrix spectral radii A,B,C = 1.000010, 5.828427, 1.000009 (A,C parabolic, B hyperbolic)
+  (external guess "all three rho>1" is false: A,C have rho=1 and polynomial branch growth)
+  A-only branch c(n), n=0..5: [5, 13, 25, 41, 61, 85] (quadratic polynomial growth)
+  C-only branch c(n), n=0..5: [5, 17, 37, 65, 101, 145] (quadratic polynomial growth)
+  unscaled w=3: direct=0.00883235728629212  correct=0.00883235728828299  diff=-1.99e-12
+  unscaled w=4: direct=0.00165230964672888  correct=0.00165230964672889  diff=-6.64e-18
+  unscaled w=5: direct=0.000323578703170573  correct=0.000323578703170573  diff=-2.49e-23
+
+  alpha=1/2 series at s=4,5 (height sqrt(c)):
+    s=4 direct=0.056839513000597  correct=0.056840309066158  diff=-7.96e-7 | paper=1.58231128279  diff=-1.525
+    s=5 direct=0.021443512659329  correct=0.021443513846246  diff=-1.19e-9 | paper=1.69302779713  diff=-1.672
+
+  paper Table row-1 formula at s=4: 1.87442785982 vs direct 0.00165230964673 (diff -1.873)
+
+A3. All-triples alpha=1/2 truncated at C<=200000, s=4:
+  direct truncated ratio Z_Tall/Z_T = 1.644777396
+  zeta(s/2)=zeta(2) = 1.644934067   | zeta(s)=zeta(4)=1.082323234
+  (paper eq (87) claims ratio zeta(s); actual all-triples ratio is zeta(s/2))
+  square-scaled subset (k^2 c) gives zeta(s): truncated direct check at s=4:
+  square-scaled/Z_T = 1.0823154 (zeta(4)=1.0823232)
+
+A4. Log-derivative isolation at s=3:
+  -zeta'/zeta = 0.164822682158
+  paper RHS    = -1.13697192512  (diff 1.302)
+
+A5. Paper detector S(t;X=150), 5813 terms, t-grid [5,40] N=2400:
+  gamma_1=14.1347 |S|=65.6902  grid rank fraction=0.135  local/global max=0.389
+  gamma_2=21.0220 |S|=45.0252  grid rank fraction=0.253  local/global max=0.262
+  gamma_3=25.0109 |S|=10.5269  grid rank fraction=0.842  local/global max=0.218
+  gamma_4=30.4249 |S|=32.6951  grid rank fraction=0.396  local/global max=0.189
+  gamma_5=32.9351 |S|=28.3244  grid rank fraction=0.477  local/global max=0.164
+  global max |S| 174.133 at t=5.263; median |S| 27.308
+
+==============================================================================
+PART B. ML/GUE feasibility and local-statistics null tests
+==============================================================================
+Generated 159139 primitive Berggren nodes with c<=1000000 in 0.53s
+Depth range 0..705; log c range 1.61..13.82; feature dim 18
+Feature names: depth, log_c, a_over_c, b_over_c, a_over_b, n_over_m, frac_A, frac_B, frac_C, switches, last_A, last_B, last_C, c_mod8, c_mod3, c_mod5, c_mod7, c_mod16
+
+First 100 Riemann zeros (mpmath in 8.14s): normalized gap mean 1.0009, var 0.1261, min 0.3868
+  KS vs GUE Wigner surmise: D=0.069 p=0.702 | KS vs Poisson D=0.350 p=1.9e-11
+  First 50 zeros normalized gap var = 0.1149 (compare round18 0.112)
+  First 10 normalized gaps: 1.128 0.824 1.279 0.646 1.277 0.972 0.729 1.477 0.578 1.069
+
+B1. Tree features binned into 100 equal-count log-c bins; kept 18 variable features
+  max |Pearson r| over 18 features: obs 0.155 (c_mod5), FWER permutation p=0.747
+  max |Spearman r|: obs 0.144 (last_B), FWER permutation p=0.836
+  individual top-5 Pearson (feature, |r|, raw p):
+    c_mod5     0.155 (p=0.123)
+    last_B     0.122 (p=0.225)
+    frac_A     0.117 (p=0.245)
+    c_mod16    0.097 (p=0.335)
+    last_A     0.074 (p=0.462)
+
+B2. 5-fold CV prediction of zero gaps from 100 tree-bin features
+  ridge: obs CV R2=-0.058 corr=-0.194 | perm p(R2)=0.785 p(|corr|)=0.389 | null R2 mean -0.040 sd 0.035 (15.6s)
+  RF: obs CV R2=-0.214 corr=-0.264 | perm p(R2)=0.901 p(|corr|)=0.059 | null R2 mean -0.117 sd 0.076 (40.8s)
+
+B3. Max |cross-correlation| over feature (100 bins) vs gaps over lags -10..10;
+    null = same window maximum under all cyclic shifts of the gap sequence.
+  obs max |r| = 0.379 (feature last_A, lag -2) | cyclic-shift null mean 0.357 95% 0.425 max 0.425; p=0.560
+
+B4. Spectral null test on log-height binned local tree features (c<=1000000)
+  38 tests = 19 sequences x 2 scalings (d=2,4), each over 7 zero lines; degree-4 detrend + Hann FFT;
+  p-value against 4000 random frequency sets in matching band (and full band):
+    count_density  d=2  sum logP=-52.82  p_band=0.0115  p_fullband=0.4739
+    last_A         d=2  sum logP=9.96  p_band=0.0335  p_fullband=0.5926
+    last_B         d=2  sum logP=5.22  p_band=0.0470  p_fullband=0.4434
+    frac_A         d=2  sum logP=6.22  p_band=0.0890  p_fullband=0.7993
+    last_C         d=2  sum logP=10.83  p_band=0.1602  p_fullband=0.5414
+    c_mod7         d=4  sum logP=-11.47  p_band=0.1782  p_fullband=0.9995
+    b_over_c       d=2  sum logP=3.25  p_band=0.2254  p_fullband=0.9478
+    n_over_m       d=2  sum logP=1.07  p_band=0.2337  p_fullband=0.9325
+  p_band<0.05: 3 / 38 (expected false positives 1.9); min p=0.0115 (Bonferroni threshold 0.0013)
+
+Total runtime 74.9s

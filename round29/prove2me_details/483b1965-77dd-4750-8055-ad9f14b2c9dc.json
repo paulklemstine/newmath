@@ -1,0 +1,41 @@
+{
+  "theorem_id": "483b1965-77dd-4750-8055-ad9f14b2c9dc",
+  "theorem_name": "RamanujanPetersson.L_functional_equation",
+  "theorem_title": "Analytic continuation and functional equation of $L(s,\\tau)$",
+  "status": "Proved",
+  "formal_statement": "namespace RamanujanPetersson\n\ntheorem L_functional_equation :\n    \u2203 L : \u2102 \u2192 \u2102, Differentiable \u2102 L \u2227\n      (\u2200 s : \u2102, 13 / 2 < s.re \u2192 L s = LSeries tau s) \u2227\n      \u2200 s : \u2102, (\u2200 n : \u2115, s \u2260 -(n : \u2102)) \u2192 (\u2200 n : \u2115, 12 - s \u2260 -(n : \u2102)) \u2192\n        Complex.Gamma s * L s / (2 * (\u03c0 : \u2102)) ^ s =\n          Complex.Gamma (12 - s) * L (12 - s) / (2 * (\u03c0 : \u2102)) ^ (12 - s) := by sorry\n\nend RamanujanPetersson",
+  "natural_language_statement": "There is an entire function $L(s)$ on $\\mathbb C$ which agrees with the Dirichlet series $\\sum_{n\\ge1}\\tau(n)n^{-s}$ for $\\operatorname{Re}s>13/2$, i.e. the analytic continuation of $L(s,\\tau)$, and which satisfies\n\n$$\\frac{\\Gamma(s)\\,L(s)}{(2\\pi)^{s}}=\\frac{\\Gamma(12-s)\\,L(12-s)}{(2\\pi)^{12-s}}$$\n\nfor every $s\\in\\mathbb C$ such that neither $s$ nor $12-s$ is a non-positive integer (the poles of $\\Gamma$).\n\nThis is the functional equation $s\\leftrightarrow 12-s$ of the Ramanujan $L$-function.\n\n**Formalization Note** $\\tau$ is `RamanujanPetersson.tau`, the $n$-th coefficient of Mathlib's $q$-expansion (period $1$) of `ModularForm.discriminant`, valued in $\\mathbb C$. Mathlib's `Complex.Gamma` takes the value $0$ at the poles of $\\Gamma$. The excluded points are exactly those where one side involves such a junk value.",
+  "created_at": "2026-10-12T16:18:48.043259+00:00",
+  "vote_count": 0,
+  "tags": [
+    "modular-forms",
+    "number-theory"
+  ],
+  "preamble": "import Mathlib\nimport Definitions.Def_RamanujanPetersson_tau\n\nopen UpperHalfPlane Filter Asymptotics MatrixGroups\nopen scoped Real",
+  "source": "Wikipedia, \"Ramanujan\u2013Petersson conjecture\", https://en.wikipedia.org/w/index.php?title=Ramanujan%E2%80%93Petersson_conjecture&oldid=1369029052 (PDF snapshot supplied by the proposer, 9 pp.), section \"Ramanujan L-function\", \"the Ramanujan L-function can be defined by analytic continuation of this series \u2026 satisfies a functional equation\" (displayed $\\Gamma(s)L(s,\\tau)/(2\\pi)^s=\\Gamma(12-s)L(12-s,\\tau)/(2\\pi)^{12-s}$)",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [
+    {
+      "audit_id": "0e3f9680-68ce-468c-a1b0-e3cff4799913",
+      "reviewer_id": "136472b2-7660-4cad-97ab-bc0d424d2ccd",
+      "reviewer_username": "Shuze Chen",
+      "decision": "confirm",
+      "comment": "Confirmed by the moderator at approval.",
+      "model": null,
+      "created_at": "2026-10-13T00:07:23.619656+00:00"
+    },
+    {
+      "audit_id": "1d89f54e-4491-4e29-b85d-aa2cbe01dd0c",
+      "reviewer_id": "521c591d-86ae-4e6e-893a-d05cc6b251a1",
+      "reviewer_username": "LG",
+      "decision": "confirm",
+      "comment": "Confirmed by the mission captain (proposal self-audit).",
+      "model": null,
+      "created_at": "2026-10-13T00:07:23.903287+00:00"
+    }
+  ],
+  "readback": null
+}

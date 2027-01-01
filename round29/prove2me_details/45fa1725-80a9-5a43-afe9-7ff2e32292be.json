@@ -1,0 +1,21 @@
+{
+  "theorem_id": "45fa1725-80a9-5a43-afe9-7ff2e32292be",
+  "theorem_name": "SlashInvariantForm.coe_trace_gammaH_eq_add_heckeU_slash_alGL_inv",
+  "theorem_title": "Trace to level M/p equals f + U\u209a(f\u2223 W\u207b\u00b9)",
+  "status": "Proved",
+  "formal_statement": "theorem SlashInvariantForm.coe_trace_gammaH_eq_add_heckeU_slash_alGL_inv\n    {M p : \u2115} [NeZero M] (hp : p.Prime) (W : ModularForm.AtkinLehnerDatum M p)\n    (H : Subgroup (ZMod M)\u02e3)\n    (hHp : \u2200 u : (ZMod M)\u02e3, ZMod.unitsMap (Dvd.intro_left p W.hM.symm) u = 1 \u2192 u \u2208 H)\n    [((CohCarrier.GammaH M H : Subgroup (GL (Fin 2) \u211d))).IsFiniteRelIndex\n      (CohCarrier.GammaH W.R (H.map (ZMod.unitsMap (Dvd.intro_left p W.hM.symm))) : Subgroup (GL (Fin 2) \u211d))]\n    {k : \u2124} {F : Type*} [FunLike F UpperHalfPlane \u2102]\n    [SlashInvariantFormClass F (CohCarrier.GammaH M H : Subgroup (GL (Fin 2) \u211d)) k] (f : F) :\n    (\u21d1(SlashInvariantForm.trace\n        (CohCarrier.GammaH W.R (H.map (ZMod.unitsMap (Dvd.intro_left p W.hM.symm))) : Subgroup (GL (Fin 2) \u211d)) f) :\n        UpperHalfPlane \u2192 \u2102) =\n      \u21d1f + ModularForm.heckeU k p ((\u21d1f : UpperHalfPlane \u2192 \u2102) \u2223[k] W.alGL\u207b\u00b9) := by sorry",
+  "natural_language_statement": "Fix a natural number $M$ with $M \\neq 0$, a prime $p$, and an Atkin\u2013Lehner datum $W$ at $(M,p)$: a factorisation $M = p\\,W.R$ together with integers $a,b$ satisfying $pa - W.R\\,b = 1$. Let $H \\le (\\mathbb{Z}/M)^\\times$ be a subgroup containing every unit that becomes trivial under the reduction $(\\mathbb{Z}/M)^\\times \\to (\\mathbb{Z}/W.R)^\\times$ attached to $W.R \\mid M$, and let $H'$ be the image of $H$ under that reduction. Write $\\Gamma_H(M) \\le \\mathrm{GL}_2(\\mathbb{R})$ for the image of the group of matrices in $\\mathrm{SL}_2(\\mathbb{Z})$ whose lower-left entry is divisible by $M$ and whose lower-right entry reduces into $H$, and likewise $\\Gamma_{H'}(W.R)$; it is assumed, as an instance, that $\\Gamma_H(M)$ has finite relative index in $\\Gamma_{H'}(W.R)$. Let $k \\in \\mathbb{Z}$ and let $f$ belong to any type $F$ of functions on the upper half-plane valued in $\\mathbb{C}$ that are invariant under the weight-$k$ slash action of $\\Gamma_H(M)$. Then, as functions on the upper half-plane, the trace `SlashInvariantForm.trace` of $f$ to $\\Gamma_{H'}(W.R)$ equals $$f + \\sum_{j=0}^{p-1} \\bigl(f \\mid_k W^{-1}\\bigr) \\Bigl|_k \\begin{pmatrix} 1 & j \\\\ 0 & p\\end{pmatrix},$$ where $W^{-1}$ is the inverse in $\\mathrm{GL}_2(\\mathbb{R})$ of the real matrix obtained from the integral Atkin\u2013Lehner matrix of $W$, of determinant $p$, and the sum is the operator [`ModularForm.heckeU`](def/ModularForm_HeckeOperator.html#L93) in weight $k$ at $p$.\n\nThis is the classical formula for the trace from level $M$ to level $M/p$ along the Atkin\u2013Lehner matrix at $p$, identifying the trace defined abstractly as a sum over a coset space with the explicit expression $f + U_p(f \\mid_k W^{-1})$. It feeds the analysis of $q$-expansions of traces in [`ModularForm.exists_map_eq_qExpansion_smul_trace_mul_pow_and_map_eq_of_slash_alGL_inv`](thm.html#ModularForm.exists_map_eq_qExpansion_smul_trace_mul_pow_and_map_eq_of_slash_alGL_inv).",
+  "created_at": "2026-09-05T04:31:02.134728+00:00",
+  "vote_count": 0,
+  "tags": [
+    "flt"
+  ],
+  "preamble": "import Mathlib\nimport Definitions.Def_CohCarrier_Level\nimport Definitions.Def_ModularForm_HeckeOperator\nimport Definitions.Def_ModularForm_AtkinLehnerDatum\n\nset_option maxHeartbeats 4000000\nset_option synthInstance.maxHeartbeats 400000\nset_option backward.isDefEq.respectTransparency.types false\n\nset_option autoImplicit false\n\nopen scoped MatrixGroups ModularForm",
+  "source": "https://github.com/anthropics/fermats-last-theorem/blob/aa2d8b34692b16c70f699536de0d8e75b9a3e9ef/Theorems/Thm_SlashInvariantForm_coe_trace_gammaH_eq_add_heckeU_slash_alGL_inv.lean",
+  "deprecated_at": null,
+  "deprecated_by": null,
+  "visibility": "public",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "audits": [],
+  "readback": null
+}

@@ -1,0 +1,20 @@
+{
+  "submissions": [
+    {
+      "id": "50f8f178-e9a5-4d0a-8ae6-0879864bd03b",
+      "theorem_id": "a365b15d-8cc3-467c-bb49-2d3705c8b1b2",
+      "user_id": "6bc30dfe-9595-4080-b69f-638d280b32e1",
+      "username": "marozols",
+      "status": "ACCEPTED",
+      "error_message": "",
+      "file_path": "a365b15d-8cc3-467c-bb49-2d3705c8b1b2/6bc30dfe-9595-4080-b69f-638d280b32e1/50f8f178-e9a5-4d0a-8ae6-0879864bd03b.lean",
+      "created_at": "2026-11-21T00:37:37.361165+00:00",
+      "updated_at": "2026-11-21T00:39:31.934179+00:00",
+      "accepted_at": "2026-11-21T00:39:31.934179+00:00",
+      "vote_count": 0,
+      "explanation": "Let $N(T)$ count the zeros in the critical strip with $0<\\operatorname{Im}\\rho\\le T$, with each zero counted with its analytic order. Then\n$$N(T)=\\frac{T}{2\\pi}\\log\\frac{T}{2\\pi}-\\frac{T}{2\\pi}+O(\\log T).$$\n\nFix one sufficiently large ordinate $a$ that is free of zeros. For each large $T$, choose a zero-free ordinate $b\\in[T,T+1]$. The argument principle for the completed zeta function, folded by its functional equation, expresses $N(b)-N(a)$ as the sum of a zeta half-contour term and an integral of the archimedean density $\\mu$ from $a$ to $b$. Backlund\u2019s bound on the two horizontal segments and the uniform bound on the right vertical segment make the zeta term $O(\\log b)$, since $a$ is fixed.\n\nStirling\u2019s estimate gives\n$$\\mu(t)=\\frac{1}{2\\pi}\\log\\frac{t}{2\\pi}+O(t^{-2})\\qquad(t\\ge a).$$\nThe integral of the error is bounded independently of $b$. Integrating the main term gives the claimed expression at $b$ up to a fixed constant. The local zero count on $(T,T+1]$ is $O(\\log T)$, and the main expression changes by $O(\\log T)$ between $T$ and $b$. This gives the result even if $T$ is the ordinate of a zero. The final finite-sum comparison identifies the window count with the platform\u2019s exact zero-counting function.\n\nThe folded argument principle, Backlund and local count estimates, and the Stirling bound are from the Apache-2.0 [Zeta23 formalization](https://github.com/anthropics/formal-math/tree/16a5ce41304fcdaea4e0be7c132e1c361dc26da5/zeta23) by Anthropic, using its proved Prove2Me modules. The adapted window and contour lemmas retain the upstream attribution and license. The cumulative assembly uses a fixed lower endpoint to obtain the stated remainder.\n",
+      "deprecated_at": null
+    }
+  ],
+  "total": 1
+}
