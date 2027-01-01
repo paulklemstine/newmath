@@ -26,6 +26,7 @@
 | 17 | `round31-addendum.md` | 85 | Round-31 results ledger | Weyl/BGS, Lean finite-abelian and X0(11), finite-energy GKP, 3-aperture cavity, audit 58/58. |
 | 18 | `round32-addendum.md` | 100 | Round-32 results ledger | Phase Weyl/BGS, Lean non-abelian/X0(14)/Hermite, soft-syndrome GKP+Steane, genus-2 Siegel theta, high-k scattering; audit 71/71. |
 | 19 | `round33-addendum.md` | 100 | Round-33 results ledger | MacWilliams LP, Lean X0(15)/norm bounds/Siegel Gram, affine super-approximation/Faure, genus-2 Niemeier, Cavity-QED null; audit 70/70. |
+| 20 | `round34-addendum.md` | 100 | Round-34 results ledger | Brandt/Gegenbauer-d/affine Lean, genus-4 Schottky/genus-3 Miyawaki, 24D Leech LP, Faure RMT/affine p=17,19, 2D Cavity-QED/Kubo; audit 72/72. |
 | — | `short-paper.md` | 407 | Historical early draft (kept unchanged) | Early Round-2/3 short paper on Pythagorean tree zetas, imaginary quadratic class-group characters, and initial \(B_2\) observations. |
 | — | `quarter-scaled-zeros-paper.md` | 714 | Historical draft (kept unchanged) | Earlier standalone quarter-scaled-zeros paper; source draft for the main Round-17 synthesis. |
 | — | `explicit-formula-note.md` | 132 | Historical research note (kept unchanged) | Early explicit-formula note for primitive Pythagorean triangles by hypotenuse (\(\rho/2\) poles). |

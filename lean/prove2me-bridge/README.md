@@ -193,3 +193,50 @@ Honest scope: finite-dimensional linear algebra over `ℝ`/`ℤ` only; the even
 lattice condition is the defining predicate `∀ v ∈ L, Even (dotInt v v)` (or
 `∀ v, Even (qformInt G v)` for the Gram-form version), and no classification
 of even lattices or root systems is claimed.
+
+## Round 34 Track 1 addition: affine semidirect product and coboundary invariance
+
+`Prove2meBridge/AffineCoboundaryInvariance.lean` formalizes the affine
+semidirect product `Aff R = Mat₂(R) × R²` with law
+`(M₁,t₁) * (M₂,t₂) = (M₁M₂, t₁ + M₁t₂)` (`mul`), identity `(I,0)` (`one`),
+and inverse `(adjugate M, -adjugate M *ᵥ t)` (`inv`):
+
+- group axioms: `mul_assoc`, `one_mul`, `mul_one`, and on the determinant-one
+  locus `mul_inv`, `inv_mul`; determinant preservation `det_mul`, `det_inv`;
+- translation lemmas `inv_translation`, `mul_translation`, `translation_mul`;
+- conjugation by `(I, v₀)`:
+  * `conj_left_translation`: `(I,v₀)*(M,t)*(I,v₀)⁻¹ = (M, t + (I-M)v₀)`;
+  * `conj_right_translation`: `(I,v₀)⁻¹*(M,t)*(I,v₀) = (M, t + (M-I)v₀)`,
+    the formula quoted in the directive; also `conj_right_eq_coboundary` and
+    `conj_left_eq_neg_coboundary`;
+- coboundary algebra: `coboundary M v₀ = (M-I)*ᵥv₀`,
+  `coboundary_mul`, `coboundary_fixed_point` (the lift fixes `-v₀`),
+  `coboundary_eq_conj_right`, `conj_coboundary_eq_linear`;
+- concrete Round-33 null control data: `v0Null = (1,2)`,
+  `MA = [[2,-1],[1,0]]`, `MC = [[1,2],[0,1]]`, `MB = [[2,1],[1,0]]`
+  (`MB_det = -1`, so `MB ∉ SL₂(ℤ)`), `coboundary_MA_v0Null = (-1,-1)`,
+  `coboundary_MC_v0Null = (4,0)`, `coboundary_MA_mul_MC_v0Null = (7,3)`,
+  `coboundary_MA_mul_MC_sq_v0Null = (15,7)`, `null_control_AC_mul`,
+  `null_control_fixed_point_MA`, `null_control_fixed_point_MC`;
+- mod-`p` specialization `conj_right_mod_p` and the concrete mod-5 fixed point
+  `null_control_fixed_point_MA_mod5 : (MA *ᵥ (4,3) + (MA-I)v₀) = (4,3)`
+  over `ZMod 5`.
+
+The Round-33 Track-3 coboundary null control `t_g = (M_g - I)v₀` makes every
+branch conjugate by the same translation `(I,v₀)` to `(M_g,0)`; hence the
+gauge-covariant twisted operator is similar to the untwisted one and the
+affine gap is `Δ = 0` for every `p`. The literal fixed-`ξ` scalar twist is not
+a coboundary of this form and fails the null control (Round-33 erratum).
+
+`NewmathBridge` re-exports `affine_mul_assoc`, `affine_one_mul`,
+`affine_mul_one`, `affine_mul_inv`, `affine_inv_mul`,
+`affine_conj_left_translation`, `affine_conj_right_translation`,
+`affine_coboundary_mul`, `affine_coboundary_fixed_point`,
+`affine_coboundary_eq_conj_right`, and `affine_conj_right_mod_p`.
+
+Honest scope: finite-dimensional affine group algebra over an arbitrary
+commutative ring only; the spectrum and analytic transfer operator are not
+formalized here, and the relation to the Round-33 numerical null control is
+the algebraic conjugacy stated above. All new declarations depend only on
+`[propext, Classical.choice, Quot.sound]` (or a subset); no `sorry`, `admit`,
+`native_decide`, or new `axiom` occurs in the new module.

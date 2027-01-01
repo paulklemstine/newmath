@@ -20,6 +20,8 @@ import BerggrenZeta.QuaternionX014
 import BerggrenZeta.SymplecticHermiteLadder
 import BerggrenZeta.QuaternionX015
 import BerggrenZeta.QuaternionNormBounds
+import BerggrenZeta.BrandtHeckeCommutativity
+import BerggrenZeta.Gegenbauer24DTower
 
 /-!
 # The Berggren-tree zeta function
@@ -151,4 +153,23 @@ identity is formalized here.
   `15 xi² ≤ 16 Q15_0` (`x1,x2`), `15 xi² ≤ 4 Q15_0` (`x3,x4`), `15 xi² ≤ 8 Q15_1`,
   with `Q ≤ 4` giving `|x1|,|x2| ≤ 2`, `|x3|,|x4| ≤ 1` for `Q15_0` and
   `|xi| ≤ 1` for `Q15_1`.
+-/
+
+
+/-! ### Round 34 additions
+
+* `BerggrenZeta.BrandtHeckeCommutativity`: explicit level-11 Brandt matrices
+  `B2 = [[1,2],[3,0]]`, `B3 = [[2,2],[3,1]]`, `B5 = [[4,2],[3,3]]` for
+  `B_{11,∞}`; pairwise commutativity; common Eisenstein right eigenvector
+  `(1,1)` with eigenvalue `p+1` and cusp right eigenvector `(2,-3)` with
+  eigenvalue `a_p(f11) ∈ {-2,-1,1}`; left/theta-coefficient eigenvectors;
+  traces and determinants; Ramanujan–Petersson bounds `a_p² ≤ 4p` for
+  `p = 2,3,5`; certified representation counts at `n = 5` and theta-vector
+  identities.
+* `BerggrenZeta.Gegenbauer24DTower`: general-dimension zonal Gegenbauer
+  coefficients `cD d k m` with recurrence
+  `(k-2m)(k-2m-1)c_{k,m}+2(m+1)(2k-2m+d-4)c_{k,m+1}=0`, formal `d`-dimensional
+  Laplacian, and `laplacianPoly_Zpoly : laplacianPoly d (Zpoly d k u) = 0`
+  for all `d ≥ 3`, all `k`, and unit `u`; explicit `d = 24` (`λ = 11`) tower
+  `laplacianPoly_Zpoly24` and degree-2 witness `P2_24`, `laplacianPoly_P2_24`.
 -/

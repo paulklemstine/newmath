@@ -7,6 +7,7 @@ import Prove2meBridge.BinaryQuadraticFormExistsUnique_reduced_and_finite
 import Prove2meBridge.FiniteAbelianPoleCancellation
 import Prove2meBridge.NonAbelianTraceCancellation
 import Prove2meBridge.SiegelGramInvariance
+import Prove2meBridge.AffineCoboundaryInvariance
 
 /-!
 # Newmath bridge corollaries
@@ -19,6 +20,7 @@ lattice Epstein zeta function, and the Möbius primitivity detector).
 namespace NewmathBridge
 
 open scoped BigOperators
+open scoped Matrix
 
 /-- The exact conclusion of the Prove2me Gauss–Dedekind theorem, packaged so that
 it can be instantiated at a concrete discriminant. -/
@@ -468,5 +470,96 @@ theorem siegel_evenLattice_realGram_diagonal_even {d : ℕ}
         (SiegelGramInvariance.toRealVec v1) (SiegelGramInvariance.toRealVec v2) 1 1 =
           (2 * (m : ℝ))) :=
   SiegelGramInvariance.evenLattice_realGram_diagonal_even hL h1 h2
+
+
+/-! ## Affine semidirect product and coboundary invariance (Round 34 Track 1) -/
+
+/-- Associativity of the affine semidirect product law
+`(M₁,t₁) * (M₂,t₂) = (M₁M₂, t₁ + M₁t₂)`. -/
+theorem affine_mul_assoc {R : Type*} [CommRing R]
+    (g h k : AffineCoboundaryInvariance.Aff R) :
+    AffineCoboundaryInvariance.mul (AffineCoboundaryInvariance.mul g h) k =
+      AffineCoboundaryInvariance.mul g (AffineCoboundaryInvariance.mul h k) :=
+  AffineCoboundaryInvariance.mul_assoc g h k
+
+theorem affine_one_mul {R : Type*} [CommRing R]
+    (g : AffineCoboundaryInvariance.Aff R) :
+    AffineCoboundaryInvariance.mul AffineCoboundaryInvariance.one g = g :=
+  AffineCoboundaryInvariance.one_mul g
+
+theorem affine_mul_one {R : Type*} [CommRing R]
+    (g : AffineCoboundaryInvariance.Aff R) :
+    AffineCoboundaryInvariance.mul g AffineCoboundaryInvariance.one = g :=
+  AffineCoboundaryInvariance.mul_one g
+
+/-- Two-sided inverse on the determinant-one locus. -/
+theorem affine_mul_inv {R : Type*} [CommRing R]
+    (g : AffineCoboundaryInvariance.Aff R) (hg : g.1.det = 1) :
+    AffineCoboundaryInvariance.mul g (AffineCoboundaryInvariance.inv g) =
+      AffineCoboundaryInvariance.one :=
+  AffineCoboundaryInvariance.mul_inv g hg
+
+theorem affine_inv_mul {R : Type*} [CommRing R]
+    (g : AffineCoboundaryInvariance.Aff R) (hg : g.1.det = 1) :
+    AffineCoboundaryInvariance.mul (AffineCoboundaryInvariance.inv g) g =
+      AffineCoboundaryInvariance.one :=
+  AffineCoboundaryInvariance.inv_mul g hg
+
+/-- Left conjugation by `(I,v₀)` shifts the translation by `(I - M) v₀`. -/
+theorem affine_conj_left_translation {R : Type*} [CommRing R]
+    (g : AffineCoboundaryInvariance.Aff R) (v0 : Fin 2 → R) :
+    AffineCoboundaryInvariance.mul
+        (AffineCoboundaryInvariance.mul (AffineCoboundaryInvariance.translation v0) g)
+        (AffineCoboundaryInvariance.inv (AffineCoboundaryInvariance.translation v0)) =
+      (g.1, g.2 + ((1 : Matrix (Fin 2) (Fin 2) R) - g.1) *ᵥ v0) :=
+  AffineCoboundaryInvariance.conj_left_translation g v0
+
+/-- Right conjugation by `(I,v₀)` shifts the translation by `(M - I) v₀`. -/
+theorem affine_conj_right_translation {R : Type*} [CommRing R]
+    (g : AffineCoboundaryInvariance.Aff R) (v0 : Fin 2 → R) :
+    AffineCoboundaryInvariance.mul
+        (AffineCoboundaryInvariance.mul (AffineCoboundaryInvariance.inv
+          (AffineCoboundaryInvariance.translation v0)) g)
+        (AffineCoboundaryInvariance.translation v0) =
+      (g.1, g.2 + ((g.1 - (1 : Matrix (Fin 2) (Fin 2) R)) *ᵥ v0)) :=
+  AffineCoboundaryInvariance.conj_right_translation g v0
+
+/-- Coboundary translations multiply: `(M,(M-I)v₀)*(N,(N-I)v₀) = (MN,(MN-I)v₀)`. -/
+theorem affine_coboundary_mul {R : Type*} [CommRing R]
+    (M N : Matrix (Fin 2) (Fin 2) R) (v0 : Fin 2 → R) :
+    AffineCoboundaryInvariance.mul ((M, AffineCoboundaryInvariance.coboundary M v0) :
+        AffineCoboundaryInvariance.Aff R)
+        ((N, AffineCoboundaryInvariance.coboundary N v0) :
+          AffineCoboundaryInvariance.Aff R) =
+      (M * N, AffineCoboundaryInvariance.coboundary (M * N) v0) :=
+  AffineCoboundaryInvariance.coboundary_mul M N v0
+
+/-- The coboundary affine element `(M,(M-I)v₀)` fixes `-v₀`. -/
+theorem affine_coboundary_fixed_point {R : Type*} [CommRing R]
+    (M : Matrix (Fin 2) (Fin 2) R) (v0 : Fin 2 → R) :
+    M *ᵥ (-v0) + AffineCoboundaryInvariance.coboundary M v0 = -v0 :=
+  AffineCoboundaryInvariance.coboundary_fixed_point M v0
+
+/-- The coboundary element is right-conjugate by `(I,v₀)` to the linear element. -/
+theorem affine_coboundary_eq_conj_right {R : Type*} [CommRing R]
+    (M : Matrix (Fin 2) (Fin 2) R) (v0 : Fin 2 → R) :
+    ((M, AffineCoboundaryInvariance.coboundary M v0) :
+        AffineCoboundaryInvariance.Aff R) =
+      AffineCoboundaryInvariance.mul
+        (AffineCoboundaryInvariance.mul
+          (AffineCoboundaryInvariance.inv (AffineCoboundaryInvariance.translation v0))
+          (M, 0))
+        (AffineCoboundaryInvariance.translation v0) :=
+  AffineCoboundaryInvariance.coboundary_eq_conj_right M v0
+
+/-- Mod-`p` specialization of the right-conjugation formula. -/
+theorem affine_conj_right_mod_p (p : ℕ)
+    (g : AffineCoboundaryInvariance.Aff (ZMod p)) (v0 : Fin 2 → ZMod p) :
+    AffineCoboundaryInvariance.mul
+        (AffineCoboundaryInvariance.mul
+          (AffineCoboundaryInvariance.inv (AffineCoboundaryInvariance.translation v0)) g)
+        (AffineCoboundaryInvariance.translation v0) =
+      (g.1, g.2 + AffineCoboundaryInvariance.coboundary g.1 v0) :=
+  AffineCoboundaryInvariance.conj_right_mod_p p g v0
 
 end NewmathBridge

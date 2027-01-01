@@ -277,3 +277,44 @@ import BerggrenZeta
 #print axioms BerggrenZeta.QuaternionNormBounds.abs_le_one_of_fifteen_mul_sq_le_sixteen
 #print axioms BerggrenZeta.QuaternionNormBounds.Q15_0_coord_abs_le_of_le_four
 #print axioms BerggrenZeta.QuaternionNormBounds.Q15_1_coord_abs_le_of_le_four
+
+-- Round 34 Track 1: Brandt matrices for B_{11,infty} and Hecke commutativity
+#print axioms BerggrenZeta.BrandtHeckeCommutativity.B2_mul_B3_eq_B3_mul_B2
+#print axioms BerggrenZeta.BrandtHeckeCommutativity.B2_mul_B5_eq_B5_mul_B2
+#print axioms BerggrenZeta.BrandtHeckeCommutativity.B3_mul_B5_eq_B5_mul_B3
+#print axioms BerggrenZeta.BrandtHeckeCommutativity.pairwise_commute
+#print axioms BerggrenZeta.BrandtHeckeCommutativity.common_eisenstein_eigenvector
+#print axioms BerggrenZeta.BrandtHeckeCommutativity.common_cusp_eigenvector
+#print axioms BerggrenZeta.BrandtHeckeCommutativity.common_eisenstein_left_eigenvector
+#print axioms BerggrenZeta.BrandtHeckeCommutativity.common_cusp_left_eigenvector
+#print axioms BerggrenZeta.BrandtHeckeCommutativity.trace_eq_p_add_one_add_ap
+#print axioms BerggrenZeta.BrandtHeckeCommutativity.det_eq_p_add_one_mul_ap
+#print axioms BerggrenZeta.BrandtHeckeCommutativity.ramanujan_petersson_2
+#print axioms BerggrenZeta.BrandtHeckeCommutativity.ramanujan_petersson_3
+#print axioms BerggrenZeta.BrandtHeckeCommutativity.ramanujan_petersson_5
+#print axioms BerggrenZeta.BrandtHeckeCommutativity.ramanujan_petersson_all
+#print axioms BerggrenZeta.BrandtHeckeCommutativity.repCount_Q0_5
+#print axioms BerggrenZeta.BrandtHeckeCommutativity.repCount_Q1_5
+#print axioms BerggrenZeta.BrandtHeckeCommutativity.Q0_coord_bounds_of_eq_five
+#print axioms BerggrenZeta.BrandtHeckeCommutativity.Q1_coord_bounds_of_eq_five
+#print axioms BerggrenZeta.BrandtHeckeCommutativity.thetaVec2_eq_repCount
+#print axioms BerggrenZeta.BrandtHeckeCommutativity.thetaVec3_eq_repCount
+#print axioms BerggrenZeta.BrandtHeckeCommutativity.thetaVec5_eq_repCount
+#print axioms BerggrenZeta.BrandtHeckeCommutativity.B2_mulVec_thetaAt1
+#print axioms BerggrenZeta.BrandtHeckeCommutativity.B3_mulVec_thetaAt1
+#print axioms BerggrenZeta.BrandtHeckeCommutativity.B5_mulVec_thetaAt1
+#print axioms BerggrenZeta.BrandtHeckeCommutativity.B2_mulVec_thetaVec2
+
+-- Round 34 Track 1: general-dimension zonal Gegenbauer tower and d=24 instantiation
+#print axioms BerggrenZeta.Gegenbauer24DTower.cD_recurrence
+#print axioms BerggrenZeta.Gegenbauer24DTower.eval_Zpoly
+#print axioms BerggrenZeta.Gegenbauer24DTower.laplacianPoly_monomial
+#print axioms BerggrenZeta.Gegenbauer24DTower.laplacianPoly_Zpoly
+#print axioms BerggrenZeta.Gegenbauer24DTower.eval_laplacianPoly_Zpoly
+#print axioms BerggrenZeta.Gegenbauer24DTower.lambdaD_24
+#print axioms BerggrenZeta.Gegenbauer24DTower.laplacianPoly_Zpoly24
+#print axioms BerggrenZeta.Gegenbauer24DTower.eval_laplacianPoly_Zpoly24
+#print axioms BerggrenZeta.Gegenbauer24DTower.P2_24_eq_Z24
+#print axioms BerggrenZeta.Gegenbauer24DTower.laplacianPoly_P2_24
+#print axioms BerggrenZeta.Gegenbauer24DTower.rising_three
+#print axioms BerggrenZeta.Gegenbauer24DTower.cD_eight_eq_c

@@ -489,3 +489,59 @@ This file records known corrections that override earlier drafts in this reposit
   `lean/prove2me-bridge` 12 modules (8731 jobs); both `check_axioms.lean` exit0,
   standard axioms only (`[propext, Classical.choice, Quot.sound]`); no `sorry`/`admit`/
   `native_decide` in new files; `~/lean` git status clean.
+
+## 17. Round 34 corrections, falsifications and new results
+
+- **Baseline corrections (`round34/baseline-audit.md`, 133/133 checks):**
+  * δ_AC=0.8289509286538316, not 0.703; Lean only upper bound ≤19/20, no two-sided bracket.
+  * Saito–Kurokawa: directive `λχ12(T(p))=τ(p)+p^{10}+p^{11}` is FALSE; correct is
+    `a_p(E4E6Δ)+p^{10}+p^{11}`, giving 2784, 107352 at p=2,3.
+  * D=5 difference not entire.
+  * `dim S8(Sp_{2g}(Z))=(1,0,0,1)` for g=1..4, so "S8=0 for g≤3" is false at g=1, though
+    genus-1 theta of E8² and D16+ agree.
+  * Affine conjugation: `(I,v0)(M,t)(I,−v0)=(M,t−(M−I)v0)`; + sign corresponds to `(I,−v0)`.
+    M_B det −1, not in SL2⋉Z².
+  * Exact `Fraction` dual certificates certify the rounded finite LP, not the
+    transcendental kernel without interval arithmetic.
+  * W_no_run leading band has only 17 roots up to T=100, 37 to T=150; ≥80 not reachable there.
+- **Track 1 Lean (BrandtHeckeCommutativity, Gegenbauer24DTower, AffineCoboundaryInvariance):**
+  * Brandt matrices B2=[[1,2],[3,0]], B3=[[2,2],[3,1]], B5=[[4,2],[3,3]]; pairwise
+    commuting; Eisenstein (1,1) eigenvalues 3,4,6; cusp (2,−3) eigenvalues −2,−1,+1;
+    Ramanujan–Petersson bounds.
+  * General dimension d≥3 zonal Gegenbauer Laplacian theorem proved for all k;
+    d=24 (λ=11) instance, P2=264(u·v)²−11||v||², cD_eight_eq_c.
+  * Semidirect product associative/identity/inverse, both left/right conjugation formulas,
+    coboundary multiplicativity, fixed point −v0, concrete Round-33 data mod p.
+  * Builds: berggren-zeta 8051 jobs, prove2me-bridge 8732 jobs; axiom checks 283/158
+    declarations, standard axioms only; no forbidden tokens.
+- **Track 2 genus-4 Schottky / genus-3 Miyawaki:**
+  * g=1,2,3: E8²−D16+ theta differences exactly 0 (33 core +125 extended g=3 matrices).
+  * g=4 D4: E8²=7,257,600; D16+=2,096,640; diff=5,160,960=2^14·3²·5·7; ratios across
+    D4,A4,A3+A1,A2+A2,A2+2A1,A1^4 = 1,−1,2,6,−12,40 matching Cléry–van der Geer.
+  * H2B: (Y12,X12,F12) = (1,1,1),(7674,84,18),(114476,1132,164);
+    `15Θ_D24+−23Θ_E8³+8Θ_Λ24 = 529920(X12^(3)+70 F12^(3))`, Siegel op 529920χ12, cusp part
+    37,094,400 F12^(3). Leech shell2 genus3 e.g. 805,620,816,000 and 790,314,030,496,000.
+    Corrected: combination has nonzero X12^(3) component, not purely cusp.
+- **Track 3 24D Leech LP:**
+  * 20/20 LPs status0; max primal-dual gap 5.768e-17 unnormalized / 9.895e-15 normalized
+    <1e-8; F_LP24≥F_Λ24 all 20 points, min margin 4.49513e-5 at (0.15,0.15).
+  * Exact Fraction dual certificates at two points: 0 violations over 2000 rational shells;
+    full rational numerators/denominators saved.
+  * Mean relative gaps: Λ24 0.232689 vs E8 0.102133; Λ24 tighter only at σ=0.15 (4/20).
+- **Track 4 Faure RMT/affine:**
+  * W_AC leading band 137 heights: <r>=0.535991 CI [0.496437,0.576296]; GOE consistent
+    (z=+0.26), GUE excluded (−3.15), Poisson excluded (+7.42); KS GOE .0708<GUE .1232<Poisson .1926.
+  * W_no_run T150 leading band 37 heights: <r>=0.558580 CI [0.482143,0.638130]; rejects
+    Poisson (+4.32), cannot separate GOE/GUE; ≥80 not reachable in leading band; extended
+    Re≥0.20 81 heights <r>=0.595268 exploratory.
+  * H4B: Δ17^aff=0.183583189175, Δ19^aff=0.157718695748; N24/32/40 stable
+    (|s32−s40|≤7.47e-16, residual≤2.33e-14); min over p=5..19=0.105806179622 at p=5;
+    coboundary null max|Δ|=0, max|λ−1|=5.109e-15<1e-10.
+- **Track 5 2D Cavity QED/Kubo: H5A mixed / 3-aperture-specific NOT established.**
+  * open-vs-closed σ_DC +12.265% at g=.25 (p=.0078), +13.695% at g=.50 (p=.0156), not
+    Bonferroni-significant.
+  * vs matched-width single: max σ_DC 2.038%, max IPR20 1.869% (all <5%).
+  * spatial focusing vs flat null max|σ|=23.894%; pure pole-spectrum effect flat_3ap vs
+    flat_single max|σ|=0.005%.
+  * All Hermiticity/Lindblad/Kubo/flat-null/spectral-sum-rule checks PASS.
+- **Mandatory audit `experiments/round34_audit.py`: 72/72 PASS.**

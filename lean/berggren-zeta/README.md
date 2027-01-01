@@ -495,3 +495,65 @@ reduction and coordinate-box bounds relevant to quaternion-order lattice
 arithmetic in isogeny-based cryptography (SQIsign); it does not formalize
 SQIsign or any cryptographic security claim. `BerggrenZeta.lean` imports both
 modules and `scripts/check_axioms.lean` checks all new declarations.
+
+## Round 34 Track 1 additions: `BrandtHeckeCommutativity` and `Gegenbauer24DTower`
+
+`BerggrenZeta/BrandtHeckeCommutativity.lean` formalizes the Brandt matrices of
+the maximal order `O = ⟨1, i, (1+j)/2, (i+k)/2⟩` of `B_{11,∞}` with the two
+ideal classes matching `QuaternionX011.lean` (class 0 = principal `Q0`, class 1
+= nonprincipal `Q1`):
+
+- `B2 = [[1,2],[3,0]]`, `B3 = [[2,2],[3,1]]`, `B5 = [[4,2],[3,3]]`;
+- pairwise commutativity: `B2_mul_B3_eq_B3_mul_B2`,
+  `B2_mul_B5_eq_B5_mul_B2`, `B3_mul_B5_eq_B5_mul_B3`, bundled as
+  `pairwise_commute`;
+- common right eigenvectors: `eisVec = (1,1)` with eigenvalues `3, 4, 6`
+  (`common_eisenstein_eigenvector`) and `cuspVec = (2,-3)` with eigenvalues
+  `a2 = -2`, `a3 = -1`, `a5 = 1` (`common_cusp_eigenvector`);
+  left/theta-coefficient eigenvectors `eisDualVec = (3,2)` and
+  `cuspDualVec = (1,-1)` (`common_eisenstein_left_eigenvector`,
+  `common_cusp_left_eigenvector`);
+- `trace_eq_p_add_one_add_ap`, `det_eq_p_add_one_mul_ap`,
+  `ramanujan_petersson_2/3/5/all` (`a_p² ≤ 4p`);
+- certified representation counts at `n = 5`: `repCount_Q0_5 = 16`,
+  `repCount_Q1_5 = 12`, with box completeness `Q0_coord_bounds_of_eq_five`,
+  `Q1_coord_bounds_of_eq_five`; theta vectors `thetaAt1`, `thetaVec2`,
+  `thetaVec3`, `thetaVec5` tied to `QuaternionX011.repCount` and
+  `B2_mulVec_thetaAt1`, `B3_mulVec_thetaAt1`, `B5_mulVec_thetaAt1`,
+  `B2_mulVec_thetaVec2`.
+
+The entries are derived from exact quaternion ideal counting: `B(p)_{i0} =
+r_{Q_i}(p)/4` and row sums `p+1`, with direct enumeration of the right ideals
+of index `p²` in the two classes confirming the matrices. Honest scope: only
+the finite matrix algebra and finite representation counts are formalized; the
+analytic Hecke theory and the identification with `f11 = η(τ)²η(11τ)²` remain
+classical inputs (the first four coefficients are in `QuaternionX011.lean`).
+
+`BerggrenZeta/Gegenbauer24DTower.lean` generalizes
+`BerggrenZeta.E8HarmonicTower` from `ℝ^8` (`λ = 3`) to arbitrary `d ≥ 3` with
+`λ = (d-2)/2`:
+
+- rising factorial `rising`, `lambdaD d = (d-2)/2`, and
+  `cD d k m = (-1)^m (λ)_{k-m} 2^{k-2m}/(m!(k-2m)!)`;
+- exact recurrence `cD_recurrence`:
+  `(k-2m)(k-2m-1)c_{k,m} + 2(m+1)(2k-2m+d-4)c_{k,m+1} = 0`;
+- `V d = Fin d → ℝ`, `dot`, `normSq`, `Z d k u v`, `dotPoly`, `normSqPoly`,
+  `Zpoly d k u`, `eval_Zpoly`, `laplacianPoly d`;
+- `laplacianPoly_monomial`: in dimension `d`,
+  `Δ_d(s^a r^b) = a(a-1)s^{a-2}r^b + 2b(2a+2b+d-2)s^a r^{b-1}`;
+- `laplacianPoly_Zpoly`: for all `d ≥ 3`, all `k : ℕ` and unit `u`,
+  `laplacianPoly d (Zpoly d k u) = 0`, with pointwise
+  `eval_laplacianPoly_Zpoly`;
+- explicit `d = 24` (`λ = 11`, Leech `Λ₂₄`) instantiation: `lambdaD_24 = 11`,
+  `c24`, `Z24`, `Zpoly24`, `laplacianPoly24`, `laplacianPoly_Zpoly24`,
+  `eval_laplacianPoly_Zpoly24`; degree-2 witness
+  `P2_24 u v = 264 (u·v)^2 - 11 ‖v‖²`, `P2_24_eq_Z24`, and its harmonicity
+  `laplacianPoly_P2_24`;
+- consistency with the existing `d = 8` module: `rising_three` and
+  `cD_eight_eq_c : cD 8 k m = E8HarmonicTower.c k m`.
+
+Honest scope: finite polynomial differential algebra only; no analytic Leech
+theta-series modularity, no construction of the Leech lattice, and no shell
+counts are formalized. All Round-34 declarations depend only on
+`[propext, Classical.choice, Quot.sound]` (or a subset); no `sorry`, `admit`,
+`native_decide`, or new `axiom` occurs in the new modules.
