@@ -2,12 +2,14 @@
 NEWMATH INTERMISSION — LIVE 40-MODULE LEAN 4 SCORECARD
 ======================================================================================
 
-[berggren-zeta] (26 modules)
+[berggren-zeta] (28 modules)
   Module                                                Lines  Decls   Thms  Clean
   ---------------------------------------------------- ------ ------ ------ ------
   BoundaryCorrection.lean                                 850     67     52    YES
   BrandtHeckeCommutativity.lean                           462     62     47    YES
+  BrandtIharaRamanujanBridge.lean                         261     15     15    YES
   BrandtLevel14Commutativity.lean                         262     51     35    YES
+  BrandtLevel15Commutativity.lean                         182     40     28    YES
   ClosedForm.lean                                          80      1      1    YES
   CubicForestD23.lean                                     322     23     20    YES
   Defs.lean                                               149     14     13    YES
@@ -31,9 +33,9 @@ NEWMATH INTERMISSION — LIVE 40-MODULE LEAN 4 SCORECARD
   SymplecticHermiteLadder.lean                            552     54     43    YES
   TreeZeta.lean                                            35      2      2    YES
   TwinForestD5.lean                                       112     13     10    YES
-  SUBTOTAL                                              11976    886    714   PASS
+  SUBTOTAL                                              12419    941    757   PASS
 
-[prove2me-bridge] (14 modules)
+[prove2me-bridge] (16 modules)
   Module                                                Lines  Decls   Thms  Clean
   ---------------------------------------------------- ------ ------ ------ ------
   AffineCoboundaryInvariance.lean                         362     42     32    YES
@@ -41,17 +43,19 @@ NEWMATH INTERMISSION — LIVE 40-MODULE LEAN 4 SCORECARD
   BinaryQuadraticForm.lean                                 67      1      1    YES
   BinaryQuadraticFormCard_automorphs.lean                 189      5      5    YES
   BinaryQuadraticFormExistsUnique_reduced_and_finite.lean    108      5      5    YES
+  BottIndexUnitaryInvariance.lean                         151      9      7    YES
   FiniteAbelianPoleCancellation.lean                      348     32     29    YES
   FractionalTorusHeatTrace.lean                           373      6      6    YES
   FractionalTorusHeatTraceShortest.lean                    61      1      1    YES
   GenericPoleCancellation.lean                            457     40     34    YES
+  MacWilliams24DCertificate.lean                          205     34     16    YES
   MacWilliamsDualCertificate.lean                         291     28     17    YES
-  NewmathLinks.lean                                       616     57     53    YES
+  NewmathLinks.lean                                       633     59     55    YES
   NonAbelianTraceCancellation.lean                        209     18     15    YES
   RationalLargeSieve.lean                                 283     17     17    YES
   SiegelGramInvariance.lean                               307     37     24    YES
-  SUBTOTAL                                               3672    289    239   PASS
+  SUBTOTAL                                               4045    334    264   PASS
 
 ======================================================================================
-TOTAL CORE LEAN 4: 40 modules | 15,648 lines | 1,175 declarations (953 theorems/lemmas) | forbidden tokens: 0
+TOTAL CORE LEAN 4: 44 modules | 16,464 lines | 1,275 declarations (1,021 theorems/lemmas) | forbidden tokens: 0
 ======================================================================================

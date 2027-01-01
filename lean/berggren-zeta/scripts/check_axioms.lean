@@ -375,3 +375,21 @@ import BerggrenZeta
 #print axioms BerggrenZeta.BrandtLevel14Commutativity.B14_3_mulVec_thetaAt1
 #print axioms BerggrenZeta.BrandtLevel14Commutativity.B14_5_mulVec_thetaAt1
 #print axioms BerggrenZeta.BrandtLevel14Commutativity.first_column_from_theta
+
+-- Round 36 Track 1: level-15 Brandt matrices & cross-era Brandt -> Ihara Graph RH bridge
+#print axioms BerggrenZeta.BrandtLevel15Commutativity.B15_2_mul_B15_7_eq_B15_7_mul_B15_2
+#print axioms BerggrenZeta.BrandtLevel15Commutativity.common_eisenstein_eigenvector
+#print axioms BerggrenZeta.BrandtLevel15Commutativity.common_cusp_eigenvector
+#print axioms BerggrenZeta.BrandtLevel15Commutativity.trace_eq_p_add_one_add_ap
+#print axioms BerggrenZeta.BrandtLevel15Commutativity.det_eq_p_add_one_mul_ap
+#print axioms BerggrenZeta.BrandtLevel15Commutativity.ramanujan_petersson_all
+#print axioms BerggrenZeta.BrandtLevel15Commutativity.f15Coeff_values
+#print axioms BerggrenZeta.BrandtLevel15Commutativity.a2_eq_normalizedDiff2
+#print axioms BerggrenZeta.BrandtLevel15Commutativity.thetaVec2_eq_repCount
+#print axioms BerggrenZeta.BrandtIharaRamanujanBridge.root_normSq_of_ramanujan
+#print axioms BerggrenZeta.BrandtIharaRamanujanBridge.ramanujan_of_root_normSq
+#print axioms BerggrenZeta.BrandtIharaRamanujanBridge.ihara_RH_iff_ramanujan
+#print axioms BerggrenZeta.BrandtIharaRamanujanBridge.root_norm_of_ramanujan
+#print axioms BerggrenZeta.BrandtIharaRamanujanBridge.trivial_eisenstein_factor
+#print axioms BerggrenZeta.BrandtIharaRamanujanBridge.trivial_eisenstein_breaks_RH
+#print axioms BerggrenZeta.BrandtIharaRamanujanBridge.brandt_trilogy_graph_RH

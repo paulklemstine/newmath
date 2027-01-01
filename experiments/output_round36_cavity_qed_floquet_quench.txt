@@ -1,0 +1,48 @@
+================================================================================================
+ROUND 36 / TRACK 5 — NON-EQUILIBRIUM QUENCH & FLOQUET TOPOLOGICAL 2D CAVITY QED
+================================================================================================
+  Lattice: 12x12 (N=144), Phi=1/4, nocc=36, g_quench=1.5
+  Uniform-field null check: max |V_real(flat)| = 1.388e-17
+  Initial closed-cavity ground state (g=1.5): Bott B(0) = +1.000000000000, J_edge(0) = -0.075824
+================================================================================================
+H5A: SUDDEN BRANCH-B VACUUM QUENCH (closed -> {3ap, single, flat, closed}, t in [0, 40])
+================================================================================================
+  [3ap   ] ||U^dag U-I||=5.04e-15 norm_err=5.77e-15 | L_min=0.299088 L_mean=0.412872 | B in [+1.000000,+1.000000] (quant<= 3.55e-15) | mean J_edge=-0.239876
+  [single] ||U^dag U-I||=5.47e-15 norm_err=5.11e-15 | L_min=0.287801 L_mean=0.414545 | B in [+1.000000,+1.000000] (quant<= 2.44e-15) | mean J_edge=-0.419039
+  [flat  ] ||U^dag U-I||=5.16e-15 norm_err=5.88e-15 | L_min=0.318998 L_mean=0.489806 | B in [+1.000000,+1.000000] (quant<= 3.44e-15) | mean J_edge=-0.389635
+  [closed] ||U^dag U-I||=5.65e-15 norm_err=1.08e-14 | L_min=1.000000 L_mean=1.000000 | B in [+1.000000,+1.000000] (quant<= 2.44e-15) | mean J_edge=-0.075824
+
+  H5A Specificity: |mean_L(3ap - single)| = 0.4036% (<5%: True), |mean_L(3ap - flat)| = 15.7072%, |mean_J(3ap - single)| = 42.7556%
+
+================================================================================================
+H5B: FLOQUET PERIODIC MODULATION g_LM(t) = 0.75 + 0.75 cos(Omega t) & pi-ZONE GAPS
+================================================================================================
+
+  Drive frequency Omega = 1.50 (period T = 4.1888, M_steps = 80):
+    [3ap   ] ||U_F^dag U_F-I||=5.56e-14 | pi-zone gap=0.007260 | gap@nocc=0.017130 | max_bulk_gap=0.079375
+    [single] ||U_F^dag U_F-I||=5.75e-14 | pi-zone gap=0.008585 | gap@nocc=0.002164 | max_bulk_gap=0.077810
+    [flat  ] ||U_F^dag U_F-I||=6.43e-14 | pi-zone gap=0.007529 | gap@nocc=0.015987 | max_bulk_gap=0.078337
+    [closed] ||U_F^dag U_F-I||=5.82e-14 | pi-zone gap=0.006953 | gap@nocc=0.013821 | max_bulk_gap=0.073677
+
+  Drive frequency Omega = 2.50 (period T = 2.5133, M_steps = 80):
+    [3ap   ] ||U_F^dag U_F-I||=5.27e-14 | pi-zone gap=0.112115 | gap@nocc=0.015282 | max_bulk_gap=0.101431
+    [single] ||U_F^dag U_F-I||=5.25e-14 | pi-zone gap=0.112314 | gap@nocc=0.008875 | max_bulk_gap=0.101912
+    [flat  ] ||U_F^dag U_F-I||=6.39e-14 | pi-zone gap=0.113294 | gap@nocc=0.014655 | max_bulk_gap=0.100181
+    [closed] ||U_F^dag U_F-I||=5.37e-14 | pi-zone gap=0.097406 | gap@nocc=0.006806 | max_bulk_gap=0.111500
+
+  Drive frequency Omega = 3.50 (period T = 1.7952, M_steps = 80):
+    [3ap   ] ||U_F^dag U_F-I||=5.34e-14 | pi-zone gap=0.112392 | gap@nocc=0.003252 | max_bulk_gap=0.152913
+    [single] ||U_F^dag U_F-I||=5.66e-14 | pi-zone gap=0.113032 | gap@nocc=0.002836 | max_bulk_gap=0.151671
+    [flat  ] ||U_F^dag U_F-I||=6.53e-14 | pi-zone gap=0.112997 | gap@nocc=0.003351 | max_bulk_gap=0.149785
+    [closed] ||U_F^dag U_F-I||=5.68e-14 | pi-zone gap=0.076713 | gap@nocc=0.008144 | max_bulk_gap=0.126514
+  Omega=1.50: |pi_gap(3ap-single)|=15.4391%, |pi_gap(3ap-flat)|=3.5803%
+  Omega=2.50: |pi_gap(3ap-single)|=0.1770%, |pi_gap(3ap-flat)|=1.0410%
+  Omega=3.50: |pi_gap(3ap-single)|=0.5659%, |pi_gap(3ap-flat)|=0.5358%
+================================================================================================
+ROUND 36 / TRACK 5 SUMMARY
+================================================================================================
+  PASS Unitarity (<1e-12) : True (quench=5.65e-15, floquet=6.53e-14, norm=1.08e-14)
+  PASS Flat null parity   : True (max|V_flat|=1.39e-17)
+  H5A 3ap-specific quench (>=5% vs matched single): False (0.4036%)
+  H5B 3ap-specific Floquet pi-gap (>=5% vs single): True (15.4391%)
+  Wrote experiments/round36_cavity_qed_floquet_quench.json; runtime: 1296.00 s

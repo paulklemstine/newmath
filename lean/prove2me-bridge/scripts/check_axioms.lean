@@ -192,3 +192,22 @@ import Prove2meBridge.FiniteAbelianPoleCancellation
 #print axioms NewmathBridge.macwilliams_concrete_weak_duality
 #print axioms NewmathBridge.macwilliams_concrete_lp_upper_bound
 #print axioms NewmathBridge.macwilliams_concrete_lp_optimal_upper_bound
+
+-- Round 36 Track 1: 24D Leech MacWilliams certificate & Bott commutator unitary invariance
+#print axioms MacWilliams24DCertificate.shellU_certified_all
+#print axioms MacWilliams24DCertificate.tail_shell_below_dual
+#print axioms MacWilliams24DCertificate.lpy24_nonneg
+#print axioms MacWilliams24DCertificate.lpx24_feasible
+#print axioms MacWilliams24DCertificate.lpy24_dual_feasible
+#print axioms MacWilliams24DCertificate.leech24D_universal_fidelity_bound
+#print axioms MacWilliams24DCertificate.leech24D_certified_ceiling_lt_three_tenths
+#print axioms MacWilliams24DCertificate.leech24D_fidelity_lt_three_tenths
+#print axioms MacWilliams24DCertificate.leech24D_witness_fidelity_bound
+#print axioms BottIndexUnitaryInvariance.bottCommutator_conj_unitary
+#print axioms BottIndexUnitaryInvariance.bottCommutator_trace_conj_unitary
+#print axioms BottIndexUnitaryInvariance.bottCommutator_pow_trace_conj_unitary
+#print axioms BottIndexUnitaryInvariance.bottCommutator_eq_one_of_commute
+#print axioms BottIndexUnitaryInvariance.bottCommutator_isUnitary
+#print axioms BottIndexUnitaryInvariance.bottCommutator_det_eq_one
+#print axioms NewmathBridge.macwilliams_24d_leech_fidelity_lt_three_tenths
+#print axioms NewmathBridge.bott_commutator_trace_invariant

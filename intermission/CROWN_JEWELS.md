@@ -1,6 +1,13 @@
 # `newmath` Intermission Project: The Crown Jewels Compendium (Rounds 1–35)
 
-**Date:** 2027-01-01 | **Verified Baseline:** Round 35 (`experiments/output_round35_audit.txt`: 74/74 PASS; `intermission/output_lean_inventory.txt`: **40 core Lean 4 modules, 15,648 lines, 953 theorems/lemmas, 0 sorrys, standard axioms only**).
+**Date:** 2027-01-01 | **Verified Baseline:** Round 36 (`experiments/output_round36_audit.txt`: 49/49 PASS; `intermission/output_lean_inventory.txt`: **44 core Lean 4 modules, 0 sorrys, standard axioms only**).
+
+> **Round 36 Breakthrough Update (`round36/SUMMARY.md`):**
+> - **Cross-Era SQIsign Graph-RH Bridge (`BrandtIharaRamanujanBridge.lean` + `BrandtLevel15Commutativity.lean`):** Machine-certified Ihara Graph Riemann Hypothesis (`normSq u = p⁻¹`) for all **7** cuspidal Brandt eigenvalues across levels `11`, `14`, and `15`.
+> - **24D Certified Leech Fidelity Ceiling (`MacWilliams24DCertificate.lean`):** First Lean-4-certified non-trivial (`< 3/10 < 1`) normalized physical fidelity upper bound for 24D finite-energy Leech GKP codes, plus algebraic Bott-commutator unitary invariance (`BottIndexUnitaryInvariance.lean`).
+> - **Sharp 4-Loop Leech Spectral Gap & Ikeda $J_8$:** Exact $B_2 \cong C_2 / \mathrm{Sp}_4$ spinor bridge, $\lambda_{J_8}(2) = 8640$, and $r_{\Lambda_{24}}^{(4)}(2T_{D_4}) = 33{,}836{,}074{,}272{,}000$ ($\min\det(2T_4)=64$ vs. $4$, completing the $g=1..4$ ladder `2, 4, 8, 16`).
+> - **Fault-Tolerant GKP Surface Code ($d=3,5$) & `[[15,1,3]]` Distillation:** `48/48` soft$\le$hard at both $d=3$ and $d=5$, soft decoding keeps $\Lambda_{24}$ below threshold up to $\gamma=0.16$, and soft post-selection drops $\Lambda_{24}$ distillation from 3 to 2 rounds at $\gamma=0.08$.
+> - **Higher-Rank $\mathrm{SL}_2(\mathbb{F}_p) \times \mathrm{SL}_2(\mathbb{F}_p)$ Super-Approximation:** Uniform product-group spectral gaps $\Delta_p^{\mathrm{prod}} \in [0.1383, 0.1810]$ across $p \in \{5,7,11,13\}$ with Goursat surjectivity and `< 1e-13` null controls.
 
 ---
 

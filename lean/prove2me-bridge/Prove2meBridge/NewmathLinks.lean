@@ -9,6 +9,8 @@ import Prove2meBridge.NonAbelianTraceCancellation
 import Prove2meBridge.SiegelGramInvariance
 import Prove2meBridge.AffineCoboundaryInvariance
 import Prove2meBridge.MacWilliamsDualCertificate
+import Prove2meBridge.MacWilliams24DCertificate
+import Prove2meBridge.BottIndexUnitaryInvariance
 
 /-!
 # Newmath bridge corollaries
@@ -612,5 +614,20 @@ theorem macwilliams_concrete_lp_optimal_upper_bound (x : Fin 2 → ℚ)
     MacWilliamsDualCertificate.lpc ⬝ᵥ x ≤
       MacWilliamsDualCertificate.lpb ⬝ᵥ MacWilliamsDualCertificate.lpy :=
   MacWilliamsDualCertificate.concrete_lp_optimal_upper_bound x hx hAx
+
+/-- Round 36: certified normalized 24D Leech bosonic fidelity upper bound `< 3/10`. -/
+theorem macwilliams_24d_leech_fidelity_lt_three_tenths (x : Fin 5 → ℚ)
+    (hx : ∀ j, 0 ≤ x j)
+    (hAx : ∀ i, (MacWilliams24DCertificate.lpA24 *ᵥ x) i ≤
+      MacWilliams24DCertificate.lpb24 i) :
+    MacWilliams24DCertificate.normFac24 * (MacWilliams24DCertificate.lpc24 ⬝ᵥ x) < 3 / 10 :=
+  MacWilliams24DCertificate.leech24D_fidelity_lt_three_tenths x hx hAx
+
+/-- Round 36: unitary conjugation trace invariance of the real-space Bott commutator. -/
+theorem bott_commutator_trace_invariant {n : Type*} [Fintype n] [DecidableEq n]
+    (W UX UY : Matrix n n ℂ) (hW : BottIndexUnitaryInvariance.IsUnitary W) :
+    Matrix.trace (BottIndexUnitaryInvariance.bottCommutator (W * UX * Wᴴ) (W * UY * Wᴴ)) =
+      Matrix.trace (BottIndexUnitaryInvariance.bottCommutator UX UY) :=
+  BottIndexUnitaryInvariance.bottCommutator_trace_conj_unitary W UX UY hW
 
 end NewmathBridge

@@ -1,0 +1,42 @@
+/home/raver1975/newmath/experiments/pythagorean_zeta_round36_product_otoc.py:178: SyntaxWarning: invalid escape sequence '\ '
+  """Verify via Goursat's Lemma that <(M_w, M_{pi(w)})> = SL2(F_p) x SL2(F_p):
+================================================================================================
+ROUND 36 / TRACK 4 — PRODUCT-GROUP SL2(F_p)xSL2(F_p) GAP & FAURE-BAND OTOC
+================================================================================================
+================================================================================================
+H4A: PRODUCT-GROUP SL2(F_p) x SL2(F_p) SPECTRAL GAP ON W_{no-run} (p = 5, 7, 11, 13)
+================================================================================================
+  Untwisted Hausdorff dimension delta(W_{no-run}):
+    N=24: 0.398073004662985  N=32: 0.398073004662985  N=40: 0.398073004662985
+
+    p Goursat  dim |    s_single    Delta_1 | s_prod(N=32) s_prod(N=40)  |s32-s40|  Delta_prod | diag_null_err sf_null_err
+    5    True   25 |  0.25496301   0.143110 |   0.25978613   0.25978613   6.97e-14  0.13828688 |     6.661e-16   1.332e-15
+    7    True   49 |  0.22453489   0.173538 |   0.22507606   0.22507606   1.19e-15  0.17299694 |     4.441e-16   2.087e-14
+   11    True  121 |  0.19162766   0.206445 |   0.21711113   0.21711113   7.85e-12  0.18096187 |     4.441e-16   3.286e-14
+   13    True  169 |  0.25519718   0.142876 |   0.21812495   0.21812495   1.69e-13  0.17994806 |     2.220e-16   1.110e-16
+
+  H4A Verdict: Goursat=True, diag_null(<1e-10)=True, sf_null(<1e-10)=True, stable(<1e-6)=True, min_Delta_prod=0.138287
+  H4A PASS: True
+
+================================================================================================
+H4B: EMERGENT OTOC SCRAMBLING C(t) IN FAURE'S LEADING BAND vs POISSON & GUE NULLS
+================================================================================================
+  [W_AC_T100_band_N128] (N=137):
+    Early-time fit t in [0.2,1.0]: obs lambda_L=0.0013 (R2=0.109) | Pois lambda_L=-0.0009 (R2=0.118) | GUE lambda_L=0.0011 (R2=0.043)
+    Late-time saturation (t>=3):   obs=2.0008 | Pois=1.9996 | GUE=1.9999
+    max |C_obs(t) - C_pois(t)| = 0.0253
+  [W_no_run_T300_extended_Re0.20] (N=128):
+    Early-time fit t in [0.2,1.0]: obs lambda_L=-0.0040 (R2=0.386) | Pois lambda_L=-0.0008 (R2=0.014) | GUE lambda_L=0.0003 (R2=0.002)
+    Late-time saturation (t>=3):   obs=2.0006 | Pois=1.9999 | GUE=1.9981
+    max |C_obs(t) - C_pois(t)| = 0.0289
+
+  H4B Honest Verdict: In a finite-N unfolded spectrum with random Hermitian unitary operators,
+  early-time OTOC growth is universal dephasing (C(t) -> 2) indistinguishable from the Poisson
+  null control (no genuine exponential Lyapunov scrambling regime separated from Poisson).
+
+================================================================================================
+ROUND 36 / TRACK 4 SUMMARY
+================================================================================================
+  H4A (SL2 x SL2 product gap p=5..13, Goursat & nulls): PASS
+  H4B (Emergent OTOC Lyapunov over Poisson null)      : NEGATIVE (universal dephasing)
+  Wrote experiments/round36_product_otoc.json; total runtime: 765.12 s

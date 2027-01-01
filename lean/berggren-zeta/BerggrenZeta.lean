@@ -24,6 +24,8 @@ import BerggrenZeta.BrandtHeckeCommutativity
 import BerggrenZeta.Gegenbauer24DTower
 import BerggrenZeta.SchottkyGenus4Gram
 import BerggrenZeta.BrandtLevel14Commutativity
+import BerggrenZeta.BrandtLevel15Commutativity
+import BerggrenZeta.BrandtIharaRamanujanBridge
 
 /-!
 # The Berggren-tree zeta function
