@@ -1,0 +1,16 @@
+{
+  "h3a": {
+    "vol_5_2_exact": 2.828122088330783,
+    "vol_5_2_richardson": 2.8281220883305505,
+    "vol_5_2_digits": 12.633311854413265,
+    "cs_5_2_unwrapped": -3.0241283765093825,
+    "cs_5_2_mod_2pi2": -3.0241283765093825,
+    "chiral_5_2_lead_pole_re": -0.2255507500483113,
+    "chiral_5_2_lead_pole_im": 0.08142371109035687,
+    "chiral_5_2_lead_pole_abs": 0.23979775139705065,
+    "amphicheiral_4_1_lead_pole_re": -0.07448472120742905,
+    "amphicheiral_4_1_lead_pole_im": 0.0,
+    "amphicheiral_4_1_lead_pole_abs": 0.07448472120742905,
+    "pass": true
+  }
+}

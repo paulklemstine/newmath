@@ -18,6 +18,7 @@ import Prove2meBridge.MittagLefflerMemoryBound
 import Prove2meBridge.WeilParityZeroForcing
 import Prove2meBridge.EulerMZVRegularization
 import Prove2meBridge.CheegerRyuTakayanagiBound
+import Prove2meBridge.HolographicSubmodularity
 
 /-!
 # Newmath bridge corollaries
@@ -704,5 +705,12 @@ theorem sqisign_rt_entanglement_lower_bound {V : Type*} [Fintype V] [DecidableEq
     (hV : 0 < Fintype.card V) (S : Finset V) (hS : 2 * S.card ≤ Fintype.card V) :
     ((Real.sqrt p - 1) ^ 2 / 2) * (S.card : ℝ) ≤ CheegerRyuTakayanagiBound.cutSize A S :=
   CheegerRyuTakayanagiBound.sqisign_ramanujan_cut_bound A p lam2 hp hAsym hreg hram hgap hV S hS
+
+/-- Round 43 (Module #64): Discrete Graph-Cut Submodularity (Strong Subadditivity of RT entropy). -/
+theorem holographic_rt_cut_submodular {V : Type*} [Fintype V] [DecidableEq V]
+    (w : Matrix V V ℝ) (hsym : wᵀ = w) (hnn : ∀ u v, 0 ≤ w u v) (A B : Finset V) :
+    CheegerRyuTakayanagiBound.cutSize w (A ∪ B) + CheegerRyuTakayanagiBound.cutSize w (A ∩ B) ≤
+      CheegerRyuTakayanagiBound.cutSize w A + CheegerRyuTakayanagiBound.cutSize w B :=
+  HolographicSubmodularity.holographic_cut_submodular w hsym hnn A B
 
 end NewmathBridge

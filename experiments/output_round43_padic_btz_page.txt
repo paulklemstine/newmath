@@ -1,0 +1,22 @@
+/home/raver1975/newmath/experiments/pythagorean_zeta_round43_padic_btz_page.py:2: SyntaxWarning: invalid escape sequence '\ '
+  """
+================================================================================================
+ROUND 43 TRACK 5: DISCRETE p-ADIC BTZ BLACK-HOLE HORIZONS & PAGE CURVES ON SQISIGN GRAPHS
+================================================================================================
+  N= 61 p=2 (|V|=5, |H_BH|=1) | S_hor=  3 | max|S(A)-S(Abar)|=  3 <= S_hor (AL viol=0) | peak_k=2/4 turnover=True | vac_asym=0
+  N= 61 p=3 (|V|=5, |H_BH|=1) | S_hor=  4 | max|S(A)-S(Abar)|=  4 <= S_hor (AL viol=0) | peak_k=2/4 turnover=True | vac_asym=0
+  N= 61 p=5 (|V|=5, |H_BH|=1) | S_hor=  6 | max|S(A)-S(Abar)|=  4 <= S_hor (AL viol=0) | peak_k=2/4 turnover=True | vac_asym=0
+  N= 71 p=2 (|V|=7, |H_BH|=2) | S_hor= 24 | max|S(A)-S(Abar)|= 24 <= S_hor (AL viol=0) | peak_k=2/5 turnover=True | vac_asym=0
+  N= 71 p=3 (|V|=7, |H_BH|=2) | S_hor= 24 | max|S(A)-S(Abar)|= 24 <= S_hor (AL viol=0) | peak_k=2/5 turnover=True | vac_asym=0
+  N= 71 p=5 (|V|=7, |H_BH|=2) | S_hor= 60 | max|S(A)-S(Abar)|= 60 <= S_hor (AL viol=0) | peak_k=2/5 turnover=True | vac_asym=0
+  N= 83 p=2 (|V|=8, |H_BH|=2) | S_hor= 24 | max|S(A)-S(Abar)|= 24 <= S_hor (AL viol=0) | peak_k=3/6 turnover=True | vac_asym=0
+  N= 83 p=3 (|V|=8, |H_BH|=2) | S_hor= 36 | max|S(A)-S(Abar)|= 36 <= S_hor (AL viol=0) | peak_k=3/6 turnover=True | vac_asym=0
+  N= 83 p=5 (|V|=8, |H_BH|=2) | S_hor= 72 | max|S(A)-S(Abar)|= 72 <= S_hor (AL viol=0) | peak_k=3/6 turnover=True | vac_asym=0
+  N=101 p=2 (|V|=9, |H_BH|=2) | S_hor= 18 | max|S(A)-S(Abar)|= 18 <= S_hor (AL viol=0) | peak_k=3/7 turnover=True | vac_asym=0
+  N=101 p=3 (|V|=9, |H_BH|=2) | S_hor= 24 | max|S(A)-S(Abar)|= 24 <= S_hor (AL viol=0) | peak_k=3/7 turnover=True | vac_asym=0
+  N=101 p=5 (|V|=9, |H_BH|=2) | S_hor= 24 | max|S(A)-S(Abar)|= 24 <= S_hor (AL viol=0) | peak_k=3/7 turnover=True | vac_asym=0
+
+================================================================================================
+H5A PASS: True (Araki-Lieb viol=0, vacuum null asym=0, Page turnover=True, nonzero thermal asym=12/12)
+Elapsed : 2.29s
+================================================================================================

@@ -1,0 +1,46 @@
+================================================================================================
+AUDIT TRACK 1: DUAL LEAN 4 PACKAGES (65 MODULES, ZERO SORRYS, STD AXIOMS)
+================================================================================================
+  [PASS] berggren-zeta module count == 41 :: count=41
+  [PASS] prove2me-bridge module count == 24 :: count=24
+  [PASS] total core Lean 4 modules == 65 :: total=65
+  [PASS] zero forbidden tokens (sorry/admit/native_decide/axiom) across 65 modules :: hits=[]
+  [PASS] berggren-zeta lake build exit 0 :: rc=0
+  [PASS] berggren-zeta check_axioms.lean exit 0 :: rc=0
+  [PASS] berggren-zeta standard axioms only :: axioms=['Classical.choice', 'Quot.sound', 'propext']
+  [PASS] prove2me-bridge lake build exit 0 :: rc=0
+  [PASS] prove2me-bridge check_axioms.lean exit 0 :: rc=0
+  [PASS] prove2me-bridge standard axioms only :: axioms=['Classical.choice', 'Quot.sound', 'propext']
+================================================================================================
+AUDIT TRACK 2: UMBRAL MOONSHINE (M_24) & SHADOW-COMPLETED S-MODULARITY
+================================================================================================
+  [PASS] round43_umbral_moonshine.json exists
+  [PASS] H2A exact M_24 single irreps (45, 231, 770, 2277, 5796) & all n<=15 decomposed
+  [PASS] H2B shadow-completed S-defect < 1e-10 across g_C^0..g_C^4 vs scrambled null > 1.0 :: max_err=2.960e-15, null>=2.398e+01
+================================================================================================
+AUDIT TRACK 3: CHIRAL KNOT 5_2 COMPLEXIFIED VOLUME & COMPLEX BOREL-PADE
+================================================================================================
+  [PASS] round43_chiral_knot_cs.json exists
+  [PASS] H3A Vol(5_2) recovered to > 10 exact digits :: digits=12.63
+  [PASS] H3A nonzero chiral Chern-Simons CS(5_2) mod 2pi^2 :: CS=-3.024128
+  [PASS] H3A complex Borel-Pade pole strictly off real axis for chiral 5_2 vs real for 4_1 :: |Im z*(5_2)|=0.08142, |Im z*(4_1)|=0.000e+00
+================================================================================================
+AUDIT TRACK 4: SQISIGN RAMANUJAN HYPERGRAPH-PRODUCT qLDPC CODES
+================================================================================================
+  [PASS] round43_balanced_product_qldpc.json exists
+  [PASS] H4A exact F_2 CSS orthogonality H_X H_Z^T == 0 (mod 2) across all HGP codes
+  [PASS] H4A SQIsign [[141, 27]] HGP beats Barbell null on >= 3/4 noise points :: wins=4/4
+================================================================================================
+AUDIT TRACK 5: DISCRETE p-ADIC BTZ BLACK-HOLE HORIZONS & PAGE CURVES
+================================================================================================
+  [PASS] round43_padic_btz_page.json exists
+  [PASS] H5A 0 Araki-Lieb violations across all 12 SQIsign BTZ graphs :: viol=0
+  [PASS] H5A exact pure-state vacuum null symmetry (max asym == 0) :: vac_asym=0
+  [PASS] H5A Page turnover & nonzero thermal asymmetry across all 12 (N, p) cases :: turnover=True, thermal_asym=12/12
+================================================================================================
+AUDIT BOUNDARY: /home/raver1975/lean UNMODIFIED
+================================================================================================
+  [PASS] /home/raver1975/lean git working tree clean :: rc=0, dirty_lines=0
+================================================================================================
+ROUND 43 AUDIT SUMMARY: 25 PASSED, 0 FAILED
+================================================================================================

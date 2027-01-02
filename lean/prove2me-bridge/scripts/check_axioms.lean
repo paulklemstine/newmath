@@ -283,3 +283,9 @@ import Prove2meBridge.FiniteAbelianPoleCancellation
 #print axioms CheegerRyuTakayanagiBound.cheeger_half_cut_lower_bound
 #print axioms CheegerRyuTakayanagiBound.sqisign_ramanujan_cut_bound
 #print axioms NewmathBridge.sqisign_rt_entanglement_lower_bound
+
+-- Round 43 (Module #64): Discrete Graph-Cut Submodularity (Holographic SSA)
+#print axioms HolographicSubmodularity.cutSize_submodularity_identity
+#print axioms HolographicSubmodularity.holographic_cut_submodular
+#print axioms HolographicSubmodularity.holographic_strong_subadditivity
+#print axioms NewmathBridge.holographic_rt_cut_submodular

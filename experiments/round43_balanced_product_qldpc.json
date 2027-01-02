@@ -1,0 +1,134 @@
+{
+  "all_css_exact": true,
+  "sqisign_beats_barbell_points": 4,
+  "total_points": 4,
+  "codes": [
+    {
+      "name": "SQIsign HGP B_43(3) x B_61(5)",
+      "n_qubits": 60,
+      "k_logical": 9,
+      "rank_X": 28,
+      "rank_Z": 23,
+      "css_orth_err": 0,
+      "benchmark": [
+        {
+          "p_data": 0.01,
+          "p_meas": 0.0025,
+          "raw_bit_err": 0.010694444444444449,
+          "residual_bit_err": 0.0018055555555555557,
+          "suppression_ratio": 5.923076923076925,
+          "clean_syndrome_rate": 0.9833333333333333
+        },
+        {
+          "p_data": 0.02,
+          "p_meas": 0.005,
+          "raw_bit_err": 0.0211111111111111,
+          "residual_bit_err": 0.0029166666666666664,
+          "suppression_ratio": 7.2380952380952355,
+          "clean_syndrome_rate": 0.975
+        },
+        {
+          "p_data": 0.04,
+          "p_meas": 0.01,
+          "raw_bit_err": 0.04361111111111106,
+          "residual_bit_err": 0.01291666666666667,
+          "suppression_ratio": 3.3763440860215,
+          "clean_syndrome_rate": 0.7833333333333333
+        },
+        {
+          "p_data": 0.06,
+          "p_meas": 0.015,
+          "raw_bit_err": 0.0554166666666666,
+          "residual_bit_err": 0.02527777777777778,
+          "suppression_ratio": 2.1923076923076894,
+          "clean_syndrome_rate": 0.6833333333333333
+        }
+      ]
+    },
+    {
+      "name": "SQIsign HGP B_43(3) x B_101(5)",
+      "n_qubits": 141,
+      "k_logical": 27,
+      "rank_X": 71,
+      "rank_Z": 43,
+      "css_orth_err": 0,
+      "benchmark": [
+        {
+          "p_data": 0.01,
+          "p_meas": 0.0025,
+          "raw_bit_err": 0.011052009456264772,
+          "residual_bit_err": 0.00047281323877068556,
+          "suppression_ratio": 23.374999999999993,
+          "clean_syndrome_rate": 0.975
+        },
+        {
+          "p_data": 0.02,
+          "p_meas": 0.005,
+          "raw_bit_err": 0.018262411347517715,
+          "residual_bit_err": 0.00041371158392434983,
+          "suppression_ratio": 44.14285714285711,
+          "clean_syndrome_rate": 0.9666666666666667
+        },
+        {
+          "p_data": 0.04,
+          "p_meas": 0.01,
+          "raw_bit_err": 0.03965721040189126,
+          "residual_bit_err": 0.006382978723404256,
+          "suppression_ratio": 6.212962962962963,
+          "clean_syndrome_rate": 0.75
+        },
+        {
+          "p_data": 0.06,
+          "p_meas": 0.015,
+          "raw_bit_err": 0.06264775413711585,
+          "residual_bit_err": 0.022222222222222216,
+          "suppression_ratio": 2.819148936170214,
+          "clean_syndrome_rate": 0.5
+        }
+      ]
+    },
+    {
+      "name": "Null Barbell HGP (4v x 9v)",
+      "n_qubits": 66,
+      "k_logical": 1,
+      "rank_X": 38,
+      "rank_Z": 27,
+      "css_orth_err": 0,
+      "benchmark": [
+        {
+          "p_data": 0.01,
+          "p_meas": 0.0025,
+          "raw_bit_err": 0.010606060606060598,
+          "residual_bit_err": 0.0007575757575757576,
+          "suppression_ratio": 13.99999999999999,
+          "clean_syndrome_rate": 0.975
+        },
+        {
+          "p_data": 0.02,
+          "p_meas": 0.005,
+          "raw_bit_err": 0.02209595959595958,
+          "residual_bit_err": 0.002904040404040404,
+          "suppression_ratio": 7.608695652173907,
+          "clean_syndrome_rate": 0.925
+        },
+        {
+          "p_data": 0.04,
+          "p_meas": 0.01,
+          "raw_bit_err": 0.041414141414141445,
+          "residual_bit_err": 0.010858585858585854,
+          "suppression_ratio": 3.813953488372097,
+          "clean_syndrome_rate": 0.7666666666666667
+        },
+        {
+          "p_data": 0.06,
+          "p_meas": 0.015,
+          "raw_bit_err": 0.058459595959596024,
+          "residual_bit_err": 0.022727272727272714,
+          "suppression_ratio": 2.5722222222222264,
+          "clean_syndrome_rate": 0.55
+        }
+      ]
+    }
+  ],
+  "h4a_pass": true
+}

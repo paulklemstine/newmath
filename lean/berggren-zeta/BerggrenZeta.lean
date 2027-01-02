@@ -37,6 +37,8 @@ import BerggrenZeta.FibonacciYangBaxterBraid
 import BerggrenZeta.PadicAdSTachyonFree
 import BerggrenZeta.SimplicialHodgeComplex
 import BerggrenZeta.RogersDilogarithmPentagon
+import BerggrenZeta.LewisZagierPeriodCocycle
+import BerggrenZeta.KauffmanSkeinBracket
 
 /-!
 # The Berggren-tree zeta function

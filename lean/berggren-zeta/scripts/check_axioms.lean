@@ -478,3 +478,21 @@ import BerggrenZeta
 #print axioms BerggrenZeta.RogersDilogarithmPentagon.pentagon_shift_u3_u4
 #print axioms BerggrenZeta.RogersDilogarithmPentagon.nahm_T2_elim
 #print axioms BerggrenZeta.RogersDilogarithmPentagon.nahmT2_solution
+
+-- Round 43 (Modules #63 and #65): Lewis-Zagier Period Cocycle & Kauffman Skein Bracket
+#print axioms BerggrenZeta.LewisZagierPeriodCocycle.Smat_sq
+#print axioms BerggrenZeta.LewisZagierPeriodCocycle.Umat_cube
+#print axioms BerggrenZeta.LewisZagierPeriodCocycle.slashS_involutive
+#print axioms BerggrenZeta.LewisZagierPeriodCocycle.slashS_preserves_LZ
+#print axioms BerggrenZeta.LewisZagierPeriodCocycle.lz_parity_decomp
+#print axioms BerggrenZeta.LewisZagierPeriodCocycle.slashS_lzEven
+#print axioms BerggrenZeta.LewisZagierPeriodCocycle.slashS_lzOdd
+#print axioms BerggrenZeta.LewisZagierPeriodCocycle.lzEven_isLZPeriod
+#print axioms BerggrenZeta.LewisZagierPeriodCocycle.lzOdd_isLZPeriod
+#print axioms BerggrenZeta.KauffmanSkeinBracket.reidemeister_II_cancel
+#print axioms BerggrenZeta.KauffmanSkeinBracket.reidemeister_I_pos
+#print axioms BerggrenZeta.KauffmanSkeinBracket.reidemeister_I_neg
+#print axioms BerggrenZeta.KauffmanSkeinBracket.kauffmanLoop_expIUnit
+#print axioms BerggrenZeta.KauffmanSkeinBracket.kauffmanLoop_pi_div_four
+#print axioms BerggrenZeta.KauffmanSkeinBracket.kauffmanLoop_pi_div_five
+#print axioms BerggrenZeta.KauffmanSkeinBracket.kauffmanLoop_pi_div_ten
