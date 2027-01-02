@@ -42,6 +42,8 @@ import BerggrenZeta.KauffmanSkeinBracket
 import BerggrenZeta.UniversalSpectralBridge
 import BerggrenZeta.OctonaryCubicDeltaSeed
 import BerggrenZeta.Golay24SelfDual
+import BerggrenZeta.Golay24ExactDistance
+import BerggrenZeta.OctonaryChevalleyHensel
 
 /-!
 # The Berggren-tree zeta function

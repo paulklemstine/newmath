@@ -22,6 +22,7 @@ import Prove2meBridge.HolographicSubmodularity
 import Prove2meBridge.UmbralM24DimensionSum
 import Prove2meBridge.SatoTateMomentAlgebra
 import Prove2meBridge.ClassGroupD84Orthogonality
+import Prove2meBridge.UmbralM24TwinedCharacter
 
 /-!
 # Newmath bridge corollaries
@@ -736,5 +737,14 @@ theorem d84_genus_pole_cancellation (R : ℂ) :
     (∀ c : ClassGroupD84Orthogonality.Cl84, c ≠ (false, false) →
       (∑ g : ClassGroupD84Orthogonality.Cl84, ClassGroupD84Orthogonality.chiD84 c g * R) = 0) :=
   ClassGroupD84Orthogonality.d84_genus_residue_cancellation R
+
+/-- Round 46 (Module #74): Non-vacuous M₂₄ simultaneous (1A, 2A) character decompositions (excluding dim 1). -/
+theorem umbral_m24_nontriv_1A_2A_decomp :
+    (¬ UmbralM24TwinedCharacter.IsNontrivM24CharDecomp 1 1) ∧
+    (∀ pair ∈ UmbralM24TwinedCharacter.umbralLeadingPairs,
+      UmbralM24TwinedCharacter.IsNontrivM24CharDecomp pair.1 pair.2 ∧
+      UmbralM24TwinedCharacter.IsNontrivM24CharDecomp (2 * pair.1) (2 * pair.2)) :=
+  ⟨UmbralM24TwinedCharacter.trivial_one_not_decomp,
+   UmbralM24TwinedCharacter.umbral_leading_1A_2A_decomp⟩
 
 end NewmathBridge

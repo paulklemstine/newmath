@@ -526,3 +526,14 @@ import BerggrenZeta
 #print axioms BerggrenZeta.Golay24SelfDual.psl2_23_le_golayAut
 #print axioms BerggrenZeta.Golay24SelfDual.G24RowsBV_matches_G24
 #print axioms BerggrenZeta.Golay24SelfDual.G24RowsBV_doubly_even
+
+-- Round 46 (Modules #72 & #73): Golay Exact Minimum Distance (d=8, d=7) & Octonary Chevalley-Hensel
+#print axioms BerggrenZeta.Golay24ExactDistance.golay24_all_weights_div4
+#print axioms BerggrenZeta.Golay24ExactDistance.wtRight12_pos_of_ne_zero
+#print axioms BerggrenZeta.Golay24ExactDistance.golay24_min_distance_eight
+#print axioms BerggrenZeta.Golay24ExactDistance.golay24_weight8_witness
+#print axioms BerggrenZeta.Golay24ExactDistance.golay23_punctured_distance_seven
+#print axioms BerggrenZeta.Golay24ExactDistance.golay23_weight7_witness
+#print axioms BerggrenZeta.OctonaryChevalleyHensel.octonary_cubic_chevalley_warning
+#print axioms BerggrenZeta.OctonaryChevalleyHensel.octonary_cubic_nontrivial_mod_p_zero
+#print axioms BerggrenZeta.OctonaryChevalleyHensel.diagOctonaryCubic_hensel_lift

@@ -2,7 +2,7 @@
 NEWMATH INTERMISSION — LIVE 40-MODULE LEAN 4 SCORECARD
 ======================================================================================
 
-[berggren-zeta] (44 modules)
+[berggren-zeta] (46 modules)
   Module                                                Lines  Decls   Thms  Clean
   ---------------------------------------------------- ------ ------ ------ ------
   B2C2SpinorEulerFactor.lean                              110     14      9    YES
@@ -24,12 +24,14 @@ NEWMATH INTERMISSION — LIVE 40-MODULE LEAN 4 SCORECARD
   FibonacciYangBaxterBraid.lean                           246     18     16    YES
   FiniteProduct.lean                                      140      8      8    YES
   Gegenbauer24DTower.lean                                 691     28     27    YES
+  Golay24ExactDistance.lean                               426     28     21    YES
   Golay24SelfDual.lean                                    377     43     23    YES
   InducedJumpMap.lean                                     357     36     31    YES
   KauffmanSkeinBracket.lean                               126      9      8    YES
   LewisZagierPeriodCocycle.lean                           145     21     17    YES
   MZVStuffleIdentity.lean                                  88     12     10    YES
   NahmRogersRamanujanBridge.lean                          128     26     13    YES
+  OctonaryChevalleyHensel.lean                            121      3      3    YES
   OctonaryCubicDeltaSeed.lean                             116      9      5    YES
   OrientedArea.lean                                       165      5      5    YES
   PadicAdSTachyonFree.lean                                130      7      7    YES
@@ -49,9 +51,9 @@ NEWMATH INTERMISSION — LIVE 40-MODULE LEAN 4 SCORECARD
   TreeZeta.lean                                            35      2      2    YES
   TwinForestD5.lean                                       112     13     10    YES
   UniversalSpectralBridge.lean                            153      9      8    YES
-  SUBTOTAL                                              14936   1203    949   PASS
+  SUBTOTAL                                              15483   1234    973   PASS
 
-[prove2me-bridge] (27 modules)
+[prove2me-bridge] (28 modules)
   Module                                                Lines  Decls   Thms  Clean
   ---------------------------------------------------- ------ ------ ------ ------
   AffineCoboundaryInvariance.lean                         362     42     32    YES
@@ -74,15 +76,16 @@ NEWMATH INTERMISSION — LIVE 40-MODULE LEAN 4 SCORECARD
   MacWilliams24DCertificate.lean                          205     34     16    YES
   MacWilliamsDualCertificate.lean                         291     28     17    YES
   MittagLefflerMemoryBound.lean                            76      6      6    YES
-  NewmathLinks.lean                                       740     75     71    YES
+  NewmathLinks.lean                                       750     76     72    YES
   NonAbelianTraceCancellation.lean                        209     18     15    YES
   RationalLargeSieve.lean                                 283     17     17    YES
-  SatoTateMomentAlgebra.lean                              224     15     15    YES
+  SatoTateMomentAlgebra.lean                              229     15     15    YES
   SiegelGramInvariance.lean                               307     37     24    YES
   UmbralM24DimensionSum.lean                              107     13     10    YES
+  UmbralM24TwinedCharacter.lean                           124     11      8    YES
   WeilParityZeroForcing.lean                               93      5      5    YES
-  SUBTOTAL                                               5855    464    377   PASS
+  SUBTOTAL                                               5994    476    386   PASS
 
 ======================================================================================
-TOTAL CORE LEAN 4: 71 modules | 20,791 lines | 1,667 declarations (1,326 theorems/lemmas) | forbidden tokens: 0
+TOTAL CORE LEAN 4: 74 modules | 21,477 lines | 1,710 declarations (1,359 theorems/lemmas) | forbidden tokens: 0
 ======================================================================================

@@ -1,0 +1,18 @@
+/home/raver1975/newmath/experiments/pythagorean_zeta_round46_btz_scaling.py:33: SyntaxWarning: invalid escape sequence '\ '
+  """
+================================================================================================
+ROUND 46 TRACK 5: THERMODYNAMIC FINITE-SIZE SCALING OF p-ADIC BTZ BLACK HOLES (N <= 307)
+================================================================================================
+  N= 61 p=2 (|V|= 5, |H|=1) | SQIsign: f_Page=0.750, S_max/S_BH=1.33 (S_BH=  6, AL_viol=0) | RandNull: f_Page=0.750, S_max/S_BH=1.33
+  N= 61 p=3 (|V|= 5, |H|=1) | SQIsign: f_Page=0.750, S_max/S_BH=1.50 (S_BH=  8, AL_viol=0) | RandNull: f_Page=0.750, S_max/S_BH=2.00
+  N=101 p=2 (|V|= 9, |H|=1) | SQIsign: f_Page=0.750, S_max/S_BH=2.50 (S_BH=  8, AL_viol=0) | RandNull: f_Page=0.500, S_max/S_BH=2.33
+  N=101 p=3 (|V|= 9, |H|=1) | SQIsign: f_Page=0.750, S_max/S_BH=1.80 (S_BH= 10, AL_viol=0) | RandNull: f_Page=0.750, S_max/S_BH=2.50
+  N=199 p=2 (|V|=17, |H|=3) | SQIsign: f_Page=0.571, S_max/S_BH=1.67 (S_BH= 15, AL_viol=0) | RandNull: f_Page=0.786, S_max/S_BH=1.43
+  N=199 p=3 (|V|=17, |H|=3) | SQIsign: f_Page=0.500, S_max/S_BH=1.46 (S_BH= 26, AL_viol=0) | RandNull: f_Page=0.500, S_max/S_BH=2.00
+  N=307 p=2 (|V|=26, |H|=5) | SQIsign: f_Page=0.667, S_max/S_BH=1.45 (S_BH= 31, AL_viol=0) | RandNull: f_Page=0.571, S_max/S_BH=2.00
+  N=307 p=3 (|V|=26, |H|=5) | SQIsign: f_Page=0.643, S_max/S_BH=1.53 (S_BH= 38, AL_viol=0) | RandNull: f_Page=0.643, S_max/S_BH=1.56
+
+================================================================================================
+H5A PASS: True (N<=307 |V|<=26, total Araki-Lieb viol=0, N=307 f_Page=[0.667, 0.643])
+Elapsed : 13.14s
+================================================================================================

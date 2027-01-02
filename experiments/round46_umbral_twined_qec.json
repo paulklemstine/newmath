@@ -1,0 +1,57 @@
+{
+  "script_sha256": "b2d98d409bf2b66d3493ecb2e8dff3245a16bc45acb4b2fe6a05e2c21b402778",
+  "seed": 4603,
+  "h3a": {
+    "B_2A_first12": [
+      -3,
+      7,
+      -14,
+      21,
+      -28,
+      43,
+      -69,
+      94,
+      -119,
+      168,
+      -239,
+      308
+    ],
+    "match_ATLAS_1_to_6": true,
+    "max_fricke_err": 3.944304526105059e-31,
+    "min_null_fricke_err": 0.03887484325508437,
+    "pass": true
+  },
+  "h3b": {
+    "tau_preserves": true,
+    "mu_preserves": true,
+    "null_swap_preserves": false,
+    "tau_bench": {
+      "fails": 8,
+      "n_trials": 10000,
+      "rate": 0.0008,
+      "ci95": [
+        0.00040543371989688003,
+        0.0015779502533866331
+      ]
+    },
+    "mu_bench": {
+      "fails": 7,
+      "n_trials": 10000,
+      "rate": 0.0007,
+      "ci95": [
+        0.0003391263316879598,
+        0.0014443344412696886
+      ]
+    },
+    "null_bench": {
+      "fails": 271,
+      "n_trials": 10000,
+      "rate": 0.0271,
+      "ci95": [
+        0.024094537831905,
+        0.030468647827080923
+      ]
+    },
+    "pass": true
+  }
+}

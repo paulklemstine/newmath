@@ -322,3 +322,13 @@ import Prove2meBridge.FiniteAbelianPoleCancellation
 #print axioms ClassGroupD84Orthogonality.d84_fourier_inversion
 #print axioms ClassGroupD84Orthogonality.d84_parseval
 #print axioms NewmathBridge.d84_genus_pole_cancellation
+
+-- Round 46 (Module #74): Non-Vacuous M24 Twined (1A, 2A) Character Algebra
+#print axioms UmbralM24TwinedCharacter.m24NontrivCharTable_dim_ge_23
+#print axioms UmbralM24TwinedCharacter.nontriv_m24_char_nonvacuous
+#print axioms UmbralM24TwinedCharacter.trivial_one_not_decomp
+#print axioms UmbralM24TwinedCharacter.umbral_n6_decomp
+#print axioms UmbralM24TwinedCharacter.umbral_leading_1A_2A_decomp
+#print axioms UmbralM24TwinedCharacter.char_3520_10395_det_ne_zero
+#print axioms UmbralM24TwinedCharacter.umbral_n6_unique_multiplicity
+#print axioms NewmathBridge.umbral_m24_nontriv_1A_2A_decomp
