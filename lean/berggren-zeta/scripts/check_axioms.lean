@@ -496,3 +496,18 @@ import BerggrenZeta
 #print axioms BerggrenZeta.KauffmanSkeinBracket.kauffmanLoop_pi_div_four
 #print axioms BerggrenZeta.KauffmanSkeinBracket.kauffmanLoop_pi_div_five
 #print axioms BerggrenZeta.KauffmanSkeinBracket.kauffmanLoop_pi_div_ten
+
+-- Round 44 (Modules #66 and #67): Universal Spectral Conservation & Octonary Cubic Seed
+#print axioms BerggrenZeta.UniversalSpectralBridge.spectral_gap_ge_sqrt_sub_one_sq
+#print axioms BerggrenZeta.UniversalSpectralBridge.universal_spectral_conservation
+#print axioms BerggrenZeta.UniversalSpectralBridge.sqisign_N11_p2_universal
+#print axioms BerggrenZeta.UniversalSpectralBridge.sqisign_N14_p3_universal
+#print axioms BerggrenZeta.UniversalSpectralBridge.sqisign_N15_p2_universal
+#print axioms BerggrenZeta.UniversalSpectralBridge.sqisign_N23_p2_plus_universal
+#print axioms BerggrenZeta.UniversalSpectralBridge.sqisign_N23_p3_plus_universal
+#print axioms BerggrenZeta.UniversalSpectralBridge.sqisign_N23_p5_plus_universal
+#print axioms BerggrenZeta.OctonaryCubicDeltaSeed.diagOctonaryCubic_isHomog
+#print axioms BerggrenZeta.OctonaryCubicDeltaSeed.diagOctonaryCubic_euler_identity
+#print axioms BerggrenZeta.OctonaryCubicDeltaSeed.diagOctonaryCubic_nonsingular_iff
+#print axioms BerggrenZeta.OctonaryCubicDeltaSeed.paired_octonaryCubic_globally_soluble
+#print axioms BerggrenZeta.OctonaryCubicDeltaSeed.altFermat_nonsingular_and_soluble

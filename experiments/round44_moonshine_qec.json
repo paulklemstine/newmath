@@ -1,0 +1,67 @@
+{
+  "h4a": {
+    "golay_24_self_dual": true,
+    "golay_24_d_min": 8,
+    "golay_24_weight_enumerator": {
+      "0": 1,
+      "8": 759,
+      "12": 2576,
+      "16": 759,
+      "24": 1
+    },
+    "golay_23_css_orth": true,
+    "golay_23_rank": 11,
+    "golay_23_d_min": 7,
+    "m24_generators_preserve": true,
+    "m24_random_preserved": 100,
+    "s24_null_preserved": 0,
+    "golay_qec": [
+      {
+        "p": 0.005,
+        "p_logical": 0.0
+      },
+      {
+        "p": 0.01,
+        "p_logical": 5e-05
+      },
+      {
+        "p": 0.02,
+        "p_logical": 0.0012
+      },
+      {
+        "p": 0.04,
+        "p_logical": 0.01125
+      },
+      {
+        "p": 0.06,
+        "p_logical": 0.0385
+      }
+    ],
+    "null_qec": [
+      {
+        "p": 0.005,
+        "p_logical": 0.0048
+      },
+      {
+        "p": 0.01,
+        "p_logical": 0.01115
+      },
+      {
+        "p": 0.02,
+        "p_logical": 0.02115
+      },
+      {
+        "p": 0.04,
+        "p_logical": 0.04735
+      },
+      {
+        "p": 0.06,
+        "p_logical": 0.08495
+      }
+    ],
+    "golay_wins": 5,
+    "umbral4_ok": true,
+    "umbral5_ok": true,
+    "pass": true
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "catalog_audit": {
+    "catalog_exists": true,
+    "total_lean_files": 17212,
+    "target_gems_found": 9,
+    "target_gems_total": 9
+  },
+  "h2a": {
+    "X_max": 5000,
+    "curves": [
+      {
+        "label": "X0(11) [11a1]",
+        "level_N": 11,
+        "is_cm": false,
+        "n_primes": 666,
+        "M2": 0.9786799582755241,
+        "M2_nonzero_split": 0.9951158049030521,
+        "zero_ap_frac": 0.016516516516516516,
+        "M4": 1.9076441626515603,
+        "expected_M4": 2.0,
+        "expected_M2_nonzero": 1.0,
+        "err_M2": 0.02132004172447588,
+        "max_hasse_ratio": 0.9828795771519798
+      },
+      {
+        "label": "X0(14) [14a1]",
+        "level_N": 14,
+        "is_cm": false,
+        "n_primes": 666,
+        "M2": 0.9935426205145891,
+        "M2_nonzero_split": 1.0227192971603034,
+        "zero_ap_frac": 0.028528528528528527,
+        "M4": 1.9676411680192647,
+        "expected_M4": 2.0,
+        "expected_M2_nonzero": 1.0,
+        "err_M2": 0.006457379485410919,
+        "max_hasse_ratio": 0.9902823945323526
+      },
+      {
+        "label": "X0(15) [15a1]",
+        "level_N": 15,
+        "is_cm": false,
+        "n_primes": 666,
+        "M2": 0.9606704676192195,
+        "M2_nonzero_split": 0.9797956070970907,
+        "zero_ap_frac": 0.01951951951951952,
+        "M4": 1.8650365508502016,
+        "expected_M4": 2.0,
+        "expected_M2_nonzero": 1.0,
+        "err_M2": 0.03932953238078052,
+        "max_hasse_ratio": 0.9850336634564761
+      },
+      {
+        "label": "X0(37) [37a1]",
+        "level_N": 37,
+        "is_cm": false,
+        "n_primes": 666,
+        "M2": 0.9558572636182001,
+        "M2_nonzero_split": 0.9674786285254123,
+        "zero_ap_frac": 0.012012012012012012,
+        "M4": 1.8459096654869276,
+        "expected_M4": 2.0,
+        "expected_M2_nonzero": 1.0,
+        "err_M2": 0.044142736381799885,
+        "max_hasse_ratio": 0.9964838971325517
+      },
+      {
+        "label": "X0(43) [43a1]",
+        "level_N": 43,
+        "is_cm": false,
+        "n_primes": 666,
+        "M2": 0.9570478462844575,
+        "M2_nonzero_split": 0.9701580907541076,
+        "zero_ap_frac": 0.013513513513513514,
+        "M4": 1.8773504546625717,
+        "expected_M4": 2.0,
+        "expected_M2_nonzero": 1.0,
+        "err_M2": 0.04295215371554251,
+        "max_hasse_ratio": 0.9959620894245853
+      },
+      {
+        "label": "X0(61) [61a1]",
+        "level_N": 61,
+        "is_cm": false,
+        "n_primes": 666,
+        "M2": 0.9792189255954528,
+        "M2_nonzero_split": 0.9941460433636762,
+        "zero_ap_frac": 0.015015015015015015,
+        "M4": 1.9510274078970267,
+        "expected_M4": 2.0,
+        "expected_M2_nonzero": 1.0,
+        "err_M2": 0.02078107440454724,
+        "max_hasse_ratio": 0.9763441134588813
+      },
+      {
+        "label": "CM Z[i] [32a1] (NULL)",
+        "level_N": 32,
+        "is_cm": true,
+        "n_primes": 667,
+        "M2": 0.9768525996057981,
+        "M2_nonzero_split": 1.9804276107509644,
+        "zero_ap_frac": 0.5067466266866567,
+        "M4": 2.899134794328496,
+        "expected_M4": 3.0,
+        "expected_M2_nonzero": 2.0,
+        "err_M2": 0.023147400394201934,
+        "max_hasse_ratio": 0.999554764002863
+      },
+      {
+        "label": "CM Z[w] [27a1] (NULL)",
+        "level_N": 27,
+        "is_cm": true,
+        "n_primes": 667,
+        "M2": 0.9619007238246126,
+        "M2_nonzero_split": 1.9442054023970199,
+        "zero_ap_frac": 0.5052473763118441,
+        "M4": 2.850316681585204,
+        "expected_M4": 3.0,
+        "expected_M2_nonzero": 2.0,
+        "err_M2": 0.03809927617538744,
+        "max_hasse_ratio": 0.999214259609487
+      }
+    ],
+    "non_cm_ok": true,
+    "cm_ok": true,
+    "pass": true
+  },
+  "h2b": {
+    "N_max": 4000,
+    "form_totals": [
+      2732,
+      2746,
+      2742,
+      2734
+    ],
+    "analytic_per_form": 2742.2068833890303,
+    "characters": [
+      {
+        "character": "chi_0 (trivial)",
+        "signs": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "signed_sum": 10954,
+        "ratio_to_trivial": 1.0
+      },
+      {
+        "character": "chi_1 (genus 1)",
+        "signs": [
+          1,
+          1,
+          -1,
+          -1
+        ],
+        "signed_sum": 2,
+        "ratio_to_trivial": 0.00018258170531312764
+      },
+      {
+        "character": "chi_2 (genus 2)",
+        "signs": [
+          1,
+          -1,
+          1,
+          -1
+        ],
+        "signed_sum": -6,
+        "ratio_to_trivial": 0.0005477451159393829
+      },
+      {
+        "character": "chi_3 (genus 3)",
+        "signs": [
+          1,
+          -1,
+          -1,
+          1
+        ],
+        "signed_sum": -22,
+        "ratio_to_trivial": 0.002008398758444404
+      }
+    ],
+    "max_nontriv_ratio": 0.002008398758444404,
+    "pass": true
+  }
+}

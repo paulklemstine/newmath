@@ -1,0 +1,31 @@
+================================================================================================
+ROUND 44 TRACK 2: ~/lean/Catalog GRAND GATHERING — SATO-TATE & D=-84 C_2 x C_2 DIAL
+================================================================================================
+
+[Catalog Audit] ~/lean/Catalog exists=True, total .lean files=17212, target gems verified=9/9
+
+--- H2A: Birch / Sato-Tate Second Moment M_2(E; X=5000) ---
+  X0(11) [11a1]            | M_2=0.9787 | M_2(ap!=0)=0.9951 (exp 1.0) | M_4=1.9076 (exp 2.0) | frac(ap=0)=0.017
+  X0(14) [14a1]            | M_2=0.9935 | M_2(ap!=0)=1.0227 (exp 1.0) | M_4=1.9676 (exp 2.0) | frac(ap=0)=0.029
+  X0(15) [15a1]            | M_2=0.9607 | M_2(ap!=0)=0.9798 (exp 1.0) | M_4=1.8650 (exp 2.0) | frac(ap=0)=0.020
+  X0(37) [37a1]            | M_2=0.9559 | M_2(ap!=0)=0.9675 (exp 1.0) | M_4=1.8459 (exp 2.0) | frac(ap=0)=0.012
+  X0(43) [43a1]            | M_2=0.9570 | M_2(ap!=0)=0.9702 (exp 1.0) | M_4=1.8774 (exp 2.0) | frac(ap=0)=0.014
+  X0(61) [61a1]            | M_2=0.9792 | M_2(ap!=0)=0.9941 (exp 1.0) | M_4=1.9510 (exp 2.0) | frac(ap=0)=0.015
+  CM Z[i] [32a1] (NULL)    | M_2=0.9769 | M_2(ap!=0)=1.9804 (exp 2.0) | M_4=2.8991 (exp 3.0) | frac(ap=0)=0.507
+  CM Z[w] [27a1] (NULL)    | M_2=0.9619 | M_2(ap!=0)=1.9442 (exp 2.0) | M_4=2.8503 (exp 3.0) | frac(ap=0)=0.505
+
+--- H2B: Non-Cyclic Delta_K = -84 (C_2 x C_2, h=4) Residue Dial Pole Cancellation ---
+  Q1=(1,0,21)    | sum_{n<=4000} r_Q(n) =   2732 | analytic 2pi*X/sqrt(84) = 2742.2 (ratio=0.99628)
+  Q2=(2,2,11)    | sum_{n<=4000} r_Q(n) =   2746 | analytic 2pi*X/sqrt(84) = 2742.2 (ratio=1.00138)
+  Q3=(3,0,7)     | sum_{n<=4000} r_Q(n) =   2742 | analytic 2pi*X/sqrt(84) = 2742.2 (ratio=0.99992)
+  Q4=(5,4,5)     | sum_{n<=4000} r_Q(n) =   2734 | analytic 2pi*X/sqrt(84) = 2742.2 (ratio=0.99701)
+  chi_0 (trivial)  [1, 1, 1, 1] | signed_sum =    10954 | |signed|/trivial = 1.000000
+  chi_1 (genus 1)  [1, 1, -1, -1] | signed_sum =        2 | |signed|/trivial = 0.000183
+  chi_2 (genus 2)  [1, -1, 1, -1] | signed_sum =       -6 | |signed|/trivial = 0.000548
+  chi_3 (genus 3)  [1, -1, -1, 1] | signed_sum =      -22 | |signed|/trivial = 0.002008
+
+================================================================================================
+H2A PASS: True (Catalog 17212 files, 9/9 gems, non-CM M2~1 vs CM M2~2)
+H2B PASS: True (D=-84 C_2 x C_2 max nontrivial |signed|/triv = 0.002008 < 0.01)
+Elapsed : 0.84s
+================================================================================================

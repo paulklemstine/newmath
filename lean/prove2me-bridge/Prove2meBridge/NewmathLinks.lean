@@ -19,6 +19,7 @@ import Prove2meBridge.WeilParityZeroForcing
 import Prove2meBridge.EulerMZVRegularization
 import Prove2meBridge.CheegerRyuTakayanagiBound
 import Prove2meBridge.HolographicSubmodularity
+import Prove2meBridge.UmbralM24DimensionSum
 
 /-!
 # Newmath bridge corollaries
@@ -712,5 +713,11 @@ theorem holographic_rt_cut_submodular {V : Type*} [Fintype V] [DecidableEq V]
     CheegerRyuTakayanagiBound.cutSize w (A ∪ B) + CheegerRyuTakayanagiBound.cutSize w (A ∩ B) ≤
       CheegerRyuTakayanagiBound.cutSize w A + CheegerRyuTakayanagiBound.cutSize w B :=
   HolographicSubmodularity.holographic_cut_submodular w hsym hnn A B
+
+/-- Round 44 (Module #68): Mathieu `M₂₄` Umbral Moonshine leading coefficient decompositions. -/
+theorem umbral_m24_leading_coeffs_decomp :
+    ∀ a ∈ UmbralM24DimensionSum.H2_A_coeffs,
+      UmbralM24DimensionSum.IsM24DimSum a ∧ UmbralM24DimensionSum.IsM24DimSum (2 * a) :=
+  UmbralM24DimensionSum.m24_all_leading_coeffs_decomp
 
 end NewmathBridge

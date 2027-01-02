@@ -289,3 +289,16 @@ import Prove2meBridge.FiniteAbelianPoleCancellation
 #print axioms HolographicSubmodularity.holographic_cut_submodular
 #print axioms HolographicSubmodularity.holographic_strong_subadditivity
 #print axioms NewmathBridge.holographic_rt_cut_submodular
+
+-- Round 44 (Module #68): Mathieu M24 Umbral Moonshine Irrep Dimension Sums
+#print axioms UmbralM24DimensionSum.IsM24DimSum.of_mem
+#print axioms UmbralM24DimensionSum.IsM24DimSum.add
+#print axioms UmbralM24DimensionSum.IsM24DimSum.mul
+#print axioms UmbralM24DimensionSum.m24_first5_single_irreps
+#print axioms UmbralM24DimensionSum.m24_A6_decomp
+#print axioms UmbralM24DimensionSum.m24_A7_decomp
+#print axioms UmbralM24DimensionSum.m24_A8_decomp
+#print axioms UmbralM24DimensionSum.m24_A9_decomp
+#print axioms UmbralM24DimensionSum.m24_A10_decomp
+#print axioms UmbralM24DimensionSum.m24_all_leading_coeffs_decomp
+#print axioms NewmathBridge.umbral_m24_leading_coeffs_decomp

@@ -817,3 +817,28 @@ This file records known corrections that override earlier drafts in this reposit
 - **Track 5 Discrete $p$-Adic BTZ Black-Hole Horizons & Page Curves (`experiments/output_round43_padic_btz_page.txt`):**
   * **H5A PASS:** Across all 12 SQIsign Brandt graphs ($N \in \{61, 71, 83, 101\}, p \in \{2, 3, 5\}$): `0` Araki–Lieb violations, exact `0` vacuum null asymmetry, `12/12` Page turnover, and `12/12` nonzero thermal asymmetry. Note: at small $|V| \le 9$, the discrete homology-constraint horizon $H_{\mathrm{BH}}$ captures the exact combinatorial Araki–Lieb and Page-turnover mechanics; continuum Bekenstein–Hawking area-law scaling requires large-$N$ asymptotic Brandt towers.
 - **Mandatory audit `experiments/round43_audit.py` → `experiments/output_round43_audit.txt`: 25/25 PASS.**
+
+
+## 27. Round 44 corrections, falsifications and new results (The Universal-Truth Gathering — 68 Lean 4 Core Modules + Kernel Replay!)
+
+- **Important mathematical correction caught in H2A (CM vs. Non-CM Sato–Tate Second Moment):**
+  * The Round 44 directive stated that for a CM elliptic curve null control over $\mathbb{Q}$, the unconditional second moment $M_2 = \frac{1}{\pi(X)} \sum_{p \le X} a_p^2 / p$ converges to $2$ instead of $1$. **That is false over $\mathbb{Q}$!** For a CM elliptic curve over $\mathbb{Q}$, $50\%$ of primes are inert ($a_p = 0$) and $50\%$ split ($a_p/\sqrt{p} = 2\cos\theta$ with $\theta$ uniform on $[0, \pi]$), so the unconditional second moment is $\frac{1}{2}\cdot 0 + \frac{1}{2}\cdot 2 = \mathbf{1}$ (verified numerically: `0.9769` for `32a1`, `0.9619` for `27a1`!). The **true** Sato–Tate discriminators separating non-CM SQIsign curves from CM curves over $\mathbb{Q}$ are:
+    1. Split/nonzero-prime second moment $M_2(a_p \neq 0)$: **`0.97–1.02` ($\to 1$)** for non-CM vs. **`1.94–1.98` ($\to 2$)** for CM;
+    2. Unconditional fourth moment $M_4$: **`1.85–1.97` ($\to C_2 = 2$)** for non-CM vs. **`2.85–2.90` ($\to 3$)** for CM;
+    3. Supersingular zero-trace density $\operatorname{frac}(a_p = 0)$: **`1.2–2.9%` ($\to 0$)** for non-CM vs. **`50.5–50.7%` ($\to 50\%$)** for CM.
+- **Track 1 Lean 68-Module Milestone + `scripts/replay_audit.sh` (`berggren-zeta` 43 modules, `prove2me-bridge` 25 modules; 68 zero-sorry core modules, standard axioms only):**
+  * `UniversalSpectralBridge.lean` (#66): minimal-interface `UniversalSpectralPackage` + unified `universal_spectral_conservation` theorem deriving Graph RH, tachyon-free $p$-adic AdS/CFT, and holographic spectral gap simultaneously across all 13 certified SQIsign eigenvalues ($N \in \{11, 14, 15, 23\}$).
+  * `OctonaryCubicDeltaSeed.lean` (#67): degree-3 homogeneity, Euler's homogeneous derivative identity, nonsingularity gradient criterion, and paired global integer solubility for 8-variable cubics over `ℤ`.
+  * `UmbralM24DimensionSum.lean` (#68): exact $M_{24}$ irrep dimension decompositions for $A_1 \dots A_{10}$ and $2 A_1 \dots 2 A_{10}$ of $H^{(2)}(\tau)$.
+  * `scripts/replay_audit.sh`: full dual-package build, forbidden-token scan (`0` hits), and standard-axiom replay audit (`[Classical.choice, Quot.sound, propext]`).
+- **Track 2 `~/lean/Catalog` Audit & $D = -84$ ($C_2 \times C_2$) (`experiments/output_round44_catalog_unification.txt`):**
+  * `~/lean/Catalog` verified read-only (`17,212` `.lean` files, `9/9` target gems present; `/home/raver1975/lean` git status clean).
+  * H2B PASS: all 3 nontrivial genus characters on $\mathrm{Cl}(-84) \cong C_2 \times C_2$ cancel the $s = 1$ pole to `<= 0.002008` (`< 0.01`).
+- **Track 3 Octonary Cubic Circle Method (`experiments/output_round44_octonary_cubic_circle.txt`):**
+  * H3A PASS (with bad-prime note): Deligne $O(p^4)$ bounded on $F_1$ (`max = 20.87`) and non-diagonal Hesse $F_2$ (`max = 104.72`, excluding bad prime $p = 7 \mid (1^3 + 27)$) vs corank-2 singular blowup `1,207.90` at $p = 31$. Heath-Brown singular series converges to `S(F_1) = 1.01127104` (truncated at $p \le 43$; primes $p \equiv 2 \pmod 3$ contribute $\sigma_p = 1$ identically).
+- **Track 4 $M_{24}$-Equivariant Golay CSS QEC & Higher Umbral Moonshine (`experiments/output_round44_moonshine_qec.txt`):**
+  * H4A PASS (scope note on $H^{(4)}, H^{(5)}$): Exact $C_{24}$ (`d = 8`, weight enumerator `{0:1, 8:759, 12:2576, 16:759, 24:1}`), `[[23, 1, 7]]` CSS (`H_X H_Z^T = 0 mod 2`), `PSL_2(F_23) < M_24` preserves $C_{24}$ on `100/100` random words vs `0/100` $S_{24}$ null, and Golay QEC wins `5/5` (`223×` at `p = 0.01`). Note: `H^{(4)}, H^{(5)}` leading coefficients are checked against published CDH (2014) Table 2 values rather than recomputed from Appell–Lerch sums.
+- **Track 5 Chiral $6_1$ Complex Resurgence & Dynamical Evaporating BTZ Page Curves (`experiments/output_round44_chiral61_evap_btz.txt`):**
+  * H5A PASS (precision note): Evaluating Masbaum's cyclotomic formula near $q = e^{2\pi i / (N + \epsilon)}$ requires 110-digit precision (`eps = 1e-55`) to prevent pole cancellation from degrading Richardson extrapolation at $N = 185$, yielding `Vol(6_1)` to `9.87` exact digits (`err = 1.34e-10`), `CS(6_1) = +6.7907415`, and off-real Borel–Padé pole `|Im z_*| = 0.06351` vs `0.0` for $4_1$.
+  * H5B PASS: 5/5 SQIsign graphs ($B_{101}(2,3,5)$ and $B_{199}(2,3)$) trace exact `0 -> Peak -> 0` inverted-V Hawking Page curves vs thermal null controls ending at `18..36 > 0`.
+- **Mandatory audit `experiments/round44_audit.py` → `experiments/output_round44_audit.txt`: PASS (0 FAILED).**

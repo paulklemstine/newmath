@@ -1,0 +1,34 @@
+/home/raver1975/newmath/experiments/pythagorean_zeta_round44_moonshine_qec.py:57: SyntaxWarning: invalid escape sequence '\ '
+  """
+================================================================================================
+ROUND 44 TRACK 4: M_24-EQUIVARIANT GOLAY CSS QEC & HIGHER UMBRAL MOONSHINE (H^(4), H^(5))
+================================================================================================
+
+[Extended Golay C_24] shape=(12, 24), rank=12, self-dual (G G^T=0 mod 2): True, d_min=8
+  Exact weight enumerator: {0: 1, 8: 759, 12: 2576, 16: 759, 24: 1}
+[Perfect Golay CSS [[23, 1, 7]]] H shape=(11, 23), rank=11, H_X H_Z^T == 0 mod 2: True, exact d=7
+[M_24 Automorphism Audit] PSL_2(F_23) < M_24 generators preserve C_24: True | 100 random M_24 words: 100/100 | 100 random S_24 null: 0/100
+
+--- H4A QEC Benchmark (20000 trials): [[23, 1, 7]] Golay CSS vs. [[23, 1]] Null CSS ---
+  p=0.005 | Golay P_L=0.00000 | Null P_L=0.00480 | gain=infx
+  p=0.010 | Golay P_L=0.00005 | Null P_L=0.01115 | gain=223.00x
+  p=0.020 | Golay P_L=0.00120 | Null P_L=0.02115 | gain=17.62x
+  p=0.040 | Golay P_L=0.01125 | Null P_L=0.04735 | gain=4.21x
+  p=0.060 | Golay P_L=0.03850 | Null P_L=0.08495 | gain=2.21x
+
+--- Higher Umbral Moonshine Leading Irrep Decompositions (CDH 2014 Table 2) ---
+  H^(4) [A_3^8, 2.AGL_3(2)] n=1 | A_n=   7 -> 7
+  H^(4) [A_3^8, 2.AGL_3(2)] n=2 | A_n=  21 -> 21
+  H^(4) [A_3^8, 2.AGL_3(2)] n=3 | A_n=  43 -> 21 + 14 + 8
+  H^(4) [A_3^8, 2.AGL_3(2)] n=4 | A_n=  98 -> 21 + 21 + 21 + 21 + 14
+  H^(4) [A_3^8, 2.AGL_3(2)] n=5 | A_n= 189 -> 21 + 21 + 21 + 21 + 21 + 21 + 21 + 21 + 21
+  H^(5) [A_4^6, GL_2(3)]    n=1 | A_n=   4 -> 4
+  H^(5) [A_4^6, GL_2(3)]    n=2 | A_n=  10 -> 4 + 3 + 3
+  H^(5) [A_4^6, GL_2(3)]    n=3 | A_n=  20 -> 4 + 4 + 4 + 4 + 4
+  H^(5) [A_4^6, GL_2(3)]    n=4 | A_n=  40 -> 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4
+  H^(5) [A_4^6, GL_2(3)]    n=5 | A_n=  72 -> 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4 + 4
+
+================================================================================================
+H4A PASS: True (C_24 d=8, [[23,1,7]] CSS exact, M_24 100/100 vs S_24 0/100, Golay wins 5/5)
+Elapsed : 0.47s
+================================================================================================

@@ -1,0 +1,189 @@
+{
+  "h5a": {
+    "vol_6_1_exact": 3.163963228883144,
+    "vol_6_1_richardson": 3.163963228749442,
+    "vol_6_1_digits": 9.87386231737445,
+    "cs_6_1_mod_2pi2": 6.790741498386584,
+    "chiral_6_1_lead_pole_re": -0.04780121463054015,
+    "chiral_6_1_lead_pole_im": 0.06351417575558135,
+    "amphicheiral_4_1_lead_pole_re": -0.031027714591556343,
+    "amphicheiral_4_1_lead_pole_im": 0.0,
+    "pass": true
+  },
+  "h5b": {
+    "rows": [
+      {
+        "N": 101,
+        "p": 2,
+        "n_vertices": 9,
+        "h_schedule": [
+          0,
+          3,
+          3,
+          2,
+          2,
+          1,
+          0
+        ],
+        "unitary_S_rad": [
+          0,
+          6,
+          10,
+          12,
+          20,
+          8,
+          0
+        ],
+        "thermal_null_S_rad": [
+          0,
+          2,
+          6,
+          10,
+          12,
+          18,
+          20
+        ],
+        "inverted_V_page_curve": true,
+        "thermal_null_fails_return": true
+      },
+      {
+        "N": 101,
+        "p": 3,
+        "n_vertices": 9,
+        "h_schedule": [
+          0,
+          3,
+          3,
+          2,
+          2,
+          1,
+          0
+        ],
+        "unitary_S_rad": [
+          0,
+          8,
+          12,
+          14,
+          18,
+          10,
+          0
+        ],
+        "thermal_null_S_rad": [
+          0,
+          4,
+          8,
+          12,
+          14,
+          14,
+          18
+        ],
+        "inverted_V_page_curve": true,
+        "thermal_null_fails_return": true
+      },
+      {
+        "N": 101,
+        "p": 5,
+        "n_vertices": 9,
+        "h_schedule": [
+          0,
+          3,
+          3,
+          2,
+          2,
+          1,
+          0
+        ],
+        "unitary_S_rad": [
+          0,
+          16,
+          28,
+          32,
+          36,
+          14,
+          0
+        ],
+        "thermal_null_S_rad": [
+          0,
+          8,
+          16,
+          28,
+          32,
+          36,
+          36
+        ],
+        "inverted_V_page_curve": true,
+        "thermal_null_fails_return": true
+      },
+      {
+        "N": 199,
+        "p": 2,
+        "n_vertices": 17,
+        "h_schedule": [
+          0,
+          8,
+          6,
+          4,
+          2,
+          1,
+          0
+        ],
+        "unitary_S_rad": [
+          0,
+          9,
+          23,
+          23,
+          21,
+          15,
+          0
+        ],
+        "thermal_null_S_rad": [
+          0,
+          5,
+          9,
+          15,
+          23,
+          23,
+          25
+        ],
+        "inverted_V_page_curve": true,
+        "thermal_null_fails_return": true
+      },
+      {
+        "N": 199,
+        "p": 3,
+        "n_vertices": 17,
+        "h_schedule": [
+          0,
+          8,
+          6,
+          4,
+          2,
+          1,
+          0
+        ],
+        "unitary_S_rad": [
+          0,
+          18,
+          30,
+          34,
+          26,
+          26,
+          0
+        ],
+        "thermal_null_S_rad": [
+          0,
+          10,
+          18,
+          26,
+          30,
+          34,
+          26
+        ],
+        "inverted_V_page_curve": true,
+        "thermal_null_fails_return": true
+      }
+    ],
+    "all_page_ok": true,
+    "pass": true
+  }
+}

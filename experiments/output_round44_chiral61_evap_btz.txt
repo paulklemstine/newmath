@@ -1,0 +1,32 @@
+================================================================================================
+ROUND 44 TRACK 5: CHIRAL 6_1 COMPLEX RESURGENCE & DYNAMICAL EVAPORATING p-ADIC BTZ PAGE CURVE
+================================================================================================
+
+--- H5A: Chiral Stevedore Knot 6_1 (p = -2) Complexified Volume & Borel-Pade ---
+  N= 80 | (2pi/N)(ln J_N - 1.5 ln N) = 3.1141661731913 + (6.5556168225406) i
+  N= 95 | (2pi/N)(ln J_N - 1.5 ln N) = 3.121946677684 + (6.5926256168494) i
+  N=110 | (2pi/N)(ln J_N - 1.5 ln N) = 3.1276246311046 + (6.6195683587046) i
+  N=125 | (2pi/N)(ln J_N - 1.5 ln N) = 3.1319507913977 + (6.6400602216353) i
+  N=140 | (2pi/N)(ln J_N - 1.5 ln N) = 3.1353565249134 + (6.6561703019804) i
+  N=155 | (2pi/N)(ln J_N - 1.5 ln N) = 3.1381073167169 + (6.6691682899326) i
+  N=170 | (2pi/N)(ln J_N - 1.5 ln N) = 3.1403755106473 + (6.6798765330621) i
+  N=185 | (2pi/N)(ln J_N - 1.5 ln N) = 3.1422778605847 + (6.6888511002832) i
+
+Richardson V_C(6_1) = 3.163963228749442 + (6.790741498386584) i
+  Vol(6_1) error = 1.337e-10 (9.87 exact digits)
+  CS(6_1) mod 2pi^2 = 6.7907414984
+  Chiral 6_1 leading Borel-Pade [3/3] pole: z_* = -0.0478012146 + (0.0635141758) i (|Im|=0.06351)
+  Amphicheiral 4_1 null control pole      : z_* = -0.0310277146 + (0.0) i (|Im|=0.000e+00)
+
+--- H5B: Dynamical Evaporating p-Adic BTZ Hawking Page Curves ---
+  B_101(2) (|V|= 9) | Unitary S_rad=[0, 6, 10, 12, 20, 8, 0] (0->peak=20->0: True) | Thermal Null=[0, 2, 6, 10, 12, 18, 20] (end=20>0: True)
+  B_101(3) (|V|= 9) | Unitary S_rad=[0, 8, 12, 14, 18, 10, 0] (0->peak=18->0: True) | Thermal Null=[0, 4, 8, 12, 14, 14, 18] (end=18>0: True)
+  B_101(5) (|V|= 9) | Unitary S_rad=[0, 16, 28, 32, 36, 14, 0] (0->peak=36->0: True) | Thermal Null=[0, 8, 16, 28, 32, 36, 36] (end=36>0: True)
+  B_199(2) (|V|=17) | Unitary S_rad=[0, 9, 23, 23, 21, 15, 0] (0->peak=23->0: True) | Thermal Null=[0, 5, 9, 15, 23, 23, 25] (end=25>0: True)
+  B_199(3) (|V|=17) | Unitary S_rad=[0, 18, 30, 34, 26, 26, 0] (0->peak=34->0: True) | Thermal Null=[0, 10, 18, 26, 30, 34, 26] (end=26>0: True)
+
+================================================================================================
+H5A PASS: True (Vol(6_1) 9.87d, CS=6.790741, |Im z*(6_1)|=0.06351)
+H5B PASS: True (all 5/5 SQIsign BTZ graphs trace exact 0->Peak->0 Page curves vs thermal null)
+Elapsed : 10.59s
+================================================================================================

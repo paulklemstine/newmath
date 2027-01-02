@@ -39,6 +39,8 @@ import BerggrenZeta.SimplicialHodgeComplex
 import BerggrenZeta.RogersDilogarithmPentagon
 import BerggrenZeta.LewisZagierPeriodCocycle
 import BerggrenZeta.KauffmanSkeinBracket
+import BerggrenZeta.UniversalSpectralBridge
+import BerggrenZeta.OctonaryCubicDeltaSeed
 
 /-!
 # The Berggren-tree zeta function
