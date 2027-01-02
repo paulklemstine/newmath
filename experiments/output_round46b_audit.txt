@@ -1,0 +1,20 @@
+================================================================================================
+ROUND 46B INDEPENDENT AUDIT (COMPLEMENTARY + REPRODUCIBILITY CONTRACT)
+================================================================================================
+  [PASS] Locked R45 brandt_2complex SHA-256: d6b3710d824b4fe1...
+  [PASS] Read-only /home/raver1975/lean clean: dirty_lines=0
+  [PASS] Pinned toolchains preserved: leanprover/lean4:v4.28.0 | leanprover/lean4:v4.33.1
+  [PASS] Core Lean 4 corpus = 75 modules: 47 BerggrenZeta + 28 Prove2meBridge = 75
+  [PASS] Zero forbidden tokens in 75 core modules: hits=0
+  [PASS] Brandt family 10/10 exact d1@d2=0 & Euler: n_pos=8/10, n_zero=2/10 (preserved)
+  [PASS] Brandt family bounded check weights: max_wX=7, max_wZ=4
+  [PASS] Brandt N=37 K3 x K3 & [[18,2,3]] confirmed: C=[9, 18, 9], Betti=[1, 2, 1], d=(3,3)
+  [PASS] Octonary F1 paired triviality flagged & F_pos/F_nd non-paired: F1(1)=0, F_pos(1)=59, F_nd(1)=62
+  [PASS] Octonary CW divisibility + p=3 bad-prime + smooth lifts: witness=[-2, 0, 2, 1, -2, -2, -1, 2]
+  [PASS] Octonary deg=8 monomial null violates CW (4/4 primes): mod_p=[1, 2, 4, 6]
+  [PASS] M24 nontrivial (dim>=23) 1A+2A feasible n=1..12: 12/12 feasible, strictly unique on (1A,2A) for n=1,2,3 (3/12)
+  [PASS] M24 null controls reject +1 shift (12/12) & -B_n (11/12): shift_rej=12/12, neg_rej=11/12
+
+================================================================================================
+ROUND 46B INDEPENDENT AUDIT: 13/13 PASS
+================================================================================================

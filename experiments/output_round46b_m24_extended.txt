@@ -1,0 +1,26 @@
+====================================================================================================
+ROUND 46B PRIORITY D: EXPANDED M24 NONTRIVIAL (dim >= 23) CHARACTER AUDIT (n = 1..12)
+====================================================================================================
+  First-principles A_1..A_6 = [45, 231, 770, 2277, 5796, 13915]
+  First-principles B_1..B_6 = [-3, 7, -14, 21, -28, 43]
+  n= 1 | (A_n, B_n)=(     45,    -3) | feasible:True | sols=1                | witness={'45': 1} | null(+1):False null(-B):False
+  n= 2 | (A_n, B_n)=(    231,     7) | feasible:True | sols=1                | witness={'231': 1} | null(+1):False null(-B):False
+  n= 3 | (A_n, B_n)=(    770,   -14) | feasible:True | sols=1                | witness={'770': 1} | null(+1):False null(-B):False
+  n= 4 | (A_n, B_n)=(   2277,    21) | feasible:True | sols=16               | witness={'2277': 1} | null(+1):False null(-B):False
+  n= 5 | (A_n, B_n)=(   5796,   -28) | feasible:True | sols=606              | witness={'5796': 1} | null(+1):False null(-B):False
+  n= 6 | (A_n, B_n)=(  13915,    43) | feasible:True | sols=>=1 (non-unique) | witness={'3520': 1, '10395': 1} | null(+1):False null(-B):False
+  n= 7 | (A_n, B_n)=(  30843,   -69) | feasible:True | sols=>=1 (non-unique) | witness={'1771': 1, '2024': 1, '5313': 1, '5544': 1, '5796': 1, '10395': 1} | null(+1):False null(-B):False
+  n= 8 | (A_n, B_n)=(  65550,    94) | feasible:True | sols=>=1 (non-unique) | witness={'990': 3, '1035a': 1, '1265': 2, '3520': 2, '10395': 5} | null(+1):False null(-B):False
+  n= 9 | (A_n, B_n)=( 132825,  -119) | feasible:True | sols=>=1 (non-unique) | witness={'483': 1, '770': 1, '3312': 1, '3520': 1, '10395': 12} | null(+1):False null(-B):False
+  n=10 | (A_n, B_n)=( 260568,   168) | feasible:True | sols=>=1 (non-unique) | witness={'770': 1, '3520': 7, '5313': 5, '5544': 2, '10395': 19} | null(+1):False null(-B):True
+  n=11 | (A_n, B_n)=( 494385,  -239) | feasible:True | sols=>=1 (non-unique) | witness={'770': 1, '2277': 1, '3312': 1, '3520': 7, '5313': 4, '5544': 1, '10395': 42} | null(+1):False null(-B):False
+  n=12 | (A_n, B_n)=( 915124,   308) | feasible:True | sols=>=1 (non-unique) | witness={'3312': 1, '3520': 1, '5313': 34, '10395': 70} | null(+1):False null(-B):False
+
+--- Honest Multiplicity & Non-Uniqueness Summary ---
+  Nontrivial (dim>=23) 1A+2A feasibility across n=1..12 : 12/12
+  Strictly unique on (1A, 2A) alone                     : 3/12 (n=1,2,3 strictly unique; n=4 has 16; n=5 has 606; n>=6 non-unique)
+  Null (+1 shift) infeasible                            : 12/12
+  Null (-B_n sign flip) infeasible                      : 11/12
+  NOTE: Uniquely pinning M24 multiplicities for n >= 5 requires additional conjugacy classes
+        (e.g., 3A, 4B, 5A, 7A, 11A, 23A) beyond (1A, 2A); feasibility on (1A, 2A) is necessary, not sufficient.
+  Saved: /home/raver1975/newmath/experiments/round46b_m24_extended.json (2.27s)

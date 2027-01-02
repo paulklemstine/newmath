@@ -537,3 +537,16 @@ import BerggrenZeta
 #print axioms BerggrenZeta.OctonaryChevalleyHensel.octonary_cubic_chevalley_warning
 #print axioms BerggrenZeta.OctonaryChevalleyHensel.octonary_cubic_nontrivial_mod_p_zero
 #print axioms BerggrenZeta.OctonaryChevalleyHensel.diagOctonaryCubic_hensel_lift
+
+-- Round 46B (Module #75): Brandt Homological 2-Complex & Level N=37 [[18,2,3]] CSS Code
+#print axioms BerggrenZeta.BrandtHomologicalCode37.css_orthogonality_of_chain_complex
+#print axioms BerggrenZeta.BrandtHomologicalCode37.prodD1_mul_prodD2_eq_zero
+#print axioms BerggrenZeta.BrandtHomologicalCode37.prod_css_orthogonal
+#print axioms BerggrenZeta.BrandtHomologicalCode37.brandt37_chain_zero
+#print axioms BerggrenZeta.BrandtHomologicalCode37.brandt37_css_orthogonal
+#print axioms BerggrenZeta.BrandtHomologicalCode37.brandt37_HX_row_weight
+#print axioms BerggrenZeta.BrandtHomologicalCode37.brandt37_HZ_row_weight
+#print axioms BerggrenZeta.BrandtHomologicalCode37.brandt37_logical_weights
+#print axioms BerggrenZeta.BrandtHomologicalCode37.brandt37_logX_in_ker_HZ
+#print axioms BerggrenZeta.BrandtHomologicalCode37.brandt37_logZ_in_ker_HX
+#print axioms BerggrenZeta.BrandtHomologicalCode37.brandt37_two_logical_qubits

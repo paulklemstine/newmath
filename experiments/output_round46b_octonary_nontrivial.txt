@@ -1,0 +1,31 @@
+================================================================================================
+ROUND 46B PRIORITY B: NONTRIVIAL NON-PAIRED OCTONARY CUBICS & HENSEL LIFTING AUDIT
+================================================================================================
+  [Regression F_1]  F_1(1,...,1)   = 0  (CONFIRMED trivial paired zero!)
+  [Target F_pos]    F_pos(1,...,1) = 59 (nonzero; bad primes dividing 3*prod(c_i): {2,3,5,7,11,13,17})
+  [Target F_nd]     F_nd(1,...,1)  = 62 (nonzero; non-diagonal)
+    F_pos mod  2: #Z(F_p)=         128 | p|#Z:True | bad:True  | smooth_p3_lift:True
+    F_pos mod  3: #Z(F_p)=        2187 | p|#Z:True | bad:True  | smooth_p3_lift:False
+    F_pos mod  5: #Z(F_p)=       78125 | p|#Z:True | bad:True  | smooth_p3_lift:True
+    F_pos mod  7: #Z(F_p)=      823543 | p|#Z:True | bad:True  | smooth_p3_lift:True
+    F_pos mod 11: #Z(F_p)=    19487171 | p|#Z:True | bad:True  | smooth_p3_lift:True
+    F_pos mod 13: #Z(F_p)=    62748517 | p|#Z:True | bad:True  | smooth_p3_lift:True
+    F_pos mod 17: #Z(F_p)=   410338673 | p|#Z:True | bad:True  | smooth_p3_lift:True
+    F_pos mod 19: #Z(F_p)=   893416879 | p|#Z:True | bad:False | smooth_p3_lift:True
+    F_nd  mod  2: exact_#Z=   132 | p|#Z= True | smooth_p3_lift:True
+    F_nd  mod  3: exact_#Z=  2205 | p|#Z= True | smooth_p3_lift:True
+    F_nd  mod  5: exact_#Z=  None | p|#Z= None | smooth_p3_lift:True
+    F_nd  mod  7: exact_#Z=  None | p|#Z= None | smooth_p3_lift:True
+    F_nd  mod 11: exact_#Z=  None | p|#Z= None | smooth_p3_lift:True
+    F_nd  mod 13: exact_#Z=  None | p|#Z= None | smooth_p3_lift:True
+    F_nd  mod 19: exact_#Z=  None | p|#Z= None | smooth_p3_lift:True
+    [Null deg=8] prod(x_i) mod 2: #Z(F_p)=255 (mod 2 = 1) | p|#Z:False
+    [Null deg=8] prod(x_i) mod 3: #Z(F_p)=6305 (mod 3 = 2) | p|#Z:False
+    [Null deg=8] prod(x_i) mod 5: #Z(F_p)=325089 (mod 5 = 4) | p|#Z:False
+    [Null deg=8] prod(x_i) mod 7: #Z(F_p)=4085185 (mod 7 = 6) | p|#Z:False
+  [F_pos nontrivial integer zero in [-2,2]^8]: [-2, 0, 2, 1, -2, -2, -1, 2] -> F_pos = 0
+  [Bad-prime p=3 check] F_pos has 0 smooth mod-3 points (3|grad F_pos): True
+  [Good-prime lifts]    F_pos smooth p^3 lifts for all p!=3: True
+  [Non-diagonal lifts]  F_nd smooth p^3 lifts for ALL p including p=3: True
+  [Deg=8 null control]  Chevalley-Warning fails for deg=8 form: True
+  Saved: /home/raver1975/newmath/experiments/round46b_octonary_nontrivial.json (0.43s)

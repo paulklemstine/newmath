@@ -1,0 +1,670 @@
+{
+  "script_sha256": "a94b73d0b989855622c89ad01befdd2780b198f3249e66c7544b3fe6a5e776f9",
+  "seed": 4607,
+  "F1_ones": 0,
+  "Fpos_ones": 59,
+  "Fnd_ones": 62,
+  "Fpos_cw_and_lifts": [
+    {
+      "p": 2,
+      "count_Fp": 128,
+      "cw_divisible": true,
+      "is_bad_prime": true,
+      "smooth_lift": {
+        "found": true,
+        "x_mod_p": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "smooth_coord": 0,
+        "grad_coord_mod_p": 1,
+        "x_mod_p2": [
+          3,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "x_mod_p3": [
+          7,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "f_mod_p": 0,
+        "f_mod_p2": 0,
+        "f_mod_p3": 0
+      }
+    },
+    {
+      "p": 3,
+      "count_Fp": 2187,
+      "cw_divisible": true,
+      "is_bad_prime": true,
+      "smooth_lift": {
+        "found": false
+      }
+    },
+    {
+      "p": 5,
+      "count_Fp": 78125,
+      "cw_divisible": true,
+      "is_bad_prime": true,
+      "smooth_lift": {
+        "found": true,
+        "x_mod_p": [
+          0,
+          2,
+          4,
+          1,
+          1,
+          2,
+          0,
+          1
+        ],
+        "smooth_coord": 1,
+        "grad_coord_mod_p": 4,
+        "x_mod_p2": [
+          0,
+          2,
+          4,
+          1,
+          1,
+          2,
+          0,
+          1
+        ],
+        "x_mod_p3": [
+          0,
+          77,
+          4,
+          1,
+          1,
+          2,
+          0,
+          1
+        ],
+        "f_mod_p": 0,
+        "f_mod_p2": 0,
+        "f_mod_p3": 0
+      }
+    },
+    {
+      "p": 7,
+      "count_Fp": 823543,
+      "cw_divisible": true,
+      "is_bad_prime": true,
+      "smooth_lift": {
+        "found": true,
+        "x_mod_p": [
+          1,
+          1,
+          4,
+          6,
+          6,
+          4,
+          4,
+          2
+        ],
+        "smooth_coord": 0,
+        "grad_coord_mod_p": 3,
+        "x_mod_p2": [
+          1,
+          1,
+          4,
+          6,
+          6,
+          4,
+          4,
+          2
+        ],
+        "x_mod_p3": [
+          1,
+          1,
+          4,
+          6,
+          6,
+          4,
+          4,
+          2
+        ],
+        "f_mod_p": 0,
+        "f_mod_p2": 0,
+        "f_mod_p3": 0
+      }
+    },
+    {
+      "p": 11,
+      "count_Fp": 19487171,
+      "cw_divisible": true,
+      "is_bad_prime": true,
+      "smooth_lift": {
+        "found": true,
+        "x_mod_p": [
+          1,
+          2,
+          1,
+          4,
+          0,
+          6,
+          10,
+          8
+        ],
+        "smooth_coord": 0,
+        "grad_coord_mod_p": 3,
+        "x_mod_p2": [
+          89,
+          2,
+          1,
+          4,
+          0,
+          6,
+          10,
+          8
+        ],
+        "x_mod_p3": [
+          89,
+          2,
+          1,
+          4,
+          0,
+          6,
+          10,
+          8
+        ],
+        "f_mod_p": 0,
+        "f_mod_p2": 0,
+        "f_mod_p3": 0
+      }
+    },
+    {
+      "p": 13,
+      "count_Fp": 62748517,
+      "cw_divisible": true,
+      "is_bad_prime": true,
+      "smooth_lift": {
+        "found": true,
+        "x_mod_p": [
+          8,
+          12,
+          6,
+          11,
+          1,
+          5,
+          2,
+          4
+        ],
+        "smooth_coord": 0,
+        "grad_coord_mod_p": 10,
+        "x_mod_p2": [
+          60,
+          12,
+          6,
+          11,
+          1,
+          5,
+          2,
+          4
+        ],
+        "x_mod_p3": [
+          1074,
+          12,
+          6,
+          11,
+          1,
+          5,
+          2,
+          4
+        ],
+        "f_mod_p": 0,
+        "f_mod_p2": 0,
+        "f_mod_p3": 0
+      }
+    },
+    {
+      "p": 17,
+      "count_Fp": 410338673,
+      "cw_divisible": true,
+      "is_bad_prime": true,
+      "smooth_lift": {
+        "found": true,
+        "x_mod_p": [
+          1,
+          8,
+          3,
+          0,
+          14,
+          7,
+          2,
+          2
+        ],
+        "smooth_coord": 0,
+        "grad_coord_mod_p": 3,
+        "x_mod_p2": [
+          273,
+          8,
+          3,
+          0,
+          14,
+          7,
+          2,
+          2
+        ],
+        "x_mod_p3": [
+          1429,
+          8,
+          3,
+          0,
+          14,
+          7,
+          2,
+          2
+        ],
+        "f_mod_p": 0,
+        "f_mod_p2": 0,
+        "f_mod_p3": 0
+      }
+    },
+    {
+      "p": 19,
+      "count_Fp": 893416879,
+      "cw_divisible": true,
+      "is_bad_prime": false,
+      "smooth_lift": {
+        "found": true,
+        "x_mod_p": [
+          6,
+          2,
+          1,
+          13,
+          4,
+          6,
+          11,
+          2
+        ],
+        "smooth_coord": 0,
+        "grad_coord_mod_p": 13,
+        "x_mod_p2": [
+          139,
+          2,
+          1,
+          13,
+          4,
+          6,
+          11,
+          2
+        ],
+        "x_mod_p3": [
+          4832,
+          2,
+          1,
+          13,
+          4,
+          6,
+          11,
+          2
+        ],
+        "f_mod_p": 0,
+        "f_mod_p2": 0,
+        "f_mod_p3": 0
+      }
+    }
+  ],
+  "Fnd_cw_and_lifts": [
+    {
+      "p": 2,
+      "exact_count_Fp": 132,
+      "cw_divisible": true,
+      "smooth_lift": {
+        "found": true,
+        "x_mod_p": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "smooth_coord": 1,
+        "grad_coord_mod_p": 1,
+        "x_mod_p2": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "x_mod_p3": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "f_mod_p": 0,
+        "f_mod_p2": 0,
+        "f_mod_p3": 0
+      }
+    },
+    {
+      "p": 3,
+      "exact_count_Fp": 2205,
+      "cw_divisible": true,
+      "smooth_lift": {
+        "found": true,
+        "x_mod_p": [
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          2,
+          2
+        ],
+        "smooth_coord": 0,
+        "grad_coord_mod_p": 1,
+        "x_mod_p2": [
+          8,
+          1,
+          1,
+          0,
+          0,
+          0,
+          2,
+          2
+        ],
+        "x_mod_p3": [
+          26,
+          1,
+          1,
+          0,
+          0,
+          0,
+          2,
+          2
+        ],
+        "f_mod_p": 0,
+        "f_mod_p2": 0,
+        "f_mod_p3": 0
+      }
+    },
+    {
+      "p": 5,
+      "exact_count_Fp": null,
+      "cw_divisible": null,
+      "smooth_lift": {
+        "found": true,
+        "x_mod_p": [
+          0,
+          2,
+          1,
+          1,
+          2,
+          2,
+          0,
+          4
+        ],
+        "smooth_coord": 0,
+        "grad_coord_mod_p": 2,
+        "x_mod_p2": [
+          20,
+          2,
+          1,
+          1,
+          2,
+          2,
+          0,
+          4
+        ],
+        "x_mod_p3": [
+          120,
+          2,
+          1,
+          1,
+          2,
+          2,
+          0,
+          4
+        ],
+        "f_mod_p": 0,
+        "f_mod_p2": 0,
+        "f_mod_p3": 0
+      }
+    },
+    {
+      "p": 7,
+      "exact_count_Fp": null,
+      "cw_divisible": null,
+      "smooth_lift": {
+        "found": true,
+        "x_mod_p": [
+          0,
+          4,
+          6,
+          6,
+          1,
+          5,
+          5,
+          6
+        ],
+        "smooth_coord": 0,
+        "grad_coord_mod_p": 3,
+        "x_mod_p2": [
+          35,
+          4,
+          6,
+          6,
+          1,
+          5,
+          5,
+          6
+        ],
+        "x_mod_p3": [
+          280,
+          4,
+          6,
+          6,
+          1,
+          5,
+          5,
+          6
+        ],
+        "f_mod_p": 0,
+        "f_mod_p2": 0,
+        "f_mod_p3": 0
+      }
+    },
+    {
+      "p": 11,
+      "exact_count_Fp": null,
+      "cw_divisible": null,
+      "smooth_lift": {
+        "found": true,
+        "x_mod_p": [
+          6,
+          6,
+          1,
+          5,
+          9,
+          8,
+          4,
+          1
+        ],
+        "smooth_coord": 0,
+        "grad_coord_mod_p": 4,
+        "x_mod_p2": [
+          72,
+          6,
+          1,
+          5,
+          9,
+          8,
+          4,
+          1
+        ],
+        "x_mod_p3": [
+          556,
+          6,
+          1,
+          5,
+          9,
+          8,
+          4,
+          1
+        ],
+        "f_mod_p": 0,
+        "f_mod_p2": 0,
+        "f_mod_p3": 0
+      }
+    },
+    {
+      "p": 13,
+      "exact_count_Fp": null,
+      "cw_divisible": null,
+      "smooth_lift": {
+        "found": true,
+        "x_mod_p": [
+          8,
+          9,
+          11,
+          12,
+          5,
+          0,
+          6,
+          5
+        ],
+        "smooth_coord": 0,
+        "grad_coord_mod_p": 5,
+        "x_mod_p2": [
+          60,
+          9,
+          11,
+          12,
+          5,
+          0,
+          6,
+          5
+        ],
+        "x_mod_p3": [
+          905,
+          9,
+          11,
+          12,
+          5,
+          0,
+          6,
+          5
+        ],
+        "f_mod_p": 0,
+        "f_mod_p2": 0,
+        "f_mod_p3": 0
+      }
+    },
+    {
+      "p": 19,
+      "exact_count_Fp": null,
+      "cw_divisible": null,
+      "smooth_lift": {
+        "found": true,
+        "x_mod_p": [
+          7,
+          17,
+          0,
+          2,
+          0,
+          7,
+          3,
+          17
+        ],
+        "smooth_coord": 0,
+        "grad_coord_mod_p": 14,
+        "x_mod_p2": [
+          83,
+          17,
+          0,
+          2,
+          0,
+          7,
+          3,
+          17
+        ],
+        "x_mod_p3": [
+          3693,
+          17,
+          0,
+          2,
+          0,
+          7,
+          3,
+          17
+        ],
+        "f_mod_p": 0,
+        "f_mod_p2": 0,
+        "f_mod_p3": 0
+      }
+    }
+  ],
+  "null_deg8": [
+    {
+      "p": 2,
+      "count_Fp": 255,
+      "mod_p": 1,
+      "div_by_p": false
+    },
+    {
+      "p": 3,
+      "count_Fp": 6305,
+      "mod_p": 2,
+      "div_by_p": false
+    },
+    {
+      "p": 5,
+      "count_Fp": 325089,
+      "mod_p": 4,
+      "div_by_p": false
+    },
+    {
+      "p": 7,
+      "count_Fp": 4085185,
+      "mod_p": 6,
+      "div_by_p": false
+    }
+  ],
+  "Fpos_nontrivial_witness": [
+    -2,
+    0,
+    2,
+    1,
+    -2,
+    -2,
+    -1,
+    2
+  ],
+  "all_cw_ok": true,
+  "fpos_p3_singular_confirmed": true,
+  "fpos_good_lifts_ok": true,
+  "fnd_all_lifts_ok": true,
+  "null_cw_violated": true
+}

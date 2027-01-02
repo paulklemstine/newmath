@@ -44,6 +44,7 @@ import BerggrenZeta.OctonaryCubicDeltaSeed
 import BerggrenZeta.Golay24SelfDual
 import BerggrenZeta.Golay24ExactDistance
 import BerggrenZeta.OctonaryChevalleyHensel
+import BerggrenZeta.BrandtHomologicalCode37
 
 /-!
 # The Berggren-tree zeta function

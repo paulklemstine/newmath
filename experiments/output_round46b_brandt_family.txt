@@ -1,0 +1,24 @@
+====================================================================================================
+ROUND 46B PRIORITY C: SYSTEMATIC BRANDT 2-COMPLEX FAMILY (10 PRIMES N <= 101) + NULL CONTROLS
+====================================================================================================
+  N= 11 |V|= 2 |E2|= 1 |E3|= 1 | [[n=  4, k=  0]] (rate=0.000) | Betti=(1,0,0) | max(wX,wZ)=(2,4) | dX=None dZ=None | rw_k=[0, 0] er_k=[0, 0]
+  N= 23 |V|= 3 |E2|= 2 |E3|= 2 | [[n= 12, k=  0]] (rate=0.000) | Betti=(1,0,0) | max(wX,wZ)=(4,4) | dX=None dZ=None | rw_k=[0, 0] er_k=[0, 0]
+  N= 37 |V|= 3 |E2|= 3 |E3|= 3 | [[n= 18, k=  2]] (rate=0.111) | Betti=(1,2,1) | max(wX,wZ)=(4,4) | dX=3 dZ=3 | rw_k=[2, 2] er_k=[2, 2]
+  N= 43 |V|= 4 |E2|= 4 |E3|= 5 | [[n= 36, k=  3]] (rate=0.083) | Betti=(1,3,2) | max(wX,wZ)=(6,4) | dX=None dZ=None | rw_k=[3, 3] er_k=[3, 3]
+  N= 53 |V|= 5 |E2|= 6 |E3|= 5 | [[n= 55, k=  3]] (rate=0.055) | Betti=(1,3,2) | max(wX,wZ)=(6,4) | dX=None dZ=None | rw_k=[3, 3] er_k=[3, 3]
+  N= 61 |V|= 5 |E2|= 6 |E3|= 6 | [[n= 60, k=  4]] (rate=0.067) | Betti=(1,4,4) | max(wX,wZ)=(6,4) | dX=None dZ=None | rw_k=[4, 4] er_k=[4, 4]
+  N= 67 |V|= 6 |E2|= 7 |E3|=10 | [[n=102, k=  7]] (rate=0.069) | Betti=(1,7,10) | max(wX,wZ)=(7,4) | dX=None dZ=None | rw_k=[7, 7] er_k=[7, 13]
+  N= 71 |V|= 7 |E2|= 7 |E3|= 8 | [[n=105, k=  3]] (rate=0.029) | Betti=(1,3,2) | max(wX,wZ)=(6,4) | dX=None dZ=None | rw_k=[3, 6] er_k=[3, 6]
+  N= 83 |V|= 8 |E2|= 9 |E3|=12 | [[n=168, k=  7]] (rate=0.042) | Betti=(1,7,10) | max(wX,wZ)=(7,4) | dX=None dZ=None | rw_k=[7, 13] er_k=[7, 19]
+  N=101 |V|= 9 |E2|=10 |E3|=12 | [[n=198, k=  6]] (rate=0.030) | Betti=(1,6,8) | max(wX,wZ)=(7,4) | dX=None dZ=None | rw_k=[6, 6] er_k=[6, 16]
+
+--- Structural Diagnosis ---
+  All 10 levels exact d1@d2=0 & Euler-Poincare : True
+  Levels with k > 0 : 8/10 | Levels with k = 0 (preserved, not dropped): 2/10
+  Global max X-check weight = 7 (bounded <= 3+4=7 by Brandt degree!)
+  Global max Z-check weight = 4 (exact 4 for ALL 10 levels, since simple graph edges have 2 endpoints!)
+  N=37 exact diagnosis: simple(B_37(2)) = simple(B_37(3)) = K_3 (triangle), so N=37 is literally C_3 x C_3 (3x3 toric code).
+  Null-control verdict: k = b1(G1 x G2) is determined by Kunneth's formula b1 = b0(G1)b1(G2)+b1(G1)b0(G2),
+                        so degree-matched rewired graphs give identical k when connected; the arithmetic
+                        advantage of Brandt graphs is Ramanujan expansion (large Fiedler/spectral gap) + bounded degree <= 7.
+  Saved: /home/raver1975/newmath/experiments/round46b_brandt_family.json (2.45s)
