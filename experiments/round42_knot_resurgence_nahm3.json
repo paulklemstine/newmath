@@ -1,0 +1,88 @@
+{
+  "h3a": {
+    "vol_4_1": 2.0298832128193074,
+    "action_exact_vol_over_pi": 0.6461318944389011,
+    "c0_extracted": -0.27465307216702745,
+    "c0_exact_neg_ln3_over_4": -0.27465307216702745,
+    "is_odd_series_in_1_over_N": false,
+    "borel_pade_z_star": 0.6636985025925244,
+    "domb_sykes_est": 0.6567624150283325,
+    "rel_err_action": 0.027187341013212338,
+    "null_entire_min_pole": 9.288741418504342,
+    "pass": false
+  },
+  "h3b": {
+    "modular_cases": [
+      {
+        "name": "A_3 Cartan [[2,-1,0],[-1,2,-1],[0,-1,2]]",
+        "c_eff": "1.285714285714285714285714",
+        "is_rational": true,
+        "rational_value": "9/7",
+        "pslq_err": 0.0
+      },
+      {
+        "name": "2 * A_3^{-1} [[3/2,1,1/2],[1,2,1],[1/2,1,3/2]]",
+        "c_eff": "2.0",
+        "is_rational": true,
+        "rational_value": "2/1",
+        "pslq_err": 0.0
+      },
+      {
+        "name": "Tadpole T_3 Cartan [[2,-1,0],[-1,2,-1],[0,-1,1]]",
+        "c_eff": "0.9",
+        "is_rational": true,
+        "rational_value": "9/10",
+        "pslq_err": 1.3817869688151111e-76
+      },
+      {
+        "name": "RR^3 diag(2,2,2)",
+        "c_eff": "1.8",
+        "is_rational": true,
+        "rational_value": "9/5",
+        "pslq_err": 2.7635739376302223e-76
+      },
+      {
+        "name": "T_2 (+) RR [[2,1,0],[1,1,0],[0,0,2]]",
+        "c_eff": "1.85",
+        "is_rational": true,
+        "rational_value": "37/20",
+        "pslq_err": 2.7635739376302223e-76
+      }
+    ],
+    "random_null_cases": [
+      {
+        "name": "Null 3D-1",
+        "c_eff": "2.105791715378514892385654",
+        "is_rational": false,
+        "rational_value": null
+      },
+      {
+        "name": "Null 3D-2",
+        "c_eff": "2.219769248032977617679312",
+        "is_rational": false,
+        "rational_value": null
+      },
+      {
+        "name": "Null 3D-3",
+        "c_eff": "2.197897317934888184792245",
+        "is_rational": false,
+        "rational_value": null
+      },
+      {
+        "name": "Null 3D-4",
+        "c_eff": "2.219342173553086480764236",
+        "is_rational": false,
+        "rational_value": null
+      },
+      {
+        "name": "Null 3D-5",
+        "c_eff": "2.259844592987821830919533",
+        "is_rational": false,
+        "rational_value": null
+      }
+    ],
+    "modular_rational_count": 5,
+    "null_rational_count": 0,
+    "pass": true
+  }
+}

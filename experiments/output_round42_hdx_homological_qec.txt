@@ -1,0 +1,35 @@
+================================================================================================
+ROUND 42 TRACK 4: 2D HOMOLOGICAL HDX-qLDPC CODES ON PGL_3 / PG(n, F_q) & SINGLE-SHOT QEC
+================================================================================================
+
+--- H4A Part 1: Exact F_2 Homological CSS Parameters [[n, k]] ---
+  PG(2, F_2)           | [[n= 21, k=  8]] | rank(HX)= 6/ 7 (red= 1) | rank(HZ)=  7/  7 (red=  0) | HX HZ^T mod 2 == 0: True
+  PG(2, F_3)           | [[n= 78, k= 27]] | rank(HX)=12/13 (red= 1) | rank(HZ)= 39/ 52 (red= 13) | HX HZ^T mod 2 == 0: True
+  PG(2, F_5)           | [[n=465, k=125]] | rank(HX)=30/31 (red= 1) | rank(HZ)=310/620 (red=310) | HX HZ^T mod 2 == 0: True
+  PGL_4(F_2)_building  | [[n=315, k=  0]] | rank(HX)=64/65 (red= 1) | rank(HZ)=251/315 (red= 64) | HX HZ^T mod 2 == 0: True
+
+--- H4A Part 2: Single-Shot Noisy-Syndrome Decoding on PG(2, F_3) (n=78, F=52) vs. Random 2D Null ---
+  PG(2, F_3) Z-checks: shape=(52, 78), rank=39, metacheck redundancy=13
+  Random 2D  Z-checks: shape=(52, 78), rank=51, metacheck redundancy=1
+  p_meas p_data | PG3 res_err PG3 supp | Rand res_err Rand supp | PG3 < Rand
+   0.010  0.010 |     0.00114    8.19x |      0.00392     2.38x |       True
+   0.010  0.030 |     0.00584    4.96x |      0.00862     3.36x |       True
+   0.010  0.050 |     0.02272    2.35x |      0.01524     3.51x |      False
+   0.010  0.080 |     0.04316    1.80x |      0.02151     3.61x |      False
+   0.030  0.010 |     0.00292    3.59x |      0.00506     2.07x |       True
+   0.030  0.030 |     0.01054    2.98x |      0.01489     2.11x |       True
+   0.030  0.050 |     0.01816    2.71x |      0.02621     1.88x |       True
+   0.030  0.080 |     0.04238    1.85x |      0.03540     2.22x |      False
+
+--- H4A Part 3: Single-Shot Noisy-Syndrome Decoding on PGL_4(F_2) Building (n=315, F=315, red=64) ---
+  p_meas=0.010 p_data=0.010 | raw=0.00915 -> res=0.00021 (43.25x) | syn: 0.0271 -> 0.0006
+  p_meas=0.010 p_data=0.030 | raw=0.02952 -> res=0.00042 (69.75x) | syn: 0.0852 -> 0.0011
+  p_meas=0.010 p_data=0.050 | raw=0.04794 -> res=0.00101 (47.68x) | syn: 0.1312 -> 0.0020
+  p_meas=0.030 p_data=0.010 | raw=0.01016 -> res=0.00101 (10.11x) | syn: 0.0298 -> 0.0028
+  p_meas=0.030 p_data=0.030 | raw=0.03063 -> res=0.00302 (10.16x) | syn: 0.0859 -> 0.0077
+  p_meas=0.030 p_data=0.050 | raw=0.04878 -> res=0.00519 (9.41x) | syn: 0.1343 -> 0.0135
+
+================================================================================================
+H4A PASS: True (all CSS exact: True, PG3 beats Random: 5/8, PGL4(F2) p=0.01 suppression=43.25x)
+Elapsed : 44.85s
+================================================================================================

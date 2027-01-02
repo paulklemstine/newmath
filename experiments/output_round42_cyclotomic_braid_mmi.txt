@@ -1,0 +1,48 @@
+/home/raver1975/newmath/experiments/pythagorean_zeta_round42_cyclotomic_braid_mmi.py:2: SyntaxWarning: invalid escape sequence '\ '
+  """
+================================================================================================
+ROUND 42 TRACK 5: MEET-IN-THE-MIDDLE FIBONACCI BRAIDS & HOLOGRAPHIC MMI (I_3 <= 0)
+================================================================================================
+
+Fibonacci Yang-Baxter check ||s1 s2 s1 - s2 s1 s2|| = 3.489e-16
+Built base SU(2) Fibonacci braid net (max_len=11, 354293 braids) in 2.16s.
+
+--- Meet-in-the-Middle Fibonacci Compilation for T_gate ---
+  L_left<= 5 | total L=14 | err=3.185377e-02 | unitarity=2.64e-15
+  L_left<= 7 | total L=17 | err=2.185858e-02 | unitarity=3.21e-15
+  L_left<= 9 | total L=20 | err=1.503825e-02 | unitarity=4.28e-15
+  L_left<=10 | total L=21 | err=1.387925e-02 | unitarity=3.12e-15
+  L_left<=11 | total L=21 | err=1.387925e-02 | unitarity=3.12e-15
+  Hybrid MITM+SK-1 | total L=  97 | err=7.573177e-04 | unitarity=1.71e-14
+  Hybrid MITM+SK-2 | total L= 157 | err=2.136688e-03 | unitarity=2.70e-14
+  --> Hybrid MITM+SK best: L=97, err=7.573e-04 vs R41 SK depth-4 (L=5869, err=7.205e-05) => 60.5x SHORTER!
+
+--- Meet-in-the-Middle Fibonacci Compilation for H_gate ---
+  L_left<= 5 | total L=15 | err=2.915526e-02 | unitarity=3.22e-15
+  L_left<= 7 | total L=17 | err=2.915526e-02 | unitarity=3.35e-15
+  L_left<= 9 | total L=19 | err=1.757548e-02 | unitarity=3.96e-15
+  L_left<=10 | total L=21 | err=1.757548e-02 | unitarity=4.33e-15
+  L_left<=11 | total L=22 | err=8.864169e-03 | unitarity=3.60e-15
+  Hybrid MITM+SK-1 | total L=  80 | err=1.766379e-03 | unitarity=1.29e-14
+  Hybrid MITM+SK-2 | total L= 156 | err=1.157126e-03 | unitarity=2.25e-14
+  --> Hybrid MITM+SK best: L=156, err=1.157e-03 vs R41 SK depth-4 (L=6233, err=1.587e-05) => 40.0x SHORTER!
+
+--- H5B: Holographic Monogamy of Mutual Information I_3(A:B:C) <= 0 on SQIsign Brandt Graphs ---
+  N= 23 p=2 (|V|=3) | SQIsign: viol=0/500, max_I3=+0.0, mean|I3|=  0.00 | Barbell: viol=0/500, mean|I3|= 0.00
+  N= 23 p=3 (|V|=3) | SQIsign: viol=0/500, max_I3=+0.0, mean|I3|=  0.00 | Barbell: viol=0/500, mean|I3|= 0.00
+  N= 23 p=5 (|V|=3) | SQIsign: viol=0/500, max_I3=+0.0, mean|I3|=  0.00 | Barbell: viol=0/500, mean|I3|= 0.00
+  N= 43 p=2 (|V|=4) | SQIsign: viol=0/500, max_I3=+0.0, mean|I3|=  0.00 | Barbell: viol=0/500, mean|I3|= 0.00
+  N= 43 p=3 (|V|=4) | SQIsign: viol=0/500, max_I3=+0.0, mean|I3|=  0.00 | Barbell: viol=0/500, mean|I3|= 0.00
+  N= 43 p=5 (|V|=4) | SQIsign: viol=0/500, max_I3=+0.0, mean|I3|=  0.00 | Barbell: viol=0/500, mean|I3|= 0.00
+  N= 61 p=2 (|V|=5) | SQIsign: viol=0/500, max_I3=+0.0, mean|I3|=  0.00 | Barbell: viol=0/500, mean|I3|= 0.00
+  N= 61 p=3 (|V|=5) | SQIsign: viol=0/500, max_I3=+0.0, mean|I3|=  0.00 | Barbell: viol=0/500, mean|I3|= 0.00
+  N= 61 p=5 (|V|=5) | SQIsign: viol=0/500, max_I3=+0.0, mean|I3|=  0.36 | Barbell: viol=0/500, mean|I3|= 0.00
+  N=101 p=2 (|V|=9) | SQIsign: viol=0/500, max_I3=+0.0, mean|I3|=  0.35 | Barbell: viol=0/500, mean|I3|= 0.12
+  N=101 p=3 (|V|=9) | SQIsign: viol=0/500, max_I3=+0.0, mean|I3|=  0.69 | Barbell: viol=0/500, mean|I3|= 0.19
+  N=101 p=5 (|V|=9) | SQIsign: viol=0/500, max_I3=+0.0, mean|I3|= 10.55 | Barbell: viol=0/500, mean|I3|= 0.15
+
+================================================================================================
+H5A PASS: False (MITM T-gate L=97 err=7.573e-04, 60.5x shorter than R41 SK!)
+H5B PASS: True (Holographic MMI I_3 <= 0: 6000/6000 = 100% PASS!)
+Elapsed : 6.48s
+================================================================================================

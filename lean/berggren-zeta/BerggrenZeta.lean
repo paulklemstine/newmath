@@ -35,6 +35,8 @@ import BerggrenZeta.MZVStuffleIdentity
 import BerggrenZeta.SilverRatioPellSpine
 import BerggrenZeta.FibonacciYangBaxterBraid
 import BerggrenZeta.PadicAdSTachyonFree
+import BerggrenZeta.SimplicialHodgeComplex
+import BerggrenZeta.RogersDilogarithmPentagon
 
 /-!
 # The Berggren-tree zeta function

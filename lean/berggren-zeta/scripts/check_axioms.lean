@@ -463,3 +463,18 @@ import BerggrenZeta
 #print axioms BerggrenZeta.PadicAdSTachyonFree.non_ramanujan_tachyonic_at_bf
 #print axioms BerggrenZeta.PadicAdSTachyonFree.sqisign_genus1_tachyon_free
 #print axioms BerggrenZeta.PadicAdSTachyonFree.sqisign_genus2_N23_tachyon_free
+
+-- Round 42 (Modules #60 and #61 — 60th-Module Diamond Milestone!): Simplicial Hodge & Rogers Dilogarithm Pentagon
+#print axioms BerggrenZeta.SimplicialHodgeComplex.hodgeLaplacian1_symm
+#print axioms BerggrenZeta.SimplicialHodgeComplex.hodgeLaplacian1_quadForm
+#print axioms BerggrenZeta.SimplicialHodgeComplex.hodgeLaplacian1_quadForm_nonneg
+#print axioms BerggrenZeta.SimplicialHodgeComplex.hodge_kernel_iff
+#print axioms BerggrenZeta.SimplicialHodgeComplex.down_up_orthogonal
+#print axioms BerggrenZeta.SimplicialHodgeComplex.homological_css_orthogonality
+#print axioms BerggrenZeta.RogersDilogarithmPentagon.u3_mem_Ioo
+#print axioms BerggrenZeta.RogersDilogarithmPentagon.u4_mem_Ioo
+#print axioms BerggrenZeta.RogersDilogarithmPentagon.u5_mem_Ioo
+#print axioms BerggrenZeta.RogersDilogarithmPentagon.pentagon_cross_ratio_prod
+#print axioms BerggrenZeta.RogersDilogarithmPentagon.pentagon_shift_u3_u4
+#print axioms BerggrenZeta.RogersDilogarithmPentagon.nahm_T2_elim
+#print axioms BerggrenZeta.RogersDilogarithmPentagon.nahmT2_solution

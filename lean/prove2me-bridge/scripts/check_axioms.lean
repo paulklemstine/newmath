@@ -273,3 +273,13 @@ import Prove2meBridge.FiniteAbelianPoleCancellation
 #print axioms EulerMZVRegularization.euler_witness_N3
 #print axioms NewmathBridge.euler_mzv_weight3_finite
 #print axioms NewmathBridge.euler_mzv_weight3_domination
+
+-- Round 42 (Module #62): Discrete Cheeger / Ryu-Takayanagi Spectral-Gap Cut Bound
+#print axioms CheegerRyuTakayanagiBound.sum_balancedIndicator
+#print axioms CheegerRyuTakayanagiBound.dotProduct_balancedIndicator
+#print axioms CheegerRyuTakayanagiBound.laplacian_dirichlet_form
+#print axioms CheegerRyuTakayanagiBound.laplacian_balancedIndicator
+#print axioms CheegerRyuTakayanagiBound.cheeger_cut_lower_bound
+#print axioms CheegerRyuTakayanagiBound.cheeger_half_cut_lower_bound
+#print axioms CheegerRyuTakayanagiBound.sqisign_ramanujan_cut_bound
+#print axioms NewmathBridge.sqisign_rt_entanglement_lower_bound

@@ -17,6 +17,7 @@ import Prove2meBridge.ExceptionalPointJordanBlock
 import Prove2meBridge.MittagLefflerMemoryBound
 import Prove2meBridge.WeilParityZeroForcing
 import Prove2meBridge.EulerMZVRegularization
+import Prove2meBridge.CheegerRyuTakayanagiBound
 
 /-!
 # Newmath bridge corollaries
@@ -692,5 +693,16 @@ theorem euler_mzv_weight3_finite (N : ℕ) :
 theorem euler_mzv_weight3_domination (N : ℕ) :
     EulerMZVRegularization.doubleHarmSum 2 1 N ≤ EulerMZVRegularization.harmSum 3 N :=
   EulerMZVRegularization.euler_finite_mzv_2_1_le N
+
+/-- Round 42 (Module #62): SQIsign Ramanujan Ryu–Takayanagi cut bound `|∂S| ≥ ((√p-1)²/2)|S|`. -/
+theorem sqisign_rt_entanglement_lower_bound {V : Type*} [Fintype V] [DecidableEq V]
+    (A : Matrix V V ℝ) (p lam2 : ℝ) (hp : 0 ≤ p)
+    (hAsym : Aᵀ = A) (hreg : ∀ i, (∑ j : V, A i j) = p + 1)
+    (hram : lam2 ≤ 2 * Real.sqrt p)
+    (hgap : ∀ f : V → ℝ, (∑ i : V, f i) = 0 →
+      (p + 1 - lam2) * dotProduct f f ≤ dotProduct f (((p + 1) • (1 : Matrix V V ℝ) - A) *ᵥ f))
+    (hV : 0 < Fintype.card V) (S : Finset V) (hS : 2 * S.card ≤ Fintype.card V) :
+    ((Real.sqrt p - 1) ^ 2 / 2) * (S.card : ℝ) ≤ CheegerRyuTakayanagiBound.cutSize A S :=
+  CheegerRyuTakayanagiBound.sqisign_ramanujan_cut_bound A p lam2 hp hAsym hreg hram hgap hV S hS
 
 end NewmathBridge

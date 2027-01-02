@@ -1,0 +1,40 @@
+================================================================================================
+ROUND 42 TRACK 3: BOREL-PADE RESURGENCE OF FIGURE-EIGHT KNOT 4_1 & RANK-3 NAHM SUMS
+================================================================================================
+
+Exact Vol(4_1)         = 2.02988321281930725
+Exact Instanton Action = Vol(4_1)/pi = 0.64613189443890102819
+
+Extracted 1-loop constant c_0 = -0.274653072167027423 (exact -ln(3)/4 = -0.274653072167027423, err=2.585e-21)
+Perturbative 1/N loop coefficients c_k (k = 1..10):
+  k= 1 | c_k = 0.5542164724048999   | c_k/((k-1)c_{k-1}) = 0.000000 (1/A = 1.547672)
+  k= 2 | c_k = 0.73108180748808     | c_k/((k-1)c_{k-1}) = 1.319127 (1/A = 1.547672)
+  k= 3 | c_k = 2.65452705697326     | c_k/((k-1)c_{k-1}) = 1.815479 (1/A = 1.547672)
+  k= 4 | c_k = 13.09477490805791    | c_k/((k-1)c_{k-1}) = 1.644332 (1/A = 1.547672)
+  k= 5 | c_k = 84.64217561613605    | c_k/((k-1)c_{k-1}) = 1.615953 (1/A = 1.547672)
+  k= 6 | c_k = 676.9427169870714    | c_k/((k-1)c_{k-1}) = 1.599540 (1/A = 1.547672)
+  k= 7 | c_k = 6444.711624184394    | c_k/((k-1)c_{k-1}) = 1.586720 (1/A = 1.547672)
+  k= 8 | c_k = 70882.83467355575    | c_k/((k-1)c_{k-1}) = 1.571229 (1/A = 1.547672)
+  k= 9 | c_k = 927835.7779738692    | c_k/((k-1)c_{k-1}) = 1.636214 (1/A = 1.547672)
+  k=10 | c_k = 9265926.319243244    | c_k/((k-1)c_{k-1}) = 1.109622 (1/A = 1.547672)
+Borel-Pade [3/3] leading singularity |z_*| = 0.6636985026 (exact Vol(4_1)/pi = 0.6461318944, rel_err = 2.719e-02)
+Domb-Sykes extrapolated estimate           = 0.6567624150 (rel_err = 1.645e-02)
+Null control (convergent c_k=0.5^k, entire Borel): nearest spurious Pade pole |z_null| = 9.2887 (>> 0.6461)
+
+--- H3B: Rank-3 Modular Nahm Sums (Zagier's Table) vs. Random 3x3 Null Controls ---
+  [MODULAR] A_3 Cartan [[2,-1,0],[-1,2,-1],[0,-1,2]]         -> c_eff = 1.285714285714286 | rational=True (9/7, err=0.0)
+  [MODULAR] 2 * A_3^{-1} [[3/2,1,1/2],[1,2,1],[1/2,1,3/2]]   -> c_eff = 2.0 | rational=True (2/1, err=0.0)
+  [MODULAR] Tadpole T_3 Cartan [[2,-1,0],[-1,2,-1],[0,-1,1]] -> c_eff = 0.9 | rational=True (9/10, err=1.3817869688151111e-76)
+  [MODULAR] RR^3 diag(2,2,2)                                 -> c_eff = 1.8 | rational=True (9/5, err=2.7635739376302223e-76)
+  [MODULAR] T_2 (+) RR [[2,1,0],[1,1,0],[0,0,2]]             -> c_eff = 1.85 | rational=True (37/20, err=2.7635739376302223e-76)
+  [NULL   ] Null 3D-1                                        -> c_eff = 2.105791715378515 | rational=False
+  [NULL   ] Null 3D-2                                        -> c_eff = 2.219769248032978 | rational=False
+  [NULL   ] Null 3D-3                                        -> c_eff = 2.197897317934888 | rational=False
+  [NULL   ] Null 3D-4                                        -> c_eff = 2.219342173553086 | rational=False
+  [NULL   ] Null 3D-5                                        -> c_eff = 2.259844592987822 | rational=False
+
+================================================================================================
+H3A PASS: False (|z_*|=0.663699 vs Vol(4_1)/pi=0.646132, rel_err=2.719e-02, null_pole=9.29)
+H3B PASS: True (rank-3 modular rational=5/5, null rational=0/5)
+Elapsed : 0.15s
+================================================================================================
