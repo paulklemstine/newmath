@@ -1,0 +1,37 @@
+================================================================================================
+ROUND 45 PRIORITY C: OCTONARY CUBIC CHEVALLEY-WARNING, BAD PRIMES, HENSEL & SIGMA_INF
+================================================================================================
+
+--- Part 1: Chevalley-Warning Exact Divisibility (p | #Z_{F1}(F_p)) & Hensel Smoothness ---
+  p= 5 | p | #Z(F_p): True  | Hensel smooth: True  | sigma_p=1.0000000000
+  p= 7 | p | #Z(F_p): True  | Hensel smooth: True  | sigma_p=1.0007139882
+  p=11 | p | #Z(F_p): True  | Hensel smooth: True  | sigma_p=1.0000000000
+  p=13 | p | #Z(F_p): True  | Hensel smooth: True  | sigma_p=1.0081121917
+  p=17 | p | #Z(F_p): True  | Hensel smooth: True  | sigma_p=1.0000000000
+  p=19 | p | #Z(F_p): True  | Hensel smooth: True  | sigma_p=1.0019991123
+  p=23 | p | #Z(F_p): True  | Hensel smooth: True  | sigma_p=1.0000000000
+  p=29 | p | #Z(F_p): True  | Hensel smooth: True  | sigma_p=1.0000000000
+  p=31 | p | #Z(F_p): True  | Hensel smooth: True  | sigma_p=1.0000335323
+  p=37 | p | #Z(F_p): True  | Hensel smooth: True  | sigma_p=1.0001256346
+  p=41 | p | #Z(F_p): True  | Hensel smooth: True  | sigma_p=1.0000000000
+  p=43 | p | #Z(F_p): True  | Hensel smooth: True  | sigma_p=1.0002585566
+
+--- Part 2: Exact Singular-Locus Bad-Prime Audit for Hesse Form x^3+y^3+z^3+xyz ---
+  p= 2 | singular over F_p: True
+  p= 3 | singular over F_p: False
+  p= 5 | singular over F_p: False
+  p= 7 | singular over F_p: True
+  p=11 | singular over F_p: False
+  p=13 | singular over F_p: False
+  p=17 | singular over F_p: False
+  p=19 | singular over F_p: False
+
+--- Part 3: Archimedean Singular Integral sigma_inf(F_1; T) Cutoff Sensitivity ---
+  T= 8.0 | sigma_inf(F_1; T) = 32.7858201854 | tail_ind = 1.668e-03
+  T=12.0 | sigma_inf(F_1; T) = 32.7864581644 | tail_ind = 8.364e-05
+  T=16.0 | sigma_inf(F_1; T) = 32.7867711079 | tail_ind = 7.536e-05
+
+================================================================================================
+PRIORITY C PASS: True (CW 12/12, Hensel 12/12, Hesse bad=[2, 7], sigma_inf(16)=32.78677111, drift=3.13e-04)
+Elapsed : 0.37s
+================================================================================================

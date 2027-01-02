@@ -20,6 +20,8 @@ import Prove2meBridge.EulerMZVRegularization
 import Prove2meBridge.CheegerRyuTakayanagiBound
 import Prove2meBridge.HolographicSubmodularity
 import Prove2meBridge.UmbralM24DimensionSum
+import Prove2meBridge.SatoTateMomentAlgebra
+import Prove2meBridge.ClassGroupD84Orthogonality
 
 /-!
 # Newmath bridge corollaries
@@ -719,5 +721,20 @@ theorem umbral_m24_leading_coeffs_decomp :
     ∀ a ∈ UmbralM24DimensionSum.H2_A_coeffs,
       UmbralM24DimensionSum.IsM24DimSum a ∧ UmbralM24DimensionSum.IsM24DimSum (2 * a) :=
   UmbralM24DimensionSum.m24_all_leading_coeffs_decomp
+
+/-- Round 45 (Module #70 — 70-Module Milestone!): Exact Sato–Tate SU(2) vs CM moment separation. -/
+theorem satoTate_moment_separation :
+    SatoTateMomentAlgebra.satoTateSU2Moment 2 = SatoTateMomentAlgebra.satoTateCMMoment 2 ∧
+    SatoTateMomentAlgebra.satoTateSU2Moment 4 = 2 ∧
+    SatoTateMomentAlgebra.satoTateCMMoment 4 = 3 ∧
+    SatoTateMomentAlgebra.satoTateU1SplitMoment 2 = 2 :=
+  SatoTateMomentAlgebra.satoTate_su2_vs_cm_separation
+
+/-- Round 45 (Module #71): Exact D = -84 (C₂ × C₂) genus character pole-residue cancellation. -/
+theorem d84_genus_pole_cancellation (R : ℂ) :
+    (∑ g : ClassGroupD84Orthogonality.Cl84, ClassGroupD84Orthogonality.chiD84 (false, false) g * R) = 4 * R ∧
+    (∀ c : ClassGroupD84Orthogonality.Cl84, c ≠ (false, false) →
+      (∑ g : ClassGroupD84Orthogonality.Cl84, ClassGroupD84Orthogonality.chiD84 c g * R) = 0) :=
+  ClassGroupD84Orthogonality.d84_genus_residue_cancellation R
 
 end NewmathBridge

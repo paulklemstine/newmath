@@ -1,0 +1,219 @@
+{
+  "script_sha256": "fc0a6db820679f76cd8547a705a6cb2a5ab62d061a081c9477e895c66e28e199",
+  "seed": 4501,
+  "priority_d_m24_1A_2A": [
+    {
+      "n": 1,
+      "target_1A": 45,
+      "got_1A": 45,
+      "target_2A": -3,
+      "got_2A": -3,
+      "multiplicities": [
+        [
+          "45",
+          1
+        ]
+      ],
+      "uses_trivial_1": false,
+      "ok": true
+    },
+    {
+      "n": 2,
+      "target_1A": 231,
+      "got_1A": 231,
+      "target_2A": 7,
+      "got_2A": 7,
+      "multiplicities": [
+        [
+          "231",
+          1
+        ]
+      ],
+      "uses_trivial_1": false,
+      "ok": true
+    },
+    {
+      "n": 3,
+      "target_1A": 770,
+      "got_1A": 770,
+      "target_2A": -14,
+      "got_2A": -14,
+      "multiplicities": [
+        [
+          "770",
+          1
+        ]
+      ],
+      "uses_trivial_1": false,
+      "ok": true
+    },
+    {
+      "n": 4,
+      "target_1A": 2277,
+      "got_1A": 2277,
+      "target_2A": 21,
+      "got_2A": 21,
+      "multiplicities": [
+        [
+          "2277",
+          1
+        ]
+      ],
+      "uses_trivial_1": false,
+      "ok": true
+    },
+    {
+      "n": 5,
+      "target_1A": 5796,
+      "got_1A": 5796,
+      "target_2A": -28,
+      "got_2A": -28,
+      "multiplicities": [
+        [
+          "5796",
+          1
+        ]
+      ],
+      "uses_trivial_1": false,
+      "ok": true
+    },
+    {
+      "n": 6,
+      "target_1A": 13915,
+      "got_1A": 13915,
+      "target_2A": 43,
+      "got_2A": 43,
+      "multiplicities": [
+        [
+          "3520",
+          1
+        ],
+        [
+          "10395",
+          1
+        ]
+      ],
+      "uses_trivial_1": false,
+      "ok": true
+    }
+  ],
+  "priority_d_pass": true,
+  "priority_e1_golay_wilson": [
+    {
+      "p": 0.005,
+      "n_trials": 20000,
+      "golay_fails": 0,
+      "golay_rate": 0.0,
+      "golay_ci95": [
+        0.0,
+        0.00019203605610462553
+      ],
+      "null_fails": 125,
+      "null_rate": 0.00625,
+      "null_ci95": [
+        0.005248590473211333,
+        0.007441045132191986
+      ],
+      "ci95_strictly_separated": true
+    },
+    {
+      "p": 0.01,
+      "n_trials": 20000,
+      "golay_fails": 0,
+      "golay_rate": 0.0,
+      "golay_ci95": [
+        0.0,
+        0.00019203605610462553
+      ],
+      "null_fails": 204,
+      "null_rate": 0.0102,
+      "null_ci95": [
+        0.008898482144734479,
+        0.011689636375825612
+      ],
+      "ci95_strictly_separated": true
+    },
+    {
+      "p": 0.02,
+      "n_trials": 20000,
+      "golay_fails": 21,
+      "golay_rate": 0.00105,
+      "golay_ci95": [
+        0.0006868970946874327,
+        0.0016047356856993729
+      ],
+      "null_fails": 409,
+      "null_rate": 0.02045,
+      "null_ci95": [
+        0.018578597035166497,
+        0.022505584746243444
+      ],
+      "ci95_strictly_separated": true
+    },
+    {
+      "p": 0.04,
+      "n_trials": 20000,
+      "golay_fails": 209,
+      "golay_rate": 0.01045,
+      "golay_ci95": [
+        0.009131692560516238,
+        0.0119563299420158
+      ],
+      "null_fails": 933,
+      "null_rate": 0.04665,
+      "null_ci95": [
+        0.043813337911588535,
+        0.04966078118048152
+      ],
+      "ci95_strictly_separated": true
+    },
+    {
+      "p": 0.06,
+      "n_trials": 20000,
+      "golay_fails": 705,
+      "golay_rate": 0.03525,
+      "golay_ci95": [
+        0.03278217630671974,
+        0.0378963212074295
+      ],
+      "null_fails": 1681,
+      "null_rate": 0.08405,
+      "null_ci95": [
+        0.08028404966876423,
+        0.0879757051263092
+      ],
+      "ci95_strictly_separated": true
+    }
+  ],
+  "priority_e1_pass": true,
+  "priority_e2_knot61_pade_stability": [
+    {
+      "window": "W1[75..145]",
+      "vol_digits": 7.483296000221329,
+      "pade_2_2": [
+        -0.04456213424360676,
+        -0.000220289228666985
+      ],
+      "pade_3_3": [
+        -0.06448572919372375,
+        -0.07163308993333917
+      ],
+      "both_off_real": false
+    },
+    {
+      "window": "W2[90..160]",
+      "vol_digits": 9.018241777547253,
+      "pade_2_2": [
+        -0.04893464162294731,
+        -0.0024969587936039856
+      ],
+      "pade_3_3": [
+        -0.05572765869369041,
+        0.0579395193302161
+      ],
+      "both_off_real": false
+    }
+  ],
+  "priority_e2_pass": false,
+  "pass": false
+}

@@ -41,6 +41,7 @@ import BerggrenZeta.LewisZagierPeriodCocycle
 import BerggrenZeta.KauffmanSkeinBracket
 import BerggrenZeta.UniversalSpectralBridge
 import BerggrenZeta.OctonaryCubicDeltaSeed
+import BerggrenZeta.Golay24SelfDual
 
 /-!
 # The Berggren-tree zeta function

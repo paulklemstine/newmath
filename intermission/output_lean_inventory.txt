@@ -2,7 +2,7 @@
 NEWMATH INTERMISSION — LIVE 40-MODULE LEAN 4 SCORECARD
 ======================================================================================
 
-[berggren-zeta] (43 modules)
+[berggren-zeta] (44 modules)
   Module                                                Lines  Decls   Thms  Clean
   ---------------------------------------------------- ------ ------ ------ ------
   B2C2SpinorEulerFactor.lean                              110     14      9    YES
@@ -24,6 +24,7 @@ NEWMATH INTERMISSION — LIVE 40-MODULE LEAN 4 SCORECARD
   FibonacciYangBaxterBraid.lean                           246     18     16    YES
   FiniteProduct.lean                                      140      8      8    YES
   Gegenbauer24DTower.lean                                 691     28     27    YES
+  Golay24SelfDual.lean                                    377     43     23    YES
   InducedJumpMap.lean                                     357     36     31    YES
   KauffmanSkeinBracket.lean                               126      9      8    YES
   LewisZagierPeriodCocycle.lean                           145     21     17    YES
@@ -48,9 +49,9 @@ NEWMATH INTERMISSION — LIVE 40-MODULE LEAN 4 SCORECARD
   TreeZeta.lean                                            35      2      2    YES
   TwinForestD5.lean                                       112     13     10    YES
   UniversalSpectralBridge.lean                            153      9      8    YES
-  SUBTOTAL                                              14559   1160    926   PASS
+  SUBTOTAL                                              14936   1203    949   PASS
 
-[prove2me-bridge] (25 modules)
+[prove2me-bridge] (27 modules)
   Module                                                Lines  Decls   Thms  Clean
   ---------------------------------------------------- ------ ------ ------ ------
   AffineCoboundaryInvariance.lean                         362     42     32    YES
@@ -61,6 +62,7 @@ NEWMATH INTERMISSION — LIVE 40-MODULE LEAN 4 SCORECARD
   BinaryQuadraticFormExistsUnique_reduced_and_finite.lean    108      5      5    YES
   BottIndexUnitaryInvariance.lean                         151      9      7    YES
   CheegerRyuTakayanagiBound.lean                          273      9      7    YES
+  ClassGroupD84Orthogonality.lean                         129      9      7    YES
   EulerMZVRegularization.lean                             221     19     16    YES
   ExceptionalPointJordanBlock.lean                        144     12     10    YES
   FiniteAbelianPoleCancellation.lean                      348     32     29    YES
@@ -72,14 +74,15 @@ NEWMATH INTERMISSION — LIVE 40-MODULE LEAN 4 SCORECARD
   MacWilliams24DCertificate.lean                          205     34     16    YES
   MacWilliamsDualCertificate.lean                         291     28     17    YES
   MittagLefflerMemoryBound.lean                            76      6      6    YES
-  NewmathLinks.lean                                       723     73     69    YES
+  NewmathLinks.lean                                       740     75     71    YES
   NonAbelianTraceCancellation.lean                        209     18     15    YES
   RationalLargeSieve.lean                                 283     17     17    YES
+  SatoTateMomentAlgebra.lean                              224     15     15    YES
   SiegelGramInvariance.lean                               307     37     24    YES
   UmbralM24DimensionSum.lean                              107     13     10    YES
   WeilParityZeroForcing.lean                               93      5      5    YES
-  SUBTOTAL                                               5485    438    353   PASS
+  SUBTOTAL                                               5855    464    377   PASS
 
 ======================================================================================
-TOTAL CORE LEAN 4: 68 modules | 20,044 lines | 1,598 declarations (1,279 theorems/lemmas) | forbidden tokens: 0
+TOTAL CORE LEAN 4: 71 modules | 20,791 lines | 1,667 declarations (1,326 theorems/lemmas) | forbidden tokens: 0
 ======================================================================================

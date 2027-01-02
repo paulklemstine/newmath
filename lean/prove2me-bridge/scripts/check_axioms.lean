@@ -302,3 +302,23 @@ import Prove2meBridge.FiniteAbelianPoleCancellation
 #print axioms UmbralM24DimensionSum.m24_A10_decomp
 #print axioms UmbralM24DimensionSum.m24_all_leading_coeffs_decomp
 #print axioms NewmathBridge.umbral_m24_leading_coeffs_decomp
+
+-- Round 45 (Module #70 — 70-Module Milestone!): Exact Sato-Tate Moment Algebra
+#print axioms SatoTateMomentAlgebra.su2_moment_0
+#print axioms SatoTateMomentAlgebra.su2_moment_2
+#print axioms SatoTateMomentAlgebra.su2_moment_4
+#print axioms SatoTateMomentAlgebra.cm_moment_0
+#print axioms SatoTateMomentAlgebra.cm_moment_2
+#print axioms SatoTateMomentAlgebra.cm_moment_4
+#print axioms SatoTateMomentAlgebra.cm_split_moment_2
+#print axioms SatoTateMomentAlgebra.satoTate_su2_vs_cm_separation
+#print axioms NewmathBridge.satoTate_moment_separation
+
+-- Round 45 (Module #71): Exact D = -84 (C2 x C2) Genus Character Orthogonality
+#print axioms ClassGroupD84Orthogonality.chiD84_row_orth
+#print axioms ClassGroupD84Orthogonality.chiD84_col_orth
+#print axioms ClassGroupD84Orthogonality.chiD84_nontrivial_sum_zero
+#print axioms ClassGroupD84Orthogonality.d84_genus_residue_cancellation
+#print axioms ClassGroupD84Orthogonality.d84_fourier_inversion
+#print axioms ClassGroupD84Orthogonality.d84_parseval
+#print axioms NewmathBridge.d84_genus_pole_cancellation

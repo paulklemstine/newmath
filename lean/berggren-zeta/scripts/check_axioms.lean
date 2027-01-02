@@ -511,3 +511,18 @@ import BerggrenZeta
 #print axioms BerggrenZeta.OctonaryCubicDeltaSeed.diagOctonaryCubic_nonsingular_iff
 #print axioms BerggrenZeta.OctonaryCubicDeltaSeed.paired_octonaryCubic_globally_soluble
 #print axioms BerggrenZeta.OctonaryCubicDeltaSeed.altFermat_nonsingular_and_soluble
+
+-- Round 45 (Module #69): Extended Binary Golay C24, PSL2(F23) < M24 Invariance & [[23,1,7]] CSS
+#print axioms BerggrenZeta.Golay24SelfDual.G24_rows_linearIndependent
+#print axioms BerggrenZeta.Golay24SelfDual.G24_self_orthogonal
+#print axioms BerggrenZeta.Golay24SelfDual.H23_rows_linearIndependent
+#print axioms BerggrenZeta.Golay24SelfDual.H23_css_orthogonal
+#print axioms BerggrenZeta.Golay24SelfDual.H23_logical_commutes
+#print axioms BerggrenZeta.Golay24SelfDual.logical23_self_anticomm
+#print axioms BerggrenZeta.Golay24SelfDual.inGolay24_eq_rowSum
+#print axioms BerggrenZeta.Golay24SelfDual.permTau_preserves_golay24
+#print axioms BerggrenZeta.Golay24SelfDual.permMu_preserves_golay24
+#print axioms BerggrenZeta.Golay24SelfDual.permSigma_preserves_golay24
+#print axioms BerggrenZeta.Golay24SelfDual.psl2_23_le_golayAut
+#print axioms BerggrenZeta.Golay24SelfDual.G24RowsBV_matches_G24
+#print axioms BerggrenZeta.Golay24SelfDual.G24RowsBV_doubly_even

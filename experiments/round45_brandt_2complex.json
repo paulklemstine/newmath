@@ -1,0 +1,127 @@
+{
+  "script_sha256": "e2b57b402f13877db3dbe390381c44ac4e6704d424b9b26d6f7cae4078239547",
+  "claim_tier": "exact_finite_linear_algebra",
+  "prior_art_note": "Homological product of 1-complexes is Tillich-Zemor HGP; not yet a free G-quotient Panteleev-Kalachev balanced product.",
+  "rows": [
+    {
+      "level_N": 11,
+      "v": 2,
+      "e_p2": 1,
+      "e_p3": 1,
+      "C_dims": [
+        4,
+        4,
+        1
+      ],
+      "ranks": [
+        3,
+        1
+      ],
+      "betti_F2": [
+        1,
+        0,
+        0
+      ],
+      "chain_d1_d2_zero": true,
+      "euler_poincare_ok": true,
+      "css_orth_ok": true,
+      "n_qubits": 4,
+      "k_logical": 0,
+      "dX_exact": null,
+      "dX_exhaustive": true,
+      "dZ_exact": null,
+      "dZ_exhaustive": true
+    },
+    {
+      "level_N": 23,
+      "v": 3,
+      "e_p2": 2,
+      "e_p3": 2,
+      "C_dims": [
+        9,
+        12,
+        4
+      ],
+      "ranks": [
+        8,
+        4
+      ],
+      "betti_F2": [
+        1,
+        0,
+        0
+      ],
+      "chain_d1_d2_zero": true,
+      "euler_poincare_ok": true,
+      "css_orth_ok": true,
+      "n_qubits": 12,
+      "k_logical": 0,
+      "dX_exact": null,
+      "dX_exhaustive": true,
+      "dZ_exact": null,
+      "dZ_exhaustive": true
+    },
+    {
+      "level_N": 37,
+      "v": 3,
+      "e_p2": 3,
+      "e_p3": 3,
+      "C_dims": [
+        9,
+        18,
+        9
+      ],
+      "ranks": [
+        8,
+        8
+      ],
+      "betti_F2": [
+        1,
+        2,
+        1
+      ],
+      "chain_d1_d2_zero": true,
+      "euler_poincare_ok": true,
+      "css_orth_ok": true,
+      "n_qubits": 18,
+      "k_logical": 2,
+      "dX_exact": 3,
+      "dX_exhaustive": true,
+      "dZ_exact": 3,
+      "dZ_exhaustive": true
+    },
+    {
+      "level_N": 43,
+      "v": 4,
+      "e_p2": 4,
+      "e_p3": 5,
+      "C_dims": [
+        16,
+        36,
+        20
+      ],
+      "ranks": [
+        15,
+        18
+      ],
+      "betti_F2": [
+        1,
+        3,
+        2
+      ],
+      "chain_d1_d2_zero": true,
+      "euler_poincare_ok": true,
+      "css_orth_ok": true,
+      "n_qubits": 36,
+      "k_logical": 3,
+      "dX_exact": null,
+      "dX_exhaustive": false,
+      "dZ_exact": null,
+      "dZ_exhaustive": false
+    }
+  ],
+  "null_tree_b1": 0,
+  "all_chain_exact": true,
+  "all_euler_exact": true,
+  "pass": true
+}

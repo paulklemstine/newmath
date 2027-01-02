@@ -1,0 +1,13 @@
+================================================================================================
+ROUND 45 PRIORITY B: ARITHMETIC BRANDT-DERIVED 2-COMPLEX PROTOTYPE & EXACT HOMOLOGY
+================================================================================================
+  N=11 (|V|=2, |E2|=1, |E3|=1) | C=(4,4,1) | Betti=(1,0,0) | d1@d2=0:True | [[n=4, k=0]] | dX=None(ex=True) dZ=None(ex=True)
+  N=23 (|V|=3, |E2|=2, |E3|=2) | C=(9,12,4) | Betti=(1,0,0) | d1@d2=0:True | [[n=12, k=0]] | dX=None(ex=True) dZ=None(ex=True)
+  N=37 (|V|=3, |E2|=3, |E3|=3) | C=(9,18,9) | Betti=(1,2,1) | d1@d2=0:True | [[n=18, k=2]] | dX=3(ex=True) dZ=3(ex=True)
+  N=43 (|V|=4, |E2|=4, |E3|=5) | C=(16,36,20) | Betti=(1,3,2) | d1@d2=0:True | [[n=36, k=3]] | dX=None(ex=False) dZ=None(ex=False)
+  [Null Tree x Tree] C=(16,24,9) | Betti_1=0 (k=0 trivial homology) | d1@d2=0:True
+
+================================================================================================
+PRIORITY B PASS: True (4/4 exact d1@d2=0 & Euler-Poincare, N=43 k=3 vs tree null k=0)
+Elapsed : 0.08s
+================================================================================================

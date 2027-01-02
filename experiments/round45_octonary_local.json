@@ -1,0 +1,117 @@
+{
+  "script_sha256": "aba105d5b6799bb115387e034bec89fb9a8a9a130a6485468eea071645396dff",
+  "claim_tier": "exact_finite_mod_p_plus_numerical_quadrature",
+  "truncation_note": "Partial Euler product S_43(F_1) is a finite cutoff (p<=43), not a proof of infinite convergence.",
+  "chevalley_warning_rows": [
+    {
+      "p": 5,
+      "zero_count_mod_p_zero": true,
+      "hensel_smooth_point": true,
+      "sigma_p": 1.0,
+      "partial_product_to_p": 1.0
+    },
+    {
+      "p": 7,
+      "zero_count_mod_p_zero": true,
+      "hensel_smooth_point": true,
+      "sigma_p": 1.0007139882191944,
+      "partial_product_to_p": 1.0007139882191944
+    },
+    {
+      "p": 11,
+      "zero_count_mod_p_zero": true,
+      "hensel_smooth_point": true,
+      "sigma_p": 1.0,
+      "partial_product_to_p": 1.0007139882191944
+    },
+    {
+      "p": 13,
+      "zero_count_mod_p_zero": true,
+      "hensel_smooth_point": true,
+      "sigma_p": 1.0081121917192082,
+      "partial_product_to_p": 1.008831971947722
+    },
+    {
+      "p": 17,
+      "zero_count_mod_p_zero": true,
+      "hensel_smooth_point": true,
+      "sigma_p": 1.0,
+      "partial_product_to_p": 1.008831971947722
+    },
+    {
+      "p": 19,
+      "zero_count_mod_p_zero": true,
+      "hensel_smooth_point": true,
+      "sigma_p": 1.0019991123133607,
+      "partial_product_to_p": 1.0108487403649546
+    },
+    {
+      "p": 23,
+      "zero_count_mod_p_zero": true,
+      "hensel_smooth_point": true,
+      "sigma_p": 1.0,
+      "partial_product_to_p": 1.0108487403649546
+    },
+    {
+      "p": 29,
+      "zero_count_mod_p_zero": true,
+      "hensel_smooth_point": true,
+      "sigma_p": 1.0,
+      "partial_product_to_p": 1.0108487403649546
+    },
+    {
+      "p": 31,
+      "zero_count_mod_p_zero": true,
+      "hensel_smooth_point": true,
+      "sigma_p": 1.0000335322552876,
+      "partial_product_to_p": 1.0108826364029737
+    },
+    {
+      "p": 37,
+      "zero_count_mod_p_zero": true,
+      "hensel_smooth_point": true,
+      "sigma_p": 1.0001256345956722,
+      "partial_product_to_p": 1.0110096382342701
+    },
+    {
+      "p": 41,
+      "zero_count_mod_p_zero": true,
+      "hensel_smooth_point": true,
+      "sigma_p": 1.0,
+      "partial_product_to_p": 1.0110096382342701
+    },
+    {
+      "p": 43,
+      "zero_count_mod_p_zero": true,
+      "hensel_smooth_point": true,
+      "sigma_p": 1.0002585565782776,
+      "partial_product_to_p": 1.0112710414269377
+    }
+  ],
+  "all_cw_div": true,
+  "all_hensel_smooth": true,
+  "hesse_bad_primes_F_p": [
+    2,
+    7
+  ],
+  "hesse_bad_ok": true,
+  "archimedean_sigma_inf": [
+    {
+      "T": 8.0,
+      "sigma_inf_T": 32.78582018543442,
+      "tail_indicator": 0.0016683692775001147
+    },
+    {
+      "T": 12.0,
+      "sigma_inf_T": 32.78645816439992,
+      "tail_indicator": 8.363924299966113e-05
+    },
+    {
+      "T": 16.0,
+      "sigma_inf_T": 32.78677110790232,
+      "tail_indicator": 7.535927221096677e-05
+    }
+  ],
+  "sigma_inf_drift_12_16": 0.0003129435024007421,
+  "pass": true
+}

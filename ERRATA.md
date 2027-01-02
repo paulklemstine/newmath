@@ -842,3 +842,23 @@ This file records known corrections that override earlier drafts in this reposit
   * H5A PASS (precision note): Evaluating Masbaum's cyclotomic formula near $q = e^{2\pi i / (N + \epsilon)}$ requires 110-digit precision (`eps = 1e-55`) to prevent pole cancellation from degrading Richardson extrapolation at $N = 185$, yielding `Vol(6_1)` to `9.87` exact digits (`err = 1.34e-10`), `CS(6_1) = +6.7907415`, and off-real Borel–Padé pole `|Im z_*| = 0.06351` vs `0.0` for $4_1$.
   * H5B PASS: 5/5 SQIsign graphs ($B_{101}(2,3,5)$ and $B_{199}(2,3)$) trace exact `0 -> Peak -> 0` inverted-V Hawking Page curves vs thermal null controls ending at `18..36 > 0`.
 - **Mandatory audit `experiments/round44_audit.py` → `experiments/output_round44_audit.txt`: PASS (0 FAILED).**
+
+
+## 28. Round 45 corrections, falsifications and new results (70-Module Lean 4 Milestone — 71 Zero-Sorry Core Modules!)
+
+- **Demotion / Correction of Round 44 Module #68 (`UmbralM24DimensionSum.lean`):**
+  * **Vacuity bug logged honestly:** Because the trivial degree `1` was included in `m24IrrepDims`, the predicate `IsM24DimSum n` holds for **every** `n : ℕ` (trivially as `n` copies of `1`). Therefore `UmbralM24DimensionSum.lean` is formally true as a finite list-sum exercise, but is **mathematically vacuous as a moonshine test** and is hereby demoted from any moonshine claim.
+  * **Round 45 Fix (Priority D):** `experiments/pythagorean_zeta_round45_rigor_audits.py` excludes degree `1` completely and verifies **simultaneous 1A and 2A conjugacy-class character traces** (`45: -3, 231: 7, 770: -14, 2277: 21, 5796: -28, 3520+10395=13915: 64-21=+43`) against ATLAS / EOT / CDH tables.
+- **Honest Resurgence Falsification / Caveat (Priority E2 — Knot $6_1$ Borel–Padé Pole Drift):**
+  * Varying Padé order (`[2/2]` vs `[3/3]`) and $N$-window (`[75..145]` vs `[90..160]`) at 110-digit precision reveals that while `Vol(6_1)` converges cleanly (`7.48d → 9.02d`), the leading Borel–Padé pole **drifts significantly** and even flips the sign of `Im(z_*)` between windows (`[2/2]: -0.0446 - 0.0002i` vs `-0.0489 - 0.0025i`; `[3/3]: -0.0645 - 0.0716i` vs `-0.0557 + 0.0579i`). Conclusion: Round 43/44 single-order `[3/3]` Padé poles on $5_2$ and $6_1$ do **not** yet certify a converged complex Borel singularity; higher-$N$ perturbative series ($K \ge 12$) are required.
+- **Statistical Reporting Correction (Priority E1 — Golay QEC):**
+  * Round 44's `0/20,000` (`infx`) is replaced with exact Wilson 95% confidence intervals (`n = 20,000`, `seed = 4501`): at `p = 0.005` and `p = 0.010`, `0/20,000` gives 95% CI `[0.00000, 0.00019]` (one-sided upper bound `~1.5e-4`, NOT zero probability), strictly disjoint from the matched null CI across all 5/5 noise rates.
+- **Priority A Lean 4 (71 Modules, 20,791 Lines, 1,326 Theorems, 0 Forbidden Tokens, Standard Axioms Only):**
+  * `Golay24SelfDual.lean` (#69): proves `G24` rank 12, self-duality `G24 * G24ᵀ = 0`, punctured `[[23,1,7]]` CSS `H23 * H23ᵀ = 0` & rank 11 (`k=1`), logical `1₂₃`, and exact algebraic subgroup invariance `PSL₂(𝔽₂₃) = ⟨τ, μ, σ⟩ ≤ Aut(C₂₄)` (replacing random sampling).
+  * `SatoTateMomentAlgebra.lean` (#70 — **70-Module Milestone!**): exact `intervalIntegral` proofs of $\mathrm{SU}(2)$ (`M_0=1, M_2=1, M_4=2`) vs. CM $N(U(1))$ (`M_0=1, M_2=1, M_2^{\mathrm{split}}=2, M_4=3`), rigorously sealing `ERRATA.md` §27.
+  * `ClassGroupD84Orthogonality.lean` (#71): exact 4-character orthogonality, residue cancellation, Fourier inversion, and Parseval on $\mathrm{Cl}(-84) \cong C_2 \times C_2$ matching `~/lean/Catalog/Algebra/ClassGroupResidueDialD84.lean`.
+- **Priority B & C Scope Discipline:**
+  * Brandt 2-complex (`round45_brandt_2complex.json`): 4/4 exact `d1@d2 = 0 mod 2`, `N = 37` exhaustive `[[18, 2, 3]]` (`d_X = d_Z = 3`), explicitly labeled Tillich–Zémor HGP (not asymptotic qLDPC).
+  * Octonary local audit (`round45_octonary_local.json`): 12/12 Chevalley–Warning & Hensel smoothness, exact Hesse bad primes `{2, 7}` (smooth at `p = 3`!), and partial-cutoff $\sigma_\infty(F_1; 16) = 32.786771$ (relative drift `9.5e-6`).
+- **External Review Caveat:** `rubberduckmaths/octonary-cubic` is explicitly not labeled community-validated pending expert number-theorist review of its formal statements and `gln` dependencies.
+- **Mandatory audit `experiments/round45_audit.py` → `experiments/output_round45_audit.txt`: 14/14 PASS.**
