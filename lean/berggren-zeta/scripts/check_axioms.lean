@@ -448,3 +448,18 @@ import BerggrenZeta
 #print axioms BerggrenZeta.SilverRatioPellSpine.bTriple_pythagorean
 #print axioms BerggrenZeta.SilverRatioPellSpine.bTriple_leg_diff_alternating
 #print axioms BerggrenZeta.SilverRatioPellSpine.bTriple_leg_diff_abs_one
+
+-- Round 41 (Modules #57 and #58): Fibonacci Yang-Baxter Braid & Tachyon-Free p-Adic AdS
+#print axioms BerggrenZeta.FibonacciYangBaxterBraid.Fmat_sq
+#print axioms BerggrenZeta.FibonacciYangBaxterBraid.Fmat_unitary
+#print axioms BerggrenZeta.FibonacciYangBaxterBraid.Rfib_unitary
+#print axioms BerggrenZeta.FibonacciYangBaxterBraid.sigma2_fib_unitary
+#print axioms BerggrenZeta.FibonacciYangBaxterBraid.yang_baxter_of_quad
+#print axioms BerggrenZeta.FibonacciYangBaxterBraid.fib_phases_quad
+#print axioms BerggrenZeta.FibonacciYangBaxterBraid.fibonacci_yang_baxter
+#print axioms BerggrenZeta.PadicAdSTachyonFree.padic_bf_square_identity
+#print axioms BerggrenZeta.PadicAdSTachyonFree.padic_ads_margin_ge
+#print axioms BerggrenZeta.PadicAdSTachyonFree.padic_ads_tachyon_free
+#print axioms BerggrenZeta.PadicAdSTachyonFree.non_ramanujan_tachyonic_at_bf
+#print axioms BerggrenZeta.PadicAdSTachyonFree.sqisign_genus1_tachyon_free
+#print axioms BerggrenZeta.PadicAdSTachyonFree.sqisign_genus2_N23_tachyon_free

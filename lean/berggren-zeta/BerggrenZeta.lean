@@ -33,6 +33,8 @@ import BerggrenZeta.NahmRogersRamanujanBridge
 import BerggrenZeta.PrimeChordIncommensurability
 import BerggrenZeta.MZVStuffleIdentity
 import BerggrenZeta.SilverRatioPellSpine
+import BerggrenZeta.FibonacciYangBaxterBraid
+import BerggrenZeta.PadicAdSTachyonFree
 
 /-!
 # The Berggren-tree zeta function

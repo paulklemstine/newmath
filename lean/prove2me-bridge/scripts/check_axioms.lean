@@ -260,3 +260,16 @@ import Prove2meBridge.FiniteAbelianPoleCancellation
 #print axioms WeilParityZeroForcing.even_dim_anticomm_invertible
 #print axioms NewmathBridge.weil_parity_forces_central_zero
 #print axioms NewmathBridge.majorana_odd_dim_protected_zero_mode
+
+-- Round 41 (Module #59): Finite-Sum Euler MZV Weight-3 Regularization
+#print axioms EulerMZVRegularization.telescoping_inv_mul_succ
+#print axioms EulerMZVRegularization.abel_harm_over_k_succ
+#print axioms EulerMZVRegularization.abel_harm1_over_k_succ
+#print axioms EulerMZVRegularization.abel_harm2_over_k_succ
+#print axioms EulerMZVRegularization.eulerBoundaryTail_nonneg
+#print axioms EulerMZVRegularization.eulerBoundaryTail_succ
+#print axioms EulerMZVRegularization.euler_finite_mzv_2_1_eq
+#print axioms EulerMZVRegularization.euler_finite_mzv_2_1_le
+#print axioms EulerMZVRegularization.euler_witness_N3
+#print axioms NewmathBridge.euler_mzv_weight3_finite
+#print axioms NewmathBridge.euler_mzv_weight3_domination

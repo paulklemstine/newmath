@@ -1,0 +1,41 @@
+================================================================================================
+ROUND 41 TRACK 5: SOLOVAY-KITAEV FIBONACCI BRAID SYNTHESIS & RYU-TAKAYANAGI SQISIGN
+================================================================================================
+
+Fibonacci Yang-Baxter check ||s1 s2 s1 - s2 s1 s2|| = 3.489e-16
+Built base SU(2) Fibonacci braid net (max_len=11, 354293 braids) in 2.15s.
+
+--- Solovay-Kitaev Compilation for T_gate ---
+  depth=0 | length L=    11 | err=7.491602e-02 | unitarity=2.00e-15
+  depth=1 | length L=    47 | err=1.985174e-02 | unitarity=8.43e-15
+  depth=2 | length L=   245 | err=1.046304e-02 | unitarity=4.43e-14
+  depth=3 | length L=  1143 | err=1.134281e-03 | unitarity=2.05e-13
+  depth=4 | length L=  5869 | err=7.204854e-05 | unitarity=9.99e-13
+
+--- Solovay-Kitaev Compilation for H_gate ---
+  depth=0 | length L=    11 | err=8.645701e-02 | unitarity=2.25e-15
+  depth=1 | length L=    45 | err=2.448563e-02 | unitarity=8.37e-15
+  depth=2 | length L=   227 | err=5.988375e-03 | unitarity=3.74e-14
+  depth=3 | length L=  1235 | err=9.531192e-04 | unitarity=2.08e-13
+  depth=4 | length L=  6233 | err=1.587353e-05 | unitarity=1.05e-12
+Brute-force random control (5000 braids, L=25) best T-gate err: 7.491602e-02
+
+--- H5B: Ryu-Takayanagi Min-Cut / Max-Flow Entanglement on SQIsign Brandt Graphs ---
+  N= 23 p=2 (|V|=3) | Cheeger h: SQIsign=0.6667 | Barbell=0.3333 | RandReg=0.3667 | minCut(|V|/2)= 6 | mf==mc: True
+  N= 23 p=3 (|V|=3) | Cheeger h: SQIsign=0.2500 | Barbell=0.2500 | RandReg=0.6000 | minCut(|V|/2)= 6 | mf==mc: True
+  N= 23 p=5 (|V|=3) | Cheeger h: SQIsign=0.6667 | Barbell=0.1667 | RandReg=0.5667 | minCut(|V|/2)=12 | mf==mc: True
+  N= 43 p=2 (|V|=4) | Cheeger h: SQIsign=0.3333 | Barbell=0.1667 | RandReg=0.3000 | minCut(|V|/2)= 4 | mf==mc: True
+  N= 43 p=3 (|V|=4) | Cheeger h: SQIsign=0.5000 | Barbell=0.1250 | RandReg=0.3500 | minCut(|V|/2)= 8 | mf==mc: True
+  N= 43 p=5 (|V|=4) | Cheeger h: SQIsign=0.3333 | Barbell=0.0833 | RandReg=0.4167 | minCut(|V|/2)= 8 | mf==mc: True
+  N= 61 p=2 (|V|=5) | Cheeger h: SQIsign=0.3333 | Barbell=0.1667 | RandReg=0.2500 | minCut(|V|/2)= 2 | mf==mc: True
+  N= 61 p=3 (|V|=5) | Cheeger h: SQIsign=0.2500 | Barbell=0.1250 | RandReg=0.3500 | minCut(|V|/2)= 2 | mf==mc: True
+  N= 61 p=5 (|V|=5) | Cheeger h: SQIsign=0.3333 | Barbell=0.0833 | RandReg=0.3833 | minCut(|V|/2)= 4 | mf==mc: True
+  N=101 p=2 (|V|=9) | Cheeger h: SQIsign=0.1111 | Barbell=0.0833 | RandReg=0.1306 | minCut(|V|/2)= 6 | mf==mc: True
+  N=101 p=3 (|V|=9) | Cheeger h: SQIsign=0.1875 | Barbell=0.0625 | RandReg=0.2708 | minCut(|V|/2)= 9 | mf==mc: True
+  N=101 p=5 (|V|=9) | Cheeger h: SQIsign=0.4000 | Barbell=0.0417 | RandReg=0.3389 | minCut(|V|/2)=24 | mf==mc: True
+
+================================================================================================
+H5A PASS: True (SK depth-4 T-gate err=7.205e-05 vs brute-force=7.492e-02)
+H5B PASS: True (exact max-flow==min-cut: True, SQIsign >= Barbell: 12/12, strictly >: 11/12)
+Elapsed : 4.22s
+================================================================================================

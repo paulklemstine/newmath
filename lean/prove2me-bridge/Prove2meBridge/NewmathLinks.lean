@@ -16,6 +16,7 @@ import Prove2meBridge.FloquetUnitarySpectrum
 import Prove2meBridge.ExceptionalPointJordanBlock
 import Prove2meBridge.MittagLefflerMemoryBound
 import Prove2meBridge.WeilParityZeroForcing
+import Prove2meBridge.EulerMZVRegularization
 
 /-!
 # Newmath bridge corollaries
@@ -681,5 +682,15 @@ theorem majorana_odd_dim_protected_zero_mode (k : ℕ)
     (hinv : C * Cinv = 1) (hanti : C * H * Cinv = -H) :
     ∃ v : Fin (2 * k + 1) → ℂ, v ≠ 0 ∧ H *ᵥ v = 0 :=
   WeilParityZeroForcing.majorana_odd_dim_zero_mode k H C Cinv hinv hanti
+
+/-- Round 41 (Module #59): Exact finite Euler weight-3 MZV identity `H₂(2,1,N) + R_E(N) = H(3,N)`. -/
+theorem euler_mzv_weight3_finite (N : ℕ) :
+    EulerMZVRegularization.doubleHarmSum 2 1 N + EulerMZVRegularization.eulerBoundaryTail N =
+      EulerMZVRegularization.harmSum 3 N :=
+  EulerMZVRegularization.euler_finite_mzv_2_1_eq N
+
+theorem euler_mzv_weight3_domination (N : ℕ) :
+    EulerMZVRegularization.doubleHarmSum 2 1 N ≤ EulerMZVRegularization.harmSum 3 N :=
+  EulerMZVRegularization.euler_finite_mzv_2_1_le N
 
 end NewmathBridge

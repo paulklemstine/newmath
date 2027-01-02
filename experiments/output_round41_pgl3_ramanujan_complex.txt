@@ -1,0 +1,33 @@
+================================================================================================
+ROUND 41 TRACK 4: 2D PGL_3 / PG(n, F_q) RAMANUJAN COMPLEXES & HODGE LAPLACIANS
+================================================================================================
+
+[PG(2, F_2) collinear 2-complex]
+  (V, E, F) = (7, 21, 7) | max|d1 d2| = 0
+  Betti (b0, b1, b2) = (1, 8, 0) | chi(V-E+F)=-7 == chi(Betti)=-7
+  lambda0_gap = 7.000000 | lambda1_Hodge_gap = 3.000000 (null=0.954234) | lambda1_up_gap = 3.000000 (null=0.954234)
+  1-form gauge propagator mean tr((Delta1+I)^-1)/E = 0.500000
+
+[PG(2, F_3) collinear 2-complex]
+  (V, E, F) = (13, 78, 52) | max|d1 d2| = 0
+  Betti (b0, b1, b2) = (1, 27, 13) | chi(V-E+F)=-13 == chi(Betti)=-13
+  lambda0_gap = 13.000000 | lambda1_Hodge_gap = 4.000000 (null=0.093475) | lambda1_up_gap = 4.000000 (null=0.093475)
+  1-form gauge propagator mean tr((Delta1+I)^-1)/E = 0.457143
+
+[PG(2, F_5) collinear 2-complex]
+  (V, E, F) = (31, 465, 620) | max|d1 d2| = 0
+  Betti (b0, b1, b2) = (1, 125, 310) | chi(V-E+F)=186 == chi(Betti)=186
+  lambda0_gap = 31.000000 | lambda1_Hodge_gap = 6.000000 (null=0.103628) | lambda1_up_gap = 6.000000 (null=0.103628)
+  1-form gauge propagator mean tr((Delta1+I)^-1)/E = 0.366071
+
+[PGL_4(F_2) spherical building (links = PGL_3(F_2))]
+  (V, E, F) = (65, 315, 315) | max|d1 d2| = 0
+  Betti (b0, b1, b2) = (1, 0, 64) | chi(V-E+F)=65 == chi(Betti)=65
+  lambda0_gap = 4.417424 | lambda1_Hodge_gap = 1.000000 (null=0.652580) | lambda1_up_gap = 1.000000 (null=0.652580)
+  1-form gauge propagator mean tr((Delta1+I)^-1)/E = 0.235865
+
+================================================================================================
+H4A PASS: True (all d1@d2==0: True, all Euler-Poincare exact: True, PGL4(F2) beta1=0)
+H4B PASS: True (PGL4(F2) Hodge gap=1.0000 vs null=0.6526)
+Elapsed : 15.84s
+================================================================================================
